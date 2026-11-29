@@ -2,6 +2,10 @@
 
 Chronological record of merged PRs and closed issues, newest first. Maintained by the Guide role.
 
+### 2026-11-29
+
+- **PR #175**: chore: resync installed Loom surfaces
+
 ### 2026-11-26
 
 - **Issue #171** (closed): Register the shared toolchain pin helper and its regression test in item 9's attestation inventory
