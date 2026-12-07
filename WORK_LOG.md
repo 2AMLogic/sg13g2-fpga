@@ -2,6 +2,15 @@
 
 Chronological record of merged PRs and closed issues, newest first. Maintained by the Guide role.
 
+### 2026-12-07
+
+- **Issue #183** (closed): Share FABulous generator log normalization across G1 and G2
+- **PR #184**: refactor(verification): share the FABulous generator-log normalization between G1 and G2
+- **Issue #180** (closed): Remove the three private iverilog pin gates: one predicate in toolchain-pins.sh (the #169 remainder)
+- **PR #182**: refactor(verification): share the iverilog pin gate through toolchain-pins.sh across the three drivers
+- **Issue #179** (closed): ROADMAP.md and README.md still describe #65 as parked; it closed 2026-11-23 with the G3 record on main
+- **PR #181**: docs: re-pin ROADMAP to main 742533f and cite the G3 fabric test
+
 ### 2026-11-29
 
 - **PR #175**: chore: resync installed Loom surfaces
