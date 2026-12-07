@@ -129,7 +129,7 @@
         "role": "testbench",
         "path": "verification/common/flow/toolchain-pins.sh",
         "passed": true,
-        "content_hash": "sha256:29d28996dd3b45e97b2404be6175ea5965450a718b1c33fcbf479186f5fecec8"
+        "content_hash": "sha256:98ff761021450ec98e499889b31ea8d47d32bf3ee9ba62621e6da674049c78c6"
       },
       {
         "check": "present",
@@ -241,7 +241,7 @@
         "role": "testbench",
         "path": "verification/fabric-2x2-bitstream.sh",
         "passed": true,
-        "content_hash": "sha256:860d72acec520568742b846099ec620e909fe5541352a3ee721cb4b28511110c"
+        "content_hash": "sha256:cca0c53728d9656157a8b20be11669390ef82474e31802b6ab4e936c18d8addc"
       },
       {
         "check": "present",
@@ -262,7 +262,7 @@
         "role": "testbench",
         "path": "verification/run.sh",
         "passed": true,
-        "content_hash": "sha256:d9e2999f87342ace06b576bb8140d8839e9bbadf3f90dad64cc342591f925e40"
+        "content_hash": "sha256:b7e9d3d643bf55d91bef1821d94b6909f0fa932e3ff4cd7e0c37ecf2f54c5320"
       },
       {
         "check": "present",
@@ -276,7 +276,7 @@
         "role": "testbench",
         "path": "verification/test-toolchain-pins.sh",
         "passed": true,
-        "content_hash": "sha256:d75725c33d0168f6777f3541ec18bfc2a59875df350b463661de8a5309c9edce"
+        "content_hash": "sha256:973138257c78f48248d441247b4d5cca533deefb84d38506e0831633ebfa1739"
       },
       {
         "check": "command",

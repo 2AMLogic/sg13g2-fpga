@@ -58,7 +58,11 @@ TB="$REPO/verification/common/sim/tb_fabric_bitstream.v"
 FIXDIR="$REPO/verification/bitstream-2x2"
 REC="$REPO/measurements/g3-fabric-2x2-bitstream"
 G2MAN="$REPO/measurements/g2-fabric-2x2-generation/generated-files.sha256"
-ICARUS_PIN="$(python3 -I -c 'import json; print(json.load(open("flow/toolchain.json"))["icarus-verilog"]["version"])')"
+# The pin reader and the iverilog banner comparison below are the helper this
+# driver shares with verification/run.sh and verification/blinky.sh.
+# shellcheck source=verification/common/flow/toolchain-pins.sh
+source "$REPO/verification/common/flow/toolchain-pins.sh"
+ICARUS_PIN="$(pin icarus-verilog version)"
 SIM_TIMEOUT_SECONDS="${SIM_TIMEOUT_SECONDS:-600}"
 SIM_KILL_AFTER_SECONDS="${SIM_KILL_AFTER_SECONDS:-10}"
 
@@ -75,17 +79,17 @@ for f in "$OSS/bin/nextpnr-generic" "$OSS/bin/yosys" "$VENV/bin/FABulous" "$VENV
     [[ -x "$f" ]] || { echo "error: pinned toolchain not present under flow/build/ (run verification/run.sh --setup)" >&2; exit 1; }
 done
 # The bench compiles with the host iverilog, exactly as verification/run.sh's
-# benches do; the same exact-equality pin check applies (the suite bundles
-# 14.0 devel, deliberately not used -- see verification/README.md § Cold start).
-# The banner is captured here, before any PATH change, and reused verbatim in
-# the fixtures PROVENANCE and the record env.txt, so those can never quote a
-# different iverilog than the one that actually ran.
+# benches do; the same pin gate applies through the shared helper (the suite
+# bundles 14.0 devel, deliberately not used -- see verification/README.md §
+# Cold start). The banner is captured here, before any PATH change, checked
+# once and reused verbatim in the fixtures PROVENANCE and the record env.txt,
+# so those can never quote a different iverilog than the one that actually ran.
 if ! command -v iverilog > /dev/null 2>&1 || ! command -v vvp > /dev/null 2>&1; then
     echo "error: iverilog/vvp at $ICARUS_PIN are host prerequisites (see verification/README.md § Cold start)" >&2; exit 1
 fi
 ICARUS_BANNER="$(iverilog -V 2>&1 | sed -n 1p)"
-ICV="$(printf '%s\n' "$ICARUS_BANNER" | sed -E 's/.*version ([0-9.]+).*/\1/')"
-[[ "$ICV" == "$ICARUS_PIN" ]] || { echo "error: iverilog $ICV, flow/toolchain.json pins $ICARUS_PIN" >&2; exit 1; }
+icarus_banner_is_pinned "$ICARUS_BANNER" \
+    || { echo "error: iverilog $ICARUS_BANNER is not the pinned $ICARUS_PIN" >&2; exit 1; }
 
 # anchor <file-in-run> <name-in-g2-manifest> -- the file's sha256 must equal
 # the line G2 committed for it, so this run's fabric IS the fabric G2

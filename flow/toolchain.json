@@ -23,8 +23,8 @@
   },
   "icarus-verilog": {
     "version": "13.0",
-    "used_by": ["verification/run.sh", "verification/fabric-2x2-bitstream.sh"],
-    "note": "verification/run.sh checks `iverilog -V` against this version."
+    "used_by": ["verification/run.sh", "verification/blinky.sh", "verification/fabric-2x2-bitstream.sh"],
+    "note": "Compared as the numeric version in the first `iverilog -V` line, by icarus_banner_is_pinned in verification/common/flow/toolchain-pins.sh (issue #180), which all three drivers source; the release tag and build string after the version are not compared. .github/workflows/verification.yml keeps its own copy of the same comparison for the iverilog it builds."
   },
   "fabulous": {
     "version": "2.2.0",
