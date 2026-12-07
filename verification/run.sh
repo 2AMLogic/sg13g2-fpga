@@ -55,8 +55,9 @@ SIM_KILL_AFTER_SECONDS="${SIM_KILL_AFTER_SECONDS:-10}"
 # Every pin below is read from flow/toolchain.json -- that manifest is the only
 # copy, including the suite tarball's URL and sha256 (issue #88). Takes a key
 # path, so nested pins work: `pin nextpnr-generic tarball sha256`. The reader
-# and the FABulous / nextpnr-generic banner comparisons made before the
-# benches are the helper this runner shares with verification/blinky.sh.
+# and the iverilog / FABulous / nextpnr-generic banner comparisons made before
+# the benches are the helper this runner shares with verification/blinky.sh
+# and verification/fabric-2x2-bitstream.sh.
 # shellcheck source=verification/common/flow/toolchain-pins.sh
 source "$REPO/verification/common/flow/toolchain-pins.sh"
 ICARUS_PIN="$(pin icarus-verilog version)"
@@ -143,16 +144,18 @@ run_bench() {  # run_bench <name> <pass-regex> <iverilog args...>
 # 14.0 (devel) rather than the pin, so it is deliberately not used (see
 # verification/README.md § Cold start). Name that before any version
 # comparison, so a missing binary cannot produce a nonsense version report.
+# The banner is captured once, checked by the shared helper and recorded in
+# env.txt below, so the report carries exactly the banner the pin gate saw.
 if ! command -v iverilog > /dev/null 2>&1 || ! command -v vvp > /dev/null 2>&1; then
     echo "error: iverilog/vvp at $ICARUS_PIN are host prerequisites: --setup fetches the OSS CAD Suite and the FABulous venv but not Icarus (the suite bundles 14.0 (devel), not the pin); see verification/README.md § Cold start" >&2
     exit 1
 fi
-ICV="$(iverilog -V 2>&1 | sed -n 1p | sed -E 's/.*version ([0-9.]+).*/\1/')"
-if [[ "$ICV" != "$ICARUS_PIN" ]]; then
-    echo "error: iverilog $ICV, flow/toolchain.json pins $ICARUS_PIN" >&2; exit 1; fi
+ICARUS_BANNER="$(iverilog -V 2>&1 | sed -n 1p)"
+icarus_banner_is_pinned "$ICARUS_BANNER" \
+    || { echo "error: iverilog $ICARUS_BANNER is not the pinned $ICARUS_PIN" >&2; exit 1; }
 {
     echo "run: $(date -u +%Y-%m-%dT%H:%M:%SZ) at $(git rev-parse HEAD)$(git diff --quiet HEAD -- . ':!measurements' 2>/dev/null || echo ' (+uncommitted changes)')"
-    echo "iverilog: $(iverilog -V 2>&1 | sed -n 1p)"
+    echo "iverilog: $ICARUS_BANNER"
 } > "$OUT/env.txt"
 
 HAVE_TOOLS=1

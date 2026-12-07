@@ -45,8 +45,9 @@ TOOL="$REPO/verification/common/flow/fasm_to_bitstream.py"
 RTL="$REPO/rtl/common/rtl"
 
 # The toolchain pins are read from flow/toolchain.json -- that manifest is the
-# only copy (issue #88). The reader and the FABulous / nextpnr-generic banner
-# comparisons below are the helper this demo shares with verification/run.sh.
+# only copy (issue #88). The reader and the iverilog / FABulous / nextpnr-generic
+# banner comparisons below are the helper this demo shares with
+# verification/run.sh and verification/fabric-2x2-bitstream.sh.
 # shellcheck source=verification/common/flow/toolchain-pins.sh
 source "$REPO/verification/common/flow/toolchain-pins.sh"
 ICARUS_PIN="$(pin icarus-verilog version)"
@@ -55,13 +56,16 @@ NEXTPNR_PIN="$(pin nextpnr-generic version)"
 
 # Host prerequisites, named exactly as run.sh names them before any version
 # comparison (a missing binary must not produce a nonsense version report).
+# The banner is captured once, checked by the shared helper and reused
+# verbatim in the blinky-run.env report, so the recorded banner is exactly the
+# one that was checked.
 if ! command -v iverilog > /dev/null 2>&1 || ! command -v vvp > /dev/null 2>&1; then
     echo "error: iverilog/vvp at $ICARUS_PIN are host prerequisites: --setup fetches the OSS CAD Suite and the FABulous venv but not Icarus (the suite bundles 14.0 (devel), not the pin); see verification/README.md § Cold start" >&2
     exit 1
 fi
-ICV="$(iverilog -V 2>&1 | sed -n 1p | sed -E 's/.*version ([0-9.]+).*/\1/')"
-if [[ "$ICV" != "$ICARUS_PIN" ]]; then
-    echo "error: iverilog $ICV, flow/toolchain.json pins $ICARUS_PIN" >&2; exit 1; fi
+ICARUS_BANNER="$(iverilog -V 2>&1 | sed -n 1p)"
+icarus_banner_is_pinned "$ICARUS_BANNER" \
+    || { echo "error: iverilog $ICARUS_BANNER is not the pinned $ICARUS_PIN" >&2; exit 1; }
 
 SECONDS=0
 FETCHED=0
@@ -181,7 +185,7 @@ echo "blinky: PASS in ${SECONDS}s"
 {
     echo "run: $(date -u +%Y-%m-%dT%H:%M:%SZ) at $(git rev-parse HEAD)"
     echo "elapsed: ${SECONDS}s (whole command, including $([[ "$FETCHED" -eq 1 ]] && echo 'the one-time toolchain fetch and ' || echo '')fabric generation, mapping, assembly and simulation)"
-    echo "iverilog: $(iverilog -V 2>&1 | sed -n 1p)"
+    echo "iverilog: $ICARUS_BANNER"
     echo "yosys: $("$OSS/bin/yosys" -V)"
     echo "nextpnr-generic: $PNRV"
     echo "FABulous: $FABV"
