@@ -4,8 +4,8 @@
 carries it up the README's maturity ladder, with every claim backed by a
 committed record.
 
-Status as of 2026-11-15, `main` @ `2ebcdaf`; Now/Blocked tracker links
-synced 2026-11-15.
+Status as of 2026-12-07, `main` @ `742533f`; Now/Blocked tracker links
+synced 2026-12-07.
 `WORK_PLAN.md` is the generated label-state view; this file says where the
 work stands and what comes next.
 
@@ -21,7 +21,7 @@ at the claim corners; demonstration fabric not yet assembled.**
 | Tile RTL and fabric description pass bitstream-level tests | done for the single-tile harness | `measurements/v2-stream-benches/summary.txt`: 24 PASS, 0 FAIL, 0 NOT-RUN (#11, #68, PR #71) |
 | Tile layout DRC/LVS-clean | done | `layout/records/20261030-09fa1bd/` (`drc.json`, `lvs.json`, committed GDS) |
 | Tile timing characterized | done at a 20.0 ns period | same record, `sta.json` (three claim corners), `sta-info.json`, SDF re-runs (#10, #27) |
-| Demonstration fabric assembled and re-verified | **in progress** — the 2×2 `LOGIC4` description is generated, a cross-tile design places, routes and assembles a reference bitstream (#80); the inter-tile bitstream-level *test* (#65, parked) and the 2×2 *layout* are still missing, so spec rows 4 and the fabric half of row 6 stay without evidence | `measurements/g2-fabric-2x2-generation/`; #65, parked |
+| Demonstration fabric assembled and re-verified | **in progress** — the 2×2 `LOGIC4` description is generated, a cross-tile design places, routes and assembles a reference bitstream (#80), and the inter-tile bitstream-level *test* (#65) replays that design through the fabric's configuration port with its one-bit negative control detected, which is spec row 4's functional evidence at the 2×2 fallback size; the 2×2 *layout* is still missing, so the fabric half of row 6 stays without evidence | `measurements/g2-fabric-2x2-generation/`; `measurements/g3-fabric-2x2-bitstream/` |
 | Shuttle seat, measured silicon | not started | none |
 
 Evidence grade: `manifests/sg13g2-fpga.signoff.json` (klt v0.9.0 grader,
@@ -32,9 +32,14 @@ Not covered by that grade, per the records:
 - The switch matrix is the sibling's same-index stand-in, not a verified
   Wilton-class matrix; sibling gaps G5 and G6 are inherited open
   (`verification/README.md`).
-- No inter-tile routing has been simulated: the 2×2 record covers generation,
-  placement, routing and bitstream assembly only, not a bitstream-level test
-  (#65, parked).
+- Inter-tile routing is simulated at the bitstream level only, and nothing of
+  the 2×2 fabric is laid out: G3 (`measurements/g3-fabric-2x2-bitstream/`,
+  #65) loads the assembled stream through the fabric's configuration port and
+  passes 96 checks with 0 failures on the cross-tile design, and detects a
+  one-bit perturbation of that stream (32 failures out of 96). That is
+  functional evidence for spec row 4 at the 2×2 fallback size, not the
+  physical DRC/LVS evidence row 6 asks for, and it carries no timing
+  (FABulous's placeholder BEL delay, no SG13G2 characterized number).
 - Fabric descriptions on `main` are the 3×3 single-`LOGIC4` harness in
   `rtl/common/fabulous/fabric.csv` and the generated 2×2 `LOGIC4` fabric in
   `rtl/fabric-2x2/fabric.csv`.
@@ -107,9 +112,6 @@ stable for the cross-references in Next).
   record and the V2 bench record, `manifests/characterization.json`, the
   item-1, item-9 and item-10 inventories cite one record, and the regenerated
   `manifests/sg13g2-fpga.signoff.json` still reads T1.
-- **Inter-tile bitstream-level test on the 2×2 fabric** (#65; after Now 2 and
-  the assembler decision under Blocked). Done when #65's acceptance criteria
-  hold: a cross-tile design passes with its negative control detected.
 - **2×2 fabric layout** (after Now 2 gives a fabric netlist). Done when: four
   abutted copies of the routed tile have committed `drc.json` and `lvs.json`
   envelopes, or the klt gap that prevents it is filed upstream. This is the
@@ -132,13 +134,6 @@ stable for the cross-references in Next).
 
 ## Blocked and waiting
 
-- **#65 is parked with no dependency named.** The vendored
-  `verification/common/flow/fasm_to_bitstream.py` and
-  `tb_logic_tile_bitstream` accept exactly one `LOGIC4` tile. A maintainer
-  must choose: extend them in `sky130-fpga` and re-stamp through
-  `reuse.lock.json`, or ratify a local divergence with a decision record in
-  `spec/decisions/`. No sibling issue existed on 2026-11-13 (Guide note on
-  #65). Now 2 does not wait on this; the Next item does.
 - **Sibling ADR-0004/0005/0006** are inherited as *Proposed*
   (`spec/porting-plan.md`); the `CAP_*` reading follows whatever the sibling
   ratifies.

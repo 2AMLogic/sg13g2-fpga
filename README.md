@@ -122,8 +122,12 @@ Each step is a single local run; the toolchain pins are in `flow/`.
   enforces. Host prerequisites: `iverilog`/`vvp` at the pinned version,
   `python3`, `uv`, `curl`. CI runs this same command on every push and
   pull request that touches `rtl/`, `verification/` or
-  `flow/toolchain.json`. This example is single-LOGIC4; multi-tile
-  routing and simulation are tracked separately (issue #65).
+  `flow/toolchain.json`. This example is single-LOGIC4; the multi-tile
+  result — a cross-tile design replayed on the 2×2 fabric at the bitstream
+  level, with a one-bit perturbation of its stream detected (issue #65) — is
+  the G3 record,
+  [`measurements/g3-fabric-2x2-bitstream/`](measurements/g3-fabric-2x2-bitstream/README.md),
+  reproduced by `verification/fabric-2x2-bitstream.sh`.
 - **Bitstream-level functional tests**: `verification/run.sh` (Icarus +
   cocotb; per-bench verdicts, see [verification/README.md](verification/README.md)).
   `verification/cold-start.sh` fetches the pinned toolchain into `flow/build/`
