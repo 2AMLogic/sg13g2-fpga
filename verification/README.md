@@ -49,6 +49,16 @@ stage, and exit 1 at the gate on a FABulous release candidate, a dirty
 nextpnr version and a banner carrying the pin without its version field;
 `env.txt` must record the banners the bench runner checked.
 
+`verification/test-generator-log-normalize.sh` is the committed regression
+test for the FABulous generator-log normalization that
+`fabulous-generation.sh` (G1) and `fabric-2x2.sh` (G2) share through
+`manifest-mask.sh` (issue #183): with the whole toolchain stubbed in a temp
+tree, both drivers must normalize a fixture log — colored lines, tile-name
+permutations, duplicates, paths under every masked prefix, the three
+tool-probe classes — to the bytes their records document (G1 without the
+tool-probe lines, G2 with them), and both must exit 1 on a
+`Resolved yosys path:` line: G1 from the raw log, G2 from the normalized one.
+
 **Claim boundary.** Single-LOGIC4 harness; the switch matrix is the sibling's
 same-index stand-in, not a verified Wilton-class matrix; no inter-tile routing;
 no timing; no area. Sibling gaps G5 and G6 are inherited open. Nothing here
