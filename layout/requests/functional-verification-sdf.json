@@ -7,6 +7,6 @@
   },
   "options": {
     "timescale": ["1ns", "10ps"],
-    "sdf": {"file": "__SDF__", "corner": "min"}
+    "sdf": {"file": "__SDF__", "corner": "__CORNER__"}
   }
 }
