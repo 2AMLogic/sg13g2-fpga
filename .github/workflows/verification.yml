@@ -13,8 +13,11 @@
 # test for the fixture-stage FAIL path (issue #153) — and
 # verification/test-toolchain-pins.sh — the committed regression test for the
 # FABulous / nextpnr pin gate the bench runner and the blinky demo share
-# (issue #169). Both stub the whole toolchain in a temp dir and need none of
-# the pins above.
+# (issue #169), and — since issue #183 —
+# verification/test-generator-log-normalize.sh — the committed regression
+# test for the generator-log normalization the G1 and G2 generation drivers
+# share through verification/manifest-mask.sh. All three stub the whole
+# toolchain in a temp dir and need none of the pins above.
 #
 # This is not, and must not be made, a required status check: it is
 # path-filtered, so it does not run at all on a docs- or layout-only pull
@@ -259,3 +262,15 @@ jobs:
       # stubbed tree through the accept and reject cases.
       - name: Run the toolchain pin-gate regression test
         run: verification/test-toolchain-pins.sh
+
+      # The generator-log normalization behind the G1 and G2 records
+      # (issue #183): verification/manifest-mask.sh's
+      # normalize_generator_log is the one pipeline both generation drivers
+      # feed their generator.log through, so an edit to its tile-line
+      # grammar, ordering or mask rule that moved either record would
+      # otherwise surface only at the next hand-run --record.
+      # verification/test-generator-log-normalize.sh runs both drivers in a
+      # stubbed tree through the accept case (the records' bytes) and the
+      # reject case (a `Resolved yosys path:` fallback line).
+      - name: Run the generator-log normalization regression test
+        run: verification/test-generator-log-normalize.sh

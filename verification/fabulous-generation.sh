@@ -59,38 +59,25 @@ done
 source "$REPO/verification/manifest-mask.sh"
 manifest_mask_init "$REPO" "$OSS" "$VENV" "$GENDIR"
 
-# Normalize the generator log exactly as the record documents (ANSI stripped,
-# scratch path rewritten to <project>, tool-probe lines dropped, sorted unique
-# lines, tile-name list sorted, because FABulous 2.2.0 emits tiles in hash
-# order). Dropping the tool-probe lines is the record's documented
-# normalization, kept verbatim: restoring them is deliberately out of scope for
-# issue #105. The dropped classes, as the committed record shows them: the
-# INFO `Resolved <tool> path:` probes, the `<tool> not found in PATH`
+# Normalize the generator log exactly as the record documents, through the
+# pipeline both drivers share (normalize_generator_log,
+# verification/manifest-mask.sh, issue #183): ANSI stripped, scratch path
+# rewritten to <project>, sorted unique lines, tile-name list sorted, because
+# FABulous 2.2.0 emits tiles in hash order. This record additionally drops
+# the tool-probe lines, so the three deletions are this driver's argument to
+# the shared pipeline (G2 passes none and keeps them as tool-resolution
+# evidence). Dropping them is the record's documented normalization, kept
+# verbatim: restoring them is deliberately out of scope for issue #105. The
+# dropped classes, as the committed record shows them: the INFO
+# `Resolved <tool> path:` probes, the `<tool> not found in PATH`
 # warnings, and the PDK_root environment warning. Consequence: the
 # Resolved-yosys guard below must read the raw log, since normalization removes
 # exactly those lines.
-normalize_generator_log() {
-    sed -e 's/\x1b\[[0-9;]*m//g' "${PATHMASK[@]}" \
-        -e '/^INFO | Resolved /d' -e '/ not found in PATH/d' \
-        -e '/^WARNING | PDK_root or PDK is not set/d' \
-    | awk '
-        /^INFO \| Generating tile / {
-            n = split($0, f, " ")
-            # fields 1..4 are "INFO | Generating tile"; 5..n are tile names
-            if (n > 5) {
-                for (i = 5; i <= n; i++) t[i - 4] = f[i]
-                m = n - 4
-                for (i = 1; i < m; i++) for (j = i + 1; j <= m; j++)
-                    if (t[i] > t[j]) { s = t[i]; t[i] = t[j]; t[j] = s }
-                line = "INFO | Generating tile"
-                for (i = 1; i <= m; i++) line = line " " t[i]
-                print line; next
-            }
-        }
-        { print }
-    ' \
-    | LC_ALL=C sort -u
-}
+TOOL_PROBE_DROP=(
+    -e '/^INFO | Resolved /d'
+    -e '/ not found in PATH/d'
+    -e '/^WARNING | PDK_root or PDK is not set/d'
+)
 
 echo "== generating the stamped single-LOGIC4 fabric with the pinned FABulous"
 rm -rf "$GENDIR"
@@ -110,7 +97,7 @@ if [[ "$GEN_RC" -ne 0 ]]; then
     sed -e 's/\x1b\[[0-9;]*m//g' "$BUILD/g1-generator.raw.log" | tail -20 >&2
     exit "$GEN_RC"
 fi
-normalize_generator_log < "$BUILD/g1-generator.raw.log" > "$BUILD/g1-generator.log"
+normalize_generator_log "${TOOL_PROBE_DROP[@]}" < "$BUILD/g1-generator.raw.log" > "$BUILD/g1-generator.log"
 # FAB_YOSYS_PATH fails open: FABulousSettings falls back to a PATH lookup when
 # the override is not an existing file, and then logs "Resolved yosys path:".
 # That silently swaps the host yosys back in -- a FAIL, not a fall-back. The

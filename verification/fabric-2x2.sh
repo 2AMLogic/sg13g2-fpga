@@ -72,33 +72,16 @@ WALLCLOCK=(
     -e 's/| *[0-9]\+\.[0-9]\+ *[0-9]\+\.[0-9]\+|$/|       <t>       <t>|/'
 )
 
-# Normalize the generator log as the G1 record documents: strip ANSI, rewrite
-# the scratch path to <project> (PATHMASK, above), sort the hash-ordered
-# tile-name list, then sort unique. FABulous 2.2.0 emits tile names in hash
-# order, so without this the log is not reproducible run to run. Beyond G1,
-# PATHMASK also masks the host/checkout prefixes: FABulous logs the absolute
-# path of every tool it resolves, which is evidence worth keeping (see the
-# record's Finding 4) but must not pin the log to one machine.
-normalize_generator_log() {
-    sed -e 's/\x1b\[[0-9;]*m//g' "${PATHMASK[@]}" \
-    | awk '
-        /^INFO \| Generating tile / {
-            n = split($0, f, " ")
-            # fields 1..4 are "INFO | Generating tile"; 5..n are tile names
-            if (n > 5) {
-                for (i = 5; i <= n; i++) t[i - 4] = f[i]
-                m = n - 4
-                for (i = 1; i < m; i++) for (j = i + 1; j <= m; j++)
-                    if (t[i] > t[j]) { s = t[i]; t[i] = t[j]; t[j] = s }
-                line = "INFO | Generating tile"
-                for (i = 1; i <= m; i++) line = line " " t[i]
-                print line; next
-            }
-        }
-        { print }
-    ' \
-    | LC_ALL=C sort -u
-}
+# Normalize the generator log as the G1 record documents, through the
+# pipeline both drivers share (normalize_generator_log,
+# verification/manifest-mask.sh, issue #183): strip ANSI, rewrite the scratch
+# path to <project> (PATHMASK, above), sort the hash-ordered tile-name list,
+# then sort unique. FABulous 2.2.0 emits tile names in hash order, so without
+# this the log is not reproducible run to run. Beyond G1, PATHMASK also masks
+# the host/checkout prefixes: FABulous logs the absolute path of every tool it
+# resolves, which is evidence worth keeping (see the record's Finding 4) but
+# must not pin the log to one machine. Unlike G1 this record passes the shared
+# pipeline no line deletions, so those tool-probe lines stay in the log.
 
 echo "== generating the 2x2 fabric with the pinned FABulous"
 rm -rf "$GENDIR"
