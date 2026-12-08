@@ -4,6 +4,8 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ### 2026-12-07
 
+- **Issue #185** (closed): Use one request template for the routed-tile SDF checks
+- **PR #187**: refactor: use one request template for the routed-tile SDF checks
 - **Issue #183** (closed): Share FABulous generator log normalization across G1 and G2
 - **PR #184**: refactor(verification): share the FABulous generator-log normalization between G1 and G2
 - **Issue #180** (closed): Remove the three private iverilog pin gates: one predicate in toolchain-pins.sh (the #169 remainder)
