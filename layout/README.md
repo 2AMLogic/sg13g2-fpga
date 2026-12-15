@@ -9,6 +9,7 @@ Place-and-route of the stamped tile `logic_tile_routed` (issue #9).
 | `check-synth-fresh.sh` | cheap freshness check (no Yosys): re-hashes `rtl/common/rtl/*` and the record's committed `logic_tile_routed_synth.v` against its `synthesize.json` (T1 item 1; exit 3 = RTL edited without re-synthesis). `run.sh` copies the netlist into each record and runs the same check |
 | `check-pin-abutment.py` | checks facing track pins from a `place-and-route.json` `pins[]` (`--self-test` for the negative cases); see `measurements/20261024-tile-pin-placement.md` |
 | `records/<UTC date>-<short HEAD>/` | One envelope per step plus `<step>.rc`; append-only, never overwritten |
+| `fabric-2x2/` | The 2×2 `LOGIC4` fabric layout: `assemble.py` places four abutted copies of a committed tile record on the tile pitch and derives the LVS reference, `run.sh` adds `klt drc` / `lvs`, a per-copy control and `array-check` (issue #189); see [`fabric-2x2/README.md`](fabric-2x2/README.md) |
 
 Re-run against the pinned `klt` and the pinned KLayout engine
 (`flow/toolchain.json`) without touching the host install:

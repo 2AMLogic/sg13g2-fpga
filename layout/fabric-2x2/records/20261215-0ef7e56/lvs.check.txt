@@ -1,0 +1,4 @@
+report: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-189/layout/fabric-2x2/records/20261215-0ef7e56/lvs.json
+status: match
+  [OK] environment.layout_sha256
+  [OK] environment.reference_sha256

@@ -1,0 +1,9 @@
+{
+  "file": "__FABRIC_GDS__",
+  "deck": "sg13g2",
+  "top": "__TILE_TOP__",
+  "pdk": "ihp-sg13g2",
+  "abstract_cells": ["sg13g2_*"],
+  "def_net_names": true,
+  "output": "__TILE_SPICE__"
+}

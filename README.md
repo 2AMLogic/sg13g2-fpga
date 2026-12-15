@@ -17,8 +17,10 @@ also commits the routed GDS; see
 cost per LUT4 estimate — measurement arithmetic on the committed record plus
 a cited public IHP shuttle price, labelled an estimate — is in
 [`measurements/20261119-cost-per-lut.md`](measurements/20261119-cost-per-lut.md).
-The demonstration fabric is not yet
-assembled, and not every T1 evidence item is met: the committed grade is in
+The 2×2 demonstration fabric is laid out as four abutted copies of that tile
+and is DRC-clean, but not LVS-clean: the tile's abutment interface does not
+implement the fabric ([`measurements/20261215-fabric-2x2-layout.md`](measurements/20261215-fabric-2x2-layout.md)).
+Not every T1 evidence item is met: the committed grade is in
 [`manifests/`](manifests/).
 
 **Built agent-native.** Every specification, decision record, testbench, and
@@ -77,7 +79,7 @@ Maturity ladder: framework and port plan → tile spec ratified → tile RTL
 and fabric description passing bitstream-level tests → tile layout
 DRC/LVS-clean → tile timing characterized → demonstration fabric assembled
 and re-verified → shuttle seat → measured silicon.
-**Current position: tile layout DRC/LVS-clean and tile timing closed at the claim corners (records cited above); demonstration fabric not yet assembled.**
+**Current position: tile layout DRC/LVS-clean and tile timing closed at the claim corners (records cited above); the 2×2 demonstration fabric is laid out and DRC-clean, its LVS open on the tile's abutment interface (issue #189).**
 
 ## Tool flow
 
@@ -137,6 +139,10 @@ Each step is a single local run; the toolchain pins are in `flow/`.
 - **Synthesis, place-and-route, DRC, LVS, ERC and STA** of the tile:
   `layout/run.sh`, which writes an append-only record under
   `layout/records/<id>/` (see [layout/README.md](layout/README.md)).
+- **The 2×2 fabric layout**: `layout/fabric-2x2/run.sh`, four abutted copies of
+  a committed tile record on the tile pitch plus `klt drc` / `lvs` on them,
+  which writes an append-only record under `layout/fabric-2x2/records/<id>/`
+  (see [layout/fabric-2x2/README.md](layout/fabric-2x2/README.md)).
 - **SDF-annotated gate-level re-simulation** of the routed tile:
   `layout/sdf-verify.sh <record-id>`, on a record made by `layout/run.sh`.
 - **The `klt signoff` re-grade** is committed in `manifests/` and re-checked
