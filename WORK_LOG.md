@@ -2,6 +2,11 @@
 
 Chronological record of merged PRs and closed issues, newest first. Maintained by the Guide role.
 
+### 2026-12-15
+
+- **PR #191**: feat(layout): assemble the 2x2 fabric and record klt drc/lvs on it
+- **Issue #189** (closed): Spec row 6 Target (2x2 fabric layout): assemble four abutted copies of the routed LOGIC4 tile and record klt drc + klt lvs envelopes
+
 ### 2026-12-07
 
 - **Issue #185** (closed): Use one request template for the routed-tile SDF checks
