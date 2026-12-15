@@ -118,15 +118,17 @@ jobs:
           klt signoff --attest 1 --inventory manifests/inventories/item-1.json \
             --check manifests/item-1.attestation.json
 
-  # Run the three committed self-checks on every push and PR (issue #134):
+  # Run the committed self-checks on every push and PR (issue #134):
   # the engine-gate wrapper checks (flow/check-engine-gate.sh, stub KLT), the
-  # pin-abutment self-test on the committed envelope and, since issue #149,
-  # the cost-per-LUT estimator self-test. All need only bash/jq/python3/git —
-  # no PDK, klt, yosys or openroad — so a wrapper, checker or estimator edit
-  # that voids their coverage fails CI instead of landing silently. Cheap
-  # enough to stay un-path-filtered: verification.yml's path filters do not
-  # apply, and none of the self-checks is a required status check (same
-  # reasoning as the benches job there).
+  # pin-abutment self-test on the committed envelope, since issue #149 the
+  # cost-per-LUT estimator self-test and, since issue #189, the fabric assembly
+  # self-test. The first three need only bash/jq/python3/git — no PDK, klt,
+  # yosys or openroad; the last installs the pinned klayout wheel and nothing
+  # else — so a wrapper, checker, estimator or assembler edit that voids their
+  # coverage fails CI instead of landing silently. Cheap enough to stay
+  # un-path-filtered: verification.yml's path filters do not apply, and none of
+  # the self-checks is a required status check (same reasoning as the benches
+  # job there).
   self-checks:
     runs-on: ubuntu-latest
     steps:
@@ -141,3 +143,12 @@ jobs:
 
       - name: Run the cost-per-LUT estimator self-test
         run: python3 measurements/cost-per-lut/estimate.py --self-test
+
+      - name: Run the fabric assembly self-test on the committed tile (pinned klayout wheel only)
+        run: |
+          pip install "klayout==$(python3 -I -c 'import json; print(json.load(open("flow/toolchain.json"))["klayout"]["version"])')"
+          python3 layout/fabric-2x2/assemble.py --self-test \
+            --tile-gds layout/records/20261030-09fa1bd/logic_tile_routed.gds \
+            --tile-verilog layout/records/20261030-09fa1bd/logic_tile_routed.routed.v \
+            --fabric-csv rtl/fabric-2x2/fabric.csv \
+            --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv

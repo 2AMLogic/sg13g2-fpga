@@ -1,0 +1,10 @@
+{
+  "layout": {"netlist": "__TILE_SPICE__", "top": "__TILE_TOP__"},
+  "reference": {
+    "netlist": "__TILE_VERILOG__",
+    "top": "logic_tile_routed",
+    "form": "gate-level-verilog",
+    "library": "sg13g2_stdcell",
+    "pdk": "ihp-sg13g2"
+  }
+}
