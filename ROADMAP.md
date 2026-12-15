@@ -12,7 +12,8 @@ work stands and what comes next.
 ## Where it stands
 
 Ladder position (README): **tile layout DRC/LVS-clean and tile timing closed
-at the claim corners; demonstration fabric not yet assembled.**
+at the claim corners; the 2×2 demonstration fabric is laid out and DRC-clean,
+its LVS open on the tile's abutment interface.**
 
 | Ladder rung | State | Evidence |
 |---|---|---|
