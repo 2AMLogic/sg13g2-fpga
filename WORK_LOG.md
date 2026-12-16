@@ -2,6 +2,12 @@
 
 Chronological record of merged PRs and closed issues, newest first. Maintained by the Guide role.
 
+## Entries
+
+### 2026-12-16
+
+- **PR #193**: feat(layout): position-specific tiles and supply stitch for fabric LVS
+
 ### 2026-12-15
 
 - **PR #191**: feat(layout): assemble the 2x2 fabric and record klt drc/lvs on it
