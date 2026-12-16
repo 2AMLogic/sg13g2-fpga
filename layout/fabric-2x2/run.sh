@@ -20,7 +20,16 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
 KLT=${KLT:-klt}
 TILE_RECORD="$REPO/layout/records/20261216-55d0c0d"
-if [[ "${1:-}" == "--tile-record" ]]; then TILE_RECORD="$2"; fi
+if [[ "${1:-}" == "--tile-record" ]]; then
+  [[ -n "${2:-}" ]] || { echo "--tile-record needs a directory" >&2; exit 2; }
+  TILE_RECORD="$2"
+fi
+# Resolve once, before any cd: klt resolves a request's relative reference
+# netlist against the request's own directory (flow/build/fabric-2x2/), so the
+# per-copy LVS requests must carry absolute paths. The repo-relative form is
+# kept for provenance (TILE_REL below).
+[[ -d "$TILE_RECORD" ]] || { echo "tile record $TILE_RECORD is not a directory" >&2; exit 2; }
+TILE_RECORD="$(cd "$TILE_RECORD" && pwd)"
 REQ="$HERE/requests"
 PDK=ihp-sg13g2
 PDK_ARGS=(--pdk "$PDK")
@@ -151,12 +160,12 @@ for t in $TILES; do EXTRACTS="$EXTRACTS tile-$t-extract"; LVSES="$LVSES tile-$t-
 $KLT drc --check "$REC/drc.json" >"$REC/drc.check.txt" 2>&1; echo "$?" >"$REC/drc.check.rc"
 echo "== drc --check: exit $(cat "$REC/drc.check.rc")"
 for c in $EXTRACTS; do
-  [[ -s "$REC/$c.json" ]] || continue
+  [[ -s "$REC/$c.json" ]] || { echo skipped >"$REC/$c.check.rc"; echo "== $c --check: skipped (no envelope)"; continue; }
   $KLT extract --check "$REC/$c.json" >"$REC/$c.check.txt" 2>&1; echo "$?" >"$REC/$c.check.rc"
   echo "== $c --check: exit $(cat "$REC/$c.check.rc")"
 done
 for c in $LVSES; do
-  [[ -s "$REC/$c.json" ]] || continue
+  [[ -s "$REC/$c.json" ]] || { echo skipped >"$REC/$c.check.rc"; echo "== $c --check: skipped (no envelope)"; continue; }
   $KLT lvs --check "$REC/$c.json" >"$REC/$c.check.txt" 2>&1; echo "$?" >"$REC/$c.check.rc"
   echo "== $c --check: exit $(cat "$REC/$c.check.rc")"
 done
@@ -171,7 +180,7 @@ for t in $TILES; do
                         --arg rc "$(rc_of "tile-$t-lvs")" '
     def j: try fromjson catch null;
     . + [{tile: ($t | ascii_upcase), net_count: ($e | j | .net_count),
-          lvs: ($l | j | {status, mismatch_count, power_connectivity: .power_connectivity.status}), lvs_rc: ($rc | tonumber)}]' <<<"$CONTROLS")
+          lvs: ($l | j | {status, mismatch_count, power_connectivity: .power_connectivity.status}), lvs_rc: ($rc | tonumber? // null)}]' <<<"$CONTROLS")
 done
 STEPS="assemble drc extract lvs $(
   for t in $TILES; do printf 'tile-%s-extract tile-%s-lvs ' "$t" "$t"; done)"
@@ -179,9 +188,9 @@ jq -n --arg record "$ID" --arg tile_record "$TILE_REL" --argjson controls "$CONT
        --rawfile asm "$(raw "$REC/assemble.json")" --rawfile drc "$(raw "$REC/drc.json")" --rawfile ext "$(raw "$REC/extract.json")" \
        --rawfile lvs "$(raw "$REC/lvs.json")" \
        --argjson rcs "$(for s in $STEPS; do printf '%s=%s\n' "$s" "$(rc_of "$s")"; done |
-                       jq -Rn 'reduce inputs as $i ({}; .[$i | split("=")[0]] = ($i | split("=")[1] | tonumber))')" \
+                       jq -Rn 'reduce inputs as $i ({}; ($i | split("=")) as $kv | .[$kv[0]] = ($kv[1] | tonumber? // (if . == "null" then null else . end)))')" \
        --argjson checks "$(for s in drc $EXTRACTS $LVSES; do printf '%s=%s\n' "$s" "$(rc_of "$s.check")"; done |
-                         jq -Rn 'reduce inputs as $i ({}; .[$i | split("=")[0]] = ($i | split("=")[1] | tonumber))')" '
+                         jq -Rn 'reduce inputs as $i ({}; ($i | split("=")) as $kv | .[$kv[0]] = ($kv[1] | tonumber? // (if . == "null" then null else . end)))')" '
   def j: try fromjson catch null;
   ($asm | j) as $a | ($drc | j) as $d | ($ext | j) as $e | ($lvs | j) as $l |
   {
@@ -214,4 +223,20 @@ jq -n --arg record "$ID" --arg tile_record "$TILE_REL" --argjson controls "$CONT
     },
     tile_control: $controls
   }' >"$REC/summary.json"
+SUMMARY_RC=$?
 echo "records: $REC"
+
+# 8. exit status: a required command, a consistency check (or a check skipped
+#    because its envelope is missing) or the summary writer that did not succeed
+#    is a failure the caller must see; the step diagnostics stay in $REC.
+FAILED=0
+if [[ $SUMMARY_RC -ne 0 || ! -s "$REC/summary.json" ]]; then
+  echo "summary writer failed (exit $SUMMARY_RC) or wrote nothing: $REC/summary.json" >&2; FAILED=1
+fi
+for s in $STEPS; do
+  [[ "$(rc_of "$s")" == 0 ]] || { echo "step $s: exit $(rc_of "$s") (see $REC/$s.stderr)" >&2; FAILED=1; }
+done
+for s in drc $EXTRACTS $LVSES; do
+  [[ "$(rc_of "$s.check")" == 0 ]] || { echo "check $s: $(rc_of "$s.check")" >&2; FAILED=1; }
+done
+exit $FAILED
