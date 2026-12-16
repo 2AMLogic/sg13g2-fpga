@@ -41,6 +41,7 @@
     "verification/run.sh",
     "layout/run.sh",
     "layout/sdf-verify.sh",
+    "flow/klt-engine-gate.sh",
     "flow/klt-flow.sh"
   ],
   "cold_start": {

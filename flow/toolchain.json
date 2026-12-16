@@ -18,7 +18,7 @@
   "klayout": {
     "version": "0.30.12",
     "used_by": ["klt drc", "klt extract", "klt lvs", "klt erc"],
-    "enforced_by": "flow/klt-flow.sh probes the selected KLT's resolved .klayout_version against this pin before PDK discovery or any record/build write (issue #130); a mismatch exits nonzero",
+    "enforced_by": "flow/klt-engine-gate.sh, which flow/klt-flow.sh and layout/fabric-2x2/run.sh source, probes the selected KLT's resolved .klayout_version against this pin before PDK discovery or any record/build write (issue #130); a mismatch exits nonzero",
     "attribution": "each envelope's provenance.klayout_version[/klayout_version_mismatch] names the engine that actually ran: 20261030-09fa1bd is 0.30.12, 20261118-c1e517b is 0.30.13 (mismatch true) — verdicts stand, but deck hash / rules_skipped / category counts are only comparable within one engine (measurements/20261118-tile-period-rerun.md)"
   },
   "icarus-verilog": {

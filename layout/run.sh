@@ -26,6 +26,7 @@ POSITIONS="x1y1 x2y1 x1y2 x2y2"
 POSITION=()
 ALL=0
 ARGS=()
+printf -v WRAPPER '%q ' layout/run.sh "$@"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --position) POSITION=("$2"); shift 2 ;;
@@ -50,5 +51,6 @@ for pos in "${POSITION[@]}"; do
      FLOW_SOURCES="lut4_slice.v logic_tile_switch_matrix.v logic_tile_routed.v" \
      FLOW_REQ_DIR="$HERE/requests" FLOW_REC_DIR="$HERE" FLOW_SRC_DIR="$REPO/rtl/common/rtl" \
      FLOW_PNR_REQ="positions/$pos/place-and-route.json" FLOW_RECORD_SUBDIR="$pos" RECORD_ID="$ID" \
+     FLOW_WRAPPER="${WRAPPER% }" \
      "$REPO/flow/klt-flow.sh" ${ARGS[@]+"${ARGS[@]}"} || exit $?
 done
