@@ -128,11 +128,16 @@ def request_path(pos):
     return os.path.join(REQUEST_DIR, pos, "place-and-route.json")
 
 
+def read_text(path):
+    with open(path) as fh:
+        return fh.read()
+
+
 def emit():
     for pos in sorted(POSITIONS):
         path = request_path(pos)
         want = render(request(pos))
-        if os.path.exists(path) and open(path).read() != want:
+        if os.path.exists(path) and read_text(path) != want:
             raise SystemExit(f"{path} differs from the plan; edit the plan, then remove the "
                              "stale request before --emit writes it again")
         os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -144,7 +149,7 @@ def emit():
 
 def check():
     stale = [pos for pos in sorted(POSITIONS)
-             if not os.path.exists(request_path(pos)) or open(request_path(pos)).read() != render(request(pos))]
+             if not os.path.exists(request_path(pos)) or read_text(request_path(pos)) != render(request(pos))]
     for pos in stale:
         print(f"{request_path(pos)} is not what layout/pin-plan.py emits")
     print("pin plan: " + ("drifted" if stale else "requests match the plan"))
