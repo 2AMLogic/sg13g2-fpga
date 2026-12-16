@@ -108,6 +108,13 @@ uvx --from klayout==0.30.12 python layout/fabric-2x2/assemble.py --self-test \
   --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv
 ```
 
+`run.sh` exits non-zero when any step, consistency check (a check skipped for a
+missing envelope counts) or the summary writer fails; `summary.json` records
+skipped checks as `"skipped"`. `check-run-status.sh` (same `KLT`) is the
+regression: the repo-relative `--tile-record` above must give four `match`
+controls, and an injected per-tile LVS failure must exit non-zero with a
+parseable summary.
+
 `--tile-record DIR` names the tile record: a `layout/records/<id>/` written by
 `layout/run.sh --all`, with one subdirectory per `LOGIC4` coordinate each
 holding `logic_tile_routed.gds` and `logic_tile_routed.routed.v`. `KLT_PY`
