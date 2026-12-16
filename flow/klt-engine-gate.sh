@@ -1,0 +1,68 @@
+# flow/klt-engine-gate.sh -- the KLayout engine gate that flow/klt-flow.sh
+# (the runner behind flow/smoke/run.sh and layout/run.sh) and
+# layout/fabric-2x2/run.sh share (issue #195; the gate is issue #130's and
+# its stderr replay issue #134's). Each runner carried a private copy of the
+# pin read, the klt probe, the JSON read and the diagnostics, and the copies
+# had drifted: the fabric runner overwrote the klt probe's stderr with its
+# Python probe's before checking the klt probe's status, so it reported a
+# missing version field where the probe had failed, without the probe's
+# reason. Source it; it only defines the gate, resolved against the tree it
+# sits in:
+#
+#   klt_engine_gate <wrapper invocation>
+#                 probe the selected $KLT and exit 2 from the calling script,
+#                 replaying the probe's stderr, unless its resolved engine is
+#                 the .klayout.version pin in flow/toolchain.json. The
+#                 mismatch diagnostic tells the user to rerun <wrapper
+#                 invocation> with the pinned KLT; a runner that is exec'd by
+#                 its wrappers cannot read it from $0.
+#
+# On success the caller keeps EXPECTED_KLAYOUT (the pin), KLT_STDERR (a
+# scratch file, removed on exit) and replay_klt_stderr (print that file,
+# indented, to stderr) for the commands it runs next, such as the fabric
+# runner's Python-binding check and `klt pdk find`.
+#
+# Every command in the gate must exit 0 before the versions are compared: a
+# probe that fails after printing the pinned version, a probe whose JSON is
+# followed by unparsable text, or a corrupted pin file would otherwise pass
+# the comparison on stale output (issue #130 review). Each command's stderr
+# goes to the scratch file, kept separate from the stdout JSON the jq reads
+# parse, and is replayed at every gate stop (issue #134): klt's own reason
+# must reach the caller next to the runner's one-line diagnostic, not be
+# swallowed by a redirect.
+
+# shellcheck shell=bash
+
+KLAYOUT_PIN_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/toolchain.json"
+
+replay_klt_stderr() { sed 's/^/  klt> /' "$KLT_STDERR" >&2; }
+
+klt_engine_gate() { # <wrapper invocation>
+  local probe resolved rc read_rc
+  EXPECTED_KLAYOUT=$(jq -r '.klayout.version // empty' "$KLAYOUT_PIN_FILE" 2>/dev/null)
+  local pin_rc=$?
+  KLT_STDERR=$(mktemp)
+  trap 'rm -f "$KLT_STDERR"' EXIT
+  probe=$($KLT version --format json 2>"$KLT_STDERR")
+  rc=$?
+  resolved=$(jq -r '.klayout_version // empty' <<<"$probe" 2>/dev/null)
+  read_rc=$?
+  if [[ $pin_rc -ne 0 || -z "$EXPECTED_KLAYOUT" ]]; then
+    replay_klt_stderr
+    echo "cannot read .klayout.version from $KLAYOUT_PIN_FILE; klayout engine pin unknown" >&2
+    exit 2
+  elif [[ $rc -ne 0 ]]; then
+    replay_klt_stderr
+    echo "klayout engine probe failed: '$KLT version --format json' exited $rc (required: $EXPECTED_KLAYOUT per flow/toolchain.json)" >&2
+    exit 2
+  elif [[ $read_rc -ne 0 || -z "$resolved" ]]; then
+    replay_klt_stderr
+    echo "klayout engine probe failed: '$KLT version --format json' reported no .klayout_version (required: $EXPECTED_KLAYOUT per flow/toolchain.json)" >&2
+    exit 2
+  elif [[ "$resolved" != "$EXPECTED_KLAYOUT" ]]; then
+    replay_klt_stderr
+    echo "klayout engine mismatch: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed $resolved. Select the pinned engine in the environment and rerun your original wrapper with it, e.g.
+  KLT=\"uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.9.0 --with klayout==$EXPECTED_KLAYOUT klt\" $1 (flow/README.md)" >&2
+    exit 2
+  fi
+}

@@ -119,7 +119,11 @@ parseable summary.
 `layout/run.sh --all`, with one subdirectory per `LOGIC4` coordinate each
 holding `logic_tile_routed.gds` and `logic_tile_routed.routed.v`. `KLT_PY`
 overrides the assembler's Python (default `uvx --from klayout==<pin> python`);
-both it and `KLT` must resolve the pinned engine. Scratch output goes to the
+both it and `KLT` must resolve the pinned engine. `KLT` is probed first,
+through the gate `flow/klt-flow.sh` uses (`flow/klt-engine-gate.sh`): a failing
+`KLT` probe stops the run, with the probe's own stderr, before `KLT_PY` is
+invoked; the `KLT_PY` check follows it, ahead of PDK discovery and any record
+write. Scratch output goes to the
 gitignored `flow/build/fabric-2x2/`. To re-check a committed record without
 re-running klt, use `--check`. Add `--out-dir` to save `check.json` with the
 geometric verdict and the input hashes. Generator-only metadata such as the

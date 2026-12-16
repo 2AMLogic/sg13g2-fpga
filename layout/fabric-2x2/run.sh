@@ -35,35 +35,19 @@ PDK=ihp-sg13g2
 PDK_ARGS=(--pdk "$PDK")
 POSITIONS="x1y1 x2y1 x1y2 x2y2"
 
-# Engine-version gate (flow/klt-flow.sh's, issue #130): the selected KLT's and the
+# Engine-version gate (flow/klt-engine-gate.sh, issue #130): the selected KLT's and the
 # assembler's resolved KLayout engine must both be the flow/toolchain.json pin
-# before PDK discovery or any record/build write.
-EXPECTED_KLAYOUT=$(jq -r '.klayout.version // empty' "$REPO/flow/toolchain.json" 2>/dev/null)
-PIN_RC=$?
-KLT_STDERR=$(mktemp)
-trap 'rm -f "$KLT_STDERR"' EXIT
-replay_klt_stderr() { sed 's/^/  klt> /' "$KLT_STDERR" >&2; }
-KLAYOUT_PROBE=$($KLT version --format json 2>"$KLT_STDERR")
-PROBE_RC=$?
-RESOLVED_KLAYOUT=$(jq -r '.klayout_version // empty' <<<"$KLAYOUT_PROBE" 2>/dev/null)
-READ_RC=$?
+# before PDK discovery or any record/build write. The klt probe runs first
+# through the gate the tile and smoke runners use; a failing probe stops the
+# run here with the probe's own stderr replayed. Only a passing klt probe is
+# followed by the Python-binding check.
+# shellcheck source=flow/klt-engine-gate.sh
+source "$REPO/flow/klt-engine-gate.sh"
+klt_engine_gate "layout/fabric-2x2/run.sh"
 KLT_PY=${KLT_PY:-uvx --from klayout=="$EXPECTED_KLAYOUT" python}
 PY_KLAYOUT=$($KLT_PY -c 'import klayout; print(klayout.__version__)' 2>"$KLT_STDERR")
 PY_RC=$?
-if [[ $PIN_RC -ne 0 || -z "$EXPECTED_KLAYOUT" ]]; then
-  replay_klt_stderr
-  echo "cannot read .klayout.version from $REPO/flow/toolchain.json; klayout engine pin unknown" >&2
-  exit 2
-elif [[ $PROBE_RC -ne 0 || $READ_RC -ne 0 || -z "$RESOLVED_KLAYOUT" ]]; then
-  replay_klt_stderr
-  echo "klayout engine probe failed: '$KLT version --format json' did not report .klayout_version (required: $EXPECTED_KLAYOUT per flow/toolchain.json)" >&2
-  exit 2
-elif [[ "$RESOLVED_KLAYOUT" != "$EXPECTED_KLAYOUT" ]]; then
-  replay_klt_stderr
-  echo "klayout engine mismatch: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed $RESOLVED_KLAYOUT. Select the pinned engine in the environment and rerun, e.g.
-  KLT=\"uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.9.0 --with klayout==$EXPECTED_KLAYOUT klt\" layout/fabric-2x2/run.sh (flow/README.md)" >&2
-  exit 2
-elif [[ $PY_RC -ne 0 || "$PY_KLAYOUT" != "$EXPECTED_KLAYOUT" ]]; then
+if [[ $PY_RC -ne 0 || "$PY_KLAYOUT" != "$EXPECTED_KLAYOUT" ]]; then
   replay_klt_stderr
   echo "klayout engine mismatch in KLT_PY: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed '${PY_KLAYOUT:-none}'" >&2
   exit 2

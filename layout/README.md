@@ -29,7 +29,8 @@ plan of #14 (`measurements/20261024-tile-pin-placement.md`) is retired, and
 `check-pin-abutment.py` rejects its records. `layout/sdf-verify.sh <id>/<pos>`
 takes a position's subdirectory as its record.
 
-`flow/klt-flow.sh` checks the selected `KLT`'s resolved KLayout engine against
+The shared engine gate `flow/klt-engine-gate.sh` (sourced by
+`flow/klt-flow.sh`) checks the selected `KLT`'s resolved KLayout engine against
 that pin before PDK discovery or any record/build write and exits nonzero on a
 mismatch (details in [`flow/README.md`](../flow/README.md)). Each historical
 envelope names the engine it actually ran under

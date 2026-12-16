@@ -22,11 +22,15 @@
 #   position's pin plan),
 #   FLOW_RECORD_SUBDIR=<dir> a subdirectory of the record the envelopes go to
 #   (default: none; lets one record id hold several such layouts),
+#   FLOW_WRAPPER=<how the calling wrapper was invoked>, repo-relative, which
+#   the engine-gate mismatch diagnostic names as the command to rerun
+#   (default: flow/smoke/run.sh),
 #   KLT=<klt command> (default: klt), RECORD_ID=<id> to override the record id.
 #
-# Before anything runs, the selected KLT's resolved KLayout engine is checked
-# against the .klayout.version pin in flow/toolchain.json (issue #130); a
-# mismatch or an unreadable probe exits nonzero before any record/build write.
+# Before anything runs, flow/klt-engine-gate.sh checks the selected KLT's
+# resolved KLayout engine against the .klayout.version pin in
+# flow/toolchain.json (issue #130); a mismatch or an unreadable probe exits
+# nonzero before any record/build write.
 #
 # Usage (via a wrapper): <wrapper> [--pdk-root DIR]
 #   --pdk-root  IHP-Open-PDK install root (default: klt's own resolution).
@@ -54,47 +58,15 @@ PDK=ihp-sg13g2
 PDK_ARGS=(--pdk "$PDK")
 if [[ "${1:-}" == "--pdk-root" ]]; then PDK_ARGS+=(--pdk-root "$2"); fi
 
-# Engine-version gate (issue #130): each DRC/LVS/ERC envelope records the
-# KLayout engine it actually ran under (provenance.klayout_version), and the
-# pin in flow/toolchain.json is what keeps those records comparable. Check the
-# selected $KLT's *resolved* engine before PDK discovery or any record/build
-# write, so a drifted host cannot mint a klayout_version_mismatch record.
-# Every command below must exit 0 before the versions are compared: a probe
-# that fails after printing the pinned version, a probe whose JSON is followed
-# by unparsable text, or a corrupted pin file would otherwise pass the
-# comparison on stale output (issue #130 review).
-EXPECTED_KLAYOUT=$(jq -r '.klayout.version // empty' "$REPO/flow/toolchain.json" 2>/dev/null)
-PIN_RC=$?
-# Each gate command's stderr goes to a scratch file, kept separate from the
-# stdout JSON the jq reads parse, and is replayed at every gate stop (issue
-# #134): klt's own reason (why the probe failed, why the PDK was not found)
-# must reach the caller next to the wrapper's one-line diagnostic, not be
-# swallowed by a redirect.
-KLT_STDERR=$(mktemp)
-trap 'rm -f "$KLT_STDERR"' EXIT
-replay_klt_stderr() { sed 's/^/  klt> /' "$KLT_STDERR" >&2; }
-KLAYOUT_PROBE=$($KLT version --format json 2>"$KLT_STDERR")
-PROBE_RC=$?
-RESOLVED_KLAYOUT=$(jq -r '.klayout_version // empty' <<<"$KLAYOUT_PROBE" 2>/dev/null)
-READ_RC=$?
-if [[ $PIN_RC -ne 0 || -z "$EXPECTED_KLAYOUT" ]]; then
-  replay_klt_stderr
-  echo "cannot read .klayout.version from $REPO/flow/toolchain.json; klayout engine pin unknown" >&2
-  exit 2
-elif [[ $PROBE_RC -ne 0 ]]; then
-  replay_klt_stderr
-  echo "klayout engine probe failed: '$KLT version --format json' exited $PROBE_RC (required: $EXPECTED_KLAYOUT per flow/toolchain.json)" >&2
-  exit 2
-elif [[ $READ_RC -ne 0 || -z "$RESOLVED_KLAYOUT" ]]; then
-  replay_klt_stderr
-  echo "klayout engine probe failed: '$KLT version --format json' reported no .klayout_version (required: $EXPECTED_KLAYOUT per flow/toolchain.json)" >&2
-  exit 2
-elif [[ "$RESOLVED_KLAYOUT" != "$EXPECTED_KLAYOUT" ]]; then
-  replay_klt_stderr
-  echo "klayout engine mismatch: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed $RESOLVED_KLAYOUT. Select the pinned engine in the environment and rerun your original wrapper with it, e.g.
-  KLT=\"uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.9.0 --with klayout==$EXPECTED_KLAYOUT klt\" flow/smoke/run.sh (flow/README.md)" >&2
-  exit 2
-fi
+# Engine-version gate (issue #130), shared with layout/fabric-2x2/run.sh
+# (flow/klt-engine-gate.sh): each DRC/LVS/ERC envelope records the KLayout
+# engine it actually ran under (provenance.klayout_version), and the pin in
+# flow/toolchain.json is what keeps those records comparable, so the check
+# runs before PDK discovery or any record/build write and a drifted host
+# cannot mint a klayout_version_mismatch record.
+# shellcheck source=flow/klt-engine-gate.sh
+source "$REPO/flow/klt-engine-gate.sh"
+klt_engine_gate "${FLOW_WRAPPER:-flow/smoke/run.sh}"
 
 # Resolve the SG13G2 root explicitly and export it: a bare `klt pdk find` (what
 # the docker openroad wrapper falls back to) can pick another variant, and the
