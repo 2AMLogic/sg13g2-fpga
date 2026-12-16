@@ -39,10 +39,11 @@ fabric exactly as its record committed it. Only names are rewritten: every pin
 label and DEF net-name property is prefixed with the fabric coordinate
 (`x1y1_cfg[0]`, `x1y1_u_sm/_061_`) so the four copies do not collide as
 flat-extraction net names; shapes, instances and instance properties are
-untouched, and the check re-proves it with a geometry digest of each copy
-against its own committed tile. The standard cells under the four tiles are one
-shared set. The stream is written without GDS timestamps, so a re-assembly
-reproduces it byte for byte.
+untouched. The check compares each copy's full cell hierarchy with its
+committed tile after applying the coordinate prefix to the source annotations.
+This includes the shapes and instances inside shared standard cells and vias.
+The stream is written without GDS timestamps, so a re-assembly reproduces it
+byte for byte.
 
 The reference `fabric_2x2.lvs.v` is flat: each position's committed gate-level
 tile inlined once at its coordinate, its cells and internal nets prefixed,
@@ -70,20 +71,20 @@ supply nets through it.
 
 ## The check
 
-`assemble.py` checks the stream it actually wrote: every copy sits at its
-grid origin on the pitch square, digests to its committed tile and carries that
-tile's pin labels; every one of the fabric's 32 inter-tile links is joined by
-the abutment, square to it; nothing else joins across a shared edge (a track
-the description does not ask for, or a configuration or clock port meeting a
-neighbour), and no configuration or clock port sits on a shared edge at all;
-and, re-derived from geometry, each supply crosses every shared edge on a
-single metal layer along shapes assigned to that supply. The verified
+`assemble.py` first verifies that the stream uses the committed tiles' database
+unit. It checks each copy's hierarchy, pin labels, grid origin and pitch square.
+It verifies that all 32 inter-tile links meet square to the shared edge and
+flags any additional connection or any configuration or clock port on that
+edge. Each supply must cross every shared edge on a single metal layer along
+shapes assigned to that supply. The verified
 within-tile supply nets (tile LVS) and these links form one group per supply
-across all four tiles. The checker detects shorts on either stitch layer and
+across all four tiles. A unit or tile-hierarchy mismatch leaves connectivity
+unchecked. The checker detects shorts on either stitch layer and
 rejects fabric-top geometry on every other layer, including signal metal and
 vias. `--self-test` checks displaced, rotated and swapped tiles, unstitched
 supplies, a split VDD grid with and without overlays that duplicate existing
-VSS metal, a signal bridge, and a VDD-to-VSS via.
+VSS metal, a signal bridge, a VDD-to-VSS via, removal of the shared TopVia2
+cut, and a stream written with twice the tile database unit.
 
 `klt array-check --translate <pitch>`, which the first record ran on identical
 copies, is no longer run: position-specific tiles are not a regular array of

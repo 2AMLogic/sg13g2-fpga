@@ -18,9 +18,8 @@ and DEF net-name property is prefixed with the fabric coordinate (`x1y1_cfg[0]`,
 `x1y1_u_sm/_061_`) so the four copies do not collide as flat-extraction net
 names, and no shape, instance or instance property is touched. The standard
 cells under the four tiles are shared: a child cell is copied once and reused
-by every tile that instantiates its name, after its geometry is digested
-against that first copy. The check re-proves each copy by geometry digest
-against its committed tile.
+by every tile that instantiates its name. The check compares each written
+tile hierarchy with its committed source, including the shared cell definitions.
 
 The tile PDN does not reach the tile boundary: klt place-and-route gives the
 pdngen straps of `power.preset: sg13g2` no `-extend_to_boundary`, so they stop
@@ -51,8 +50,8 @@ edge (a track the description does not ask for, or a configuration or clock
 port meeting a neighbour); and every supply net is one connected net over the
 four tiles, never touching the other supply on a power layer. The fabric top
 may carry geometry only on the two power layers. `--self-test` checks moved,
-rotated and swapped tiles, broken supply stitches, and a signal bridge and
-supply via added at the fabric top.
+rotated and swapped tiles, broken supply stitches, a signal bridge and supply
+via added at the fabric top, a missing shared via cut and a changed stream unit.
 
 Run under the pinned KLayout engine (flow/toolchain.json), klayout and the
 standard library only:
@@ -238,6 +237,7 @@ class Tiles:
             if t.ports != first.ports or t.layout.dbu != first.layout.dbu:
                 raise SystemExit(f"{coord(*tile).upper()}: tile ports or dbu differ from {coord(*coords[0]).upper()}")
         self.pitch = (first.bbox.width(), first.bbox.height())
+        self.dbu = first.layout.dbu
         self.ports = first.ports
 
     def __getitem__(self, tile):
@@ -528,7 +528,7 @@ def build(tiles, fab, displacements=None, rotated=(), swapped=None, stitch=True)
     as the tiles brought them. The self-test uses each."""
     displacements, swapped = displacements or {}, swapped or {}
     ly = kdb.Layout()
-    ly.dbu = tiles[fab.tiles[0]].layout.dbu
+    ly.dbu = tiles.dbu
     top, children, placed = ly.create_cell(FABRIC_TOP), {}, {}
     pitch = tiles.pitch
     for tile in fab.tiles:
@@ -684,15 +684,30 @@ def check_supplies(ly, top, fab, placed, pitch, findings):
     return supply
 
 
+def matches_committed_tile(cell, tile):
+    """Compare the entire placed cell hierarchy after the permitted annotation edits."""
+    expected = tile.layout.dup()
+    source = expected.top_cell()
+    source.name = cell.name
+    prefix_annotations(source, tile.prefix)
+    # LayoutDiff also compares the global layer tables. Another tile or the
+    # fabric top can legitimately introduce a layer absent from this source.
+    for info in cell.layout().layer_infos():
+        expected.layer(info)
+    return kdb.LayoutDiff().compare(source, cell, kdb.LayoutDiff.Silent)
+
+
 def check(ly, fab, tiles):
     """Geometric check of an assembled stream: (findings, report)."""
     findings, placed = [], {}
     dbu, pitch = ly.dbu, tiles.pitch
+    unchecked = {"tiles": [], "fabric_links": [], "joins": [],
+                 "supply": {"shared_edges": [], "connectivity": {}, "shorts": 0}}
+    if dbu != tiles.dbu:
+        return [f"stream database unit {dbu} um differs from the committed tiles' {tiles.dbu} um"], unchecked
     tops = ly.top_cells()
     if [c.name for c in tops] != [FABRIC_TOP]:
-        report = {"tiles": [], "fabric_links": [], "joins": [],
-                  "supply": {"shared_edges": [], "connectivity": {}, "shorts": 0}}
-        return [f"top cells are {[c.name for c in tops]}, expected [{FABRIC_TOP}]"], report
+        return [f"top cells are {[c.name for c in tops]}, expected [{FABRIC_TOP}]"], unchecked
     top = tops[0]
     for li in ly.layer_indexes():
         info = ly.get_info(li)
@@ -717,6 +732,9 @@ def check(ly, fab, tiles):
         if inst.bbox() != kdb.Box(origin[0], origin[1], origin[0] + pitch[0], origin[1] + pitch[1]):
             findings.append(f"{cell.name}: placed box {box_um(inst.bbox(), dbu)} um is not the pitch square at its origin")
         t = tiles[tile]
+        if not matches_committed_tile(cell, t):
+            findings.append(f"{cell.name}: cell hierarchy differs from the committed tile")
+            continue
         digest, n = geometry_digest(ly, cell)
         if digest != t.digest:
             findings.append(f"{cell.name}: geometry digest {digest[:12]} differs from the committed tile {t.digest[:12]}")
@@ -725,6 +743,10 @@ def check(ly, fab, tiles):
             findings.append(f"{cell.name}: pin labels are not the committed tile's prefixed with {t.prefix}")
         placed[tile] = {"cell": cell, "trans": tr, "pins": pins, "digest": digest, "items": n, "size": pitch,
                         "origin": origin, "prefix": t.prefix}
+    missing = sorted(set(fab.tiles) - placed.keys())
+    if missing:
+        findings.append("no verified tile at " + ", ".join(coord(*tile).upper() for tile in missing))
+        return findings, unchecked
     # what joins across every shared edge, pin by pin (each pair of neighbours once)
     joins = []
     for tile, side, other in fab.shared_edges():
@@ -835,6 +857,30 @@ def test_split_vdd(ly, stitches, fab, tiles):
     return without_bridges and with_overlay
 
 
+def test_stream_changes(ly, fab, tiles):
+    """Re-read two independent GDS edits that preserve the tile placements."""
+    def rejects_stream(name, candidate, expected_finding):
+        written = kdb.Layout()
+        written.read_bytes(candidate.write_bytes(_DETERMINISTIC))
+        found, report = check(written, fab, tiles)
+        rejected = any(expected_finding in f for f in found) and not report["supply"]["connectivity"]
+        print(f"{name}: {'rejected' if rejected else 'failed'}")
+        return rejected
+
+    scaled = ly.dup()
+    scaled.dbu *= 2
+    rejected_scale = rejects_stream("stream database unit doubled", scaled, "stream database unit")
+    missing_cut = ly.dup()
+    via = missing_cut.cell("VIA_via6_7_2200_2200_1_1_1960_1960")
+    cut_layer = missing_cut.find_layer(133, 0)
+    if via is None or cut_layer is None or via.shapes(cut_layer).size() != 1:
+        print("missing-cut fixture: expected one TopVia2 cut in the shared via cell")
+        return False
+    via.shapes(cut_layer).clear()
+    rejected_cut = rejects_stream("shared TopVia2 cut removed", missing_cut, "cell hierarchy differs")
+    return rejected_scale and rejected_cut
+
+
 def self_test(fab, tiles):
     """Negative cases, each of which the check must reject."""
     ly, stitches = build(tiles, fab)
@@ -869,6 +915,7 @@ def self_test(fab, tiles):
         rejected = any(f"unexpected geometry on layer {layer[0]}/{layer[1]}" in f for f in found)
         print(f"{name}: {'rejected' if rejected else 'accepted'}")
         ok = rejected and ok
+    ok = test_stream_changes(ly, fab, tiles) and ok
     ok = test_split_vdd(ly, stitches, fab, tiles) and ok
     print("self-test passed" if ok else "self-test failed")
     return 0 if ok else 1
@@ -927,11 +974,13 @@ def main(argv):
     supply = report["supply"]
     for f in findings:
         print(f)
-    print(f"fabric assembly: {'ok' if not findings else 'violations'} ({len(findings)} findings); "
-          f"{links_joined} of {len(report['fabric_links'])} fabric links joined by the abutment, "
-          f"{kinds['track']} track join(s) the fabric does not ask for, {kinds['other']} other join(s); "
-          + "; ".join(f"{net} over {len(g)} group(s) of tiles" for net, g in supply["connectivity"].items())
-          + f"; {supply['shorts']} supply short(s)")
+    details = "connectivity unchecked"
+    if supply["connectivity"]:
+        details = (f"{links_joined} of {len(report['fabric_links'])} fabric links joined by the abutment, "
+                   f"{kinds['track']} track join(s) the fabric does not ask for, {kinds['other']} other join(s); "
+                   + "; ".join(f"{net} over {len(g)} group(s) of tiles" for net, g in supply["connectivity"].items())
+                   + f"; {supply['shorts']} supply short(s)")
+    print(f"fabric assembly: {'ok' if not findings else 'violations'} ({len(findings)} findings); {details}")
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
         inputs = {"fabric_csv": a.fabric_csv, "tile_csv": a.tile_csv}
@@ -946,11 +995,11 @@ def main(argv):
             "python_version": sys.version.split()[0],
             "mode": "check" if a.check else "assemble",
             "inputs": {k: {"path": p, "sha256": sha256_file(p)} for k, p in inputs.items()},
-            "tiles": {coord(*t).upper(): {"cell": TILE_CELL, "record": tiles[t].record, "bbox_um": box_um(tiles[t].bbox, ly.dbu),
+            "tiles": {coord(*t).upper(): {"cell": TILE_CELL, "record": tiles[t].record, "bbox_um": box_um(tiles[t].bbox, tiles.dbu),
                                           "geometry_sha256": tiles[t].digest, "geometry_items": tiles[t].items,
                                           "pin_labels": len(tiles[t].pins), "netlist_sha256": tiles[t].verilog_sha256}
                       for t in fab.tiles},
-            "pitch_um": {"x": tiles.pitch[0] * ly.dbu, "y": tiles.pitch[1] * ly.dbu},
+            "pitch_um": {"x": tiles.pitch[0] * tiles.dbu, "y": tiles.pitch[1] * tiles.dbu},
             "fabric": {"top": FABRIC_TOP, "gds": stream, "gds_sha256": gds,
                        "bbox_um": box_um(top.bbox(), ly.dbu) if top is not None else None,
                        "layers": sorted([ly.get_info(li).layer, ly.get_info(li).datatype] for li in ly.layer_indexes()),
