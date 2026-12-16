@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
-# 2x2 LOGIC4 fabric layout: assemble four abutted copies of the committed routed
-# tile (layout/fabric-2x2/assemble.py), then klt drc / extract / lvs on the
-# assembled stream, klt array-check for pitch regularity, and -- per copy -- an
-# LVS control of that copy on its own against the committed tile netlist
-# (issue #189). No synthesis and no place-and-route: the tile is the committed
-# record's routed GDS, laid out four times on its own pitch.
+# 2x2 LOGIC4 fabric layout: assemble the four position-specific tiles
+# (layout/fabric-2x2/assemble.py: one tile per LOGIC4 coordinate, supplies
+# stitched across the shared edges), then klt drc / extract / lvs on the
+# assembled stream and, per copy, an LVS control of that copy on its own against
+# its committed tile netlist (issue #189; abutment interface ADR-0006, #190).
+# No synthesis and no place-and-route: each tile is the committed record's
+# routed GDS, laid out once at its own coordinate on the tile pitch.
 #
 # Usage: layout/fabric-2x2/run.sh [--tile-record DIR]
-#   --tile-record  the layout/records/<id>/ holding logic_tile_routed.gds and
-#                  logic_tile_routed.routed.v (default: layout/records/20261030-09fa1bd)
+#   --tile-record  the layout/records/<id>/ holding one subdirectory per LOGIC4
+#                  coordinate (x1y1 x1y2 x2y1 x2y2), each with logic_tile_routed.gds
+#                  and logic_tile_routed.routed.v -- what `layout/run.sh --all`
+#                  writes (default: layout/records/20261216-55d0c0d)
 # Env: KLT=<klt command> (default: klt), KLT_PY=<python with the pinned klayout>
 #      (default: uvx --from klayout==<pin> python), RECORD_ID=<id> to override.
 # Records: layout/fabric-2x2/records/<id>/ (append-only, never overwritten).
@@ -16,11 +19,12 @@ set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
 KLT=${KLT:-klt}
-TILE_RECORD="$REPO/layout/records/20261030-09fa1bd"
+TILE_RECORD="$REPO/layout/records/20261216-55d0c0d"
 if [[ "${1:-}" == "--tile-record" ]]; then TILE_RECORD="$2"; fi
 REQ="$HERE/requests"
 PDK=ihp-sg13g2
 PDK_ARGS=(--pdk "$PDK")
+POSITIONS="x1y1 x2y1 x1y2 x2y2"
 
 # Engine-version gate (flow/klt-flow.sh's, issue #130): the selected KLT's and the
 # assembler's resolved KLayout engine must both be the flow/toolchain.json pin
@@ -69,10 +73,17 @@ if [[ $PDK_RC -ne 0 || $PDK_JQ_RC -ne 0 || -z "$PDK_ROOT" ]]; then
 fi
 export PDK_ROOT PDK
 
-for f in logic_tile_routed.gds logic_tile_routed.routed.v; do
-  [[ -f "$TILE_RECORD/$f" ]] || { echo "missing $TILE_RECORD/$f" >&2; exit 2; }
+TILE_ARGS=()
+for t in $POSITIONS; do
+  for f in logic_tile_routed.gds logic_tile_routed.routed.v; do
+    [[ -f "$TILE_RECORD/$t/$f" ]] || { echo "missing $TILE_RECORD/$t/$f (one subdirectory per LOGIC4 coordinate, as layout/run.sh --all writes)" >&2; exit 2; }
+  done
 done
 TILE_REL="${TILE_RECORD#"$REPO"/}"
+# the assembler's inputs go into the record: name them repo-relative so the
+# record does not embed the worktree that produced it
+TILE_ARGS=()
+for t in $POSITIONS; do TILE_ARGS+=(--tile-record "$t=$TILE_REL/$t"); done
 
 ID="${RECORD_ID:-$(date -u +%Y%m%d)-$(git -C "$REPO" rev-parse --short HEAD)}"
 REC="$HERE/records/$ID"
@@ -97,7 +108,7 @@ rc_of() { cat "$REC/$1.rc" 2>/dev/null || echo null; }
 # 1. assemble: $B/fabric_2x2.gds, $B/fabric_2x2.lvs.v, $B/assemble.json (paths
 #    repo-relative, so the record does not embed the worktree that produced it)
 echo "== assemble"
-$KLT_PY "$HERE/assemble.py" --tile-gds "$TILE_REL/logic_tile_routed.gds" --tile-verilog "$TILE_REL/logic_tile_routed.routed.v" \
+$KLT_PY "$HERE/assemble.py" "${TILE_ARGS[@]}" \
     --fabric-csv rtl/fabric-2x2/fabric.csv --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv \
     --out-dir "$BUILD_REL" >"$REC/assemble.stdout" 2>"$REC/assemble.stderr"
 ASSEMBLE_RC=$?
@@ -107,9 +118,6 @@ sed 's/^/   /' "$REC/assemble.stdout"
 echo "   exit $ASSEMBLE_RC"
 for f in assemble.json fabric_2x2.gds fabric_2x2.lvs.v; do cp "$B/$f" "$REC/$f"; done
 GDS="$B/fabric_2x2.gds"
-LAYERS=$(jq -c '.fabric.layers' "$REC/assemble.json")
-PITCH_X=$(jq -r '.tile.pitch_um.x' "$REC/assemble.json")
-PITCH_Y=$(jq -r '.tile.pitch_um.y' "$REC/assemble.json")
 TILES=$(jq -r '.fabric.logic_tiles[] | ascii_downcase' "$REC/assemble.json")
 
 # 2. DRC on the assembled fabric
@@ -125,24 +133,19 @@ jq --arg l "$B/fabric_2x2.gate.spice" --arg r "$B/fabric_2x2.lvs.v" \
 step lvs $KLT lvs "$B/lvs.json" --format json
 
 # 5. per-copy control: each placed copy extracted on its own and compared with
-#    the committed tile netlist, so a fabric-level finding can be told apart
-#    from a damaged copy
+#    its own committed tile netlist, so a fabric-level finding can be told
+#    apart from a damaged copy
 for t in $TILES; do
   top="logic_tile_routed_$t"
   jq --arg g "$GDS" --arg t "$top" --arg o "$B/tile-$t.gate.spice" '.file=$g | .top=$t | .output=$o' \
      "$REQ/tile-extract.json" >"$B/tile-$t.extract.json"
   step "tile-$t-extract" $KLT extract "$B/tile-$t.extract.json" --format json
-  jq --arg l "$B/tile-$t.gate.spice" --arg t "$top" --arg r "$TILE_RECORD/logic_tile_routed.routed.v" \
+  jq --arg l "$B/tile-$t.gate.spice" --arg t "$top" --arg r "$TILE_RECORD/$t/logic_tile_routed.routed.v" \
      '.layout.netlist=$l | .layout.top=$t | .reference.netlist=$r' "$REQ/tile-lvs.json" >"$B/tile-$t.lvs.json"
   step "tile-$t-lvs" $KLT lvs "$B/tile-$t.lvs.json" --format json
 done
 
-# 6. klt's own geometric verdict: the assembled stream is invariant under a
-#    translation by the tile pitch, on every layer of the stream
-step array-check-x $KLT array-check "$BUILD_REL/fabric_2x2.gds" --translate "$PITCH_X,0" --layers "$LAYERS" --top fabric_2x2 --format json
-step array-check-y $KLT array-check "$BUILD_REL/fabric_2x2.gds" --translate "0,$PITCH_Y" --layers "$LAYERS" --top fabric_2x2 --format json
-
-# 7. consistency checks on the envelopes just written (cheap mode: re-hash inputs)
+# 6. consistency checks on the envelopes just written (cheap mode: re-hash inputs)
 EXTRACTS="extract"; LVSES="lvs"
 for t in $TILES; do EXTRACTS="$EXTRACTS tile-$t-extract"; LVSES="$LVSES tile-$t-lvs"; done
 $KLT drc --check "$REC/drc.json" >"$REC/drc.check.txt" 2>&1; echo "$?" >"$REC/drc.check.rc"
@@ -158,7 +161,7 @@ for c in $LVSES; do
   echo "== $c --check: exit $(cat "$REC/$c.check.rc")"
 done
 
-# 8. run summary: the assembled top, input identities, pinned tool versions,
+# 7. run summary: the assembled top, input identities, pinned tool versions,
 #    commands and every verdict, read from the envelopes themselves (--rawfile:
 #    the envelopes are too large for the argument list)
 raw() { [[ -s "$1" ]] && printf '%s' "$1" || printf '/dev/null'; }
@@ -170,42 +173,44 @@ for t in $TILES; do
     . + [{tile: ($t | ascii_upcase), net_count: ($e | j | .net_count),
           lvs: ($l | j | {status, mismatch_count, power_connectivity: .power_connectivity.status}), lvs_rc: ($rc | tonumber)}]' <<<"$CONTROLS")
 done
-STEPS="assemble drc extract lvs array-check-x array-check-y $(
+STEPS="assemble drc extract lvs $(
   for t in $TILES; do printf 'tile-%s-extract tile-%s-lvs ' "$t" "$t"; done)"
 jq -n --arg record "$ID" --arg tile_record "$TILE_REL" --argjson controls "$CONTROLS" \
-      --rawfile asm "$(raw "$REC/assemble.json")" --rawfile drc "$(raw "$REC/drc.json")" --rawfile ext "$(raw "$REC/extract.json")" \
-      --rawfile lvs "$(raw "$REC/lvs.json")" --rawfile ax "$(raw "$REC/array-check-x.json")" --rawfile ay "$(raw "$REC/array-check-y.json")" \
-      --argjson rcs "$(for s in $STEPS; do printf '%s=%s\n' "$s" "$(rc_of "$s")"; done |
-                      jq -Rn 'reduce inputs as $i ({}; .[$i | split("=")[0]] = ($i | split("=")[1] | tonumber))')" \
-      --argjson checks "$(for s in drc $EXTRACTS $LVSES; do printf '%s=%s\n' "$s" "$(rc_of "$s.check")"; done |
-                        jq -Rn 'reduce inputs as $i ({}; .[$i | split("=")[0]] = ($i | split("=")[1] | tonumber))')" '
+       --rawfile asm "$(raw "$REC/assemble.json")" --rawfile drc "$(raw "$REC/drc.json")" --rawfile ext "$(raw "$REC/extract.json")" \
+       --rawfile lvs "$(raw "$REC/lvs.json")" \
+       --argjson rcs "$(for s in $STEPS; do printf '%s=%s\n' "$s" "$(rc_of "$s")"; done |
+                       jq -Rn 'reduce inputs as $i ({}; .[$i | split("=")[0]] = ($i | split("=")[1] | tonumber))')" \
+       --argjson checks "$(for s in drc $EXTRACTS $LVSES; do printf '%s=%s\n' "$s" "$(rc_of "$s.check")"; done |
+                         jq -Rn 'reduce inputs as $i ({}; .[$i | split("=")[0]] = ($i | split("=")[1] | tonumber))')" '
   def j: try fromjson catch null;
-  ($asm | j) as $a | ($drc | j) as $d | ($ext | j) as $e | ($lvs | j) as $l | ($ax | j) as $x | ($ay | j) as $y |
+  ($asm | j) as $a | ($drc | j) as $d | ($ext | j) as $e | ($lvs | j) as $l |
   {
-    schema_version: 1, record: $record, issue: 189, top: "fabric_2x2",
+    schema_version: 2, record: $record, issue: 190, top: "fabric_2x2",
     inputs: $a.inputs, tile_record: $tile_record,
-    tile: ($a.tile | {cell, bbox_um, pitch_um, geometry_sha256}),
+    tiles: ($a.tiles | to_entries | map({key: .key, value: (.value | {cell, geometry_sha256, netlist_sha256, pin_labels})}) | from_entries),
+    pitch_um: $a.pitch_um,
+    supply_stitches: ($a.fabric.supply_stitches | group_by(.net) | map({net: .[0].net, count: length, layers: (map(.layer) | unique)})),
     fabric: ($a.fabric | {top, gds_sha256, bbox_um, logic_tiles}),
     reference: ($a.reference | {sha256, top, form, cells_per_tile, cell_count, port_count}),
     tools: {klt: ($d.provenance | {klt_version, klt_git_commit, klayout_version, pdk}),
             assembler: ($a | {klayout_version, python_version})},
     commands: {
-      assemble: "KLT_PY layout/fabric-2x2/assemble.py --tile-gds <tile-record>/logic_tile_routed.gds --tile-verilog <tile-record>/logic_tile_routed.routed.v --fabric-csv rtl/fabric-2x2/fabric.csv --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv --out-dir flow/build/fabric-2x2",
+      assemble: "KLT_PY layout/fabric-2x2/assemble.py --tile-record <pos>=<tile-record>/<pos> (x4) --fabric-csv rtl/fabric-2x2/fabric.csv --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv --out-dir flow/build/fabric-2x2",
       drc: "klt drc (layout/fabric-2x2/requests/drc.json: deck sg13g2, top fabric_2x2, engine curated)",
       extract: "klt extract (layout/fabric-2x2/requests/extract.json: --abstract-cells sg13g2_*, --def-net-names)",
       lvs: "klt lvs (layout/fabric-2x2/requests/lvs.json: reference.form gate-level-verilog against the flat fabric reference)",
-      tile_control: "klt extract + klt lvs (layout/fabric-2x2/requests/tile-extract.json, tile-lvs.json) per copy, reference = the committed logic_tile_routed.routed.v",
-      array_check: "klt array-check --translate <pitch>,0 | 0,<pitch> --layers <every layer in the stream> --top fabric_2x2"
+      tile_control: "klt extract + klt lvs (layout/fabric-2x2/requests/tile-extract.json, tile-lvs.json) per copy, reference = the committed logic_tile_routed.routed.v of that position"
     },
     exit_codes: $rcs,
     check_exit_codes: $checks,
     verdicts: {
-      assembly: ($a.check | {status, findings, fabric_links, fabric_links_joined, joins, shared_edges}),
+      assembly: ($a.check | {status, findings, fabric_links, fabric_links_joined, joins, shared_edges,
+                             supply: {connectivity: .supply.connectivity, shorts: .supply.shorts,
+                                      edges_joined: [.supply.shared_edges[] | {between, joined}]}}),
       drc: ($d | {status, violation_count, rules_checked: (.coverage.rules_checked | length), rules_skipped: .coverage.rules_skipped}),
       extract: ($e | {status, net_count, pin_count}),
       lvs: ($l | {status, mismatch_count, error_count, category_counts, counts, power_connectivity: .power_connectivity.status,
                   anchored_pins: ([.mismatches[] | select(.category == "topology.top_level_pins_anchored") | .details.pin_count][0] // 0)}),
-      array_check: {x: $x.status, y: $y.status}
     },
     tile_control: $controls
   }' >"$REC/summary.json"

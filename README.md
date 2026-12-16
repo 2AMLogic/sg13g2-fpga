@@ -17,9 +17,12 @@ also commits the routed GDS; see
 cost per LUT4 estimate — measurement arithmetic on the committed record plus
 a cited public IHP shuttle price, labelled an estimate — is in
 [`measurements/20261119-cost-per-lut.md`](measurements/20261119-cost-per-lut.md).
-The 2×2 demonstration fabric is laid out as four abutted copies of that tile
-and is DRC-clean, but not LVS-clean: the tile's abutment interface does not
-implement the fabric ([`measurements/20261215-fabric-2x2-layout.md`](measurements/20261215-fabric-2x2-layout.md)).
+The 2×2 demonstration fabric is laid out and DRC- and LVS-clean: the tile is
+routed once per abutment position ([ADR-0006](spec/decisions/0006-position-specific-pin-plan.md),
+[`layout/records/20261216-55d0c0d/`](layout/records/20261216-55d0c0d/)), so
+its tracks meet their neighbours' and no clock or configuration port touches a
+neighbour's, and the fabric assembly stitches the supplies across the shared
+edges ([`measurements/20261216-fabric-abutment.md`](measurements/20261216-fabric-abutment.md)).
 Not every T1 evidence item is met: the committed grade is in
 [`manifests/`](manifests/).
 
@@ -79,7 +82,7 @@ Maturity ladder: framework and port plan → tile spec ratified → tile RTL
 and fabric description passing bitstream-level tests → tile layout
 DRC/LVS-clean → tile timing characterized → demonstration fabric assembled
 and re-verified → shuttle seat → measured silicon.
-**Current position: tile layout DRC/LVS-clean and tile timing closed at the claim corners (records cited above); the 2×2 demonstration fabric is laid out and DRC-clean, its LVS open on the tile's abutment interface (issue #189).**
+**Current position: tile layout DRC/LVS-clean and tile timing closed at the claim corners (records cited above); the 2×2 demonstration fabric is laid out, DRC-clean and LVS-clean (issues #189, #190).**
 
 ## Tool flow
 
@@ -137,11 +140,13 @@ Each step is a single local run; the toolchain pins are in `flow/`.
   request that touches `rtl/`, `verification/` or `flow/toolchain.json`, and
   fails on any FAIL or NOT-RUN.
 - **Synthesis, place-and-route, DRC, LVS, ERC and STA** of the tile:
-  `layout/run.sh`, which writes an append-only record under
-  `layout/records/<id>/` (see [layout/README.md](layout/README.md)).
-- **The 2×2 fabric layout**: `layout/fabric-2x2/run.sh`, four abutted copies of
-  a committed tile record on the tile pitch plus `klt drc` / `lvs` on them,
-  which writes an append-only record under `layout/fabric-2x2/records/<id>/`
+  `layout/run.sh --all`, which lays the tile out once per abutment position of
+  the 2×2 fabric and writes an append-only record under
+  `layout/records/<id>/<position>/` (see [layout/README.md](layout/README.md)).
+- **The 2×2 fabric layout**: `layout/fabric-2x2/run.sh`, the four
+  position-specific tiles on the tile pitch with their supplies stitched, plus
+  `klt drc` / `lvs` on them, which writes an append-only record under
+  `layout/fabric-2x2/records/<id>/`
   (see [layout/fabric-2x2/README.md](layout/fabric-2x2/README.md)).
 - **SDF-annotated gate-level re-simulation** of the routed tile:
   `layout/sdf-verify.sh <record-id>`, on a record made by `layout/run.sh`.

@@ -70,8 +70,11 @@ reason for any step that could not run. Scratch output goes to the gitignored
 `flow/build/`. Single local `klt` runs only; no corner or Monte Carlo grids.
 
 Both `flow/smoke/run.sh` and `layout/run.sh` are thin wrappers that set the per-design
-variables (top, sources, request/record dirs, STA on/off) and exec the shared runner
-`flow/klt-flow.sh`.
+variables (top, sources, request/record dirs, STA on/off) and run the shared runner
+`flow/klt-flow.sh`; since issue #190 `layout/run.sh` takes the abutment position it
+lays the tile out for and passes that position's place-and-route request and record
+subdirectory along (`FLOW_PNR_REQ`, `FLOW_RECORD_SUBDIR`, both optional and empty by
+default).
 
 Two environment traps found while bringing this up, both handled in `flow/klt-flow.sh`:
 

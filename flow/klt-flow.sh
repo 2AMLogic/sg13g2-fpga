@@ -16,6 +16,12 @@
 #   the DEF) and pass it to every STA request as .spef (default: off),
 #   FLOW_STA_REQS="sta sta-info" the STA request names under FLOW_REQ_DIR to run
 #   (default: sta),
+#   FLOW_PNR_REQ=<file> the place-and-route request under FLOW_REQ_DIR
+#   (default: place-and-route.json; a design laid out once per abutment
+#   position, as layout/run.sh does since issue #190, points this at that
+#   position's pin plan),
+#   FLOW_RECORD_SUBDIR=<dir> a subdirectory of the record the envelopes go to
+#   (default: none; lets one record id hold several such layouts),
 #   KLT=<klt command> (default: klt), RECORD_ID=<id> to override the record id.
 #
 # Before anything runs, the selected KLT's resolved KLayout engine is checked
@@ -36,6 +42,8 @@ set -u
 FLOW_STA=${FLOW_STA:-0}
 FLOW_SPEF=${FLOW_SPEF:-0}
 FLOW_STA_REQS=${FLOW_STA_REQS:-sta}
+FLOW_PNR_REQ=${FLOW_PNR_REQ:-place-and-route.json}
+FLOW_RECORD_SUBDIR=${FLOW_RECORD_SUBDIR:-}
 TOP=$FLOW_TOP
 REQ="$FLOW_REQ_DIR"
 REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
@@ -106,7 +114,7 @@ fi
 export PDK_ROOT PDK
 
 ID="${RECORD_ID:-$(date -u +%Y%m%d)-$(git -C "$REPO" rev-parse --short HEAD)}"
-REC="$FLOW_REC_DIR/records/$ID"
+REC="$FLOW_REC_DIR/records/$ID${FLOW_RECORD_SUBDIR:+/$FLOW_RECORD_SUBDIR}"
 B="$REPO/flow/build/$FLOW_BUILD"
 [[ -e "$REC" ]] && { echo "record $REC exists; records are append-only" >&2; exit 2; }
 mkdir -p "$REC"
@@ -142,7 +150,7 @@ if [[ -n "$NETLIST" && -f "$(rel "$NETLIST")" ]]; then cp "$(rel "$NETLIST")" "$
 
 # 2. place-and-route (with a power grid)
 if [[ -n "$NETLIST" ]]; then
-  jq --arg n "$(rel "$NETLIST")" '.netlist=$n' "$REQ/place-and-route.json" >"$B/place-and-route.json"
+  jq --arg n "$(rel "$NETLIST")" '.netlist=$n' "$REQ/$FLOW_PNR_REQ" >"$B/place-and-route.json"
   step place-and-route $KLT place-and-route "$B/place-and-route.json" "${PDK_ARGS[@]}" --format json
 else notrun place-and-route "synthesize produced no netlist_path"; fi
 GDS=$(field place-and-route '.gds_path'); DEF=$(field place-and-route '.def_path')

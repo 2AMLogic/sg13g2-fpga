@@ -15,6 +15,8 @@
 # plus one positive control per wrapper: a valid probe reaches PDK discovery,
 # where the stub deliberately fails -- still before any record or build write.
 # Both wrappers run against a stub KLT; no PDK, klt, yosys or openroad needed.
+# layout/run.sh takes the position it lays the tile out for (issue #190): the
+# gate cases name one, and the scratch tree gets that position's request.
 #
 # Each failing stub case also writes a distinct marker to stderr, asserted to
 # reach the caller alongside the wrapper's own diagnostic (issue #134): the
@@ -70,6 +72,9 @@ check_pdk()      { grep -q '^stub: pdk ' "$LOG"; }
 check_no_pdk()   { ! grep -q '^stub: pdk ' "$LOG"; }
 check_grep()     { grep -qF -- "$2" "$1"; }
 check_not_grep() { ! grep -qF -- "$2" "$1"; }
+# A wrapper may carry its own arguments (layout/run.sh names its position);
+# the label shows them without the path.
+logname()           { local w=${1#*/}; echo "${w#* }"; }
 
 assert() { # <label> <check-function args...>
   local label=$1; shift
@@ -90,9 +95,9 @@ case_run() {
   printf '%s' "$SENTINEL_TEXT" >"$REPO/flow/build/$build/$SENTINEL"
   rm -rf "${recs:?}/$SCRATCH_ID"
   KLT_STUB_MODE=$mode KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$SCRATCH_ID \
-    "$wrapper" >"$TMP/out" 2>"$TMP/err" || rc=$?
+    $wrapper >"$TMP/out" 2>"$TMP/err" || rc=$?
   local label
-  label="[$(basename "$wrapper")] $mode"
+  label="[$(basename "${wrapper%% *}") $(logname "$wrapper")] $mode"
   assert "$label: exits 2" check_rc "$rc" 2
   if [[ "$want_pdk" == yes ]]; then
     assert "$label: gate passed, reached pdk find" check_pdk
@@ -109,7 +114,7 @@ case_run() {
 }
 
 SMOKE="$REPO/flow/smoke/run.sh";   SMOKE_RECS="$REPO/flow/smoke/records"
-LAYOUT="$REPO/layout/run.sh";      LAYOUT_RECS="$REPO/layout/records"
+LAYOUT="$REPO/layout/run.sh --position x1y1"; LAYOUT_RECS="$REPO/layout/records"
 
 case_run_wrapper() { # <wrapper> <build> <recs>
   local wrapper=$1 build=$2 recs=$3
@@ -126,10 +131,10 @@ case_run_wrapper() { # <wrapper> <build> <recs>
   # finding: the recovery hint must not suggest invoking the shared runner,
   # which dies on the unset wrapper variables ($0 used to expand to it)
   local label
-  label="[$(basename "$wrapper")] mismatch"
+  label="[$(basename "${wrapper%% *}") $(logname "$wrapper")] mismatch"
   : >"$LOG"
   KLT_STUB_MODE=mismatch KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$SCRATCH_ID \
-    "$wrapper" >/dev/null 2>"$TMP/err" || true
+    $wrapper >/dev/null 2>"$TMP/err" || true
   assert "$label: hint never names the shared runner" check_not_grep "$TMP/err" "klt-flow.sh"
 }
 case_run_wrapper "$SMOKE" smoke "$SMOKE_RECS"
@@ -143,17 +148,18 @@ pin_case() { # <wrapper path relative to the repo root> <build> <records dir>
   local rel=$1 build=$2 recs=$3
   local tree="$TMP/repo"
   rm -rf "$tree"
-  mkdir -p "$tree/flow/smoke" "$tree/layout" "$tree/flow/build/$build"
+  mkdir -p "$tree/flow/smoke" "$tree/layout/requests/positions/x1y1" "$tree/flow/build/$build"
   cp "$REPO/flow/klt-flow.sh" "$REPO/flow/toolchain.json" "$tree/flow/"
   cp "$REPO/flow/smoke/run.sh" "$tree/flow/smoke/"
   cp "$REPO/layout/run.sh" "$tree/layout/"
+  cp "$REPO/layout/requests/positions/x1y1/place-and-route.json" "$tree/layout/requests/positions/x1y1/"
   printf 'this line is not json\n' >>"$tree/flow/toolchain.json"
   git -C "$tree" init -q
   printf '%s' "$SENTINEL_TEXT" >"$tree/flow/build/$build/$SENTINEL"
   local rc=0 label
   : >"$LOG"
   (cd "$tree" && KLT_STUB_MODE=ok KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$SCRATCH_ID \
-    "$tree/$rel") >"$TMP/out" 2>"$TMP/err" || rc=$?
+    $tree/$rel) >"$TMP/out" 2>"$TMP/err" || rc=$?
   label="[$rel] corrupt-pin"
   assert "$label: exits 2" check_rc "$rc" 2
   assert "$label: pin read named" check_grep "$TMP/err" "cannot read .klayout.version"
@@ -162,7 +168,7 @@ pin_case() { # <wrapper path relative to the repo root> <build> <records dir>
   assert "$label: sentinel survives" check_sentinel "$tree/flow/build/$build/$SENTINEL"
 }
 pin_case flow/smoke/run.sh smoke "$SMOKE_RECS"
-pin_case layout/run.sh tile "$LAYOUT_RECS"
+pin_case "layout/run.sh --position x1y1" tile "$LAYOUT_RECS"
 
 # Leave the tree as found (only the check's own scratch traces).
 rm -f "$REPO/flow/build/smoke/$SENTINEL" "$REPO/flow/build/tile/$SENTINEL"
