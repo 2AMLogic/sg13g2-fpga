@@ -49,10 +49,10 @@ and carries that tile's pin labels; every fabric link the description asks for
 is joined by the abutment, square to it; nothing else joins across a shared
 edge (a track the description does not ask for, or a configuration or clock
 port meeting a neighbour); and every supply net is one connected net over the
-four tiles, never touching the other supply on a power layer. `--self-test`
-displaces one copy by 1 um, another by 1 database unit, rotates a third, swaps
-the tiles of two positions and leaves the supplies unstitched; the check rejects
-each.
+four tiles, never touching the other supply on a power layer. The fabric top
+may carry geometry only on the two power layers. `--self-test` checks moved,
+rotated and swapped tiles, broken supply stitches, and a signal bridge and
+supply via added at the fabric top.
 
 Run under the pinned KLayout engine (flow/toolchain.json), klayout and the
 standard library only:
@@ -694,6 +694,10 @@ def check(ly, fab, tiles):
                   "supply": {"shared_edges": [], "connectivity": {}, "shorts": 0}}
         return [f"top cells are {[c.name for c in tops]}, expected [{FABRIC_TOP}]"], report
     top = tops[0]
+    for li in ly.layer_indexes():
+        info = ly.get_info(li)
+        if (info.layer, info.datatype) not in POWER_LAYERS and any(not s.is_text() for s in top.shapes(li).each()):
+            findings.append(f"{FABRIC_TOP}: unexpected geometry on layer {info.layer}/{info.datatype}")
     insts = list(top.each_inst())
     if len(insts) != len(fab.tiles):
         findings.append(f"{len(insts)} tile instances under {FABRIC_TOP}, expected {len(fab.tiles)}")
@@ -854,6 +858,17 @@ def self_test(fab, tiles):
         print(f"{name}: {'FAIL' if found else 'ok'} ({len(found)} findings)")
         if bool(found) != want_bad:
             ok = False
+    for name, layer, bounds in (
+        ("fabric-top signal bridge", (30, 0), (102.215, 104.350, 102.415, 105.250)),
+        ("fabric-top VDD-to-VSS via", (133, 0), (23.670, 20.710, 24.570, 21.610)),
+    ):
+        box = kdb.Box(*(round(value / ly.dbu) for value in bounds))
+        shape = ly.top_cell().shapes(ly.layer(*layer)).insert(box)
+        found, _ = check(ly, fab, tiles)
+        shape.delete()
+        rejected = any(f"unexpected geometry on layer {layer[0]}/{layer[1]}" in f for f in found)
+        print(f"{name}: {'rejected' if rejected else 'accepted'}")
+        ok = rejected and ok
     ok = test_split_vdd(ly, stitches, fab, tiles) and ok
     print("self-test passed" if ok else "self-test failed")
     return 0 if ok else 1

@@ -79,10 +79,11 @@ neighbour), and no configuration or clock port sits on a shared edge at all;
 and, re-derived from geometry, each supply crosses every shared edge on a
 single metal layer along shapes assigned to that supply. The verified
 within-tile supply nets (tile LVS) and these links form one group per supply
-across all four tiles. The checker also detects shorts on either stitch layer.
-`--self-test` checks displaced, rotated and swapped tiles, unstitched supplies,
-and a split VDD grid with and without overlays that duplicate existing VSS
-metal.
+across all four tiles. The checker detects shorts on either stitch layer and
+rejects fabric-top geometry on every other layer, including signal metal and
+vias. `--self-test` checks displaced, rotated and swapped tiles, unstitched
+supplies, a split VDD grid with and without overlays that duplicate existing
+VSS metal, a signal bridge, and a VDD-to-VSS via.
 
 `klt array-check --translate <pitch>`, which the first record ran on identical
 copies, is no longer run: position-specific tiles are not a regular array of
