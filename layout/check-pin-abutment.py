@@ -31,47 +31,44 @@ _spec.loader.exec_module(pin_plan)
 
 TRACKS = pin_plan.TRACKS
 TOL = 0.005  # um
-LETTER_EDGE = {"n": "north", "s": "south", "e": "east", "w": "west"}
-OPPOSITE = {"north": "south", "south": "north", "east": "west", "west": "east"}
-SUPPLIES = ("VDD", "VSS")  # the PDN pins klt place-and-route reports beside the ports
-# (facing pins, coordinate that must match): same-letter pairs
-PAIRS = [("n_out", "n_in", "x_um"), ("s_out", "s_in", "x_um"), ("e_out", "e_in", "y_um"), ("w_out", "w_in", "y_um")]
+SUPPLIES = {"VDD", "VSS"}  # the PDN pins klt place-and-route reports beside the ports
 
 
 def check(env, position=None):
     pins = {p["name"]: p for p in env.get("pins") or []}
+    groups = (
+        pin_plan.track_constraints()
+        if position is None
+        else pin_plan.constraints(position)
+    )
+    plan = {name: group for group in groups for name in group["pins"]}
     errs = []
-    for d, edge in LETTER_EDGE.items():
-        for io in ("out", "in"):
-            for t in range(TRACKS):
-                n = f"{d}_{io}[{t}]"
-                want = edge if io == "out" else OPPOSITE[edge]
-                if n not in pins:
-                    errs.append(f"{n}: missing from pins[]")
-                elif pins[n]["edge"] != want:
-                    errs.append(f"{n}: on {pins[n]['edge']} edge, expected {want}")
-    for a, b, c in PAIRS:
+    for name, group in plan.items():
+        p = pins.get(name)
+        edge = group["edge"]
+        if p is None:
+            errs.append(f"{name}: missing from pins[]")
+        elif p["edge"] != edge:
+            errs.append(f"{name}: on {p['edge']} edge, expected {edge}")
+        elif position is not None and group.get("range_um") is not None:
+            lo, hi = group["range_um"]
+            v = p["x_um"] if edge in ("north", "south") else p["y_um"]
+            if not lo <= v <= hi:
+                errs.append(
+                    f"{name}: at {v} um, outside the plan's {lo}-{hi} um on the {edge} edge"
+                )
+
+    for direction, _, axis, _ in pin_plan.TRACK_GROUPS:
+        coord = f"{axis}_um"
         for t in range(TRACKS):
-            pa, pb = pins.get(f"{a}[{t}]"), pins.get(f"{b}[{t}]")
-            if pa and pb and abs(pa[c] - pb[c]) > TOL:
-                errs.append(f"{a}[{t}] {c}={pa[c]} != {b}[{t}] {c}={pb[c]}")
+            a, b = f"{direction}_out[{t}]", f"{direction}_in[{t}]"
+            pa, pb = pins.get(a), pins.get(b)
+            if pa and pb and abs(pa[coord] - pb[coord]) > TOL:
+                errs.append(f"{a} {coord}={pa[coord]} != {b} {coord}={pb[coord]}")
+
     if position is not None:
-        plan = {name: (c["edge"], c.get("range_um")) for c in pin_plan.constraints(position) for name in c["pins"]}
-        for name, (edge, span) in sorted(plan.items()):
-            p = pins.get(name)
-            if p is None:
-                errs.append(f"{name}: missing from pins[]")
-                continue
-            if p["edge"] != edge:
-                errs.append(f"{name}: on {p['edge']} edge, the plan puts it on {edge}")
-            elif span is not None:
-                lo, hi = span
-                v = p["x_um"] if edge in ("north", "south") else p["y_um"]
-                if not lo <= v <= hi:
-                    errs.append(f"{name}: at {v} um, outside the plan's {lo}-{hi} um on the {edge} edge")
-        for name, p in sorted(pins.items()):
-            if name not in plan and name not in SUPPLIES:
-                errs.append(f"{name}: not in the pin plan")
+        for name in sorted(pins.keys() - plan.keys() - SUPPLIES):
+            errs.append(f"{name}: not in the pin plan")
     return errs
 
 
@@ -83,13 +80,9 @@ def main(argv):
         if position not in pin_plan.POSITIONS:
             print(f"unknown position '{position}' (one of: {' '.join(sorted(pin_plan.POSITIONS))})")
             return 2
-    env = json.load(open(argv[-1]))
-    errs = check(env, position)
+    with open(argv[-1]) as fh:
+        env = json.load(fh)
     if self_test:
-        # Negative cases, each of which must be rejected: every pin on one edge, one
-        # shifted facing pin, and -- with a position -- a configuration bit moved
-        # onto a shared edge and an input group on its own-letter edge (the plan
-        # issue #190 retires). The real envelope must pass.
         bad = copy.deepcopy(env)
         for p in bad["pins"]:
             p["edge"], p["x_um"] = "east", 101.955
@@ -97,10 +90,17 @@ def main(argv):
         for p in shifted["pins"]:
             if p["name"] == "n_out[2]":
                 p["x_um"] += 1.0
-        cases = [("real envelope", env, position), ("all-east", bad, position), ("shifted n_out[2]", shifted, position)]
+        missing = dict(env, pins=[p for p in env["pins"] if p["name"] != "n_in[0]"])
+        # None means any positive finding count is acceptable.
+        cases = [
+            ("real envelope", env, 0),
+            ("all-east", bad, None),
+            ("shifted n_out[2]", shifted, None),
+            ("missing n_in[0]", missing, 1),
+        ]
         if position is not None:
             shared = copy.deepcopy(env)
-            shared_edge = OPPOSITE[pin_plan.POSITIONS[position][0]]
+            shared_edge = pin_plan.OPPOSITE[pin_plan.POSITIONS[position][0]]
             for p in shared["pins"]:
                 if p["name"] == "cfg[0]":
                     p["edge"] = shared_edge
@@ -108,16 +108,22 @@ def main(argv):
             for p in crossed["pins"]:
                 if p["name"].startswith("n_in"):
                     p["edge"] = "north"
-            cases += [("cfg[0] on a shared edge", shared, position), ("n_in on its own-letter edge", crossed, position)]
+            cases += [
+                ("cfg[0] on a shared edge", shared, 1),
+                ("n_in on its own-letter edge", crossed, TRACKS),
+            ]
         ok = True
-        for name, e, pos in cases:
-            res = check(e, pos)
-            want_bad = name != "real envelope"
+        for name, e, expected_count in cases:
+            res = check(e, position)
             print(f"{name}: {'FAIL' if res else 'ok'} ({len(res)} findings)")
-            if bool(res) != want_bad:
+            matches = (
+                bool(res) if expected_count is None else len(res) == expected_count
+            )
+            if not matches:
                 ok = False
         print("self-test passed" if ok else "self-test failed")
         return 0 if ok else 1
+    errs = check(env, position)
     for e in errs:
         print(e)
     what = f" for {position.upper()}" if position else ""

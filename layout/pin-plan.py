@@ -100,13 +100,19 @@ def spread(pins, edge, span):
     return {"pins": pins, "edge": edge, "range_um": span}
 
 
-def constraints(pos):
-    """io.pin_constraints of the tile laid out at LOGIC4 coordinate `pos`."""
-    horizontal, vertical = POSITIONS[pos]
+def track_constraints():
+    """Track pin groups common to every tile position."""
     cons = []
     for d, out_edge, _, span in TRACK_GROUPS:
         cons.append(group(bus(f"{d}_out", 0, TRACKS - 1), out_edge, span))
         cons.append(group(bus(f"{d}_in", 0, TRACKS - 1), OPPOSITE[out_edge], span))
+    return cons
+
+
+def constraints(pos):
+    """io.pin_constraints of the tile laid out at LOGIC4 coordinate `pos`."""
+    horizontal, vertical = POSITIONS[pos]
+    cons = track_constraints()
     cfg = bus("cfg", 0, CFG_BITS - 1)
     cons.append(spread(cfg[:CFG_ON_HORIZONTAL], horizontal, [10.08, 99.36]))
     cons.append(spread(cfg[CFG_ON_HORIZONTAL:] + ["clk"], vertical, [8.82, 100.38]))
