@@ -33,7 +33,9 @@
 #
 # Writes one envelope per step to <FLOW_REC_DIR>/records/<id>/<step>.json plus
 # <step>.rc (the exit code), and the routed stream as <top>.gds. A step that cannot run is recorded as
-# <step>.not-run with the reason; nothing is omitted. Never overwrites an
+# <step>.not-run with the reason; nothing is omitted. Returns the first failed
+# step or check's code after saving diagnostics (a skipped step counts as 1).
+# Never overwrites an
 # existing record directory (records are append-only). Single local klt runs
 # only; no corner/MC grids.
 set -u
@@ -117,10 +119,10 @@ ID="${RECORD_ID:-$(date -u +%Y%m%d)-$(git -C "$REPO" rev-parse --short HEAD)}"
 REC="$FLOW_REC_DIR/records/$ID${FLOW_RECORD_SUBDIR:+/$FLOW_RECORD_SUBDIR}"
 B="$REPO/flow/build/$FLOW_BUILD"
 [[ -e "$REC" ]] && { echo "record $REC exists; records are append-only" >&2; exit 2; }
-mkdir -p "$REC"
-rm -rf "$B"; mkdir -p "$B"
-for s in $FLOW_SOURCES; do cp "$FLOW_SRC_DIR/$s" "$B"/; done
-cp "$REQ"/synthesize.json "$REQ"/erc-spec.json "$B"/
+mkdir -p "$REC" || exit 2
+rm -rf "$B" && mkdir -p "$B" || exit 2
+for s in $FLOW_SOURCES; do cp "$FLOW_SRC_DIR/$s" "$B"/ || exit 2; done
+cp "$REQ"/synthesize.json "$REQ"/erc-spec.json "$B"/ || exit 2
 
 # openroad here is a docker wrapper that mounts only $PWD (and the PDK root),
 # so run every klt step from the repo root, which contains flow/build/.
@@ -128,16 +130,30 @@ cd "$REPO" || exit 2
 
 # Envelope paths are a repo-relative string/object or an absolute string.
 rel() { case "$1" in /*) echo "$1";; *) echo "$REPO/$1";; esac; }
-# step <name> <command...>: run, save stdout envelope + rc, never abort.
+# Keep the first failure while the remaining steps record their diagnostics.
+FLOW_RC=0
+remember_failure() {
+  if [[ $FLOW_RC -eq 0 && $1 -ne 0 ]]; then FLOW_RC=$1; fi
+}
 step() {
-  local name=$1; shift
+  local name=$1 rc; shift
   echo "== $name"
-  "$@" >"$REC/$name.json" 2>"$REC/$name.stderr"; local rc=$?
+  "$@" >"$REC/$name.json" 2>"$REC/$name.stderr"; rc=$?
   echo "$rc" >"$REC/$name.rc"
   [[ -s "$REC/$name.stderr" ]] || rm -f "$REC/$name.stderr"
-  echo "   exit $rc"; return $rc
+  echo "   exit $rc"
+  # A clean connectivity ERC with antenna not checked is expected on SG13G2.
+  if [[ $name == erc && $rc -eq 4 ]] &&
+     jq -e '.erc_status == "clean" and .status == "not_checked"' "$REC/erc.json" >/dev/null; then
+    return 0
+  fi
+  remember_failure "$rc"
 }
-notrun() { echo "$2" >"$REC/$1.not-run"; echo "== $1: NOT RUN ($2)"; }
+notrun() {
+  echo "$2" >"$REC/$1.not-run"
+  echo "== $1: NOT RUN ($2)"
+  remember_failure 1
+}
 field() { jq -r "$2 | if type==\"object\" then .path else . end // empty" "$REC/$1.json" 2>/dev/null; }
 
 # 1. synthesize
@@ -228,15 +244,21 @@ if [[ "$FLOW_STA" == 1 ]]; then
 fi
 
 # Consistency checks on the envelopes just written (cheap mode: re-hash inputs).
+check_step() {
+  local name=$1 rc; shift
+  "$@" >"$REC/$name.check.txt" 2>&1; rc=$?
+  echo "$rc" >"$REC/$name.check.rc"
+  echo "== $name --check: exit $rc"
+  remember_failure "$rc"
+}
 if [[ -s "$REC/synthesize.json" && -s "$REC/${TOP}_synth.v" ]]; then
-  $KLT synthesize "$B/synthesize.json" "${PDK_ARGS[@]}" --check "$REC/synthesize.json" \
-      --netlist "$REC/${TOP}_synth.v" >"$REC/synthesize.check.txt" 2>&1; echo "$?" >"$REC/synthesize.check.rc"
-  echo "== synthesize --check: exit $(cat "$REC/synthesize.check.rc")"
+  check_step synthesize $KLT synthesize "$B/synthesize.json" "${PDK_ARGS[@]}" \
+      --check "$REC/synthesize.json" --netlist "$REC/${TOP}_synth.v"
 fi
 for c in drc lvs erc; do
   [[ -s "$REC/$c.json" ]] || continue
-  $KLT $c --check "$REC/$c.json" >"$REC/$c.check.txt" 2>&1; echo "$?" >"$REC/$c.check.rc"
-  echo "== $c --check: exit $(cat "$REC/$c.check.rc")"
+  check_step "$c" $KLT "$c" --check "$REC/$c.json"
 done
 
 echo "records: $REC"
+exit "$FLOW_RC"

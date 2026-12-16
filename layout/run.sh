@@ -15,7 +15,7 @@
 # Usage: layout/run.sh --position {x1y1,x1y2,x2y1,x2y2} [--all | --pdk-root DIR]
 #   --position    the LOGIC4 coordinate of the 2x2 grid this tile is laid out for
 #   --all         run the four positions in sequence under one record id
-#                 (stops at the first step that fails)
+#                 (stops after the first failed position's record is written)
 # Env: KLT=<klt command> (default: klt), RECORD_ID=<id> to override.
 # Records: layout/records/<id>/<position>/ (see flow/klt-flow.sh); one id holds
 # the four positions when they are run with one RECORD_ID.

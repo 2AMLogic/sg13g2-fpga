@@ -610,36 +610,78 @@ def side_of(pin_box, tile_box):
     return None
 
 
-def supply_region(cell, ly, prefix, net, trans=None):
-    """Region of a cell's `net` shapes on every power layer, in the cell's frame or placed."""
-    reg = kdb.Region()
+def supply_region(cell, layer, prefix, net, trans):
+    """This tile's tagged supply shapes on one conductor layer, in fabric coordinates."""
+    region = kdb.Region()
+    for shape in cell.shapes(layer).each():
+        if not shape.is_text() and net_of(shape, prefix) == net:
+            region.insert(shape_geo(shape).transformed(trans))
+    return region.merged()
+
+
+def check_supplies(ly, top, fab, placed, pitch, findings):
+    """Verify same-layer stitches between the internally connected tile supplies."""
+    supply = {"shared_edges": [], "connectivity": {}, "shorts": 0}
+    layers = []
     for layer in POWER_LAYERS:
         li = ly.find_layer(*layer)
         if li is None:
             continue
-        for s in cell.shapes(li).each():
-            if not s.is_text() and net_of(s, prefix) == net:
-                reg.insert(shape_geo(s).transformed(trans) if trans else shape_geo(s))
-    return reg
+        regions = {(tile, net): supply_region(p["cell"], li, p["prefix"], net, p["trans"])
+                   for tile, p in placed.items() for net in SUPPLY_NETS}
+        net_metal = {net: kdb.Region() for net in SUPPLY_NETS}
+        for (_, net), region in regions.items():
+            net_metal[net] += region
+        vdd, vss = (net_metal[net].merged() for net in SUPPLY_NETS)
+        layer_name = f"{layer[0]}/{layer[1]}"
+        if not vdd.interacting(vss).is_empty():
+            supply["shorts"] += 1
+            findings.append(f"VDD and VSS touch on layer {layer_name}")
 
+        # Classify connected top-level metal before checking any edges. A chain
+        # of touching stitch shapes can reach a strap through another stitch.
+        stitches = {net: kdb.Region() for net in SUPPLY_NETS}
+        top_metal = kdb.Region(top.shapes(li)).merged()
+        for poly in top_metal.each():
+            piece = kdb.Region(poly)
+            touched = [net for net in SUPPLY_NETS if not piece.interacting(net_metal[net]).is_empty()]
+            if len(touched) == 1:
+                stitches[touched[0]].insert(poly)
+            elif not touched:
+                findings.append(f"shape on {layer_name} at {box_um(poly.bbox(), ly.dbu)} reaches no supply strap")
+            else:
+                supply["shorts"] += 1
+                findings.append(f"a stitch on {layer_name} at {box_um(poly.bbox(), ly.dbu)} joins VDD to VSS")
+        layers.append((regions, stitches))
 
-def top_power_region(ly, top):
-    """The fabric's own shapes on the power layers: the supply stitches."""
-    reg = kdb.Region()
-    for layer in POWER_LAYERS:
-        li = ly.find_layer(*layer)
-        if li is not None:
-            reg.insert(top.shapes(li))
-    return reg
-
-
-def joined_through(region_a, region_b, region_mid):
-    """Whether some connected piece of the three regions holds shapes of both `a` and `b`."""
-    for poly in (region_a + region_mid + region_b).merged().each():
-        piece = kdb.Region(poly)
-        if piece.interacting(region_a).count() > 0 and piece.interacting(region_b).count() > 0:
-            return True
-    return False
+    groups = {net: [{tile} for tile in placed] for net in SUPPLY_NETS}
+    for tile, _, other in fab.shared_edges():
+        if tile not in placed or other not in placed:
+            continue
+        x0, y0 = placed[tile]["origin"]
+        x1, y1 = placed[other]["origin"]
+        pair = kdb.Region(kdb.Box(x0, y0, x1 + pitch[0], y1 + pitch[1]))
+        edge = {"between": [coord(*tile).upper(), coord(*other).upper()], "joined": {}}
+        supply["shared_edges"].append(edge)
+        for net in SUPPLY_NETS:
+            ok = False
+            for regions, stitches in layers:
+                a, b = regions[(tile, net)], regions[(other, net)]
+                conductor = ((a + b + stitches[net]) & pair).merged()
+                if not conductor.interacting(a).interacting(b).is_empty():
+                    ok = True
+                    break
+            edge["joined"][net] = ok
+            if not ok:
+                findings.append(f"{net} does not cross the shared edge of {coord(*tile).upper()} and {coord(*other).upper()}")
+                continue
+            touching = [g for g in groups[net] if tile in g or other in g]
+            groups[net] = [g for g in groups[net] if g not in touching] + [set().union(*touching)]
+    for net in SUPPLY_NETS:
+        supply["connectivity"][net] = [sorted(coord(*t) for t in g) for g in groups[net]]
+        if len(groups[net]) != 1:
+            findings.append(f"{net} reaches {len(groups[net])} groups of tiles, expected 1")
+    return supply
 
 
 def check(ly, fab, tiles):
@@ -648,7 +690,9 @@ def check(ly, fab, tiles):
     dbu, pitch = ly.dbu, tiles.pitch
     tops = ly.top_cells()
     if [c.name for c in tops] != [FABRIC_TOP]:
-        return [f"top cells are {[c.name for c in tops]}, expected [{FABRIC_TOP}]"], {}
+        report = {"tiles": [], "fabric_links": [], "joins": [],
+                  "supply": {"shared_edges": [], "connectivity": {}, "shorts": 0}}
+        return [f"top cells are {[c.name for c in tops]}, expected [{FABRIC_TOP}]"], report
     top = tops[0]
     insts = list(top.each_inst())
     if len(insts) != len(fab.tiles):
@@ -732,58 +776,7 @@ def check(ly, fab, tiles):
             elif mine[0]["cross_offset_um"] is None or mine[0]["cross_offset_um"] > TOL_UM:
                 findings.append(f"{name}: joins {mine[0]['pins'][1 - mine[0]['pins'].index(name)]} "
                                 f"{mine[0]['cross_offset_um']} um off square")
-    # the supplies: every supply net crosses every shared edge, is one connected net over the
-    # whole fabric, and never touches the other supply on a power layer
-    stitched = top_power_region(ly, top)
-    regions = {(tile, net): supply_region(p["cell"], ly, p["prefix"], net, p["trans"])
-               for tile, p in placed.items() for net in SUPPLY_NETS}
-    supply = {"shared_edges": [], "connectivity": {}, "shorts": 0}
-    groups = {net: [{tile} for tile in placed] for net in SUPPLY_NETS}
-    for tile, side, other in fab.shared_edges():
-        if tile not in placed or other not in placed:
-            continue
-        edge = {"between": [coord(*tile).upper(), coord(*other).upper()], "joined": {}}
-        supply["shared_edges"].append(edge)
-        for net in SUPPLY_NETS:
-            ok = joined_through(regions[(tile, net)], regions[(other, net)], stitched)
-            edge["joined"][net] = ok
-            if not ok:
-                findings.append(f"{net} does not cross the shared edge of {coord(*tile).upper()} and {coord(*other).upper()}")
-                continue
-            touching = [g for g in groups[net] if tile in g or other in g]
-            groups[net] = [g for g in groups[net] if g not in touching] + [frozenset().union(*touching)]
-    for net in SUPPLY_NETS:
-        supply["connectivity"][net] = [sorted(coord(*t) for t in g) for g in groups[net]]
-        if len(groups[net]) != 1:
-            findings.append(f"{net} reaches {len(groups[net])} groups of tiles, expected 1")
-    # on every power layer the two supplies never touch, directly or through a stitch: each
-    # stitch takes the net of the straps it reaches, and one that reaches both is a short
-    for layer in POWER_LAYERS:
-        li = ly.find_layer(*layer)
-        if li is None:
-            continue
-        reg_net = {net: kdb.Region() for net in SUPPLY_NETS}
-        for p in placed.values():
-            for s in p["cell"].shapes(li).each():
-                if not s.is_text() and net_of(s, p["prefix"]) in reg_net:
-                    reg_net[net_of(s, p["prefix"])].insert(shape_geo(s).transformed(p["trans"]))
-        reg_net = {net: reg.merged() for net, reg in reg_net.items()}
-        for s in top.shapes(li).each():
-            if s.is_text():
-                continue
-            piece = kdb.Region(shape_geo(s))
-            touched = [net for net in SUPPLY_NETS if piece.interacting(reg_net[net]).count() > 0]
-            if len(touched) == 1:
-                reg_net[touched[0]] += piece
-            elif not touched:
-                findings.append(f"shape on {layer[0]}/{layer[1]} at {box_um(s.bbox(), dbu)} reaches no supply strap")
-            else:
-                supply["shorts"] += 1
-                findings.append(f"a stitch on {layer[0]}/{layer[1]} at {box_um(s.bbox(), dbu)} joins {SUPPLY_NETS[0]} to {SUPPLY_NETS[1]}")
-        a, b = (reg_net[net].merged() for net in SUPPLY_NETS)
-        if (a + b).merged().count() < a.count() + b.count():
-            supply["shorts"] += 1
-            findings.append(f"{SUPPLY_NETS[0]} and {SUPPLY_NETS[1]} touch on layer {layer[0]}/{layer[1]}")
+    supply = check_supplies(ly, top, fab, placed, pitch, findings)
     report = {
         "tiles": [{"tile": coord(*tile).upper(), "cell": p["cell"].name, "tile_gds_sha256": tiles[tile].gds_sha256,
                    "origin_um": {"x": p["origin"][0] * dbu, "y": p["origin"][1] * dbu}, "geometry_sha256": p["digest"],
@@ -799,9 +792,48 @@ def check(ly, fab, tiles):
 
 # ------------------------------------------------------------------ main
 
+def test_split_vdd(ly, stitches, fab, tiles):
+    """Remove both east–west VDD bridges, then overlay existing VSS metal."""
+    top = ly.top_cell()
+    layer = ly.find_layer(134, 0)
+    shapes = top.shapes(layer)
+
+    def bridges(net):
+        boxes = [b["bbox_um"] for b in stitches if b["layer"] == "134/0" and b["axis"] == "x" and b["net"] == net]
+        return [shape for shape in shapes.each() if box_um(shape.bbox(), ly.dbu) in boxes]
+
+    removed = bridges("VDD")
+    if len(removed) != 2:
+        print(f"split VDD fixture: expected two bridges to remove, found {len(removed)}")
+        return False
+    vss_bridges = kdb.Region()
+    for shape in bridges("VSS"):
+        vss_bridges.insert(shape_geo(shape))
+    for shape in removed:
+        shape.delete()
+    metal = kdb.Region(top.begin_shapes_rec(layer)).merged()
+
+    def reports_split(name):
+        findings, report = check(ly, fab, tiles)
+        supply = report["supply"]
+        ok = ("VDD reaches 2 groups of tiles, expected 1" in findings
+              and len(supply["connectivity"]["VSS"]) == 1 and supply["shorts"] == 0)
+        print(f"{name}: {'split detected' if ok else 'failed'}")
+        return ok
+
+    without_bridges = reports_split("VDD bridges removed")
+    for poly in metal.overlapping(vss_bridges).each():
+        shapes.insert(poly)
+    if vss_bridges.is_empty() or not (metal ^ kdb.Region(top.begin_shapes_rec(layer)).merged()).is_empty():
+        print("split VDD fixture: VSS overlay must duplicate existing metal")
+        return False
+    with_overlay = reports_split("VDD bridges removed with same-layer VSS overlays")
+    return without_bridges and with_overlay
+
+
 def self_test(fab, tiles):
     """Negative cases, each of which the check must reject."""
-    ly, _ = build(tiles, fab)
+    ly, stitches = build(tiles, fab)
     real, _ = check(ly, fab, tiles)
     t = fab.tiles  # sorted by FABulous coordinate: x1y1, x1y2, x2y1, x2y2
     x1y2, x2y1, x2y2 = t[1], t[2], t[3]
@@ -822,6 +854,7 @@ def self_test(fab, tiles):
         print(f"{name}: {'FAIL' if found else 'ok'} ({len(found)} findings)")
         if bool(found) != want_bad:
             ok = False
+    ok = test_split_vdd(ly, stitches, fab, tiles) and ok
     print("self-test passed" if ok else "self-test failed")
     return 0 if ok else 1
 
@@ -851,7 +884,7 @@ def main(argv):
     if not a.check and not a.out_dir:
         ap.error("one of --out-dir, --check, --self-test")
 
-    reference = None
+    reference = stitches = None
     if a.check:
         ly = kdb.Layout()
         ly.read(a.check)
@@ -890,6 +923,7 @@ def main(argv):
         for t in fab.tiles:
             inputs[f"tile_{coord(*t)}_gds"] = tiles[t].gds
             inputs[f"tile_{coord(*t)}_verilog"] = tiles[t].verilog
+        top = ly.cell(FABRIC_TOP)
         out = {
             "schema_version": 2,
             "tool": "layout/fabric-2x2/assemble.py",
@@ -902,7 +936,8 @@ def main(argv):
                                           "pin_labels": len(tiles[t].pins), "netlist_sha256": tiles[t].verilog_sha256}
                       for t in fab.tiles},
             "pitch_um": {"x": tiles.pitch[0] * ly.dbu, "y": tiles.pitch[1] * ly.dbu},
-            "fabric": {"top": FABRIC_TOP, "gds": stream, "gds_sha256": gds, "bbox_um": box_um(ly.top_cell().bbox(), ly.dbu),
+            "fabric": {"top": FABRIC_TOP, "gds": stream, "gds_sha256": gds,
+                       "bbox_um": box_um(top.bbox(), ly.dbu) if top is not None else None,
                        "layers": sorted([ly.get_info(li).layer, ly.get_info(li).datatype] for li in ly.layer_indexes()),
                        "grid": grid, "logic_tiles": [coord(*t).upper() for t in coords],
                        "annotation_prefix": "every pin label and DEF net-name property of a copy is prefixed with its "

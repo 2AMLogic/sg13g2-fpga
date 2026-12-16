@@ -76,11 +76,13 @@ tile's pin labels; every one of the fabric's 32 inter-tile links is joined by
 the abutment, square to it; nothing else joins across a shared edge (a track
 the description does not ask for, or a configuration or clock port meeting a
 neighbour), and no configuration or clock port sits on a shared edge at all;
-and, re-derived from geometry, each supply net crosses every shared edge and
-is one connected piece over the four tiles, never touching the other supply on
-a power layer. `--self-test` displaces one copy by 1 µm, another by 1 database
-unit, rotates a third, gives two positions each other's tile and leaves the
-supplies unstitched; the check rejects each.
+and, re-derived from geometry, each supply crosses every shared edge on a
+single metal layer along shapes assigned to that supply. The verified
+within-tile supply nets (tile LVS) and these links form one group per supply
+across all four tiles. The checker also detects shorts on either stitch layer.
+`--self-test` checks displaced, rotated and swapped tiles, unstitched supplies,
+and a split VDD grid with and without overlays that duplicate existing VSS
+metal.
 
 `klt array-check --translate <pitch>`, which the first record ran on identical
 copies, is no longer run: position-specific tiles are not a regular array of
@@ -110,7 +112,9 @@ holding `logic_tile_routed.gds` and `logic_tile_routed.routed.v`. `KLT_PY`
 overrides the assembler's Python (default `uvx --from klayout==<pin> python`);
 both it and `KLT` must resolve the pinned engine. Scratch output goes to the
 gitignored `flow/build/fabric-2x2/`. To re-check a committed record without
-re-running klt:
+re-running klt, use `--check`. Add `--out-dir` to save `check.json` with the
+geometric verdict and the input hashes. Generator-only metadata such as the
+stitch list and emitted reference is null in this report.
 
 ```bash
 uvx --from klayout==0.30.12 python layout/fabric-2x2/assemble.py \

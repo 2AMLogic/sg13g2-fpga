@@ -27,8 +27,8 @@ cites).
 | Per-copy control: each copy alone vs its own committed netlist | — | `match` × 4 (365 nets each), power `match` × 4 |
 | `klt {drc,extract,lvs} --check` | all exit 0 | all exit 0 |
 
-Spec row 6's fabric half is thereby met at the 2×2 fallback size. What this
-does **not** establish is below.
+The assembled 2×2 fabric meets the DRC and LVS target in spec row 6.
+Issue #190 remains open for the standalone tile boundary PDN.
 
 ## Inputs
 
@@ -205,10 +205,10 @@ is claimed.
   a FABulous frame stream into the physical fabric other than driving those
   ports. In-tile configuration memory (the rejected-for-now option of ADR-0006)
   is still open.
-- **The tile PDN still stops at the core edge.** One connected net per supply
-  is a property of the assembled fabric, through the assembler's stitches, not
-  of a tile that abuts with no fabric-level wiring. klayout-tools#9946 tracks
-  the tool gap.
+- **The tile PDN still stops at the core edge.** The assembler's stitches join
+  each supply across the fabric. Issue #190 still requires both supplies to
+  reach the die boundary of each standalone tile for direct abutment.
+  klayout-tools#9946 tracks the tool gap.
 - **No timing, area or power claim for the fabric.** The tile STA above is per
   position; the fabric's inter-tile links carry no SDF and were not timed. The
   fabric's ERC was not run.

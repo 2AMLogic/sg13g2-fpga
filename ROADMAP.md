@@ -134,14 +134,13 @@ stable for the cross-references in Next).
   record and the V2 bench record, `manifests/characterization.json`, the
   item-1, item-9 and item-10 inventories cite one record, and the regenerated
   `manifests/sg13g2-fpga.signoff.json` still reads T1.
-- **2×2 fabric layout** — done (#189, #190): the position-specific tiles are
-  committed with complete `layout/run.sh` records
-  (`layout/records/20261216-55d0c0d/`), and `layout/fabric-2x2/run.sh` on them
-  reads DRC `clean` and LVS `match`
-  (`layout/fabric-2x2/records/20261216-55d0c0d/`). This is the Target of spec
-  row 6. The interface is ADR-0006; one connected net per supply over the
-  fabric is reached by fabric-level stitches because the tile PDN cannot reach
-  the die boundary (klayout-tools#9946).
+- **2×2 fabric layout** — the position-specific tiles
+  (`layout/records/20261216-55d0c0d/`) assemble into a fabric with DRC `clean`
+  and LVS `match` (`layout/fabric-2x2/records/20261216-55d0c0d/`). ADR-0006
+  records the pin plan and the fabric-level stitches that join each supply.
+  Issue #190 stays open for the standalone tile PDN. Each position must bring
+  VDD and VSS to its shared die edges so abutment supplies both nets
+  (klayout-tools#9946).
 - **Re-cite the manifest on the position-specific tile records** (after Now 1).
   Done when: `manifests/sg13g2-fpga.json` items 2–5 and 11 cite a
   `20261216-55d0c0d` position instead of the crossed-plan `20261030-09fa1bd`,

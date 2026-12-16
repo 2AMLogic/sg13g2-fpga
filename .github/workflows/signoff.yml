@@ -150,10 +150,16 @@ jobs:
       - name: Run the fabric assembly self-test on the committed tiles (pinned klayout wheel only)
         run: |
           pip install "klayout==$(python3 -I -c 'import json; print(json.load(open("flow/toolchain.json"))["klayout"]["version"])')"
-          python3 layout/fabric-2x2/assemble.py --self-test \
-            --tile-record x1y1=layout/records/20261216-55d0c0d/x1y1 \
-            --tile-record x1y2=layout/records/20261216-55d0c0d/x1y2 \
-            --tile-record x2y1=layout/records/20261216-55d0c0d/x2y1 \
-            --tile-record x2y2=layout/records/20261216-55d0c0d/x2y2 \
-            --fabric-csv rtl/fabric-2x2/fabric.csv \
+          args=(
+            --tile-record x1y1=layout/records/20261216-55d0c0d/x1y1
+            --tile-record x1y2=layout/records/20261216-55d0c0d/x1y2
+            --tile-record x2y1=layout/records/20261216-55d0c0d/x2y1
+            --tile-record x2y2=layout/records/20261216-55d0c0d/x2y2
+            --fabric-csv rtl/fabric-2x2/fabric.csv
             --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv
+          )
+          python3 layout/fabric-2x2/assemble.py --self-test "${args[@]}"
+          report=$(mktemp -d)
+          python3 layout/fabric-2x2/assemble.py "${args[@]}" \
+            --check layout/fabric-2x2/records/20261216-55d0c0d/fabric_2x2.gds --out-dir "$report"
+          jq -e '.mode == "check" and .check.status == "ok" and .check.fabric_links_joined == 32' "$report/check.json"
