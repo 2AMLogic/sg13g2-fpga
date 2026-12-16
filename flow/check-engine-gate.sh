@@ -106,8 +106,12 @@ check_no_pdk()   { ! grep -q '^stub: pdk ' "$LOG"; }
 check_grep()     { grep -qF -- "$2" "$1"; }
 check_not_grep() { ! grep -qF -- "$2" "$1"; }
 # A wrapper may carry its own arguments (layout/run.sh names its position);
-# the label shows them without the path.
-logname()           { local w=${1#*/}; echo "${w#* }"; }
+# the label names it by its path under the repo root and those arguments, so
+# it reads the same in every checkout.
+wrapper_label() { # <wrapper argv...>
+  local path=${1#"$REPO"/}; shift
+  echo "$path${*:+ $*}"
+}
 
 assert() { # <label> <check-function args...>
   local label=$1; shift
@@ -118,19 +122,22 @@ assert() { # <label> <check-function args...>
   fi
 }
 
-# one gate case: <wrapper> <flow/build name> <records dir> <mode> <reached pdk
-# find: yes|no> <fixed strings that must appear in stderr...>
+# one gate case: <flow/build name> <records dir> <mode> <reached pdk find:
+# yes|no> <wrapper argv...> -- <fixed strings that must appear in stderr...>
 case_run() {
-  local wrapper=$1 build=$2 recs=$3 mode=$4 want_pdk=$5; shift 5
+  local build=$1 recs=$2 mode=$3 want_pdk=$4; shift 4
+  local wrapper=()
+  while [[ $1 != -- ]]; do wrapper+=("$1"); shift; done
+  shift
   local rc=0
   : >"$LOG"
   mkdir -p "$REPO/flow/build/$build"
   printf '%s' "$SENTINEL_TEXT" >"$REPO/flow/build/$build/$SENTINEL"
   rm -rf "${recs:?}/$SCRATCH_ID"
   KLT_STUB_MODE=$mode KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$SCRATCH_ID \
-    $wrapper >"$TMP/out" 2>"$TMP/err" || rc=$?
+    "${wrapper[@]}" >"$TMP/out" 2>"$TMP/err" || rc=$?
   local label
-  label="[$(basename "${wrapper%% *}") $(logname "$wrapper")] $mode"
+  label="[$(wrapper_label "${wrapper[@]}")] $mode"
   assert "$label: exits 2" check_rc "$rc" 2
   if [[ "$want_pdk" == yes ]]; then
     assert "$label: gate passed, reached pdk find" check_pdk
@@ -146,39 +153,43 @@ case_run() {
   done
 }
 
-SMOKE="$REPO/flow/smoke/run.sh";   SMOKE_RECS="$REPO/flow/smoke/records"
-LAYOUT="$REPO/layout/run.sh --position x1y1"; LAYOUT_RECS="$REPO/layout/records"
+# Each wrapper is an array: its path, then the arguments it takes (none for
+# the smoke run; layout/run.sh names its position).
+SMOKE=("$REPO/flow/smoke/run.sh");   SMOKE_RECS="$REPO/flow/smoke/records"
+LAYOUT=("$REPO/layout/run.sh" --position x1y1); LAYOUT_RECS="$REPO/layout/records"
 
-case_run_wrapper() { # <wrapper> <build> <recs>
-  local wrapper=$1 build=$2 recs=$3
-  case_run "$wrapper" "$build" "$recs" ok yes "stub: not json"
-  case_run "$wrapper" "$build" "$recs" fail-after-json no "probe failed" "exited 17" \
+case_run_wrapper() { # <flow/build name> <records dir> <wrapper argv...>
+  local build=$1 recs=$2; shift 2
+  local wrapper=("$@")
+  case_run "$build" "$recs" ok yes "${wrapper[@]}" -- "stub: not json"
+  case_run "$build" "$recs" fail-after-json no "${wrapper[@]}" -- "probe failed" "exited 17" \
     "stub: version probe failed after printing the pinned version"
-  case_run "$wrapper" "$build" "$recs" garbage-after-json no "probe failed" "reported no .klayout_version" \
-    "stub: version probe wrote garbage after the json"
-  case_run "$wrapper" "$build" "$recs" empty no "reported no .klayout_version" \
+  case_run "$build" "$recs" garbage-after-json no "${wrapper[@]}" -- "probe failed" \
+    "reported no .klayout_version" "stub: version probe wrote garbage after the json"
+  case_run "$build" "$recs" empty no "${wrapper[@]}" -- "reported no .klayout_version" \
     "stub: version probe wrote nothing"
-  case_run "$wrapper" "$build" "$recs" mismatch no "mismatch: required 0.30.12" "observed 0.30.13" \
-    'KLT="uvx' "rerun your original wrapper" \
+  case_run "$build" "$recs" mismatch no "${wrapper[@]}" -- "mismatch: required 0.30.12" \
+    "observed 0.30.13" 'KLT="uvx' "rerun your original wrapper" \
     "stub: version probe reported a different engine"
   # finding: the recovery hint must not suggest invoking the shared runner,
   # which dies on the unset wrapper variables ($0 used to expand to it)
   local label
-  label="[$(basename "${wrapper%% *}") $(logname "$wrapper")] mismatch"
+  label="[$(wrapper_label "${wrapper[@]}")] mismatch"
   : >"$LOG"
   KLT_STUB_MODE=mismatch KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$SCRATCH_ID \
-    $wrapper >/dev/null 2>"$TMP/err" || true
+    "${wrapper[@]}" >/dev/null 2>"$TMP/err" || true
   assert "$label: hint never names the shared runner" check_not_grep "$TMP/err" "klt-flow.sh"
 }
-case_run_wrapper "$SMOKE" smoke "$SMOKE_RECS"
-case_run_wrapper "$LAYOUT" tile "$LAYOUT_RECS"
+case_run_wrapper smoke "$SMOKE_RECS" "${SMOKE[@]}"
+case_run_wrapper tile "$LAYOUT_RECS" "${LAYOUT[@]}"
 
 # Corrupt-pin case: append unparsable text to a scratch copy of the tree (the
 # jq read must fail; the wrapper must reject before anything is written). The
 # scratch wrapper runs against the scratch REPO (REPO resolves from the script
 # location), so only the copy sees the corrupted pin.
-pin_case() { # <wrapper path relative to the repo root> <build> <records dir>
-  local rel=$1 build=$2 recs=$3
+pin_case() { # <flow/build name> <records dir> <wrapper argv...>, relative to the tree root
+  local build=$1 recs=$2; shift 2
+  local rel=$1; shift
   local tree="$TMP/repo"
   rm -rf "$tree"
   mkdir -p "$tree/flow/smoke" "$tree/layout/requests/positions/x1y1" "$tree/flow/build/$build"
@@ -192,16 +203,16 @@ pin_case() { # <wrapper path relative to the repo root> <build> <records dir>
   local rc=0 label
   : >"$LOG"
   (cd "$tree" && KLT_STUB_MODE=ok KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$SCRATCH_ID \
-    $tree/$rel) >"$TMP/out" 2>"$TMP/err" || rc=$?
-  label="[$rel] corrupt-pin"
+    "$tree/$rel" "$@") >"$TMP/out" 2>"$TMP/err" || rc=$?
+  label="[$rel${*:+ $*}] corrupt-pin"
   assert "$label: exits 2" check_rc "$rc" 2
   assert "$label: pin read named" check_grep "$TMP/err" "cannot read .klayout.version"
   assert "$label: stopped before pdk find" check_no_pdk
   assert "$label: record absent" check_absent "$recs/$SCRATCH_ID"
   assert "$label: sentinel survives" check_sentinel "$tree/flow/build/$build/$SENTINEL"
 }
-pin_case flow/smoke/run.sh smoke "$SMOKE_RECS"
-pin_case "layout/run.sh --position x1y1" tile "$LAYOUT_RECS"
+pin_case smoke "$SMOKE_RECS" flow/smoke/run.sh
+pin_case tile "$LAYOUT_RECS" layout/run.sh --position x1y1
 
 # Run the flow past the engine gate in a separate tree, including its build
 # scratch and each position's append-only record.
