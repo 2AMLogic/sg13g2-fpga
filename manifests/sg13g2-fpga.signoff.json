@@ -455,7 +455,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:9c27c1fd35d780768916fd76e6f483c994c0f0134069394a177e3a844b67225b",
+        "content_hash": "sha256:3e2619845670ee9d4b1f530c4a05ca72db61526a9b3d7d5072c89687c6b7ae6d",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -464,7 +464,7 @@
             "path": "manifests/inventories/item-10.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:9c27c1fd35d780768916fd76e6f483c994c0f0134069394a177e3a844b67225b",
+          "content_hash": "sha256:3e2619845670ee9d4b1f530c4a05ca72db61526a9b3d7d5072c89687c6b7ae6d",
           "input_verified": true,
           "summary": "T1 item 10 (Repo hygiene): 6/6 attestation checks passed (klt signoff --attest)",
           "source": "manifests/inventories/item-10.json",

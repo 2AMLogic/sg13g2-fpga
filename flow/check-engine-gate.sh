@@ -14,7 +14,10 @@
 #
 # plus one positive control per wrapper: a valid probe reaches PDK discovery,
 # where the stub deliberately fails -- still before any record or build write.
+# The --all cases also cover a failed synthesis and the ERC exit-4 convention.
 # Both wrappers run against a stub KLT; no PDK, klt, yosys or openroad needed.
+# layout/run.sh takes the position it lays the tile out for (issue #190): the
+# gate cases name one, and the scratch tree gets that position's request.
 #
 # Each failing stub case also writes a distinct marker to stderr, asserted to
 # reach the caller alongside the wrapper's own diagnostic (issue #134): the
@@ -44,19 +47,51 @@ cat >"$STUB" <<'EOF'
 #!/usr/bin/env bash
 set -u
 echo "stub: $*" >>"$KLT_STUB_LOG"
+[[ " $* " == *" --check "* ]] && exit 0
 case "${1:-}" in
   version)
     case "${KLT_STUB_MODE:-}" in
-      ok) printf '{"klayout_version":"0.30.12"}\n'; exit 0 ;;
+      ok|synth-failure|erc-not-checked|erc-failure) printf '{"klayout_version":"0.30.12"}\n'; exit 0 ;;
       fail-after-json) printf '{"klayout_version":"0.30.12"}\n'; echo 'stub: version probe failed after printing the pinned version' >&2; exit 17 ;;
       garbage-after-json) printf '{"klayout_version":"0.30.12"}\nnot json at all\n'; echo 'stub: version probe wrote garbage after the json' >&2; exit 0 ;;
       mismatch) printf '{"klayout_version":"0.30.13"}\n'; echo 'stub: version probe reported a different engine' >&2; exit 0 ;;
       empty) echo 'stub: version probe wrote nothing' >&2; exit 0 ;;
       *) echo "klt stub: unknown KLT_STUB_MODE '${KLT_STUB_MODE:-}'" >&2; exit 9 ;;
     esac ;;
-  pdk) # fail hard: the wrapper must stop before any record/build write
-    echo 'stub: not json' >&2
-    exit 1 ;;
+  pdk)
+    if [[ $KLT_STUB_MODE != ok ]]; then
+      printf '{"root":"/mock-pdk"}\n'
+    else
+      echo 'stub: not json' >&2
+      exit 1
+    fi ;;
+  synthesize)
+    if [[ $KLT_STUB_MODE == synth-failure ]]; then
+      echo 'stub: synthesis failed' >&2
+      exit 17
+    fi
+    printf 'stub netlist\n' >flow/build/tile/synth.v
+    printf '{"netlist_path":"flow/build/tile/synth.v"}\n' ;;
+  place-and-route)
+    touch flow/build/tile/routed.{gds,def,v}
+    printf '{"gds_path":"flow/build/tile/routed.gds","def_path":"flow/build/tile/routed.def","verilog_path":"flow/build/tile/routed.v"}\n' ;;
+  extract)
+    if [[ " $* " == *" --parasitics "* ]]; then
+      printf 'stub SPEF\n' >flow/build/tile/logic_tile_routed.spef
+    fi
+    printf '{}\n' ;;
+  erc)
+    if [[ $KLT_STUB_MODE == erc-failure ]]; then
+      printf '{"erc_status":"violations","status":"not_checked"}\n'
+    else
+      printf '{"erc_status":"clean","status":"not_checked"}\n'
+    fi
+    exit 4 ;;
+  sta)
+    mkdir -p flow/build/tile/.klt/sta
+    touch flow/build/tile/.klt/sta/sta_logic_tile_routed.tcl
+    printf '{}\n' ;;
+  drc|lvs) printf '{}\n' ;;
   *) echo "klt stub: unexpected invocation: $*" >&2; exit 9 ;;
 esac
 EOF
@@ -70,6 +105,9 @@ check_pdk()      { grep -q '^stub: pdk ' "$LOG"; }
 check_no_pdk()   { ! grep -q '^stub: pdk ' "$LOG"; }
 check_grep()     { grep -qF -- "$2" "$1"; }
 check_not_grep() { ! grep -qF -- "$2" "$1"; }
+# A wrapper may carry its own arguments (layout/run.sh names its position);
+# the label shows them without the path.
+logname()           { local w=${1#*/}; echo "${w#* }"; }
 
 assert() { # <label> <check-function args...>
   local label=$1; shift
@@ -90,9 +128,9 @@ case_run() {
   printf '%s' "$SENTINEL_TEXT" >"$REPO/flow/build/$build/$SENTINEL"
   rm -rf "${recs:?}/$SCRATCH_ID"
   KLT_STUB_MODE=$mode KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$SCRATCH_ID \
-    "$wrapper" >"$TMP/out" 2>"$TMP/err" || rc=$?
+    $wrapper >"$TMP/out" 2>"$TMP/err" || rc=$?
   local label
-  label="[$(basename "$wrapper")] $mode"
+  label="[$(basename "${wrapper%% *}") $(logname "$wrapper")] $mode"
   assert "$label: exits 2" check_rc "$rc" 2
   if [[ "$want_pdk" == yes ]]; then
     assert "$label: gate passed, reached pdk find" check_pdk
@@ -109,7 +147,7 @@ case_run() {
 }
 
 SMOKE="$REPO/flow/smoke/run.sh";   SMOKE_RECS="$REPO/flow/smoke/records"
-LAYOUT="$REPO/layout/run.sh";      LAYOUT_RECS="$REPO/layout/records"
+LAYOUT="$REPO/layout/run.sh --position x1y1"; LAYOUT_RECS="$REPO/layout/records"
 
 case_run_wrapper() { # <wrapper> <build> <recs>
   local wrapper=$1 build=$2 recs=$3
@@ -126,10 +164,10 @@ case_run_wrapper() { # <wrapper> <build> <recs>
   # finding: the recovery hint must not suggest invoking the shared runner,
   # which dies on the unset wrapper variables ($0 used to expand to it)
   local label
-  label="[$(basename "$wrapper")] mismatch"
+  label="[$(basename "${wrapper%% *}") $(logname "$wrapper")] mismatch"
   : >"$LOG"
   KLT_STUB_MODE=mismatch KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$SCRATCH_ID \
-    "$wrapper" >/dev/null 2>"$TMP/err" || true
+    $wrapper >/dev/null 2>"$TMP/err" || true
   assert "$label: hint never names the shared runner" check_not_grep "$TMP/err" "klt-flow.sh"
 }
 case_run_wrapper "$SMOKE" smoke "$SMOKE_RECS"
@@ -143,17 +181,18 @@ pin_case() { # <wrapper path relative to the repo root> <build> <records dir>
   local rel=$1 build=$2 recs=$3
   local tree="$TMP/repo"
   rm -rf "$tree"
-  mkdir -p "$tree/flow/smoke" "$tree/layout" "$tree/flow/build/$build"
+  mkdir -p "$tree/flow/smoke" "$tree/layout/requests/positions/x1y1" "$tree/flow/build/$build"
   cp "$REPO/flow/klt-flow.sh" "$REPO/flow/toolchain.json" "$tree/flow/"
   cp "$REPO/flow/smoke/run.sh" "$tree/flow/smoke/"
   cp "$REPO/layout/run.sh" "$tree/layout/"
+  cp "$REPO/layout/requests/positions/x1y1/place-and-route.json" "$tree/layout/requests/positions/x1y1/"
   printf 'this line is not json\n' >>"$tree/flow/toolchain.json"
   git -C "$tree" init -q
   printf '%s' "$SENTINEL_TEXT" >"$tree/flow/build/$build/$SENTINEL"
   local rc=0 label
   : >"$LOG"
   (cd "$tree" && KLT_STUB_MODE=ok KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$SCRATCH_ID \
-    "$tree/$rel") >"$TMP/out" 2>"$TMP/err" || rc=$?
+    $tree/$rel) >"$TMP/out" 2>"$TMP/err" || rc=$?
   label="[$rel] corrupt-pin"
   assert "$label: exits 2" check_rc "$rc" 2
   assert "$label: pin read named" check_grep "$TMP/err" "cannot read .klayout.version"
@@ -162,7 +201,46 @@ pin_case() { # <wrapper path relative to the repo root> <build> <records dir>
   assert "$label: sentinel survives" check_sentinel "$tree/flow/build/$build/$SENTINEL"
 }
 pin_case flow/smoke/run.sh smoke "$SMOKE_RECS"
-pin_case layout/run.sh tile "$LAYOUT_RECS"
+pin_case "layout/run.sh --position x1y1" tile "$LAYOUT_RECS"
+
+# Run the flow past the engine gate in a separate tree, including its build
+# scratch and each position's append-only record.
+FLOW_TREE="$TMP/flow-repo"
+mkdir -p "$FLOW_TREE/flow" "$FLOW_TREE/layout" "$FLOW_TREE/rtl/common"
+cp "$REPO/flow/klt-flow.sh" "$REPO/flow/toolchain.json" "$FLOW_TREE/flow/"
+cp "$REPO/layout/run.sh" "$FLOW_TREE/layout/"
+cp -R "$REPO/layout/requests" "$FLOW_TREE/layout/"
+cp -R "$REPO/rtl/common/rtl" "$FLOW_TREE/rtl/common/"
+git -C "$FLOW_TREE" init -q
+
+run_all() {
+  KLT_STUB_MODE=$1 KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$1 \
+    bash "$FLOW_TREE/layout/run.sh" --all >"$TMP/out" 2>"$TMP/err"
+}
+
+rc=0
+run_all synth-failure || rc=$?
+recs="$FLOW_TREE/layout/records/synth-failure"
+assert "all: synthesis exit 17 propagates" check_rc "$rc" 17
+assert "all: failed synthesis exit is saved" check_grep "$recs/x1y1/synthesize.rc" 17
+assert "all: failed synthesis stderr is saved" check_grep "$recs/x1y1/synthesize.stderr" "stub: synthesis failed"
+assert "all: skipped place-and-route is recorded" check_grep "$recs/x1y1/place-and-route.not-run" "no netlist_path"
+assert "all: stops before the second position" check_absent "$recs/x2y1"
+
+rc=0
+run_all erc-not-checked || rc=$?
+recs="$FLOW_TREE/layout/records/erc-not-checked"
+assert "all: clean ERC with antenna not checked permits success" check_rc "$rc" 0
+for pos in x1y1 x2y1 x1y2 x2y2; do
+  assert "all: $pos keeps the raw ERC exit 4" check_grep "$recs/$pos/erc.rc" 4
+  assert "all: $pos reaches STA" check_grep "$recs/$pos/sta.rc" 0
+done
+
+rc=0
+run_all erc-failure || rc=$?
+recs="$FLOW_TREE/layout/records/erc-failure"
+assert "all: exit 4 propagates when connectivity ERC is not clean" check_rc "$rc" 4
+assert "all: failing ERC leaves the second position unstarted" check_absent "$recs/x2y1"
 
 # Leave the tree as found (only the check's own scratch traces).
 rm -f "$REPO/flow/build/smoke/$SENTINEL" "$REPO/flow/build/tile/$SENTINEL"

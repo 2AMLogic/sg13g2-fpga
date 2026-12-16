@@ -20,9 +20,11 @@ Usage:
     estimate.py [RECORD_DIR] [--prices PRICES_JSON] [--markdown]
     estimate.py --self-test
 
-RECORD_DIR defaults to the latest record under `layout/records/`. `--markdown`
-emits the input and result tables in the form used by the dated record under
-`measurements/`.
+RECORD_DIR defaults to the latest record under `layout/records/`. For a
+position set, the estimate uses the first position with both envelopes in
+coordinate order (starting at x1y1). Pass RECORD_DIR/<position> to choose a
+specific tile. `--markdown` emits the input and result tables in the form
+used by the dated record under `measurements/`.
 """
 
 import argparse
@@ -44,6 +46,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
 RECORDS_DIR = REPO_ROOT / "layout" / "records"
 DEFAULT_PRICES = SCRIPT_DIR / "prices.json"
+POSITIONS = ("x1y1", "x1y2", "x2y1", "x2y2")
 
 MM2_PER_UM2 = 1e-6
 
@@ -131,8 +134,18 @@ def check_design(record_dir, where, design):
         )
 
 
+def record_with_envelopes(record_dir):
+    """Find the flat record or the first complete position under this ID."""
+    for subdir in ("", *POSITIONS):
+        candidate = record_dir / subdir
+        if (candidate / "place-and-route.json").is_file() and (candidate / "synthesize.json").is_file():
+            return candidate
+    return None
+
+
 def load_record(record_dir):
     record_dir = Path(record_dir)
+    record_dir = record_with_envelopes(record_dir) or record_dir
     pnr = load_json(record_dir / "place-and-route.json")
     synth = load_json(record_dir / "synthesize.json")
     pnr_design = require(pnr, "hdl_toplevel", f"{record_dir}/place-and-route.json")
@@ -156,14 +169,11 @@ def load_record(record_dir):
 
 
 def latest_record(records_dir=RECORDS_DIR):
-    candidates = sorted(
-        d
-        for d in Path(records_dir).iterdir()
-        if d.is_dir() and (d / "place-and-route.json").exists() and (d / "synthesize.json").exists()
-    )
-    if not candidates:
-        raise EstimateError(f"no layout record found under {records_dir}")
-    return candidates[-1]
+    for directory in sorted(Path(records_dir).iterdir(), reverse=True):
+        candidate = record_with_envelopes(directory)
+        if candidate is not None:
+            return candidate
+    raise EstimateError(f"no layout record found under {records_dir}")
 
 
 def per_lut(record, lut4_per_tile=LUT4_PER_TILE):
@@ -216,10 +226,12 @@ def format_report(record, areas, prices=None):
 
 def format_markdown(record, areas, prices):
     src = prices["source"]
+    record_dir = record["record_dir"].absolute()
+    record_name = f"{record_dir.parent.name}/{record_dir.name}" if record_dir.name in POSITIONS else record_dir.name
     inputs_table = [
         "| Item | Value |",
         "|---|---|",
-        f"| Layout record | `{record['record_dir'].name}` |",
+        f"| Layout record | `{record_name}` |",
         f"| `hdl_toplevel` (both envelopes) | {record['design']} |",
         f"| `place-and-route.json` `die_area_um2` | {record['die_area_um2']} µm² |",
         f"| `place-and-route.json` `core_area_um2` | {record['core_area_um2']} µm² |",
@@ -301,6 +313,33 @@ def self_test():
             (path / "place-and-route.json").write_text(json.dumps(pnr))
             (path / "synthesize.json").write_text(json.dumps(synth))
 
+        records = Path(tmp) / "records"
+        records.mkdir()
+        pnr = load_json(record_dir / "place-and-route.json")
+        synth = load_json(record_dir / "synthesize.json")
+        legacy = records / "20261118-flat"
+        write_record(legacy, pnr, synth)
+        assert latest_record(records) == legacy
+        assert f"| Layout record | `{legacy.name}` |" in format_markdown(load_record(legacy), areas, prices)
+
+        position_set = records / "20261216-positions"
+        position_set.mkdir()
+        for pos in ("x1y1", "x1y2", "x2y1"):
+            write_record(position_set / pos, pnr, synth)
+        write_record(position_set / "x2y2", dict(pnr, die_area_um2=10500.0), synth)
+        assert latest_record(records) == position_set / "x1y1"
+        default_tile = load_record(position_set)
+        assert default_tile["record_dir"] == position_set / "x1y1"
+        assert f"| Layout record | `{position_set.name}/x1y1` |" in format_markdown(default_tile, areas, prices)
+        explicit_tile = load_record(position_set / "x2y2")
+        assert per_lut(explicit_tile)["die_um2"] == 2625.0
+
+        single_position = records / "20261217-single"
+        single_position.mkdir()
+        write_record(single_position / "x2y2", pnr, synth)
+        assert latest_record(records) == single_position / "x2y2"
+        assert load_record(single_position)["record_dir"] == single_position / "x2y2"
+
         counter_dir = Path(tmp) / "counter-record"
         write_record(
             counter_dir,
@@ -342,8 +381,13 @@ def self_test():
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("record_dir", nargs="?", default=None, help="layout record directory (default: latest under layout/records/)")
+    parser = argparse.ArgumentParser(
+        description=__doc__.splitlines()[0],
+        epilog="For a position set, use the first complete position in coordinate order (starting at x1y1).",
+    )
+    parser.add_argument(
+        "record_dir", nargs="?", help="record directory or specific position (default: latest under layout/records/)"
+    )
     parser.add_argument("--prices", default=str(DEFAULT_PRICES), help="cited price input JSON (default: prices.json next to this script)")
     parser.add_argument("--markdown", action="store_true", help="emit the input and result tables as markdown")
     parser.add_argument("--self-test", action="store_true", help="run the built-in arithmetic and validation checks")

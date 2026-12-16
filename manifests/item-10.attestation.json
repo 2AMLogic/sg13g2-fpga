@@ -17,7 +17,7 @@
         "role": "hygiene",
         "path": ".github/workflows/signoff.yml",
         "passed": true,
-        "content_hash": "sha256:3f0176739f640d2088d2c00e83289fc3631e50fd025902244dedfdbc3866b699"
+        "content_hash": "sha256:977ee4d3c31cd624f10e082a001ef281d311e19370f6fcf1fb06b237c51bb0c2"
       },
       {
         "check": "present",
@@ -38,7 +38,7 @@
         "role": "hygiene",
         "path": "README.md",
         "passed": true,
-        "content_hash": "sha256:2f6ba25ca46b7267755e323ffd0cbd02a346de87d2c1c8f21e17dbceedfc1230"
+        "content_hash": "sha256:357c826dac8275d93f333bc4ba60b478ca7872b86fcb12e0e5f5f3f31758dac2"
       },
       {
         "check": "command",
@@ -48,7 +48,9 @@
           "python3",
           "layout/check-pin-abutment.py",
           "--self-test",
-          "layout/records/20261027-5171c5d/place-and-route.json"
+          "--position",
+          "x1y1",
+          "layout/records/20261216-55d0c0d/x1y1/place-and-route.json"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -80,7 +82,7 @@
         "path": "manifests/inventories/item-10.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:9c27c1fd35d780768916fd76e6f483c994c0f0134069394a177e3a844b67225b"
+      "content_hash": "sha256:3e2619845670ee9d4b1f530c4a05ca72db61526a9b3d7d5072c89687c6b7ae6d"
     }
   }
 }

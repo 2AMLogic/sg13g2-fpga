@@ -120,15 +120,15 @@ jobs:
 
   # Run the committed self-checks on every push and PR (issue #134):
   # the engine-gate wrapper checks (flow/check-engine-gate.sh, stub KLT), the
-  # pin-abutment self-test on the committed envelope, since issue #149 the
-  # cost-per-LUT estimator self-test and, since issue #189, the fabric assembly
-  # self-test. The first three need only bash/jq/python3/git — no PDK, klt,
-  # yosys or openroad; the last installs the pinned klayout wheel and nothing
-  # else — so a wrapper, checker, estimator or assembler edit that voids their
-  # coverage fails CI instead of landing silently. Cheap enough to stay
-  # un-path-filtered: verification.yml's path filters do not apply, and none of
-  # the self-checks is a required status check (same reasoning as the benches
-  # job there).
+  # pin-plan freshness check and the pin-abutment self-test on the committed
+  # position envelope (issue #190), since issue #149 the cost-per-LUT estimator
+  # self-test and, since issue #189, the fabric assembly self-test. All but the
+  # last need only bash/jq/python3/git — no PDK, klt, yosys or openroad; the
+  # last installs the pinned klayout wheel and nothing else — so a wrapper,
+  # plan, checker, estimator or assembler edit that voids their coverage fails
+  # CI instead of landing silently. Cheap enough to stay un-path-filtered:
+  # verification.yml's path filters do not apply, and none of the self-checks
+  # is a required status check (same reasoning as the benches job there).
   self-checks:
     runs-on: ubuntu-latest
     steps:
@@ -138,17 +138,28 @@ jobs:
       - name: Run the engine-gate wrapper checks (stub KLT, no PDK)
         run: bash flow/check-engine-gate.sh
 
-      - name: Run the pin-abutment self-test on the committed envelope
-        run: python3 layout/check-pin-abutment.py --self-test layout/records/20261024-bf24d46/place-and-route.json
+      - name: Check the committed pin-plan requests match layout/pin-plan.py
+        run: python3 layout/pin-plan.py --check
+
+      - name: Run the pin-abutment self-test on the committed position envelope
+        run: python3 layout/check-pin-abutment.py --self-test --position x1y1 layout/records/20261216-55d0c0d/x1y1/place-and-route.json
 
       - name: Run the cost-per-LUT estimator self-test
         run: python3 measurements/cost-per-lut/estimate.py --self-test
 
-      - name: Run the fabric assembly self-test on the committed tile (pinned klayout wheel only)
+      - name: Run the fabric assembly self-test on the committed tiles (pinned klayout wheel only)
         run: |
           pip install "klayout==$(python3 -I -c 'import json; print(json.load(open("flow/toolchain.json"))["klayout"]["version"])')"
-          python3 layout/fabric-2x2/assemble.py --self-test \
-            --tile-gds layout/records/20261030-09fa1bd/logic_tile_routed.gds \
-            --tile-verilog layout/records/20261030-09fa1bd/logic_tile_routed.routed.v \
-            --fabric-csv rtl/fabric-2x2/fabric.csv \
+          args=(
+            --tile-record x1y1=layout/records/20261216-55d0c0d/x1y1
+            --tile-record x1y2=layout/records/20261216-55d0c0d/x1y2
+            --tile-record x2y1=layout/records/20261216-55d0c0d/x2y1
+            --tile-record x2y2=layout/records/20261216-55d0c0d/x2y2
+            --fabric-csv rtl/fabric-2x2/fabric.csv
             --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv
+          )
+          python3 layout/fabric-2x2/assemble.py --self-test "${args[@]}"
+          report=$(mktemp -d)
+          python3 layout/fabric-2x2/assemble.py "${args[@]}" \
+            --check layout/fabric-2x2/records/20261216-55d0c0d/fabric_2x2.gds --out-dir "$report"
+          jq -e '.mode == "check" and .check.status == "ok" and .check.fabric_links_joined == 32' "$report/check.json"

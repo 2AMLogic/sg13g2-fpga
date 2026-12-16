@@ -14,6 +14,7 @@ is the product" — recorded results are append-only evidence).
 | `20261118-tile-period-rerun.md` | Tile re-run at the ratified 20.0 ns implementation period (issue #91) |
 | `20261119-cost-per-lut.md` | Area and cost per LUT4 estimate from the `20261118-c1e517b` record (issue #137) |
 | `20261215-fabric-2x2-layout.md` | 2×2 fabric layout: four abutted copies of the routed tile, `klt drc` clean, `klt lvs` mismatch attributed to the tile's abutment interface (issue #189) |
+| `20261216-fabric-abutment.md` | The abutment interface of ADR-0006: four position-specific tiles (DRC `clean`, LVS `match`, STA at 20.0 ns each) and the 2×2 fabric assembled from them with its supplies stitched, `klt drc` `clean` and `klt lvs` `match` (issue #190) |
 | `cost-per-lut/` | The estimate script (`estimate.py`) and the cited public price input (`prices.json`) behind the record above (issue #137) |
 | `g1-fabulous-generation/` | G1: pinned FABulous generation of the stamped description (issue #8) |
 | `v1-bitstream-verification/` | V1: bitstream-level verification of the stamped tile (issue #11) |

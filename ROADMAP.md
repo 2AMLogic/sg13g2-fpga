@@ -4,7 +4,7 @@
 carries it up the README's maturity ladder, with every claim backed by a
 committed record.
 
-Status as of 2026-12-15, `main` @ `0ef7e56`; Now/Blocked tracker links
+Status as of 2026-12-16, `main` @ `55d0c0d`; Now/Blocked tracker links
 synced 2026-12-07.
 `WORK_PLAN.md` is the generated label-state view; this file says where the
 work stands and what comes next.
@@ -12,17 +12,17 @@ work stands and what comes next.
 ## Where it stands
 
 Ladder position (README): **tile layout DRC/LVS-clean and tile timing closed
-at the claim corners; the 2×2 demonstration fabric is laid out and DRC-clean,
-its LVS open on the tile's abutment interface.**
+at the claim corners; the 2×2 demonstration fabric is laid out, DRC-clean and
+LVS-clean.**
 
 | Ladder rung | State | Evidence |
 |---|---|---|
 | Framework and port plan | done | `spec/porting-plan.md`, `reuse.lock.json` |
 | Tile spec ratified | done | `spec/target-spec.md`, ADR-0001 (#2) |
 | Tile RTL and fabric description pass bitstream-level tests | done for the single-tile harness | `measurements/v2-stream-benches/summary.txt`: 24 PASS, 0 FAIL, 0 NOT-RUN (#11, #68, PR #71) |
-| Tile layout DRC/LVS-clean | done | `layout/records/20261030-09fa1bd/` (`drc.json`, `lvs.json`, committed GDS) |
-| Tile timing characterized | done at a 20.0 ns period | same record, `sta.json` (three claim corners), `sta-info.json`, SDF re-runs (#10, #27) |
-| Demonstration fabric assembled and re-verified | **in progress** — the 2×2 `LOGIC4` description is generated, a cross-tile design places, routes and assembles a reference bitstream (#80), and the inter-tile bitstream-level *test* (#65) replays that design through the fabric's configuration port with its one-bit negative control detected, which is spec row 4's functional evidence at the 2×2 fallback size; the 2×2 *layout* is assembled (#189) and DRC-clean, but its `klt lvs` does not match: the tile's abutment interface crosses the tracks, shorts configuration and clock ports across every shared edge, and leaves each copy a power island, so the fabric half of row 6 stays without a clean verdict | `measurements/g2-fabric-2x2-generation/`; `measurements/g3-fabric-2x2-bitstream/`; `measurements/20261215-fabric-2x2-layout.md` |
+| Tile layout DRC/LVS-clean | done | `layout/records/20261030-09fa1bd/` (`drc.json`, `lvs.json`, committed GDS), cited by the manifest; the position-specific tiles that abut are `layout/records/20261216-55d0c0d/{x1y1,x2y1,x1y2,x2y2}/`, each DRC `clean` and LVS `match` (#190) |
+| Tile timing characterized | done at a 20.0 ns period | `layout/records/20261030-09fa1bd/` `sta.json` (three claim corners), `sta-info.json`, SDF re-runs (#10, #27); every position of `20261216-55d0c0d` closes at the same period |
+| Demonstration fabric assembled and re-verified | **in progress** — the 2×2 `LOGIC4` description is generated, a cross-tile design places, routes and assembles a reference bitstream (#80), and the inter-tile bitstream-level *test* (#65) replays that design through the fabric's configuration port with its one-bit negative control detected, which is spec row 4's functional evidence at the 2×2 fallback size; the 2×2 *layout* is assembled from the position-specific tiles with its supplies stitched, DRC `clean` and LVS `match` — all 32 inter-tile links, no other join across a shared edge, one net per supply — which is spec row 6's fabric half (#189, #190). The bitstream-level test has not been run against the physical fabric | `measurements/g2-fabric-2x2-generation/`; `measurements/g3-fabric-2x2-bitstream/`; `measurements/20261215-fabric-2x2-layout.md`; `measurements/20261216-fabric-abutment.md` |
 | Shuttle seat, measured silicon | not started | none |
 
 Evidence grade: `manifests/sg13g2-fpga.signoff.json` (klt v0.9.0 grader,
@@ -33,21 +33,24 @@ Not covered by that grade, per the records:
 - The switch matrix is the sibling's same-index stand-in, not a verified
   Wilton-class matrix; sibling gaps G5 and G6 are inherited open
   (`verification/README.md`).
-- Inter-tile routing is simulated at the bitstream level only, and the 2×2 fabric
-  layout (#189) is DRC-clean but not LVS-clean. G3
+- Inter-tile routing is simulated at the bitstream level only. G3
   (`measurements/g3-fabric-2x2-bitstream/`, #65) loads the assembled stream
   through the fabric's configuration port and passes 96 checks with 0 failures on
   the cross-tile design, and detects a one-bit perturbation of that stream (32
   failures out of 96). That is functional evidence for spec row 4 at the 2×2
   fallback size, not physical evidence, and it carries no timing (FABulous's
-  placeholder BEL delay, no SG13G2 characterized number). The physical abutment
-  of the routed tile (`measurements/20261215-fabric-2x2-layout.md`) does not
-  implement the wiring G3 verified: the tile's pin plan (#14) faces `n_out` with
-  `s_in` where the fabric description connects `N1BEG` to `N1END`, so 0 of the
-  fabric's 32 inter-tile links are made and 32 others are; the copies' `cfg` and
-  `clk` ports meet their neighbours' on every shared edge (106 shorts) and each
-  copy is its own power island. Each copy on its own still matches the tile
-  netlist, so the gap is the abutment interface, not the copies.
+  placeholder BEL delay, no SG13G2 characterized number). The 2×2 layout
+  (`measurements/20261216-fabric-abutment.md`, #190) has the wiring G3 verified
+  — same-letter facing pairs, 32 of 32 links joined by the abutment — but the
+  two have not been exercised together: the physical fabric's 636 configuration
+  ports and 4 clocks have no load path other than driving those ports, and no
+  test drives them. The earlier crossed assembly
+  (`measurements/20261215-fabric-2x2-layout.md`) stays recorded as the
+  mismatch that motivated the position-specific pin plan (ADR-0006).
+- The supplies of the 2×2 fabric are one connected net each through stitches
+  the fabric assembly adds across the shared edges (ADR-0006): the tile PDN
+  itself stops at the core edge, because `klt place-and-route` cannot extend it
+  to the die boundary (klayout-tools#9946).
 - Fabric descriptions on `main` are the 3×3 single-`LOGIC4` harness in
   `rtl/common/fabulous/fabric.csv` and the generated 2×2 `LOGIC4` fabric in
   `rtl/fabric-2x2/fabric.csv`.
@@ -63,11 +66,18 @@ Drift picked up below:
   `20261030-09fa1bd`, and V2 has no NOT-RUN row.
 - Two klt pins are in use: `flow/toolchain.json` names the `v0.9.0` release
   CI grades with (#99), and the cited record was produced by
-  `0.8.1.dev849` — recorded provenance, not drift.
+  `0.8.1.dev849` — recorded provenance, not drift. The position-specific tile
+  records `20261216-55d0c0d` (#190) were produced by the pinned `v0.9.0`.
+- The manifest still cites the crossed-plan tile `20261030-09fa1bd` for items
+  2–5 and 11; the tiles that actually abut in the fabric are the
+  position-specific `20261216-55d0c0d` records. Re-citing them is the manifest
+  re-citation item below.
 - Every klayout-tools issue this repo cited as an open gap before #189 is now
   closed upstream (#3571, #3784, #3785, #3786, #3900, #4083, #4194, #4199), but
   the records and READMEs still describe several as open. #9935 (`klt lvs`
-  `flatten_reference` flattens library-cell stubs), filed from #189, is open.
+  `flatten_reference` flattens library-cell stubs), filed from #189, and #9946
+  (`klt place-and-route` cannot extend the PDN to the die boundary), filed from
+  #190, are open.
 
 ## Now
 
@@ -88,7 +98,10 @@ stable for the cross-references in Next).
    2026-10-30) — it needs an off-peak window or a drained worker. Resume state:
    the pin bump is on `main` (#99); the `flow/klt-flow.sh` erc-args fix is
    still only on `feature/issue-79` @ `369906e`; the flow record is not yet
-   made.
+   made. Not reproduced on 2026-12-16: the four positions of
+   `layout/records/20261216-55d0c0d` (#190) each ran the full `layout/run.sh`
+   on the pinned v0.9.0 with the synthesize step inside its 300 s timeout, so
+   the timeout depends on the host load rather than the request.
    Done when: the record's envelopes pass `--check` and a new `measurements/`
    note states, for antenna (klayout-tools#3784), n-well tie (#4194), SPEF
    annotation (#3900) and NWell rules (#3571), whether the gap is closed,
@@ -121,19 +134,24 @@ stable for the cross-references in Next).
   record and the V2 bench record, `manifests/characterization.json`, the
   item-1, item-9 and item-10 inventories cite one record, and the regenerated
   `manifests/sg13g2-fpga.signoff.json` still reads T1.
-- **2×2 fabric layout** — done, with the verdict open (#189): four abutted copies
-  of the routed tile have committed `drc.json` and `lvs.json` envelopes
-  (`layout/fabric-2x2/records/20261215-0ef7e56/`). DRC is clean; LVS does not
-  match, and the cause is the tile, not klt. This is the Target of spec row 6.
-- **Re-place the tile so its abutment implements the fabric** (#190, the blocker
-  #189 names for row 6's fabric half). Done when: the routed tile has `n_in`, `e_in`,
-  `s_in` and `w_in` on the edge facing the tile that drives them (`N1END` meets
-  `N1BEG`, as the fabric description wires them), `clk` and `cfg[*]` ports that no
-  neighbour's port can touch, and a PDN that reaches the tile boundary;
-  `layout/run.sh` re-records it and `layout/fabric-2x2/run.sh` on the new record
-  reads DRC `clean` and LVS `match`. Whether configuration stays 158 edge pins or
-  becomes an in-tile config memory with the FABulous frame chain is a `spec/`
-  decision record.
+- **2×2 fabric layout** — the position-specific tiles
+  (`layout/records/20261216-55d0c0d/`) assemble into a fabric with DRC `clean`
+  and LVS `match` (`layout/fabric-2x2/records/20261216-55d0c0d/`). ADR-0006
+  records the pin plan and the fabric-level stitches that join each supply.
+  Issue #190 stays open for the standalone tile PDN. Each position must bring
+  VDD and VSS to its shared die edges so abutment supplies both nets
+  (klayout-tools#9946).
+- **Re-cite the manifest on the position-specific tile records** (after Now 1).
+  Done when: `manifests/sg13g2-fpga.json` items 2–5 and 11 cite a
+  `20261216-55d0c0d` position instead of the crossed-plan `20261030-09fa1bd`,
+  the SDF re-runs are made on that position's netlist, and the regenerated
+  `manifests/sg13g2-fpga.signoff.json` still reads T1.
+- **Drive the bitstream-level test at the physical fabric** (the seam between
+  G3 and #190). Done when: a test loads a FABulous frame stream into the
+  assembled fabric's configuration ports — through the 636 `cfg` ports and 4
+  `clk` as they are, or through an in-tile configuration memory with the
+  FABulous `FrameData`/`FrameStrobe` chain (the option ADR-0006 rejected for
+  now) — and the cross-tile design of G3 passes on it.
 - **Ratify a measured tile area** (spec row 3 Target; after Now 1). Done
   when: a decision record in `spec/decisions/` fixes the area and aspect
   figure from a named record.
@@ -141,7 +159,10 @@ stable for the cross-references in Next).
 ## Later
 
 - **Fabric above 2×2 (up to 4×4).** First: do the 2×2 assembler, bench and
-  layout assembly scale without per-size hand work?
+  layout assembly scale without per-size hand work? ADR-0006's pin plan is
+  written for the four corner positions; edge and interior positions need
+  variants of their own (an interior tile has no exterior edge for `clk` and
+  `cfg[*]`), which is an in-tile configuration memory's case.
 - **Wilton-class switch matrix (G5/G6).** First: does the sibling close
   G5/G6, and is the result a re-stamp or a spec change here?
 - **Workload power.** First: can `klt sta` take a simulation activity file?

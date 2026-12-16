@@ -17,14 +17,14 @@
         "role": "testbench",
         "path": "flow/klt-flow.sh",
         "passed": true,
-        "content_hash": "sha256:015d35608dac1cc87608199fc8d1a693627978f4a0a397dbd8ffbc063232b171"
+        "content_hash": "sha256:7431aa23ba97e2104feae9aab9159e6cddad5a51508c80569fbb924efd5b5880"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "layout/run.sh",
         "passed": true,
-        "content_hash": "sha256:addc2174b3e868156071a3457580ab6ecfc1300b41da6d4d308c477371456e8d"
+        "content_hash": "sha256:0a54b130396faf63fd7e9d861d78eecd26d23b957f705f316ace39d632112592"
       },
       {
         "check": "present",
