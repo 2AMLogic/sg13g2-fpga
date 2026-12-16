@@ -31,7 +31,7 @@
         "role": "testbench",
         "path": "layout/run.sh",
         "passed": true,
-        "content_hash": "sha256:6ec8e13da11cddc6ae0aac2c5e573c2332518313a359d10c747bba1a8af29ea8"
+        "content_hash": "sha256:3b8fcb5299a5896c7b934c46558e0dd94aecbb4458dfdc3348f38045fa0603d8"
       },
       {
         "check": "present",

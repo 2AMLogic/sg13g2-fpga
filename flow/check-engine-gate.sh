@@ -32,26 +32,43 @@
 # gate replays the underlying command's stderr instead of discarding it.
 #
 # Usage: flow/check-engine-gate.sh
-set -u
+set -eu
 
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" # flow/
-REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
+REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP="$(mktemp -d)"
+TMP="$(cd "$TMP" && pwd -P)"
 trap 'rm -rf "$TMP"' EXIT
+export TMPDIR="$TMP"
 
 command -v jq >/dev/null || { echo "jq not on PATH" >&2; exit 1; }
 
-SCRATCH_ID=engine-gate-check
+SCRATCH_ID=engine-gate-check-new
+EXISTING_ID=engine-gate-check
 SENTINEL=.engine-gate-sentinel
 SENTINEL_TEXT=survive
 PASS=0
 FAIL=0
 
+# All wrapper runs share a disposable Git root. The checkout may already have
+# records and build files with the exact names used by these checks.
+mkdir "$TMP/repo"
+cd "$TMP/repo"
+unset GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE GIT_INDEX_FILE
+git init -q
+mkdir -p flow/smoke layout/fabric-2x2 rtl/common tiles
+cp "$REPO/flow/klt-flow.sh" "$REPO/flow/klt-engine-gate.sh" "$REPO/flow/toolchain.json" flow/
+cp "$REPO/flow/smoke/run.sh" flow/smoke/
+cp "$REPO/layout/run.sh" layout/
+cp "$REPO/layout/fabric-2x2/run.sh" layout/fabric-2x2/
+cp -R "$REPO/layout/requests" layout/
+cp -R "$REPO/rtl/common/rtl" rtl/common/
+
 # Stub klt standing in for the real tool: version behavior selected by
 # KLT_STUB_MODE, every invocation logged to KLT_STUB_LOG.
 mkdir -p "$TMP/bin"
-STUB="$TMP/bin/klt"
-cat >"$STUB" <<'EOF'
+export PATH="$TMP/bin:$PATH"
+STUB=engine-gate-test-klt
+cat >"$TMP/bin/$STUB" <<'EOF'
 #!/usr/bin/env bash
 set -u
 echo "stub: $*" >>"$KLT_STUB_LOG"
@@ -59,7 +76,7 @@ echo "stub: $*" >>"$KLT_STUB_LOG"
 case "${1:-}" in
   version)
     case "${KLT_STUB_MODE:-}" in
-      ok|synth-failure|erc-not-checked|erc-failure|py-mismatch|py-failure) printf '{"klayout_version":"0.30.12"}\n'; exit 0 ;;
+      ok|corrupt-pin|synth-failure|erc-not-checked|erc-failure|py-mismatch|py-failure) printf '{"klayout_version":"0.30.12"}\n'; exit 0 ;;
       fail-after-json) printf '{"klayout_version":"0.30.12"}\n'; echo 'stub: version probe failed after printing the pinned version' >&2; exit 17 ;;
       garbage-after-json) printf '{"klayout_version":"0.30.12"}\nnot json at all\n'; echo 'stub: version probe wrote garbage after the json' >&2; exit 0 ;;
       mismatch) printf '{"klayout_version":"0.30.13"}\n'; echo 'stub: version probe reported a different engine' >&2; exit 0 ;;
@@ -103,13 +120,13 @@ case "${1:-}" in
   *) echo "klt stub: unexpected invocation: $*" >&2; exit 9 ;;
 esac
 EOF
-chmod +x "$STUB"
+chmod +x "$TMP/bin/$STUB"
 LOG="$TMP/stub.log"
 
 # Stub python for the fabric runner's KLT_PY binding check: the version it
 # prints is selected by KLT_STUB_MODE, every invocation logged to PY_STUB_LOG.
-PYSTUB="$TMP/bin/python"
-cat >"$PYSTUB" <<'EOF'
+PYSTUB=engine-gate-test-python
+cat >"$TMP/bin/$PYSTUB" <<'EOF'
 #!/usr/bin/env bash
 set -u
 echo "stub: $*" >>"$PY_STUB_LOG"
@@ -120,7 +137,7 @@ case "${KLT_STUB_MODE:-}" in
   *) echo "python stub: unknown KLT_STUB_MODE '${KLT_STUB_MODE:-}'" >&2; exit 9 ;;
 esac
 EOF
-chmod +x "$PYSTUB"
+chmod +x "$TMP/bin/$PYSTUB"
 PYLOG="$TMP/py-stub.log"
 
 check_rc()       { [[ "$1" -eq "$2" ]]; }
@@ -132,13 +149,6 @@ check_py_ran()   { grep -q '^stub: -c ' "$PYLOG"; }
 check_py_skipped() { [[ ! -s "$PYLOG" ]]; }
 check_grep()     { grep -qF -- "$2" "$1"; }
 check_not_grep() { ! grep -qF -- "$2" "$1"; }
-# A wrapper may carry its own arguments (layout/run.sh names its position);
-# the label names it by its path under the repo root and those arguments, so
-# it reads the same in every checkout.
-wrapper_label() { # <wrapper argv...>
-  local path=${1#"$REPO"/}; shift
-  echo "$path${*:+ $*}"
-}
 
 assert() { # <label> <check-function args...>
   local label=$1; shift
@@ -159,13 +169,10 @@ case_run() {
   shift
   local rc=0
   : >"$LOG"; : >"$PYLOG"
-  mkdir -p "$REPO/flow/build/$build"
-  printf '%s' "$SENTINEL_TEXT" >"$REPO/flow/build/$build/$SENTINEL"
-  rm -rf "${recs:?}/$SCRATCH_ID"
   KLT_STUB_MODE=$mode KLT_STUB_LOG="$LOG" KLT="$STUB" KLT_PY="$PYSTUB" PY_STUB_LOG="$PYLOG" \
     RECORD_ID=$SCRATCH_ID "${wrapper[@]}" >"$TMP/out" 2>"$TMP/err" || rc=$?
   local label
-  label="[$(wrapper_label "${wrapper[@]}")] $mode"
+  label="[${wrapper[*]}] $mode"
   assert "$label: exits 2" check_rc "$rc" 2
   if [[ "$want_pdk" == yes ]]; then
     assert "$label: gate passed, reached pdk find" check_pdk
@@ -178,18 +185,27 @@ case_run() {
     skipped) assert "$label: KLT_PY skipped" check_py_skipped ;;
   esac
   assert "$label: record absent" check_absent "$recs/$SCRATCH_ID"
-  assert "$label: sentinel survives" check_sentinel "$REPO/flow/build/$build/$SENTINEL"
+  assert "$label: sentinel survives" check_sentinel "flow/build/$build/$SENTINEL"
   local pat
   for pat in "$@"; do
     assert "$label: stderr names it ($pat)" check_grep "$TMP/err" "$pat"
   done
 }
 
-# Each wrapper is an array: its path, then the arguments it takes (none for
-# the smoke and fabric runs; layout/run.sh names its position).
-SMOKE=("$REPO/flow/smoke/run.sh");   SMOKE_RECS="$REPO/flow/smoke/records"
-LAYOUT=("$REPO/layout/run.sh" --position x1y1); LAYOUT_RECS="$REPO/layout/records"
-FABRIC=("$REPO/layout/fabric-2x2/run.sh"); FABRIC_RECS="$REPO/layout/fabric-2x2/records"
+SMOKE=(flow/smoke/run.sh); SMOKE_RECS=flow/smoke/records
+LAYOUT=(layout/run.sh --position x1y1); LAYOUT_RECS=layout/records
+FABRIC=(layout/fabric-2x2/run.sh --tile-record tiles); FABRIC_RECS=layout/fabric-2x2/records
+
+for build in smoke tile fabric-2x2; do
+  mkdir -p "flow/build/$build"
+  printf '%s' "$SENTINEL_TEXT" >"flow/build/$build/$SENTINEL"
+done
+printf '%s\n' '{"status":"preserved"}' >"$TMP/existing-summary.json"
+existing_records=("$SMOKE_RECS/$EXISTING_ID" "$LAYOUT_RECS/$EXISTING_ID/x1y1" "$FABRIC_RECS/$EXISTING_ID")
+for record in "${existing_records[@]}"; do
+  mkdir -p "$record"
+  cp "$TMP/existing-summary.json" "$record/summary.json"
+done
 
 # The CLI gate cases every wrapper goes through, through the one gate:
 # <flow/build name> <records dir> <KLT_PY once the CLI gate passes:
@@ -220,10 +236,11 @@ cli_cases() {
 hint_case() { # <wrapper argv...>
   local wrapper=("$@")
   local label
-  label="[$(wrapper_label "${wrapper[@]}")] mismatch"
+  label="[${wrapper[*]}] mismatch"
   : >"$LOG"
   KLT_STUB_MODE=mismatch KLT_STUB_LOG="$LOG" KLT="$STUB" KLT_PY="$PYSTUB" PY_STUB_LOG="$PYLOG" \
-    RECORD_ID=$SCRATCH_ID "${wrapper[@]}" >/dev/null 2>"$TMP/err" || true
+    RECORD_ID=$EXISTING_ID "${wrapper[@]}" >/dev/null 2>"$TMP/err" || true
+  assert "$label: hint printed with an existing record" check_grep "$TMP/err" "rerun your original wrapper"
   assert "$label: hint never names the shared runner" check_not_grep "$TMP/err" "klt-flow.sh"
   assert "$label: hint never names the shared gate" check_not_grep "$TMP/err" "klt-engine-gate.sh"
 }
@@ -232,6 +249,8 @@ cli_cases smoke "$SMOKE_RECS" none "${SMOKE[@]}" -- flow/smoke/run.sh
 hint_case "${SMOKE[@]}"
 cli_cases tile "$LAYOUT_RECS" none "${LAYOUT[@]}" -- "layout/run.sh --position x1y1"
 hint_case "${LAYOUT[@]}"
+case_run tile "$LAYOUT_RECS" mismatch no none "${LAYOUT[@]}" --pdk-root '/tmp/IHP PDK' -- \
+  'layout/run.sh --position x1y1 --pdk-root /tmp/IHP\ PDK'
 
 # The fabric runner: the same CLI cases, each stopping before its KLT_PY
 # binding check is invoked, then that check behind a passing CLI probe.
@@ -243,58 +262,27 @@ case_run fabric-2x2 "$FABRIC_RECS" py-mismatch no probed "${FABRIC[@]}" -- \
 case_run fabric-2x2 "$FABRIC_RECS" py-failure no probed "${FABRIC[@]}" -- \
   "mismatch in KLT_PY" "stub: python probe failed"
 
-# Corrupt-pin case: append unparsable text to a scratch copy of the tree (the
-# jq read must fail; the wrapper must reject before anything is written). The
-# scratch wrapper runs against the scratch REPO (REPO resolves from the script
-# location), so only the copy sees the corrupted pin.
-pin_case() { # <flow/build name> <records dir> <wrapper argv...>, relative to the tree root
+# Corrupt only the fixture's pin. Check the same record and build paths that
+# each wrapper would write on success.
+pin_case() {
   local build=$1 recs=$2; shift 2
-  local rel=$1; shift
-  local tree="$TMP/repo"
-  rm -rf "$tree"
-  mkdir -p "$tree/flow/smoke" "$tree/layout/requests/positions/x1y1" "$tree/layout/fabric-2x2" "$tree/tiles" \
-    "$tree/flow/build/$build"
-  cp "$REPO/flow/klt-flow.sh" "$REPO/flow/klt-engine-gate.sh" "$REPO/flow/toolchain.json" "$tree/flow/"
-  cp "$REPO/flow/smoke/run.sh" "$tree/flow/smoke/"
-  cp "$REPO/layout/run.sh" "$tree/layout/"
-  cp "$REPO/layout/requests/positions/x1y1/place-and-route.json" "$tree/layout/requests/positions/x1y1/"
-  cp "$REPO/layout/fabric-2x2/run.sh" "$tree/layout/fabric-2x2/"
-  printf 'this line is not json\n' >>"$tree/flow/toolchain.json"
-  git -C "$tree" init -q
-  printf '%s' "$SENTINEL_TEXT" >"$tree/flow/build/$build/$SENTINEL"
-  local rc=0 label
-  : >"$LOG"
-  (cd "$tree" && KLT_STUB_MODE=ok KLT_STUB_LOG="$LOG" KLT="$STUB" KLT_PY="$PYSTUB" PY_STUB_LOG="$PYLOG" \
-    RECORD_ID=$SCRATCH_ID "$tree/$rel" "$@") >"$TMP/out" 2>"$TMP/err" || rc=$?
-  label="[$rel${*:+ $*}] corrupt-pin"
-  assert "$label: exits 2" check_rc "$rc" 2
-  assert "$label: pin read named" check_grep "$TMP/err" "cannot read .klayout.version"
-  assert "$label: stopped before pdk find" check_no_pdk
-  assert "$label: record absent" check_absent "$recs/$SCRATCH_ID"
-  assert "$label: sentinel survives" check_sentinel "$tree/flow/build/$build/$SENTINEL"
+  case_run "$build" "$recs" corrupt-pin no none "$@" --
+  assert "[$*] corrupt-pin: pin read named" check_grep "$TMP/err" "cannot read .klayout.version"
 }
-pin_case smoke "$SMOKE_RECS" flow/smoke/run.sh
-pin_case tile "$LAYOUT_RECS" layout/run.sh --position x1y1
-pin_case fabric-2x2 "$TMP/repo/layout/fabric-2x2/records" layout/fabric-2x2/run.sh --tile-record tiles
-
-# Run the flow past the engine gate in a separate tree, including its build
-# scratch and each position's append-only record.
-FLOW_TREE="$TMP/flow-repo"
-mkdir -p "$FLOW_TREE/flow" "$FLOW_TREE/layout" "$FLOW_TREE/rtl/common"
-cp "$REPO/flow/klt-flow.sh" "$REPO/flow/klt-engine-gate.sh" "$REPO/flow/toolchain.json" "$FLOW_TREE/flow/"
-cp "$REPO/layout/run.sh" "$FLOW_TREE/layout/"
-cp -R "$REPO/layout/requests" "$FLOW_TREE/layout/"
-cp -R "$REPO/rtl/common/rtl" "$FLOW_TREE/rtl/common/"
-git -C "$FLOW_TREE" init -q
+printf 'this line is not json\n' >>flow/toolchain.json
+pin_case smoke "$SMOKE_RECS" "${SMOKE[@]}"
+pin_case tile "$LAYOUT_RECS" "${LAYOUT[@]}"
+pin_case fabric-2x2 "$FABRIC_RECS" "${FABRIC[@]}"
+cp "$REPO/flow/toolchain.json" flow/
 
 run_all() {
   KLT_STUB_MODE=$1 KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=$1 \
-    bash "$FLOW_TREE/layout/run.sh" --all >"$TMP/out" 2>"$TMP/err"
+    bash layout/run.sh --all >"$TMP/out" 2>"$TMP/err"
 }
 
 rc=0
 run_all synth-failure || rc=$?
-recs="$FLOW_TREE/layout/records/synth-failure"
+recs="$LAYOUT_RECS/synth-failure"
 assert "all: synthesis exit 17 propagates" check_rc "$rc" 17
 assert "all: failed synthesis exit is saved" check_grep "$recs/x1y1/synthesize.rc" 17
 assert "all: failed synthesis stderr is saved" check_grep "$recs/x1y1/synthesize.stderr" "stub: synthesis failed"
@@ -303,7 +291,7 @@ assert "all: stops before the second position" check_absent "$recs/x2y1"
 
 rc=0
 run_all erc-not-checked || rc=$?
-recs="$FLOW_TREE/layout/records/erc-not-checked"
+recs="$LAYOUT_RECS/erc-not-checked"
 assert "all: clean ERC with antenna not checked permits success" check_rc "$rc" 0
 for pos in x1y1 x2y1 x1y2 x2y2; do
   assert "all: $pos keeps the raw ERC exit 4" check_grep "$recs/$pos/erc.rc" 4
@@ -312,14 +300,13 @@ done
 
 rc=0
 run_all erc-failure || rc=$?
-recs="$FLOW_TREE/layout/records/erc-failure"
+recs="$LAYOUT_RECS/erc-failure"
 assert "all: exit 4 propagates when connectivity ERC is not clean" check_rc "$rc" 4
 assert "all: failing ERC leaves the second position unstarted" check_absent "$recs/x2y1"
 
-# Leave the tree as found (only the check's own scratch traces).
-rm -f "$REPO/flow/build/smoke/$SENTINEL" "$REPO/flow/build/tile/$SENTINEL" \
-  "$REPO/flow/build/fabric-2x2/$SENTINEL"
-rm -rf "${SMOKE_RECS:?}/$SCRATCH_ID" "${LAYOUT_RECS:?}/$SCRATCH_ID" "${FABRIC_RECS:?}/$SCRATCH_ID"
+for record in "${existing_records[@]}"; do
+  assert "$record: existing record survives" cmp -s "$TMP/existing-summary.json" "$record/summary.json"
+done
 
 echo
 echo "engine-gate checks: $PASS passed, $FAIL failed"
