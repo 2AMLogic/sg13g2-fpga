@@ -2,10 +2,24 @@
 
 Chronological record of merged PRs and closed issues, newest first. Maintained by the Guide role.
 
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
 ## Entries
+
+### 2026-12-17
+
+- **PR #201**: Bump Repo Skills 0.26.1 -> 0.29.20
 
 ### 2026-12-16
 
+- **PR #200**: fix(layout): check each tile pin against the plan once
+- **PR #198**: refactor(flow): share one KLayout engine gate across the runners
+- **PR #197**: fix(flow): quote wrapper argv in the engine-gate self-check
+- **Issue #199** (closed): Use the pin plan as the single source for tile pin validation
+- **Issue #195** (closed): Share the KLayout engine gate across the tile, smoke, and 2×2 fabric runners
+- **Issue #194** (closed): flow/check-engine-gate.sh fails in a checkout path containing a space (unquoted wrapper expansion)
 - **PR #193**: feat(layout): position-specific tiles and supply stitch for fabric LVS
 
 ### 2026-12-15
@@ -206,11 +220,3 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 - **Issue #10** (closed): Timing characterization of the tile at the SG13G2 core corners
 - **Issue #9** (closed): Tile physical design on SG13G2: place and route the stamped tile and decide the switch-matrix routing pitch
 - **Issue #8** (closed): Check that the pinned FABulous generates an SG13G2 fabric from the stamped description
-
-### 2026-10-17
-
-- **PR #12**: docs(spec): ratify SG13G2 target spec, port plan and vendored sibling tile
-- **PR #7**: feat(flow): pin SG13G2 PDK and klt, add klt digital-flow smoke run
-- **PR #1**: chore(loom): Install Loom 0.19.1181
-- **Issue #5** (closed): PDK and toolchain bring-up: pin SG13G2 and klt, and commit a smoke run through synthesize, place-and-route, DRC, LVS, ERC and STA
-- **Issue #2** (closed): Draft and ratify the target spec
