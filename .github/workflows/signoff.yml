@@ -11,12 +11,15 @@
 # build.grading_ruleset_id) and a floating install would churn it. This is the
 # single place the pin is recorded. Bump it deliberately, together with a
 # regenerated manifests/sg13g2-fpga.signoff.json (see manifests/README.md).
-# Pinned commit: 5dbbad05ff42265c92a6f3d2f20d1bbcd2957d49 (klayout-tools v0.9.0 release merge, CI green), a
-# descendant of b31f0aa (klayout-tools#4250), so `klt signoff` item 11 reads the
-# `power.tapless` field instead of grading a tapless library `no_pdn`
-# (klayout-tools#4199). It keeps `klt synthesize --check --netlist --skip-deck`
-# (the item-1 freshness check) and item-2 `--attest 2 --input STREAM`
-# (klayout-tools#4188).
+# Pinned commit: 9152898a2cde84ba0ec2d95b1053ba3274053108 (klayout-tools v0.10.0 release), a
+# descendant of the previous v0.9.0 pin and of b31f0aa (klayout-tools#4250), so
+# `klt signoff` item 11 reads the `power.tapless` field instead of grading a
+# tapless library `no_pdn` (klayout-tools#4199). It keeps `klt synthesize
+# --check --netlist --skip-deck` (the item-1 freshness check) and item-2
+# `--attest 2 --input STREAM` (klayout-tools#4188). Bumped for the tile
+# re-record on the release that carries the per-invocation Yosys budget
+# (`KLT_YOSYS_TIMEOUT_S`, `--yosys-timeout-s`), operator ruling of 2026-12-21
+# on issue #79.
 
 name: signoff
 
@@ -34,7 +37,7 @@ jobs:
     env:
       # The single place the pin is recorded (see the file header); the
       # install step and the tag-agreement check below both consume it.
-      KLT_PIN: 5dbbad05ff42265c92a6f3d2f20d1bbcd2957d49
+      KLT_PIN: 9152898a2cde84ba0ec2d95b1053ba3274053108
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
