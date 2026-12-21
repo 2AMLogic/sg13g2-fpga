@@ -24,10 +24,10 @@
         "content_hash": "sha256:2fc468bddfb88dc2612e5bf12565fd4de03a143bc0c216272061a64728738a64"
       },
       {
-        "file": "layout/records/20261030-09fa1bd/functional-verification-sdf-slow.json"
+        "file": "layout/records/20261024-bf24d46/functional-verification-sdf-slow.json"
       },
       {
-        "file": "layout/records/20261030-09fa1bd/functional-verification-sdf-fast.json"
+        "file": "layout/records/20261024-bf24d46/functional-verification-sdf-fast.json"
       }
     ],
     "6": {
@@ -43,7 +43,7 @@
       }
     },
     "7": {
-      "file": "layout/records/20261030-09fa1bd/functional-verification-sdf-slow.json"
+      "file": "layout/records/20261024-bf24d46/functional-verification-sdf-slow.json"
     },
     "8": {
       "file": "manifests/characterization.json",
@@ -51,11 +51,11 @@
     },
     "9": {
       "file": "manifests/item-9.attestation.json",
-      "content_hash": "sha256:1f8115ccfb1e1a4326280524e2c9ff406a856528c7723ec80fd0ce31a3cb9b40"
+      "content_hash": "sha256:4ea432c5dd1058af1b7cfe0c8c8afa57d7903c3baf07c2b5bc5278ccb712cb8e"
     },
     "10": {
       "file": "manifests/item-10.attestation.json",
-      "content_hash": "sha256:9c27c1fd35d780768916fd76e6f483c994c0f0134069394a177e3a844b67225b"
+      "content_hash": "sha256:3e2619845670ee9d4b1f530c4a05ca72db61526a9b3d7d5072c89687c6b7ae6d"
     },
     "11": [
       {

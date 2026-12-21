@@ -1,0 +1,10 @@
+{
+  "layout": {"netlist": "__FABRIC_SPICE__", "top": "fabric_2x2"},
+  "reference": {
+    "netlist": "__FABRIC_REFERENCE__",
+    "top": "fabric_2x2",
+    "form": "gate-level-verilog",
+    "library": "sg13g2_stdcell",
+    "pdk": "ihp-sg13g2"
+  }
+}

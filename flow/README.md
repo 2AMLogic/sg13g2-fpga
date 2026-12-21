@@ -31,18 +31,58 @@ ihp-sg13g2` resolves it) and `yosys`, `openroad`, `jq` on `PATH`:
 ```bash
 flow/smoke/run.sh [--pdk-root <dir containing ihp-sg13g2/>]
 # or, against the pinned klt without touching the host install:
-KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.9.0 klt" flow/smoke/run.sh
+KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.9.0 --with klayout==0.30.12 klt" flow/smoke/run.sh
 ```
+
+The `--with klayout==0.30.12` constraint selects the pinned KLayout engine in
+the same disposable environment as the tool; `flow/klt-engine-gate.sh`
+enforces it for every runner (`flow/klt-flow.sh` and
+`layout/fabric-2x2/run.sh` both source it): before PDK discovery or any
+record/build write it probes the selected `KLT` (`klt version --format json`)
+and compares the **resolved** `.klayout_version` against `toolchain.json`'s
+`.klayout.version` pin. A mismatch or an unreadable probe exits nonzero,
+naming the required and observed versions (or saying the probe failed), and
+no record directory or `flow/build/` output is touched. Every command in the
+gate must exit 0 before the versions are compared: a probe that fails *after*
+printing the pinned version, or one whose JSON is followed by unparsable
+text, is rejected like an unreadable probe, and so is a `toolchain.json` that
+`jq` cannot fully parse.
+`flow/check-engine-gate.sh` runs these cases (plus the mismatch and a
+valid-probe control) against the smoke, tile and fabric wrappers with a stub
+`KLT` — no PDK or tools needed — asserting each rejection exits 2 before PDK
+discovery, with no record directory created and `flow/build/` untouched; for
+the fabric wrapper it also asserts that a failed `KLT` probe stops the run
+before its Python-binding check (`KLT_PY`) runs, and covers that check's own
+mismatch and failure. On a mismatch the message names the `KLT=` assignment
+to set and says to rerun the wrapper that was invoked (`FLOW_WRAPPER`, which
+`layout/run.sh` sets); do not run `flow/klt-flow.sh` directly (it is not
+runnable without the wrapper's variables).
+
+**Record attribution across the engine change.** Each envelope's
+`provenance.klayout_version` (with `klayout_version_mismatch: true` where it
+disagreed with the pin) identifies the engine that actually produced it.
+Record `20261118-c1e517b` ran on 0.30.13 against the 0.30.12 pin; its DRC
+(`clean`, 0 violations) and LVS (`match`) verdicts stand, but detailed report
+counts (deck content hash, `rules_skipped`, `category_counts`) are only
+comparable within one engine — account for the 0.30.12 → 0.30.13 change when
+comparing against the 0.30.12 records. See
+[`measurements/20261118-tile-period-rerun.md`](../measurements/20261118-tile-period-rerun.md).
 
 The script writes a new `flow/smoke/records/<UTC date>-<short HEAD>/` (it
 refuses to overwrite one; records are append-only evidence) containing one
 envelope per step, `<step>.rc` with its exit code, and `<step>.not-run` with a
 reason for any step that could not run. Scratch output goes to the gitignored
-`flow/build/`. Single local `klt` runs only; no corner or Monte Carlo grids.
+`flow/build/`. The runner saves the record before returning the first failed
+step or consistency check's exit code. A clean connectivity ERC with antenna
+`not_checked` keeps its raw exit code 4 in the record and allows the flow to
+succeed. Single local `klt` runs only; no corner or Monte Carlo grids.
 
 Both `flow/smoke/run.sh` and `layout/run.sh` are thin wrappers that set the per-design
-variables (top, sources, request/record dirs, STA on/off) and exec the shared runner
-`flow/klt-flow.sh`.
+variables (top, sources, request/record dirs, STA on/off) and run the shared runner
+`flow/klt-flow.sh`; since issue #190 `layout/run.sh` takes the abutment position it
+lays the tile out for and passes that position's place-and-route request and record
+subdirectory along (`FLOW_PNR_REQ`, `FLOW_RECORD_SUBDIR`, both optional and empty by
+default).
 
 Two environment traps found while bringing this up, both handled in `flow/klt-flow.sh`:
 

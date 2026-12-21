@@ -1,0 +1,3671 @@
+{
+  "schema_version": 1,
+  "tool": "layout/fabric-2x2/assemble.py",
+  "klayout_version": "0.30.12",
+  "python_version": "3.14.10",
+  "mode": "assemble",
+  "inputs": {
+    "tile_gds": {
+      "path": "layout/records/20261030-09fa1bd/logic_tile_routed.gds",
+      "sha256": "339931777dce865e60e70c49dbc431aedf92e879b353c34180b5b2c417970bfa"
+    },
+    "tile_verilog": {
+      "path": "layout/records/20261030-09fa1bd/logic_tile_routed.routed.v",
+      "sha256": "ed9cc81c9c2b468b533e013cba6fbefdabee7c5ef352393863ea9e288c5edad0"
+    },
+    "fabric_csv": {
+      "path": "rtl/fabric-2x2/fabric.csv",
+      "sha256": "209bfec3752b3955b69003ab70d674e18a28871ef8cef8ff96ad48558e75328a"
+    },
+    "tile_csv": {
+      "path": "rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv",
+      "sha256": "bcb5e1322959a1e8e1fba7748a3c32030431b6e51ffe8d9c8293f099c332de61"
+    }
+  },
+  "tile": {
+    "cell": "logic_tile_routed",
+    "top_cells": [
+      "logic_tile_routed"
+    ],
+    "bbox_um": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 102.315,
+      "top": 102.315
+    },
+    "pitch_um": {
+      "x": 102.315,
+      "y": 102.315
+    },
+    "geometry_sha256": "b5e3dc40d8026cdbc69042c655ccd68d3af872847a1eacaaf5449571b789b285",
+    "geometry_items": 6855,
+    "pin_labels": 193
+  },
+  "fabric": {
+    "top": "fabric_2x2",
+    "gds": "flow/build/fabric-2x2/fabric_2x2.gds",
+    "gds_sha256": "c19306cc2850856e6bc739a181ffe230f0ef2f25a41f13eb36c3ad455dbc09e5",
+    "bbox_um": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 204.63,
+      "top": 204.63
+    },
+    "layers": [
+      [
+        1,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        25
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        10,
+        25
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        19,
+        0
+      ],
+      [
+        29,
+        0
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        30,
+        2
+      ],
+      [
+        30,
+        25
+      ],
+      [
+        31,
+        0
+      ],
+      [
+        49,
+        0
+      ],
+      [
+        50,
+        0
+      ],
+      [
+        66,
+        0
+      ],
+      [
+        67,
+        0
+      ],
+      [
+        125,
+        0
+      ],
+      [
+        126,
+        0
+      ],
+      [
+        133,
+        0
+      ],
+      [
+        134,
+        0
+      ],
+      [
+        134,
+        2
+      ],
+      [
+        134,
+        25
+      ],
+      [
+        189,
+        4
+      ]
+    ],
+    "grid": [
+      [
+        "NULL",
+        "CAP_N",
+        "CAP_N",
+        "NULL"
+      ],
+      [
+        "CAP_W",
+        "LOGIC4",
+        "LOGIC4",
+        "CAP_E"
+      ],
+      [
+        "CAP_W",
+        "LOGIC4",
+        "LOGIC4",
+        "CAP_E"
+      ],
+      [
+        "NULL",
+        "CAP_S",
+        "CAP_S",
+        "NULL"
+      ]
+    ],
+    "logic_tiles": [
+      "X1Y1",
+      "X1Y2",
+      "X2Y1",
+      "X2Y2"
+    ],
+    "annotation_prefix": "every pin label and DEF net-name property of a copy is prefixed with its fabric coordinate (x1y1_); shapes, instances and instance properties are unchanged",
+    "span_wires": [
+      {
+        "dir": "n",
+        "dx": 0,
+        "dy": -1,
+        "wires": 4
+      },
+      {
+        "dir": "e",
+        "dx": 1,
+        "dy": 0,
+        "wires": 4
+      },
+      {
+        "dir": "s",
+        "dx": 0,
+        "dy": 1,
+        "wires": 4
+      },
+      {
+        "dir": "w",
+        "dx": -1,
+        "dy": 0,
+        "wires": 4
+      }
+    ],
+    "internal_connections": [
+      {
+        "from": "X1Y1.E1BEG0",
+        "to": "X2Y1.E1END0",
+        "verilog": "x1y1_e_out[0] -> x2y1_e_in[0]"
+      },
+      {
+        "from": "X1Y1.E1BEG1",
+        "to": "X2Y1.E1END1",
+        "verilog": "x1y1_e_out[1] -> x2y1_e_in[1]"
+      },
+      {
+        "from": "X1Y1.E1BEG2",
+        "to": "X2Y1.E1END2",
+        "verilog": "x1y1_e_out[2] -> x2y1_e_in[2]"
+      },
+      {
+        "from": "X1Y1.E1BEG3",
+        "to": "X2Y1.E1END3",
+        "verilog": "x1y1_e_out[3] -> x2y1_e_in[3]"
+      },
+      {
+        "from": "X1Y1.S1BEG0",
+        "to": "X1Y2.S1END0",
+        "verilog": "x1y1_s_out[0] -> x1y2_s_in[0]"
+      },
+      {
+        "from": "X1Y1.S1BEG1",
+        "to": "X1Y2.S1END1",
+        "verilog": "x1y1_s_out[1] -> x1y2_s_in[1]"
+      },
+      {
+        "from": "X1Y1.S1BEG2",
+        "to": "X1Y2.S1END2",
+        "verilog": "x1y1_s_out[2] -> x1y2_s_in[2]"
+      },
+      {
+        "from": "X1Y1.S1BEG3",
+        "to": "X1Y2.S1END3",
+        "verilog": "x1y1_s_out[3] -> x1y2_s_in[3]"
+      },
+      {
+        "from": "X1Y2.N1BEG0",
+        "to": "X1Y1.N1END0",
+        "verilog": "x1y2_n_out[0] -> x1y1_n_in[0]"
+      },
+      {
+        "from": "X1Y2.N1BEG1",
+        "to": "X1Y1.N1END1",
+        "verilog": "x1y2_n_out[1] -> x1y1_n_in[1]"
+      },
+      {
+        "from": "X1Y2.N1BEG2",
+        "to": "X1Y1.N1END2",
+        "verilog": "x1y2_n_out[2] -> x1y1_n_in[2]"
+      },
+      {
+        "from": "X1Y2.N1BEG3",
+        "to": "X1Y1.N1END3",
+        "verilog": "x1y2_n_out[3] -> x1y1_n_in[3]"
+      },
+      {
+        "from": "X1Y2.E1BEG0",
+        "to": "X2Y2.E1END0",
+        "verilog": "x1y2_e_out[0] -> x2y2_e_in[0]"
+      },
+      {
+        "from": "X1Y2.E1BEG1",
+        "to": "X2Y2.E1END1",
+        "verilog": "x1y2_e_out[1] -> x2y2_e_in[1]"
+      },
+      {
+        "from": "X1Y2.E1BEG2",
+        "to": "X2Y2.E1END2",
+        "verilog": "x1y2_e_out[2] -> x2y2_e_in[2]"
+      },
+      {
+        "from": "X1Y2.E1BEG3",
+        "to": "X2Y2.E1END3",
+        "verilog": "x1y2_e_out[3] -> x2y2_e_in[3]"
+      },
+      {
+        "from": "X2Y1.S1BEG0",
+        "to": "X2Y2.S1END0",
+        "verilog": "x2y1_s_out[0] -> x2y2_s_in[0]"
+      },
+      {
+        "from": "X2Y1.S1BEG1",
+        "to": "X2Y2.S1END1",
+        "verilog": "x2y1_s_out[1] -> x2y2_s_in[1]"
+      },
+      {
+        "from": "X2Y1.S1BEG2",
+        "to": "X2Y2.S1END2",
+        "verilog": "x2y1_s_out[2] -> x2y2_s_in[2]"
+      },
+      {
+        "from": "X2Y1.S1BEG3",
+        "to": "X2Y2.S1END3",
+        "verilog": "x2y1_s_out[3] -> x2y2_s_in[3]"
+      },
+      {
+        "from": "X2Y1.W1BEG0",
+        "to": "X1Y1.W1END0",
+        "verilog": "x2y1_w_out[0] -> x1y1_w_in[0]"
+      },
+      {
+        "from": "X2Y1.W1BEG1",
+        "to": "X1Y1.W1END1",
+        "verilog": "x2y1_w_out[1] -> x1y1_w_in[1]"
+      },
+      {
+        "from": "X2Y1.W1BEG2",
+        "to": "X1Y1.W1END2",
+        "verilog": "x2y1_w_out[2] -> x1y1_w_in[2]"
+      },
+      {
+        "from": "X2Y1.W1BEG3",
+        "to": "X1Y1.W1END3",
+        "verilog": "x2y1_w_out[3] -> x1y1_w_in[3]"
+      },
+      {
+        "from": "X2Y2.N1BEG0",
+        "to": "X2Y1.N1END0",
+        "verilog": "x2y2_n_out[0] -> x2y1_n_in[0]"
+      },
+      {
+        "from": "X2Y2.N1BEG1",
+        "to": "X2Y1.N1END1",
+        "verilog": "x2y2_n_out[1] -> x2y1_n_in[1]"
+      },
+      {
+        "from": "X2Y2.N1BEG2",
+        "to": "X2Y1.N1END2",
+        "verilog": "x2y2_n_out[2] -> x2y1_n_in[2]"
+      },
+      {
+        "from": "X2Y2.N1BEG3",
+        "to": "X2Y1.N1END3",
+        "verilog": "x2y2_n_out[3] -> x2y1_n_in[3]"
+      },
+      {
+        "from": "X2Y2.W1BEG0",
+        "to": "X1Y2.W1END0",
+        "verilog": "x2y2_w_out[0] -> x1y2_w_in[0]"
+      },
+      {
+        "from": "X2Y2.W1BEG1",
+        "to": "X1Y2.W1END1",
+        "verilog": "x2y2_w_out[1] -> x1y2_w_in[1]"
+      },
+      {
+        "from": "X2Y2.W1BEG2",
+        "to": "X1Y2.W1END2",
+        "verilog": "x2y2_w_out[2] -> x1y2_w_in[2]"
+      },
+      {
+        "from": "X2Y2.W1BEG3",
+        "to": "X1Y2.W1END3",
+        "verilog": "x2y2_w_out[3] -> x1y2_w_in[3]"
+      }
+    ]
+  },
+  "reference": {
+    "path": "flow/build/fabric-2x2/fabric_2x2.lvs.v",
+    "sha256": "1e9261bac389cee3fdcfd8070a14c36775a345d4b0b34ddef2ad7afb7b6c34c5",
+    "top": "fabric_2x2",
+    "tile_module": "logic_tile_routed",
+    "form": "flat: the committed gate-level tile inlined once per coordinate, cells and internal nets prefixed with the coordinate",
+    "cells_per_tile": {
+      "X1Y1": 188,
+      "X1Y2": 188,
+      "X2Y1": 188,
+      "X2Y2": 188
+    },
+    "cell_count": 752,
+    "port_count": 24,
+    "ports": [
+      {
+        "name": "x1y1_clk",
+        "direction": "input",
+        "width": 1
+      },
+      {
+        "name": "x1y1_cfg",
+        "direction": "input",
+        "width": 158
+      },
+      {
+        "name": "x1y1_e_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x1y1_n_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x1y1_s_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x1y1_w_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x1y2_clk",
+        "direction": "input",
+        "width": 1
+      },
+      {
+        "name": "x1y2_cfg",
+        "direction": "input",
+        "width": 158
+      },
+      {
+        "name": "x1y2_e_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x1y2_n_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x1y2_s_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x1y2_w_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y1_clk",
+        "direction": "input",
+        "width": 1
+      },
+      {
+        "name": "x2y1_cfg",
+        "direction": "input",
+        "width": 158
+      },
+      {
+        "name": "x2y1_e_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y1_n_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y1_s_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x2y1_w_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x2y2_clk",
+        "direction": "input",
+        "width": 1
+      },
+      {
+        "name": "x2y2_cfg",
+        "direction": "input",
+        "width": 158
+      },
+      {
+        "name": "x2y2_e_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y2_n_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x2y2_s_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y2_w_in",
+        "direction": "input",
+        "width": 4
+      }
+    ],
+    "internal_wires": [
+      "x1y1_e_out",
+      "x1y1_s_out",
+      "x1y2_e_out",
+      "x1y2_n_out",
+      "x2y1_s_out",
+      "x2y1_w_out",
+      "x2y2_n_out",
+      "x2y2_w_out"
+    ]
+  },
+  "check": {
+    "tolerance_um": 0.005,
+    "status": "ok",
+    "findings": [],
+    "tiles": [
+      {
+        "tile": "X1Y1",
+        "cell": "logic_tile_routed_x1y1",
+        "origin_um": {
+          "x": 0.0,
+          "y": 102.315
+        },
+        "geometry_sha256": "b5e3dc40d8026cdbc69042c655ccd68d3af872847a1eacaaf5449571b789b285",
+        "geometry_items": 6855,
+        "pin_labels": 193
+      },
+      {
+        "tile": "X1Y2",
+        "cell": "logic_tile_routed_x1y2",
+        "origin_um": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "geometry_sha256": "b5e3dc40d8026cdbc69042c655ccd68d3af872847a1eacaaf5449571b789b285",
+        "geometry_items": 6855,
+        "pin_labels": 193
+      },
+      {
+        "tile": "X2Y1",
+        "cell": "logic_tile_routed_x2y1",
+        "origin_um": {
+          "x": 102.315,
+          "y": 102.315
+        },
+        "geometry_sha256": "b5e3dc40d8026cdbc69042c655ccd68d3af872847a1eacaaf5449571b789b285",
+        "geometry_items": 6855,
+        "pin_labels": 193
+      },
+      {
+        "tile": "X2Y2",
+        "cell": "logic_tile_routed_x2y2",
+        "origin_um": {
+          "x": 102.315,
+          "y": 0.0
+        },
+        "geometry_sha256": "b5e3dc40d8026cdbc69042c655ccd68d3af872847a1eacaaf5449571b789b285",
+        "geometry_items": 6855,
+        "pin_labels": 193
+      }
+    ],
+    "fabric_links": 32,
+    "fabric_links_joined": 0,
+    "joins": {
+      "fabric_link": 0,
+      "track": 32,
+      "other": 106
+    },
+    "shared_edges": [
+      [
+        "X1Y1",
+        "X2Y1"
+      ],
+      [
+        "X1Y2",
+        "X1Y1"
+      ],
+      [
+        "X1Y2",
+        "X2Y2"
+      ],
+      [
+        "X2Y2",
+        "X2Y1"
+      ]
+    ],
+    "fabric_link_detail": [
+      {
+        "from": "x1y1_e_out[0]",
+        "to": "x2y1_e_in[0]",
+        "joined": false
+      },
+      {
+        "from": "x1y1_e_out[1]",
+        "to": "x2y1_e_in[1]",
+        "joined": false
+      },
+      {
+        "from": "x1y1_e_out[2]",
+        "to": "x2y1_e_in[2]",
+        "joined": false
+      },
+      {
+        "from": "x1y1_e_out[3]",
+        "to": "x2y1_e_in[3]",
+        "joined": false
+      },
+      {
+        "from": "x1y1_s_out[0]",
+        "to": "x1y2_s_in[0]",
+        "joined": false
+      },
+      {
+        "from": "x1y1_s_out[1]",
+        "to": "x1y2_s_in[1]",
+        "joined": false
+      },
+      {
+        "from": "x1y1_s_out[2]",
+        "to": "x1y2_s_in[2]",
+        "joined": false
+      },
+      {
+        "from": "x1y1_s_out[3]",
+        "to": "x1y2_s_in[3]",
+        "joined": false
+      },
+      {
+        "from": "x1y2_n_out[0]",
+        "to": "x1y1_n_in[0]",
+        "joined": false
+      },
+      {
+        "from": "x1y2_n_out[1]",
+        "to": "x1y1_n_in[1]",
+        "joined": false
+      },
+      {
+        "from": "x1y2_n_out[2]",
+        "to": "x1y1_n_in[2]",
+        "joined": false
+      },
+      {
+        "from": "x1y2_n_out[3]",
+        "to": "x1y1_n_in[3]",
+        "joined": false
+      },
+      {
+        "from": "x1y2_e_out[0]",
+        "to": "x2y2_e_in[0]",
+        "joined": false
+      },
+      {
+        "from": "x1y2_e_out[1]",
+        "to": "x2y2_e_in[1]",
+        "joined": false
+      },
+      {
+        "from": "x1y2_e_out[2]",
+        "to": "x2y2_e_in[2]",
+        "joined": false
+      },
+      {
+        "from": "x1y2_e_out[3]",
+        "to": "x2y2_e_in[3]",
+        "joined": false
+      },
+      {
+        "from": "x2y1_s_out[0]",
+        "to": "x2y2_s_in[0]",
+        "joined": false
+      },
+      {
+        "from": "x2y1_s_out[1]",
+        "to": "x2y2_s_in[1]",
+        "joined": false
+      },
+      {
+        "from": "x2y1_s_out[2]",
+        "to": "x2y2_s_in[2]",
+        "joined": false
+      },
+      {
+        "from": "x2y1_s_out[3]",
+        "to": "x2y2_s_in[3]",
+        "joined": false
+      },
+      {
+        "from": "x2y1_w_out[0]",
+        "to": "x1y1_w_in[0]",
+        "joined": false
+      },
+      {
+        "from": "x2y1_w_out[1]",
+        "to": "x1y1_w_in[1]",
+        "joined": false
+      },
+      {
+        "from": "x2y1_w_out[2]",
+        "to": "x1y1_w_in[2]",
+        "joined": false
+      },
+      {
+        "from": "x2y1_w_out[3]",
+        "to": "x1y1_w_in[3]",
+        "joined": false
+      },
+      {
+        "from": "x2y2_n_out[0]",
+        "to": "x2y1_n_in[0]",
+        "joined": false
+      },
+      {
+        "from": "x2y2_n_out[1]",
+        "to": "x2y1_n_in[1]",
+        "joined": false
+      },
+      {
+        "from": "x2y2_n_out[2]",
+        "to": "x2y1_n_in[2]",
+        "joined": false
+      },
+      {
+        "from": "x2y2_n_out[3]",
+        "to": "x2y1_n_in[3]",
+        "joined": false
+      },
+      {
+        "from": "x2y2_w_out[0]",
+        "to": "x1y2_w_in[0]",
+        "joined": false
+      },
+      {
+        "from": "x2y2_w_out[1]",
+        "to": "x1y2_w_in[1]",
+        "joined": false
+      },
+      {
+        "from": "x2y2_w_out[2]",
+        "to": "x1y2_w_in[2]",
+        "joined": false
+      },
+      {
+        "from": "x2y2_w_out[3]",
+        "to": "x1y2_w_in[3]",
+        "joined": false
+      }
+    ],
+    "join_detail": [
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_in[0]",
+          "x2y1_w_out[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 111.875,
+          "right": 103.315,
+          "top": 112.495
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_in[1]",
+          "x2y1_w_out[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 112.715,
+          "right": 103.315,
+          "top": 112.915
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_in[2]",
+          "x2y1_w_out[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 113.555,
+          "right": 103.315,
+          "top": 113.755
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_in[3]",
+          "x2y1_w_out[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 114.395,
+          "right": 103.315,
+          "top": 114.595
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_out[0]",
+          "x2y1_w_in[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 124.895,
+          "right": 103.315,
+          "top": 125.515
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_out[1]",
+          "x2y1_w_in[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 126.155,
+          "right": 103.315,
+          "top": 126.355
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_out[2]",
+          "x2y1_w_in[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 126.99000000000001,
+          "right": 103.315,
+          "top": 127.2
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_out[3]",
+          "x2y1_w_in[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 127.83500000000001,
+          "right": 103.315,
+          "top": 128.035
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[154]",
+          "x2y1_cfg[65]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 132.875,
+          "right": 103.315,
+          "top": 133.495
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[150]",
+          "x2y1_cfg[91]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 133.715,
+          "right": 103.315,
+          "top": 133.915
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[142]",
+          "x2y1_cfg[70]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 134.555,
+          "right": 103.315,
+          "top": 134.755
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[139]",
+          "x2y1_cfg[57]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 135.395,
+          "right": 103.315,
+          "top": 135.595
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[143]",
+          "x2y1_cfg[98]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 136.235,
+          "right": 103.315,
+          "top": 136.435
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[132]",
+          "x2y1_cfg[88]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 137.07500000000002,
+          "right": 103.315,
+          "top": 137.275
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[131]",
+          "x2y1_cfg[80]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 137.915,
+          "right": 103.315,
+          "top": 138.115
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[156]",
+          "x2y1_cfg[68]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 138.755,
+          "right": 103.315,
+          "top": 138.955
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[152]",
+          "x2y1_cfg[63]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 139.595,
+          "right": 103.315,
+          "top": 139.79500000000002
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[136]",
+          "x2y1_cfg[58]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 140.435,
+          "right": 103.315,
+          "top": 140.635
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[126]",
+          "x2y1_cfg[53]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 141.275,
+          "right": 103.315,
+          "top": 141.475
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[147]",
+          "x2y1_cfg[101]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 142.115,
+          "right": 103.315,
+          "top": 142.315
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[123]",
+          "x2y1_cfg[96]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 142.955,
+          "right": 103.315,
+          "top": 143.155
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[144]",
+          "x2y1_cfg[92]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 143.79500000000002,
+          "right": 103.315,
+          "top": 143.995
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[148]",
+          "x2y1_cfg[78]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 144.635,
+          "right": 103.315,
+          "top": 144.835
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[119]",
+          "x2y1_cfg[84]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 145.475,
+          "right": 103.315,
+          "top": 145.675
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[118]",
+          "x2y1_cfg[105]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 146.315,
+          "right": 103.315,
+          "top": 146.51500000000001
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[116]",
+          "x2y1_cfg[76]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 146.735,
+          "right": 103.315,
+          "top": 147.355
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[138]",
+          "x2y1_cfg[72]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 147.995,
+          "right": 103.315,
+          "top": 148.195
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[124]",
+          "x2y1_cfg[54]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 148.835,
+          "right": 103.315,
+          "top": 149.035
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[112]",
+          "x2y1_cfg[64]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 149.675,
+          "right": 103.315,
+          "top": 149.875
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[151]",
+          "x2y1_cfg[60]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 150.51500000000001,
+          "right": 103.315,
+          "top": 150.715
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[134]",
+          "x2y1_cfg[56]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 151.355,
+          "right": 103.315,
+          "top": 151.555
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[122]",
+          "x2y1_cfg[94]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 152.195,
+          "right": 103.315,
+          "top": 152.395
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[107]",
+          "x2y1_cfg[83]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 153.035,
+          "right": 103.315,
+          "top": 153.235
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[109]",
+          "x2y1_cfg[102]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 153.875,
+          "right": 103.315,
+          "top": 154.07500000000002
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[140]",
+          "x2y1_cfg[103]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 154.715,
+          "right": 103.315,
+          "top": 154.915
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[117]",
+          "x2y1_cfg[104]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 155.555,
+          "right": 103.315,
+          "top": 155.755
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[121]",
+          "x2y1_cfg[81]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 156.395,
+          "right": 103.315,
+          "top": 156.595
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[111]",
+          "x2y1_cfg[93]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 157.235,
+          "right": 103.315,
+          "top": 157.435
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[129]",
+          "x2y1_cfg[55]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 158.07500000000002,
+          "right": 103.315,
+          "top": 158.275
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[133]",
+          "x2y1_cfg[71]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 158.915,
+          "right": 103.315,
+          "top": 159.115
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[127]",
+          "x2y1_cfg[97]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 159.755,
+          "right": 103.315,
+          "top": 159.955
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[130]",
+          "x2y1_cfg[59]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 160.595,
+          "right": 103.315,
+          "top": 160.79500000000002
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[135]",
+          "x2y1_cfg[61]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 161.435,
+          "right": 103.315,
+          "top": 161.635
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[146]",
+          "x2y1_cfg[62]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 162.275,
+          "right": 103.315,
+          "top": 162.475
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[153]",
+          "x2y1_cfg[75]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 163.115,
+          "right": 103.315,
+          "top": 163.315
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[157]",
+          "x2y1_cfg[95]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 163.955,
+          "right": 103.315,
+          "top": 164.155
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[149]",
+          "x2y1_cfg[66]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 164.79500000000002,
+          "right": 103.315,
+          "top": 164.995
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[115]",
+          "x2y1_cfg[67]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 165.635,
+          "right": 103.315,
+          "top": 165.835
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[120]",
+          "x2y1_cfg[69]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 166.475,
+          "right": 103.315,
+          "top": 166.675
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[125]",
+          "x2y1_cfg[74]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 167.315,
+          "right": 103.315,
+          "top": 167.51500000000001
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[137]",
+          "x2y1_cfg[87]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 168.155,
+          "right": 103.315,
+          "top": 168.355
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[141]",
+          "x2y1_cfg[73]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 168.995,
+          "right": 103.315,
+          "top": 169.195
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[155]",
+          "x2y1_cfg[77]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 169.835,
+          "right": 103.315,
+          "top": 170.035
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[113]",
+          "x2y1_cfg[79]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 170.675,
+          "right": 103.315,
+          "top": 170.875
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[128]",
+          "x2y1_cfg[82]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 171.095,
+          "right": 103.315,
+          "top": 171.715
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[145]",
+          "x2y1_cfg[85]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 172.355,
+          "right": 103.315,
+          "top": 172.555
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[114]",
+          "x2y1_cfg[86]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 173.195,
+          "right": 103.315,
+          "top": 173.395
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[110]",
+          "x2y1_cfg[89]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 173.615,
+          "right": 103.315,
+          "top": 174.235
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[108]",
+          "x2y1_cfg[90]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 174.87,
+          "right": 103.315,
+          "top": 175.08
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_cfg[106]",
+          "x2y1_cfg[99]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 175.715,
+          "right": 103.315,
+          "top": 175.915
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_in[0]",
+          "x2y2_w_out[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 9.56,
+          "right": 103.315,
+          "top": 10.18
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_in[1]",
+          "x2y2_w_out[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 10.4,
+          "right": 103.315,
+          "top": 10.6
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_in[2]",
+          "x2y2_w_out[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 11.24,
+          "right": 103.315,
+          "top": 11.44
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_in[3]",
+          "x2y2_w_out[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 12.08,
+          "right": 103.315,
+          "top": 12.280000000000001
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_out[0]",
+          "x2y2_w_in[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 22.580000000000002,
+          "right": 103.315,
+          "top": 23.2
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_out[1]",
+          "x2y2_w_in[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 23.84,
+          "right": 103.315,
+          "top": 24.04
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_out[2]",
+          "x2y2_w_in[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 24.675,
+          "right": 103.315,
+          "top": 24.885
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_out[3]",
+          "x2y2_w_in[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 25.52,
+          "right": 103.315,
+          "top": 25.72
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[154]",
+          "x2y2_cfg[65]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 30.560000000000002,
+          "right": 103.315,
+          "top": 31.18
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[150]",
+          "x2y2_cfg[91]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 31.400000000000002,
+          "right": 103.315,
+          "top": 31.6
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[142]",
+          "x2y2_cfg[70]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 32.24,
+          "right": 103.315,
+          "top": 32.44
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[139]",
+          "x2y2_cfg[57]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 33.08,
+          "right": 103.315,
+          "top": 33.28
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[143]",
+          "x2y2_cfg[98]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 33.92,
+          "right": 103.315,
+          "top": 34.12
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[132]",
+          "x2y2_cfg[88]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 34.76,
+          "right": 103.315,
+          "top": 34.96
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[131]",
+          "x2y2_cfg[80]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 35.6,
+          "right": 103.315,
+          "top": 35.800000000000004
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[156]",
+          "x2y2_cfg[68]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 36.44,
+          "right": 103.315,
+          "top": 36.64
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[152]",
+          "x2y2_cfg[63]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 37.28,
+          "right": 103.315,
+          "top": 37.480000000000004
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[136]",
+          "x2y2_cfg[58]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 38.12,
+          "right": 103.315,
+          "top": 38.32
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[126]",
+          "x2y2_cfg[53]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 38.96,
+          "right": 103.315,
+          "top": 39.160000000000004
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[147]",
+          "x2y2_cfg[101]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 39.800000000000004,
+          "right": 103.315,
+          "top": 40.0
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[123]",
+          "x2y2_cfg[96]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 40.64,
+          "right": 103.315,
+          "top": 40.84
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[144]",
+          "x2y2_cfg[92]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 41.480000000000004,
+          "right": 103.315,
+          "top": 41.68
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[148]",
+          "x2y2_cfg[78]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 42.32,
+          "right": 103.315,
+          "top": 42.52
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[119]",
+          "x2y2_cfg[84]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 43.160000000000004,
+          "right": 103.315,
+          "top": 43.36
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[118]",
+          "x2y2_cfg[105]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 44.0,
+          "right": 103.315,
+          "top": 44.2
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[116]",
+          "x2y2_cfg[76]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 44.42,
+          "right": 103.315,
+          "top": 45.04
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[138]",
+          "x2y2_cfg[72]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 45.68,
+          "right": 103.315,
+          "top": 45.88
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[124]",
+          "x2y2_cfg[54]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 46.52,
+          "right": 103.315,
+          "top": 46.72
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[112]",
+          "x2y2_cfg[64]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 47.36,
+          "right": 103.315,
+          "top": 47.56
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[151]",
+          "x2y2_cfg[60]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 48.2,
+          "right": 103.315,
+          "top": 48.4
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[134]",
+          "x2y2_cfg[56]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 49.04,
+          "right": 103.315,
+          "top": 49.24
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[122]",
+          "x2y2_cfg[94]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 49.88,
+          "right": 103.315,
+          "top": 50.08
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[107]",
+          "x2y2_cfg[83]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 50.72,
+          "right": 103.315,
+          "top": 50.92
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[109]",
+          "x2y2_cfg[102]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 51.56,
+          "right": 103.315,
+          "top": 51.76
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[140]",
+          "x2y2_cfg[103]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 52.4,
+          "right": 103.315,
+          "top": 52.6
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[117]",
+          "x2y2_cfg[104]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 53.24,
+          "right": 103.315,
+          "top": 53.44
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[121]",
+          "x2y2_cfg[81]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 54.08,
+          "right": 103.315,
+          "top": 54.28
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[111]",
+          "x2y2_cfg[93]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 54.92,
+          "right": 103.315,
+          "top": 55.120000000000005
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[129]",
+          "x2y2_cfg[55]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 55.76,
+          "right": 103.315,
+          "top": 55.96
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[133]",
+          "x2y2_cfg[71]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 56.6,
+          "right": 103.315,
+          "top": 56.800000000000004
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[127]",
+          "x2y2_cfg[97]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 57.44,
+          "right": 103.315,
+          "top": 57.64
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[130]",
+          "x2y2_cfg[59]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 58.28,
+          "right": 103.315,
+          "top": 58.480000000000004
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[135]",
+          "x2y2_cfg[61]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 59.120000000000005,
+          "right": 103.315,
+          "top": 59.32
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[146]",
+          "x2y2_cfg[62]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 59.96,
+          "right": 103.315,
+          "top": 60.160000000000004
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[153]",
+          "x2y2_cfg[75]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 60.800000000000004,
+          "right": 103.315,
+          "top": 61.0
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[157]",
+          "x2y2_cfg[95]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 61.64,
+          "right": 103.315,
+          "top": 61.84
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[149]",
+          "x2y2_cfg[66]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 62.480000000000004,
+          "right": 103.315,
+          "top": 62.68
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[115]",
+          "x2y2_cfg[67]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 63.32,
+          "right": 103.315,
+          "top": 63.52
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[120]",
+          "x2y2_cfg[69]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 64.16,
+          "right": 103.315,
+          "top": 64.36
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[125]",
+          "x2y2_cfg[74]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 65.0,
+          "right": 103.315,
+          "top": 65.2
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[137]",
+          "x2y2_cfg[87]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 65.84,
+          "right": 103.315,
+          "top": 66.04
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[141]",
+          "x2y2_cfg[73]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 66.68,
+          "right": 103.315,
+          "top": 66.88
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[155]",
+          "x2y2_cfg[77]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 67.52,
+          "right": 103.315,
+          "top": 67.72
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[113]",
+          "x2y2_cfg[79]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 68.36,
+          "right": 103.315,
+          "top": 68.56
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[128]",
+          "x2y2_cfg[82]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 68.78,
+          "right": 103.315,
+          "top": 69.4
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[145]",
+          "x2y2_cfg[85]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 70.04,
+          "right": 103.315,
+          "top": 70.24
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[114]",
+          "x2y2_cfg[86]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 70.88,
+          "right": 103.315,
+          "top": 71.08
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[110]",
+          "x2y2_cfg[89]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 71.3,
+          "right": 103.315,
+          "top": 71.92
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[108]",
+          "x2y2_cfg[90]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 72.555,
+          "right": 103.315,
+          "top": 72.765
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_cfg[106]",
+          "x2y2_cfg[99]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 73.4,
+          "right": 103.315,
+          "top": 73.60000000000001
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_in[2]",
+          "x1y1_s_out[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 11.895,
+          "bottom": 101.315,
+          "right": 12.105,
+          "top": 103.3
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_in[0]",
+          "x1y1_s_out[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 9.02,
+          "bottom": 101.315,
+          "right": 10.18,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_in[1]",
+          "x1y1_s_out[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 10.94,
+          "bottom": 101.315,
+          "right": 11.14,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_in[3]",
+          "x1y1_s_out[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 12.86,
+          "bottom": 101.315,
+          "right": 13.540000000000001,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_out[0]",
+          "x1y1_s_in[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 22.46,
+          "bottom": 101.315,
+          "right": 22.66,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_out[1]",
+          "x1y1_s_in[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 23.42,
+          "bottom": 101.315,
+          "right": 23.62,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_out[2]",
+          "x1y1_s_in[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 24.38,
+          "bottom": 101.315,
+          "right": 24.580000000000002,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_out[3]",
+          "x1y1_s_in[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 25.34,
+          "bottom": 101.315,
+          "right": 25.54,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_cfg[52]",
+          "x1y1_clk"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 39.74,
+          "bottom": 101.315,
+          "right": 40.9,
+          "top": 103.315
+        },
+        "kind": "other"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_in[2]",
+          "x2y1_s_out[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 114.21000000000001,
+          "bottom": 101.315,
+          "right": 114.42,
+          "top": 103.3
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_in[0]",
+          "x2y1_s_out[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 111.33500000000001,
+          "bottom": 101.315,
+          "right": 112.495,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_in[1]",
+          "x2y1_s_out[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 113.255,
+          "bottom": 101.315,
+          "right": 113.455,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_in[3]",
+          "x2y1_s_out[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 115.175,
+          "bottom": 101.315,
+          "right": 115.855,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_out[0]",
+          "x2y1_s_in[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 124.775,
+          "bottom": 101.315,
+          "right": 124.97500000000001,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_out[1]",
+          "x2y1_s_in[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 125.735,
+          "bottom": 101.315,
+          "right": 125.935,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_out[2]",
+          "x2y1_s_in[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 126.69500000000001,
+          "bottom": 101.315,
+          "right": 126.895,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_out[3]",
+          "x2y1_s_in[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 127.655,
+          "bottom": 101.315,
+          "right": 127.855,
+          "top": 103.315
+        },
+        "kind": "track"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_cfg[52]",
+          "x2y1_clk"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 142.055,
+          "bottom": 101.315,
+          "right": 143.215,
+          "top": 103.315
+        },
+        "kind": "other"
+      }
+    ]
+  }
+}

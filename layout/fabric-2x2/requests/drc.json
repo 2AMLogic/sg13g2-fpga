@@ -1,0 +1,7 @@
+{
+  "file": "__FABRIC_GDS__",
+  "deck": "sg13g2",
+  "top": "fabric_2x2",
+  "engine": "curated",
+  "pdk": "ihp-sg13g2"
+}

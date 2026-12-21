@@ -4,7 +4,20 @@
 # behind it, so an edit under rtl/ or verification/ could break a bench with
 # every check still green. This job runs verification/cold-start.sh — the same
 # one-command cold start a third party runs, named by
-# manifests/inventories/item-9.json — and fails on any FAIL or NOT-RUN.
+# manifests/inventories/item-9.json — and fails on any FAIL or NOT-RUN, then
+# runs verification/blinky.sh — README.md § Reproduce's timed
+# RTL-to-bitstream command — on the same toolchain, so that claim cannot go
+# stale silently either (issue #138). A second job,
+# fixtures-regenerate-fail-path, runs
+# verification/test-fixtures-regenerate-fail.sh — the committed regression
+# test for the fixture-stage FAIL path (issue #153) — and
+# verification/test-toolchain-pins.sh — the committed regression test for the
+# FABulous / nextpnr pin gate the bench runner and the blinky demo share
+# (issue #169), and — since issue #183 —
+# verification/test-generator-log-normalize.sh — the committed regression
+# test for the generator-log normalization the G1 and G2 generation drivers
+# share through verification/manifest-mask.sh. All three stub the whole
+# toolchain in a temp dir and need none of the pins above.
 #
 # This is not, and must not be made, a required status check: it is
 # path-filtered, so it does not run at all on a docs- or layout-only pull
@@ -73,7 +86,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.local/icarus
-          key: icarus-${{ runner.os }}-${{ steps.pins.outputs.icarus }}
+          # The build recipe lives in the workflow itself ("Build the pinned
+          # iverilog from source" below), so the key hashes this file too: a
+          # recipe edit at an unchanged pin misses the cache instead of
+          # silently serving the previously built binary.
+          key: icarus-${{ runner.os }}-${{ steps.pins.outputs.icarus }}-${{ hashFiles('.github/workflows/verification.yml') }}
 
       - name: Build the pinned iverilog from source
         if: steps.icarus-cache.outputs.cache-hit != 'true'
@@ -117,9 +134,12 @@ jobs:
           fi
           echo "iverilog matches the $ICARUS_PIN pin"
 
-      # Keyed on verification/run.sh as well as the pin file: the tarball URL
-      # and its sha256 are literals in run.sh (OSS_URL, OSS_SHA), not read from
-      # flow/toolchain.json, so a bump in either place must miss the cache.
+      # Keyed on verification/run.sh as well as the pin file: the pin file
+      # carries the tarball URL and its sha256 (run.sh reads both from it),
+      # and run.sh carries the tarball extraction recipe
+      # (verification/run.sh:74-76: which oss-cad-suite/* subtrees get
+      # unpacked), so adding a subtree at an unchanged pin misses the cache
+      # instead of being served one that lacks it.
       # flow/build/fab-venv is deliberately not cached - `uv pip install
       # fabulous-fpga` is cheap next to the suite, and a cached venv would pin
       # absolute paths to an interpreter that is not in the same cache.
@@ -129,27 +149,25 @@ jobs:
           path: flow/build/oss-cad-suite
           key: oss-cad-suite-${{ runner.os }}-${{ hashFiles('flow/toolchain.json', 'verification/run.sh') }}
 
-      # PATH ordering here is load-bearing, in both directions.
-      #
-      # Appended last: FABulous shells out to a bare `yosys` (its YosysJson
-      # reader) while generating the fabric, and verification/run.sh only puts
-      # the suite on PATH inside a later subshell - so on a machine with no
-      # host-wide yosys, fabulous_generate FAILs with
-      # "FileNotFoundError: 'yosys'" and cascades NOT-RUN onto the five benches
-      # that need the generated tile (16 PASS / 1 FAIL / 5 NOT-RUN). A GitHub
-      # runner is exactly that machine. flow/toolchain.json already names the
-      # suite's yosys as the one for this stage, so making it visible is the
-      # documented configuration, not a workaround for a wrong tool.
-      #
-      # Prepended first: the suite also bundles its own iverilog, and it is
-      # 14.0 (devel) - putting the suite ahead of the pinned build would make
-      # run.sh's preflight compare 14.0 against the 13.0 pin and exit 1. The
-      # pinned iverilog must therefore stay ahead of the suite, and the suite
-      # must stay behind everything else.
+      # The pinned iverilog stays on PATH; the OSS CAD Suite must not be.
+      # run.sh gives FABulous the suite's yosys explicitly (FAB_YOSYS_PATH) and
+      # already puts the suite on PATH inside its mapping subshell, so nothing
+      # here needs the suite's bin -- and putting it on PATH would let its
+      # bundled iverilog 14.0 (devel) shadow the 13.0 pin the preflight
+      # compares against.
       - name: Run the cold start (fetch the pinned toolchain, run every bench)
         run: |
           set -euo pipefail
-          export PATH="$HOME/.local/icarus/bin:$PATH:$GITHUB_WORKSPACE/flow/build/oss-cad-suite/bin"
+          export PATH="$HOME/.local/icarus/bin:$PATH"
+          # Self-containment check (#86): the suite's bin is deliberately NOT
+          # on PATH. If a host-wide yosys or nextpnr-generic is visible, this
+          # job cannot prove the cold start resolves them from flow/build/.
+          for t in yosys nextpnr-generic; do
+            if command -v "$t" > /dev/null; then
+              echo "::error::$t is on PATH ($(command -v "$t")); the cold start must resolve it from flow/build/"
+              exit 1
+            fi
+          done
           verification/cold-start.sh
 
       # if: always() - a red run is exactly when the per-bench verdicts are
@@ -160,6 +178,15 @@ jobs:
       # *.failures - the compiled .vvp images and the generated stimulus
       # streams in the same directory are ~5 MB of the 5.5 MB and are
       # reproducible from the inputs.
+      - name: Run the blinky example (the README command)
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.local/icarus/bin:$PATH"
+          # The toolchain is already under flow/build/ (cold start above), so
+          # this is the warm path of README.md § Reproduce's timed command.
+          # It must fail the job on any failed stage or simulation verdict.
+          verification/blinky.sh
+
       - name: Upload summary.txt and results.tsv
         if: always()
         uses: actions/upload-artifact@v4
@@ -171,6 +198,8 @@ jobs:
             flow/build/verification/env.txt
             flow/build/verification/logs/**/*.log
             flow/build/verification/logs/**/*.failures
+            flow/build/blinky-run.env
+            flow/build/blinky-run/logs/*.log
           if-no-files-found: error
 
       # cold-start.sh exits nonzero only on FAIL; verification/run.sh records a
@@ -188,11 +217,13 @@ jobs:
             exit 1
           fi
           # run.sh writes results.tsv first and summary.txt last, so a missing
-          # summary means it aborted mid-suite and the remaining benches have
-          # no verdict at all - which must not be mistaken for a pass. Observed
-          # for real: on a corrupted fixture, `set -e` plus a failing
-          # `py_cfg="$(... decode ...)"` command substitution ends the script
-          # before the summary is written.
+          # summary means the run ended before the suite did and the remaining
+          # benches have no verdict at all - which must not be mistaken for a
+          # pass. Kept as defence in depth: run.sh now records a failing
+          # decode, an unreadable .cfg fixture or a failing corrupt-stream
+          # generator as a FAIL for the bench it belongs to and continues, so
+          # a mid-suite step failure no longer ends the script before the
+          # summary is written.
           if [ ! -f "$OUT/summary.txt" ]; then
             echo "::error::summary.txt is missing - run.sh aborted before the end of the suite; results.tsv below shows how far it got"
             cat "$TSV"
@@ -204,3 +235,42 @@ jobs:
             exit 1
           fi
           echo "no NOT-RUN benches"
+
+  # The fixture-stage FAIL path (issue #153): a byte mismatch between the
+  # assembler and FABulous bit_gen must make
+  # verification/fixtures-regenerate.sh exit nonzero with no byte-identical
+  # line for the mismatching design. verification/test-fixtures-regenerate-fail.sh
+  # stubs the whole toolchain in a temp dir and keeps the real `cmp`, so it
+  # deliberately runs as its own job, without any of the pins the benches job
+  # builds -- toolchain-independence is structural, not a matter of step
+  # order there. A nonzero exit fails the step and the job.
+  fixtures-regenerate-fail-path:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Run the fixtures-regenerate FAIL-path regression test
+        run: verification/test-fixtures-regenerate-fail.sh
+
+      # The pin gate the bench runner and the blinky demo share (issue #169):
+      # both source verification/common/flow/toolchain-pins.sh for their
+      # FABulous / nextpnr-generic banner comparisons, so a comparison
+      # weakened there would let a stale tool through both entry points at
+      # once. verification/test-toolchain-pins.sh runs both drivers in a
+      # stubbed tree through the accept and reject cases.
+      - name: Run the toolchain pin-gate regression test
+        run: verification/test-toolchain-pins.sh
+
+      # The generator-log normalization behind the G1 and G2 records
+      # (issue #183): verification/manifest-mask.sh's
+      # normalize_generator_log is the one pipeline both generation drivers
+      # feed their generator.log through, so an edit to its tile-line
+      # grammar, ordering or mask rule that moved either record would
+      # otherwise surface only at the next hand-run --record.
+      # verification/test-generator-log-normalize.sh runs both drivers in a
+      # stubbed tree through the accept case (the records' bytes) and the
+      # reject case (a `Resolved yosys path:` fallback line).
+      - name: Run the generator-log normalization regression test
+        run: verification/test-generator-log-normalize.sh

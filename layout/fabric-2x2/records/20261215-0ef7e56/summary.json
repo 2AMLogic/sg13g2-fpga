@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "record": "20261215-0ef7e56",
+  "issue": 189,
+  "top": "fabric_2x2",
+  "inputs": {
+    "tile_gds": {
+      "path": "layout/records/20261030-09fa1bd/logic_tile_routed.gds",
+      "sha256": "339931777dce865e60e70c49dbc431aedf92e879b353c34180b5b2c417970bfa"
+    },
+    "tile_verilog": {
+      "path": "layout/records/20261030-09fa1bd/logic_tile_routed.routed.v",
+      "sha256": "ed9cc81c9c2b468b533e013cba6fbefdabee7c5ef352393863ea9e288c5edad0"
+    },
+    "fabric_csv": {
+      "path": "rtl/fabric-2x2/fabric.csv",
+      "sha256": "209bfec3752b3955b69003ab70d674e18a28871ef8cef8ff96ad48558e75328a"
+    },
+    "tile_csv": {
+      "path": "rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv",
+      "sha256": "bcb5e1322959a1e8e1fba7748a3c32030431b6e51ffe8d9c8293f099c332de61"
+    }
+  },
+  "tile_record": "layout/records/20261030-09fa1bd",
+  "tile": {
+    "cell": "logic_tile_routed",
+    "bbox_um": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 102.315,
+      "top": 102.315
+    },
+    "pitch_um": {
+      "x": 102.315,
+      "y": 102.315
+    },
+    "geometry_sha256": "b5e3dc40d8026cdbc69042c655ccd68d3af872847a1eacaaf5449571b789b285"
+  },
+  "fabric": {
+    "top": "fabric_2x2",
+    "gds_sha256": "c19306cc2850856e6bc739a181ffe230f0ef2f25a41f13eb36c3ad455dbc09e5",
+    "bbox_um": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 204.63,
+      "top": 204.63
+    },
+    "logic_tiles": [
+      "X1Y1",
+      "X1Y2",
+      "X2Y1",
+      "X2Y2"
+    ]
+  },
+  "reference": {
+    "sha256": "1e9261bac389cee3fdcfd8070a14c36775a345d4b0b34ddef2ad7afb7b6c34c5",
+    "top": "fabric_2x2",
+    "form": "flat: the committed gate-level tile inlined once per coordinate, cells and internal nets prefixed with the coordinate",
+    "cells_per_tile": {
+      "X1Y1": 188,
+      "X1Y2": 188,
+      "X2Y1": 188,
+      "X2Y2": 188
+    },
+    "cell_count": 752,
+    "port_count": 24
+  },
+  "tools": {
+    "klt": {
+      "klt_version": "0.9.0",
+      "klt_git_commit": "5dbbad05ff42265c92a6f3d2f20d1bbcd2957d49",
+      "klayout_version": "0.30.12",
+      "pdk": {
+        "name": "ihp-sg13g2",
+        "source": "PDK_ROOT environment variable",
+        "version": "fetched:0.3.0"
+      }
+    },
+    "assembler": {
+      "klayout_version": "0.30.12",
+      "python_version": "3.14.10"
+    }
+  },
+  "commands": {
+    "assemble": "KLT_PY layout/fabric-2x2/assemble.py --tile-gds <tile-record>/logic_tile_routed.gds --tile-verilog <tile-record>/logic_tile_routed.routed.v --fabric-csv rtl/fabric-2x2/fabric.csv --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv --out-dir flow/build/fabric-2x2",
+    "drc": "klt drc (layout/fabric-2x2/requests/drc.json: deck sg13g2, top fabric_2x2, engine curated)",
+    "extract": "klt extract (layout/fabric-2x2/requests/extract.json: --abstract-cells sg13g2_*, --def-net-names)",
+    "lvs": "klt lvs (layout/fabric-2x2/requests/lvs.json: reference.form gate-level-verilog against the flat fabric reference)",
+    "tile_control": "klt extract + klt lvs (layout/fabric-2x2/requests/tile-extract.json, tile-lvs.json) per copy, reference = the committed logic_tile_routed.routed.v",
+    "array_check": "klt array-check --translate <pitch>,0 | 0,<pitch> --layers <every layer in the stream> --top fabric_2x2"
+  },
+  "exit_codes": {
+    "assemble": 0,
+    "drc": 0,
+    "extract": 0,
+    "lvs": 3,
+    "array-check-x": 0,
+    "array-check-y": 0,
+    "tile-x1y1-extract": 0,
+    "tile-x1y1-lvs": 0,
+    "tile-x1y2-extract": 0,
+    "tile-x1y2-lvs": 0,
+    "tile-x2y1-extract": 0,
+    "tile-x2y1-lvs": 0,
+    "tile-x2y2-extract": 0,
+    "tile-x2y2-lvs": 0
+  },
+  "check_exit_codes": {
+    "drc": 0,
+    "extract": 0,
+    "tile-x1y1-extract": 0,
+    "tile-x1y2-extract": 0,
+    "tile-x2y1-extract": 0,
+    "tile-x2y2-extract": 0,
+    "lvs": 0,
+    "tile-x1y1-lvs": 0,
+    "tile-x1y2-lvs": 0,
+    "tile-x2y1-lvs": 0,
+    "tile-x2y2-lvs": 0
+  },
+  "verdicts": {
+    "assembly": {
+      "status": "ok",
+      "findings": [],
+      "fabric_links": 32,
+      "fabric_links_joined": 0,
+      "joins": {
+        "fabric_link": 0,
+        "track": 32,
+        "other": 106
+      },
+      "shared_edges": [
+        [
+          "X1Y1",
+          "X2Y1"
+        ],
+        [
+          "X1Y2",
+          "X1Y1"
+        ],
+        [
+          "X1Y2",
+          "X2Y2"
+        ],
+        [
+          "X2Y2",
+          "X2Y1"
+        ]
+      ]
+    },
+    "drc": {
+      "status": "clean",
+      "violation_count": 0,
+      "rules_checked": 54,
+      "rules_skipped": [
+        "metal5.enclosing.mim.1",
+        "mim.enclosing.topvia1.1",
+        "nwell.enclosing.nactiv.1",
+        "nwell.enclosing.nactiv.dig.1",
+        "nwell.enclosing.nactiv.hv.1",
+        "nwell.space.nactiv.1",
+        "nwell.space.nactiv.dig.1",
+        "nwell.space.nactiv.hv.1"
+      ]
+    },
+    "extract": {
+      "status": "extracted",
+      "net_count": 1322,
+      "pin_count": 1322
+    },
+    "lvs": {
+      "status": "mismatch",
+      "mismatch_count": 617,
+      "error_count": 615,
+      "category_counts": {
+        "hints.rejected": 122,
+        "net.merged": 176,
+        "net.split": 78,
+        "topology": 239,
+        "topology.power_only_pruned": 1,
+        "topology.top_level_pins_anchored": 1
+      },
+      "counts": {
+        "nets": {
+          "layout": 1322,
+          "reference": 1420,
+          "matched": 1139
+        },
+        "devices": {
+          "layout": 0,
+          "reference": 0,
+          "matched": 0
+        },
+        "pins": {
+          "layout": 1322,
+          "reference": 700,
+          "matched": 1493
+        }
+      },
+      "power_connectivity": "mismatch",
+      "anchored_pins": 578
+    },
+    "array_check": {
+      "x": "clean",
+      "y": "clean"
+    }
+  },
+  "tile_control": [
+    {
+      "tile": "X1Y1",
+      "net_count": 365,
+      "lvs": {
+        "status": "match",
+        "mismatch_count": 1,
+        "power_connectivity": "match"
+      },
+      "lvs_rc": 0
+    },
+    {
+      "tile": "X1Y2",
+      "net_count": 365,
+      "lvs": {
+        "status": "match",
+        "mismatch_count": 1,
+        "power_connectivity": "match"
+      },
+      "lvs_rc": 0
+    },
+    {
+      "tile": "X2Y1",
+      "net_count": 365,
+      "lvs": {
+        "status": "match",
+        "mismatch_count": 1,
+        "power_connectivity": "match"
+      },
+      "lvs_rc": 0
+    },
+    {
+      "tile": "X2Y2",
+      "net_count": 365,
+      "lvs": {
+        "status": "match",
+        "mismatch_count": 1,
+        "power_connectivity": "match"
+      },
+      "lvs_rc": 0
+    }
+  ]
+}

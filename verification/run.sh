@@ -52,11 +52,19 @@ NSRC="$REPO/rtl/common/fabulous/nextpnr"
 SIM_TIMEOUT_SECONDS="${SIM_TIMEOUT_SECONDS:-600}"
 SIM_KILL_AFTER_SECONDS="${SIM_KILL_AFTER_SECONDS:-10}"
 
-pin() { python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d[sys.argv[2]][sys.argv[3]])' "$REPO/flow/toolchain.json" "$1" "$2"; }
+# Every pin below is read from flow/toolchain.json -- that manifest is the only
+# copy, including the suite tarball's URL and sha256 (issue #88). Takes a key
+# path, so nested pins work: `pin nextpnr-generic tarball sha256`. The reader
+# and the iverilog / FABulous / nextpnr-generic banner comparisons made before
+# the benches are the helper this runner shares with verification/blinky.sh
+# and verification/fabric-2x2-bitstream.sh.
+# shellcheck source=verification/common/flow/toolchain-pins.sh
+source "$REPO/verification/common/flow/toolchain-pins.sh"
 ICARUS_PIN="$(pin icarus-verilog version)"
 FAB_PIN="$(pin fabulous version)"
-OSS_URL="https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-10-08/oss-cad-suite-linux-x64-20261008.tgz"
-OSS_SHA="8fa59d93d6cadbbee352077c059f2c5b72cda301e4508d9064a23d1ec11579c7"
+NEXTPNR_PIN="$(pin nextpnr-generic version)"
+OSS_URL="$(pin nextpnr-generic tarball url)"
+OSS_SHA="$(pin nextpnr-generic tarball sha256)"
 
 if [[ "${1:-}" == "--setup" ]]; then
     mkdir -p "$BUILD/dl"
@@ -131,24 +139,53 @@ run_bench() {  # run_bench <name> <pass-regex> <iverilog args...>
 }
 
 # --------------------------------------------------------------- preflight
-ICV="$(iverilog -V 2>&1 | sed -n 1p | sed -E 's/.*version ([0-9.]+).*/\1/')"
-if [[ "$ICV" != "$ICARUS_PIN" ]]; then
-    echo "error: iverilog $ICV, flow/toolchain.json pins $ICARUS_PIN" >&2; exit 1; fi
+# iverilog/vvp are host prerequisites, not fetched: --setup pulls the OSS CAD
+# Suite and the FABulous venv into flow/build/, but the suite bundles iverilog
+# 14.0 (devel) rather than the pin, so it is deliberately not used (see
+# verification/README.md § Cold start). Name that before any version
+# comparison, so a missing binary cannot produce a nonsense version report.
+# The banner is captured once, checked by the shared helper and recorded in
+# env.txt below, so the report carries exactly the banner the pin gate saw.
+if ! command -v iverilog > /dev/null 2>&1 || ! command -v vvp > /dev/null 2>&1; then
+    echo "error: iverilog/vvp at $ICARUS_PIN are host prerequisites: --setup fetches the OSS CAD Suite and the FABulous venv but not Icarus (the suite bundles 14.0 (devel), not the pin); see verification/README.md § Cold start" >&2
+    exit 1
+fi
+ICARUS_BANNER="$(iverilog -V 2>&1 | sed -n 1p)"
+icarus_banner_is_pinned "$ICARUS_BANNER" \
+    || { echo "error: iverilog $ICARUS_BANNER is not the pinned $ICARUS_PIN" >&2; exit 1; }
 {
     echo "run: $(date -u +%Y-%m-%dT%H:%M:%SZ) at $(git rev-parse HEAD)$(git diff --quiet HEAD -- . ':!measurements' 2>/dev/null || echo ' (+uncommitted changes)')"
-    echo "iverilog: $(iverilog -V 2>&1 | sed -n 1p)"
+    echo "iverilog: $ICARUS_BANNER"
 } > "$OUT/env.txt"
 
 HAVE_TOOLS=1
 for f in "$OSS/bin/nextpnr-generic" "$OSS/bin/yosys" "$VENV/bin/FABulous" "$VENV/bin/bit_gen"; do
     [[ -x "$f" ]] || HAVE_TOOLS=0; done
 if [[ "$HAVE_TOOLS" -eq 1 ]]; then
+    # Captured once and recorded in env.txt before they are checked, so the
+    # report carries exactly the banners the pin gate saw, a rejected one
+    # too. The comparisons are the shared helper's (issue #169): exact matches
+    # only (issues #144, #151), so a warm flow/build/ across a pin bump stops
+    # here instead of running the stale tool.
+    PNR_RC=0
+    FAB_RC=0
+    PNRV="$("$OSS/bin/nextpnr-generic" --version 2>&1 | sed -n 1p)" || PNR_RC=$?
+    FABV="$("$VENV/bin/FABulous" --version 2>&1 | sed -n "\$p")" || FAB_RC=$?
     {
         echo "yosys: $("$OSS/bin/yosys" -V)"
-        echo "nextpnr-generic: $("$OSS/bin/nextpnr-generic" --version 2>&1 | sed -n 1p)"
-        echo "FABulous: $("$VENV/bin/FABulous" --version 2>&1 | sed -n "\$p")"
+        echo "nextpnr-generic: $PNRV"
+        echo "FABulous: $FABV"
+        echo "yosys (FABulous fabric generation, FAB_YOSYS_PATH): $OSS/bin/yosys -- $("$OSS/bin/yosys" -V)"
     } >> "$OUT/env.txt"
-    grep -q "FABulous CLI $FAB_PIN" "$OUT/env.txt" || { echo "error: FABulous version is not the pinned $FAB_PIN" >&2; exit 1; }
+    if (( FAB_RC != 0 || PNR_RC != 0 )); then
+        (( FAB_RC == 0 )) || echo "error: FABulous --version exited $FAB_RC (expected $FAB_PIN)" >&2
+        (( PNR_RC == 0 )) || echo "error: nextpnr-generic --version exited $PNR_RC (expected $NEXTPNR_PIN)" >&2
+        exit 1
+    fi
+    fabulous_banner_is_pinned "$FABV" \
+        || { echo "error: FABulous version is not the pinned $FAB_PIN" >&2; exit 1; }
+    nextpnr_banner_is_pinned "$PNRV" \
+        || { echo "error: nextpnr-generic is not the pinned $NEXTPNR_PIN" >&2; exit 1; }
 fi
 NOTOOLS="pinned toolchain not present under flow/build/ (run verification/run.sh --setup)"
 
@@ -177,9 +214,21 @@ fi
 GENDIR="$BUILD/fabulous-run"
 if [[ "$HAVE_TOOLS" -eq 1 ]]; then
     rm -rf "$GENDIR"; cp -r "$REPO/rtl/common/fabulous" "$GENDIR"
-    if ( cd "$GENDIR" && timeout --kill-after=10 600 "$VENV/bin/FABulous" -p . script FABulous.tcl ) > "$OUT/logs/fabulous-generate.log" 2>&1; then
-        record fabulous_generate PASS "FABulous $FAB_PIN generated the stamped description (exit 0)"
-        GEN_OK=1
+    # Give FABulous the suite's yosys explicitly: it shells out to a bare
+    # `yosys` while reading the fabric, and the PATH export further down only
+    # covers the mapping subshell. FAB_YOSYS_PATH fails open on a bad path
+    # (falls back to a PATH lookup and logs "Resolved yosys path: <file>"),
+    # which would silently swap in the host yosys -- that is a FAIL, not a
+    # fall-back, and HAVE_TOOLS above already proved the override is executable.
+    if ( cd "$GENDIR" && FAB_YOSYS_PATH="$OSS/bin/yosys" \
+         timeout --kill-after=10 600 "$VENV/bin/FABulous" -p . script FABulous.tcl ) \
+         > "$OUT/logs/fabulous-generate.log" 2>&1; then
+        if grep -q 'Resolved yosys path:' "$OUT/logs/fabulous-generate.log"; then
+            record fabulous_generate FAIL "FABulous ignored FAB_YOSYS_PATH and resolved yosys from PATH ($(sed -n 's/.*Resolved yosys path: //p' "$OUT/logs/fabulous-generate.log" | head -1))"; GEN_OK=0
+        else
+            record fabulous_generate PASS "FABulous $FAB_PIN generated the stamped description (exit 0; yosys from FAB_YOSYS_PATH=$OSS/bin/yosys)"
+            GEN_OK=1
+        fi
     else
         record fabulous_generate FAIL "FABulous exited nonzero (logs/fabulous-generate.log)"; GEN_OK=0
     fi
@@ -205,37 +254,17 @@ FIX_OK=0
 if [[ "$GEN_OK" -eq 1 ]]; then
     W="$BUILD/nextpnr-run"; rm -rf "$W" "$BR"; mkdir -p "$W" "$BR"
     FL="$OUT/logs/fixtures.log"; : > "$FL"
-    (
-        set -euo pipefail
-        export PATH="$OSS/bin:$PATH"
-        python3 -I "$OVERLAY" "$GENDIR/.FABulous" "$W/io-model/.FABulous"
-        yosys -q -p "synth_fabulous -top top -extra-plib $NSRC/prims.v -extra-plib $NSRC/io_prims.v -extra-map $NSRC/io_map.v -cells-map $NSRC/cells_map.v -json $W/top_io.json" "$NSRC/top_io.v"
-        FAB_ROOT="$W/io-model" nextpnr-generic --uarch fabulous --json "$W/top_io.json" -o pcf="$NSRC/top_io.pcf" -o fasm="$W/top_io.fasm" --write "$W/top_io.post.json"
-        yosys -q -p "synth_fabulous -top top -ff \$_SDFFE_PP0P_ x -extra-plib $NSRC/prims.v -extra-plib $NSRC/io_prims.v -extra-map $NSRC/io_map.v -extra-map $NSRC/ff_map.v -cells-map $NSRC/cells_map.v -json $W/top_reg.raw.json" "$NSRC/top_reg.v"
-        # clk is the BEL's implicit UserCLK (no fabric pin): drop the unconnected top port
-        python3 -I - "$W/top_reg.raw.json" "$W/top_reg.json" <<'PY'
-import json, sys
-d = json.load(open(sys.argv[1])); m = d["modules"]["top"]
-bits = set(m["ports"]["clk"]["bits"])
-assert not any(bits & set(b) for c in m["cells"].values() for b in c["connections"].values()), "clk is connected to a cell"
-del m["ports"]["clk"]
-json.dump(d, open(sys.argv[2], "w"))
-PY
-        FAB_ROOT="$W/io-model" nextpnr-generic --uarch fabulous --json "$W/top_reg.json" -o pcf="$NSRC/top_reg.pcf" -o fasm="$W/top_reg.fasm" --write "$W/top_reg.post.json"
-        PY="$VENV/bin/python"
-        "$PY" -I "$TOOL" snapshot --spec "$GENDIR/.FABulous/bitStreamSpec.bin" \
-            --configmem "$GENDIR/Tile/LOGIC4/LOGIC4_ConfigMem.v" --pips "$W/io-model/.FABulous/pips.txt" \
-            --out "$BR" --fabulous-version "$("$PY" -c 'import importlib.metadata as m; print(m.version("fabulous-fpga"))')"
-        for d in top_io top_reg; do
-            cp "$W/$d.fasm" "$BR/$d.fasm"
-            python3 -I "$TOOL" summary "$W/$d.post.json" --out "$BR/$d.mapped.json"
-            python3 -I "$TOOL" assemble --fasm "$BR/$d.fasm" --snapshot "$BR/fabric_spec.json" \
-                --mapped "$BR/$d.mapped.json" --out "$BR/$d" --filtered-fasm "$BR/$d.logic.fasm"
-            "$VENV/bin/bit_gen" genBitstream "$BR/$d.logic.fasm" "$GENDIR/.FABulous/bitStreamSpec.bin" "$BR/$d.fabulous.bin" > "$BR/$d.bit_gen.out" 2>&1
-            cmp "$BR/$d.bin" "$BR/$d.fabulous.bin"
-            echo "bit_gen genBitstream output is byte-identical to the assembler's $d.bin"
-        done
-    ) >> "$FL" 2>&1 && FIX_OK=1
+    # The pipeline runs as its own process with its own strict mode
+    # (verification/fixtures-regenerate.sh): an inline `( set -e ... ) &&`
+    # subshell ignores set -e (left operand of &&), so a failed `cmp` fell
+    # through to the unconditional success echo and still recorded PASS
+    # (issue #140).
+    if REGEN_GENDIR="$GENDIR" REGEN_WORK="$W" REGEN_OUT="$BR" \
+            REGEN_OSS_BIN="$OSS/bin" REGEN_VENV="$VENV" REGEN_NSRC="$NSRC" \
+            REGEN_OVERLAY="$OVERLAY" REGEN_TOOL="$TOOL" \
+            "$REPO/verification/fixtures-regenerate.sh" >> "$FL" 2>&1; then
+        FIX_OK=1
+    fi
     if [[ "$FIX_OK" -eq 1 ]]; then
         record fixtures_regenerate PASS "top_io, top_reg mapped (yosys+nextpnr), assembled; assembler output byte-identical to FABulous bit_gen"
     else
@@ -254,7 +283,8 @@ if [[ "$FIX_OK" -eq 1 ]]; then
             echo "Regenerated by verification/run.sh --update-fixtures (issue #11)."
             echo "commit: $(git rev-parse HEAD)"
             echo "FABulous:        $(grep '^FABulous' "$OUT/env.txt")"
-            echo "yosys:           $(grep '^yosys' "$OUT/env.txt")"
+            echo "yosys:           $(grep '^yosys:' "$OUT/env.txt")"
+            echo "yosys (generate): $(grep '^yosys (FABulous' "$OUT/env.txt")"
             echo "nextpnr-generic: $(grep '^nextpnr' "$OUT/env.txt")"
             echo "Pins: flow/toolchain.json. Inputs: rtl/common/fabulous/ (generator) and"
             echo "rtl/common/fabulous/nextpnr/{top_io,top_reg}.v (+ .pcf, prims/maps)."
@@ -276,6 +306,16 @@ if [[ "$FIX_OK" -eq 1 ]]; then
     if python3 -I "$TOOL" check "$FIXDIR" > "$OUT/logs/assembler-check.log" 2>&1; then
         record assembler_reproduce PASS "assembler re-derives every fixture in verification/bitstream/ from its FASM byte-for-byte"
     else record assembler_reproduce FAIL "logs/assembler-check.log"; fi
+else
+    # A bench that cannot run is recorded NOT-RUN with its reason, never
+    # omitted (header contract): the two fixture benches must appear in
+    # results.tsv even when generation did not complete.
+    if [[ "$UPDATE" -eq 1 ]]; then
+        record fixtures_commit NOT-RUN "needs fixtures_regenerate"
+    else
+        record fixtures_match_committed NOT-RUN "needs fixtures_regenerate"
+    fi
+    record assembler_reproduce NOT-RUN "needs fixtures_regenerate"
 fi
 
 # ------------------------------------------------- bitstream bench
@@ -291,18 +331,28 @@ else
             run_vvp "$tag" "$OUT/logs/$B.vvp" +bin="$FIXDIR/$st.bin" +map="$FIXDIR/logic4_configmem.map" +wiring="$FIXDIR/$st.wiring" +design="$dn" +mutate
             v="$(verdict_of "$tag" "^PASS: ${B}\\[${dn}\\]")"
             record "$tag (+mutate)" "${v%%|*}" "${v#*|}"
-            # three independent reads of the same stream must agree on the tile vector
+            # three independent reads of the same stream must agree on the tile
+            # vector. A failing decode or an unreadable .cfg is a FAIL for the
+            # cfg_crosscheck bench (with its log) and the suite moves on: under
+            # set -e a bare command substitution here would end the whole run
+            # and leave every later bench without a verdict.
             sim_cfg="$(grep -o '^CFG=[0-9a-f]*' "$OUT/logs/$tag.log" | cut -d= -f2 || true)"
-            py_cfg="$(python3 -I "$TOOL" decode "$FIXDIR/$st.bin" --snapshot "$FIXDIR/fabric_spec.json")"
-            rec_cfg="$(tr -d '\n' < "$FIXDIR/$st.cfg")"
-            if [[ -n "$sim_cfg" && "$sim_cfg" == "$py_cfg" && "$sim_cfg" == "$rec_cfg" ]]; then
+            if ! py_cfg="$(python3 -I "$TOOL" decode "$FIXDIR/$st.bin" --snapshot "$FIXDIR/fabric_spec.json" 2> "$OUT/logs/${tag}_decode.log")"; then
+                record "${tag}_cfg_crosscheck" FAIL "python decode of $st.bin failed (logs/${tag}_decode.log)"
+            elif ! rec_cfg="$(tr -d '\n' 2> "$OUT/logs/${tag}_recfg.log" < "$FIXDIR/$st.cfg")"; then
+                record "${tag}_cfg_crosscheck" FAIL "cannot read $st.cfg (logs/${tag}_recfg.log)"
+            elif [[ -n "$sim_cfg" && "$sim_cfg" == "$py_cfg" && "$sim_cfg" == "$rec_cfg" ]]; then
                 record "${tag}_cfg_crosscheck" PASS "simulation loader == python decoder == recorded cfg"
             else
                 record "${tag}_cfg_crosscheck" FAIL "sim=$sim_cfg python=$py_cfg recorded=$rec_cfg"
             fi
-            # malformed streams must be rejected by the loader
+            # malformed streams must be rejected by the loader. If the generator
+            # itself fails, that is a FAIL for this bench (with its log) and the
+            # reject loop is skipped: with $BAD absent the glob would not expand
+            # and the bench would record a misleading 1/1 rejection count.
             BAD="$OUT/logs/bad_$dn"
-            python3 -I "$REPO/verification/bitstream_corrupt.py" "$FIXDIR/$st.bin" "$FIXDIR/logic4_configmem.map" "$FIXDIR/$st.wiring" "$BAD" > /dev/null
+            if ! python3 -I "$REPO/verification/bitstream_corrupt.py" "$FIXDIR/$st.bin" "$FIXDIR/logic4_configmem.map" "$FIXDIR/$st.wiring" "$BAD" > "$OUT/logs/${tag}_corrupt.log" 2>&1; then
+                record "${tag}_expect_reject" FAIL "malformed-stream generator bitstream_corrupt.py failed (logs/${tag}_corrupt.log)"; continue; fi
             nbad=0; nrej=0
             for bad in "$BAD"/*.bin; do
                 nbad=$((nbad + 1)); btag="bad_$dn/$(basename "${bad%.bin}")"

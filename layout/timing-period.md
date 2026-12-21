@@ -17,3 +17,22 @@ had been run when this period was written.
 | Information corners | `slow_1p35V_125C`, `typ_1p50V_25C`, `fast_1p65V_m40C` | Outside the setup/hold claim. `sta-info.json`, same period. |
 
 Fmax is not reported as a figure.
+
+## Where the period is set (issue #91)
+
+The 20.0 ns period is carried by four tile request documents under `layout/requests/`:
+
+| File | Step | Role |
+|---|---|---|
+| `synthesize.json` | `klt synthesize` | implementation target (delay target 20000 ps) |
+| `positions/<pos>/place-and-route.json` (×4, from `layout/pin-plan.py`) | `klt place-and-route` | implementation target |
+| `sta.json` | `klt sta` | claim corners (setup/hold) |
+| `sta-info.json` | `klt sta` | information corners |
+
+Until issue #91 the first two carried `10.0`, an unrecorded leftover from the
+smoke run, so the tile was implemented at 10 ns and checked at 20 ns. Change the
+period in all four together (the place-and-route period is
+`BASE["constraints"]["clock_period_ns"]` in `layout/pin-plan.py`; the four
+requests are its output, and `python3 layout/pin-plan.py --check` exits 0 when
+they match). The `flow/smoke/` copies belong to a different design and are out
+of scope. See `measurements/20261118-tile-period-rerun.md`.
