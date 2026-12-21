@@ -203,12 +203,3 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 - **PR #29**: feat(signoff): cite committed tile envelopes in the klt signoff manifest
 - **Issue #26** (closed): Cite the committed tile envelopes in the klt signoff manifest and regenerate the verdict record
 
-### 2026-10-21
-
-- **PR #23**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-20
-
-- **PR #6**: ci: grade a committed klt signoff manifest and byte-diff it on every push
-- **Issue #4** (closed): T1 item 10: commit a klt signoff block manifest and a CI job that keeps it graded
-
