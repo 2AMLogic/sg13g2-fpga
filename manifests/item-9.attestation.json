@@ -3,28 +3,28 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 42/42 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 81/81 attestation checks passed (klt signoff --attest)",
   "source": "manifests/inventories/item-9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 42,
-    "passed_count": 42,
+    "check_count": 81,
+    "passed_count": 81,
     "checks": [
       {
         "check": "present",
         "role": "testbench",
         "path": "flow/klt-engine-gate.sh",
         "passed": true,
-        "content_hash": "sha256:126fea146fe9977f06aaf21fef7c1b3c85a81ff2c8b2a84b1efcada130b5dc64"
+        "content_hash": "sha256:d09505ced6a99ad92afa53229d3f3fb3d4f426d4b49e35c23167cf279dcfdff1"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "flow/klt-flow.sh",
         "passed": true,
-        "content_hash": "sha256:0adf1e7277f166caba57395f894f869da04b965e51ba90903f480a5bd190a075"
+        "content_hash": "sha256:3172acf4bb51605b4aad42ab8788090b274487f96d195d901a61713d7e2310ae"
       },
       {
         "check": "present",
@@ -297,6 +297,279 @@
         "local_only": true
       },
       {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/klt-engine-gate.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/klt-flow.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/run.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/sdf-verify.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "rtl/fabric-2x2/io_overlay.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/bitstream_corrupt.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/fabulous/tb_configmem_equiv.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/fabulous/tb_lut4_ff_bel_equiv.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/fabulous/tb_switch_matrix_equiv.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/flow/_modload.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/flow/_stream_gen.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/flow/configmem_frames.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/flow/ctrl_route.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/flow/fasm_to_bitstream.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/flow/lut_basis.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/flow/output_route.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/flow/route_diag.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/flow/toolchain-pins.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/bitstream_load.vh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/bitstream_parse.vh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/switch_matrix_tb_gen.vh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_boundary_fwd.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_ctrl_route.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_fabric_bitstream.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_logic_tile.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_logic_tile_bitstream.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_logic_tile_gapfill.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_logic_tile_routed.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_lut4_slice.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_lut_basis.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_output_route.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_route_diag.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/common/sim/tb_switch_matrix.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/fabric-2x2-bitstream.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/fixtures-regenerate.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/gatelevel/test_tile_sdf.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/run.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test-fixtures-regenerate-fail.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test-toolchain-pins.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
         "check": "pin",
         "role": "pdk",
         "passed": true,
@@ -313,17 +586,20 @@
           "fabulous": "2.2.0",
           "icarus-verilog": "13.0",
           "klayout": "0.30.12",
-          "klayout-tools": "0.9.0",
+          "klayout-tools": "0.10.0",
           "nextpnr-generic": "nextpnr-0.11.1-54-g861c57be",
           "openroad": "26Q3-1510-g6cb3f2b704",
           "yosys": "0.67+post"
         }
       }
-    ]
+    ],
+    "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261027-5171c5d envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py) and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json."
   },
   "provenance": {
-    "klt_version": "0.9.0",
-    "klayout_version": null,
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klayout_version": "0.30.12",
     "pdk": null,
     "deck": null,
     "input": {
@@ -331,7 +607,7 @@
         "path": "manifests/inventories/item-9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:4ea432c5dd1058af1b7cfe0c8c8afa57d7903c3baf07c2b5bc5278ccb712cb8e"
+      "content_hash": "sha256:e2fa6eddf11ab25f97937c0319ec3e8d3b694359551343621c6cfcdcd9d95d56"
     }
   }
 }

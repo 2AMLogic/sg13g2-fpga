@@ -62,7 +62,7 @@ klt_engine_gate() { # <wrapper invocation>
   elif [[ "$resolved" != "$EXPECTED_KLAYOUT" ]]; then
     replay_klt_stderr
     echo "klayout engine mismatch: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed $resolved. Select the pinned engine in the environment and rerun your original wrapper with it, e.g.
-  KLT=\"uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.9.0 --with klayout==$EXPECTED_KLAYOUT klt\" $1 (flow/README.md)" >&2
+  KLT=\"uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.0 --with klayout==$EXPECTED_KLAYOUT klt\" $1 (flow/README.md)" >&2
     exit 2
   fi
 }

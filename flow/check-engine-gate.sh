@@ -21,9 +21,11 @@
 # probe reaches PDK discovery, where the stub deliberately fails -- still
 # before any record or build write. A CLI failure must also stop the fabric
 # runner before Python is invoked. The --all cases also cover a failed
-# synthesis and the ERC exit-4 convention. All three wrappers run against a
-# stub KLT, the fabric one also against a stub KLT_PY; no PDK, klt, yosys,
-# openroad or klayout needed.
+# synthesis and the ERC exit-4 convention. The explicit PDK-root cases
+# check that smoke and tile pass the selector to ERC without the unsupported
+# root flag, while retaining the root for the other PDK-aware verbs. All
+# three wrappers run against a stub KLT, the fabric one also against a
+# stub KLT_PY; no PDK, klt, yosys, openroad or klayout needed.
 # layout/run.sh takes the position it lays the tile out for (issue #190): the
 # gate cases name one, and the scratch tree gets that position's request.
 #
@@ -57,7 +59,7 @@ unset GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE GIT_INDEX_FILE
 git init -q
 mkdir -p flow/smoke layout/fabric-2x2 rtl/common tiles
 cp "$REPO/flow/klt-flow.sh" "$REPO/flow/klt-engine-gate.sh" "$REPO/flow/toolchain.json" flow/
-cp "$REPO/flow/smoke/run.sh" flow/smoke/
+cp "$REPO/flow/smoke/"{run.sh,counter.v,*.json} flow/smoke/
 cp "$REPO/layout/run.sh" layout/
 cp "$REPO/layout/fabric-2x2/run.sh" layout/fabric-2x2/
 cp -R "$REPO/layout/requests" layout/
@@ -76,7 +78,7 @@ echo "stub: $*" >>"$KLT_STUB_LOG"
 case "${1:-}" in
   version)
     case "${KLT_STUB_MODE:-}" in
-      ok|corrupt-pin|synth-failure|erc-not-checked|erc-failure|py-mismatch|py-failure) printf '{"klayout_version":"0.30.12"}\n'; exit 0 ;;
+      ok|corrupt-pin|synth-failure|erc-not-checked|erc-failure|erc-clean|py-mismatch|py-failure) printf '{"klayout_version":"0.30.12"}\n'; exit 0 ;;
       fail-after-json) printf '{"klayout_version":"0.30.12"}\n'; echo 'stub: version probe failed after printing the pinned version' >&2; exit 17 ;;
       garbage-after-json) printf '{"klayout_version":"0.30.12"}\nnot json at all\n'; echo 'stub: version probe wrote garbage after the json' >&2; exit 0 ;;
       mismatch) printf '{"klayout_version":"0.30.13"}\n'; echo 'stub: version probe reported a different engine' >&2; exit 0 ;;
@@ -95,17 +97,27 @@ case "${1:-}" in
       echo 'stub: synthesis failed' >&2
       exit 17
     fi
-    printf 'stub netlist\n' >flow/build/tile/synth.v
-    printf '{"netlist_path":"flow/build/tile/synth.v"}\n' ;;
+    build=$(dirname "$2")
+    printf 'stub netlist\n' >"$build/synth.v"
+    printf '{"netlist_path":"%s/synth.v"}\n' "$build" ;;
   place-and-route)
-    touch flow/build/tile/routed.{gds,def,v}
-    printf '{"gds_path":"flow/build/tile/routed.gds","def_path":"flow/build/tile/routed.def","verilog_path":"flow/build/tile/routed.v"}\n' ;;
+    build=$(dirname "$2")
+    touch "$build"/routed.{gds,def,v}
+    printf '{"gds_path":"%s/routed.gds","def_path":"%s/routed.def","verilog_path":"%s/routed.v"}\n' "$build" "$build" "$build" ;;
   extract)
     if [[ " $* " == *" --parasitics "* ]]; then
       printf 'stub SPEF\n' >flow/build/tile/logic_tile_routed.spef
     fi
     printf '{}\n' ;;
   erc)
+    if [[ " $* " == *" --pdk-root "* || " $* " != *" --pdk ihp-sg13g2 "* ]]; then
+      echo 'stub: ERC requires --pdk ihp-sg13g2 and rejects --pdk-root' >&2
+      exit 2
+    fi
+    if [[ $KLT_STUB_MODE == erc-clean ]]; then
+      printf '{"erc_status":"clean","status":"clean"}\n'
+      exit 0
+    fi
     if [[ $KLT_STUB_MODE == erc-failure ]]; then
       printf '{"erc_status":"violations","status":"not_checked"}\n'
     else
@@ -113,8 +125,10 @@ case "${1:-}" in
     fi
     exit 4 ;;
   sta)
-    mkdir -p flow/build/tile/.klt/sta
-    touch flow/build/tile/.klt/sta/sta_logic_tile_routed.tcl
+    build=$(dirname "$2")
+    mkdir -p "$build/.klt/sta"
+    top=$(jq -r '.hdl_toplevel' "$2")
+    touch "$build/.klt/sta/sta_$top.tcl"
     printf '{}\n' ;;
   drc|lvs) printf '{}\n' ;;
   *) echo "klt stub: unexpected invocation: $*" >&2; exit 9 ;;
@@ -303,6 +317,25 @@ run_all erc-failure || rc=$?
 recs="$LAYOUT_RECS/erc-failure"
 assert "all: exit 4 propagates when connectivity ERC is not clean" check_rc "$rc" 4
 assert "all: failing ERC leaves the second position unstarted" check_absent "$recs/x2y1"
+
+# Run both shared-runner entry points all the way through ERC and STA.
+explicit_root_case() {
+  local rec=$1; shift
+  local rc=0 label="[$*] explicit PDK root"
+  : >"$LOG"
+  KLT_STUB_MODE=erc-clean KLT_STUB_LOG="$LOG" KLT="$STUB" RECORD_ID=explicit-root \
+    "$@" --pdk-root /mock-pdk >"$TMP/out" 2>"$TMP/err" || rc=$?
+  assert "$label: wrapper exits 0" check_rc "$rc" 0
+  assert "$label: ERC exits 0" grep -qxF 0 "$rec/erc.rc"
+  assert "$label: ERC freshness check exits 0" grep -qxF 0 "$rec/erc.check.rc"
+  assert "$label: ERC gets PDK selector" grep -qE '^stub: erc .*--deck sg13g2 --pdk ihp-sg13g2 --format json$' "$LOG"
+  for verb in pdk synthesize place-and-route drc sta; do
+    assert "$label: $verb retains root" grep -qE "^stub: $verb .*--pdk ihp-sg13g2 --pdk-root /mock-pdk " "$LOG"
+  done
+  assert "$label: synthesis freshness check retains root" grep -qE '^stub: synthesize .*--pdk-root /mock-pdk --check ' "$LOG"
+}
+explicit_root_case "$SMOKE_RECS/explicit-root" "${SMOKE[@]}"
+explicit_root_case "$LAYOUT_RECS/explicit-root/x1y1" "${LAYOUT[@]}"
 
 for record in "${existing_records[@]}"; do
   assert "$record: existing record survives" cmp -s "$TMP/existing-summary.json" "$record/summary.json"
