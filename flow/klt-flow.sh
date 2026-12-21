@@ -169,7 +169,8 @@ if [[ -n "$GDS" ]]; then
   # for `klt signoff` to re-read it from a clean checkout (item 11).
   ERC_SPEC="$B/erc-spec.json"
   case "$REQ" in "$REPO"/*) ERC_SPEC="${REQ#"$REPO"/}/erc-spec.json";; esac
-  step erc $KLT erc "$(rel "$GDS")" "$ERC_SPEC" --top "$TOP" --deck sg13g2 "${PDK_ARGS[@]}" --format json
+  # ERC uses the PDK's built-in antenna table and accepts only the selector.
+  step erc $KLT erc "$(rel "$GDS")" "$ERC_SPEC" --top "$TOP" --deck sg13g2 --pdk "$PDK" --format json
 else notrun erc "place-and-route produced no gds_path"; fi
 
 # 6. parasitics (FLOW_SPEF=1 only): SPEF from the routed GDS, net names and pins

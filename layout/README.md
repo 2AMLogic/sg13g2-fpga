@@ -52,7 +52,7 @@ committed report is rewritten). `layout/sdf-verify.sh` runs cleanly under the
 `uvx --from klayout-tools@git+…@v0.9.0` without the extra is enough for
 `run.sh`/`smoke` verbs); the pin bump does not retroactively re-pin any
 recorded result. Record `20261221-ae04d82/x1y1` is the first whose SDF reports
-were made under the declared pin (klt v0.10.0;
+were made under klt v0.10.0 (the current pin;
 [`measurements/20261221-tile-klt-0.10-rerun.md`](../measurements/20261221-tile-klt-0.10-rerun.md)).
 
 Requirements and traps are those of [`flow/README.md`](../flow/README.md) (docker `openroad`

@@ -24,7 +24,7 @@
         "role": "testbench",
         "path": "flow/klt-flow.sh",
         "passed": true,
-        "content_hash": "sha256:d418c19bac32e905d750f1e75fc66f72c1480b5df2b4850998f5495274429f3d"
+        "content_hash": "sha256:3172acf4bb51605b4aad42ab8788090b274487f96d195d901a61713d7e2310ae"
       },
       {
         "check": "present",
