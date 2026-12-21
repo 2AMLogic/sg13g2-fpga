@@ -1,0 +1,336 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "logic_tile_routed",
+  "testbench": "test_tile_sdf",
+  "status": "fail",
+  "test_count": 2,
+  "passed_count": 0,
+  "failed_count": 2,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "routed_combinational",
+      "status": "failed",
+      "sim_time_ns": 10.0,
+      "real_time_s": 0.018,
+      "error_type": "ValueError",
+      "error_message": "Can't convert LogicArray to int: it contains non-0/1 values"
+    },
+    {
+      "name": "routed_registered",
+      "status": "failed",
+      "sim_time_ns": 30.0,
+      "real_time_s": 0.001,
+      "error_type": "ValueError",
+      "error_message": "Can't convert LogicArray to int: it contains non-0/1 values"
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": "flow/build/sdf-verify/negative.out/results_icarus.xml",
+      "scope": "repo",
+      "sha256": "sha256:ec1f718acccaff1c5da385415da7c1509c202bbe23c108af737dc887e56b68b6"
+    },
+    "test_log": {
+      "path": "flow/build/sdf-verify/negative.out/test_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:459989326658de51fe14e873a1aa88df40e978d9434950efd8d52672a234b8d2"
+    },
+    "build_log": {
+      "path": "flow/build/sdf-verify/negative.out/build_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:704b25c0a14d58db9a0a25057b3bd0e73c4a698397b829a131e923c95f63f4e3"
+    },
+    "random_seed": 1797833883,
+    "source_defines": [],
+    "env": {},
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": {
+      "file": {
+        "path": "flow/build/sdf-verify/corrupt.sdf",
+        "scope": "repo",
+        "sha256": "sha256:b6d000031cf38b92b8799d2824459725ca491b3ae13a25bad3702057a6be1e2f"
+      },
+      "corner": "max",
+      "entries": "all",
+      "annotated": true,
+      "partial": true,
+      "dropped": {
+        "iopath_cond_expression": {
+          "count": 640,
+          "reason": "Icarus Verilog's SDF parser accepts only a bare signal or a simple equality as a conditional-path condition; an operator expression (e.g. '(COND ~CLK&~D&SETN (IOPATH ...))', OpenSTA's write_sdf shape for state-dependent arcs) is 'Invalid/malformed COND' and aborts the whole annotation. Those COND-wrapped IOPATH entries were removed before annotation and counted here, and 'arcs' names every affected cell arc. The cell's unconditional arcs are kept, but the state-dependent delay detail of the dropped arcs is NOT represented in this run. Simple 'COND D' / 'COND D==1'b1' entries are left in place",
+          "arcs": [
+            {
+              "celltype": "sg13g2_a21oi_1",
+              "from": "B1",
+              "to": "Y"
+            },
+            {
+              "celltype": "sg13g2_a22oi_1",
+              "from": "A1",
+              "to": "Y"
+            },
+            {
+              "celltype": "sg13g2_a22oi_1",
+              "from": "A2",
+              "to": "Y"
+            },
+            {
+              "celltype": "sg13g2_a22oi_1",
+              "from": "B1",
+              "to": "Y"
+            },
+            {
+              "celltype": "sg13g2_a22oi_1",
+              "from": "B2",
+              "to": "Y"
+            },
+            {
+              "celltype": "sg13g2_mux2_1",
+              "from": "S",
+              "to": "X"
+            },
+            {
+              "celltype": "sg13g2_mux4_1",
+              "from": "S0",
+              "to": "X"
+            },
+            {
+              "celltype": "sg13g2_mux4_1",
+              "from": "S1",
+              "to": "X"
+            }
+          ]
+        },
+        "timingcheck": {
+          "count": 4,
+          "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
+        },
+        "zero_delay_bus_port_source_interconnect": {
+          "count": 370,
+          "reason": "Icarus Verilog can fail to insert an intermodpath for an INTERCONNECT entry whose source is a bit-selected top-level input port -- such an entry fails with 'Could not find intermodpath!'. Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same source is left in place and still fails loudly"
+        }
+      },
+      "renamed": [
+        {
+          "from": "g_slice[0].u_slice/_09_",
+          "to": "g_slice_0__u_slice__09_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_10_",
+          "to": "g_slice_0__u_slice__10_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_11_",
+          "to": "g_slice_0__u_slice__11_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_12_",
+          "to": "g_slice_0__u_slice__12_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_13_",
+          "to": "g_slice_0__u_slice__13_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_14_",
+          "to": "g_slice_0__u_slice__14_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_15_",
+          "to": "g_slice_0__u_slice__15_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_16_",
+          "to": "g_slice_0__u_slice__16_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_17_",
+          "to": "g_slice_0__u_slice__17_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_18_",
+          "to": "g_slice_0__u_slice__18_"
+        },
+        {
+          "from": "g_slice[0].u_slice/_19_",
+          "to": "g_slice_0__u_slice__19_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_09_",
+          "to": "g_slice_1__u_slice__09_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_10_",
+          "to": "g_slice_1__u_slice__10_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_11_",
+          "to": "g_slice_1__u_slice__11_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_12_",
+          "to": "g_slice_1__u_slice__12_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_13_",
+          "to": "g_slice_1__u_slice__13_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_14_",
+          "to": "g_slice_1__u_slice__14_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_15_",
+          "to": "g_slice_1__u_slice__15_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_16_",
+          "to": "g_slice_1__u_slice__16_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_17_",
+          "to": "g_slice_1__u_slice__17_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_18_",
+          "to": "g_slice_1__u_slice__18_"
+        },
+        {
+          "from": "g_slice[1].u_slice/_19_",
+          "to": "g_slice_1__u_slice__19_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_09_",
+          "to": "g_slice_2__u_slice__09_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_10_",
+          "to": "g_slice_2__u_slice__10_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_11_",
+          "to": "g_slice_2__u_slice__11_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_12_",
+          "to": "g_slice_2__u_slice__12_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_13_",
+          "to": "g_slice_2__u_slice__13_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_14_",
+          "to": "g_slice_2__u_slice__14_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_15_",
+          "to": "g_slice_2__u_slice__15_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_16_",
+          "to": "g_slice_2__u_slice__16_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_17_",
+          "to": "g_slice_2__u_slice__17_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_18_",
+          "to": "g_slice_2__u_slice__18_"
+        },
+        {
+          "from": "g_slice[2].u_slice/_19_",
+          "to": "g_slice_2__u_slice__19_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_09_",
+          "to": "g_slice_3__u_slice__09_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_10_",
+          "to": "g_slice_3__u_slice__10_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_11_",
+          "to": "g_slice_3__u_slice__11_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_12_",
+          "to": "g_slice_3__u_slice__12_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_13_",
+          "to": "g_slice_3__u_slice__13_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_14_",
+          "to": "g_slice_3__u_slice__14_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_15_",
+          "to": "g_slice_3__u_slice__15_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_16_",
+          "to": "g_slice_3__u_slice__16_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_17_",
+          "to": "g_slice_3__u_slice__17_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_18_",
+          "to": "g_slice_3__u_slice__18_"
+        },
+        {
+          "from": "g_slice[3].u_slice/_19_",
+          "to": "g_slice_3__u_slice__19_"
+        }
+      ],
+      "timescale": "1ns",
+      "time_unit": "1ns"
+    },
+    "sources": [
+      {
+        "path": "layout/records/20261221-ae04d82/x1y1/logic_tile_routed.routed.v",
+        "scope": "repo",
+        "sha256": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "9c91c5311e0b10525b2e02bfd30910927d821c0928aff45cb7f34f3a6a3280f8"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "5491a3edf7468792b5222e7abe057e0583a407c01b2086d4fd44a55b6cf88055"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klayout_version": "0.30.12",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:f0395ea0ae92020b13a07b568cf9e9835406f96752753d5a92ea4e0afeb65cb4"
+    },
+    "request_sha256": "fa25a31bef534d5cfc55d8529ded6f9b3880bada8b47219af76a69ae655fa648",
+    "sdf_sha256": "b6d000031cf38b92b8799d2824459725ca491b3ae13a25bad3702057a6be1e2f"
+  }
+}
