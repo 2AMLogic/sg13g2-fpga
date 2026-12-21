@@ -8,6 +8,11 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ## Entries
 
+### 2026-12-21
+
+- **PR #205**: feat(flow): pin klt v0.10.0, pass --pdk to ERC, re-record the tile
+- **Issue #79** (closed): Re-run the tile flow on klt v0.10.0 and measure the five upstream gaps
+
 ### 2026-12-19
 
 - **Issue #94** (closed): fabric-2x2: generated-files.sha256 is not reproducible across hosts or checkout paths
