@@ -8,6 +8,11 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ## Entries
 
+### 2026-12-21
+
+- **PR #205**: feat(flow): pin klt v0.10.0, pass --pdk to ERC, re-record the tile
+- **Issue #79** (closed): Re-run the tile flow on klt v0.10.0 and measure the five upstream gaps
+
 ### 2026-12-19
 
 - **Issue #94** (closed): fabric-2x2: generated-files.sha256 is not reproducible across hosts or checkout paths
@@ -202,13 +207,4 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 - **Issue #27** (closed): SDF-annotated gate-level re-simulation of the routed tile at the claim corners (T1 item 7)
 - **PR #29**: feat(signoff): cite committed tile envelopes in the klt signoff manifest
 - **Issue #26** (closed): Cite the committed tile envelopes in the klt signoff manifest and regenerate the verdict record
-
-### 2026-10-21
-
-- **PR #23**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-20
-
-- **PR #6**: ci: grade a committed klt signoff manifest and byte-diff it on every push
-- **Issue #4** (closed): T1 item 10: commit a klt signoff block manifest and a CI job that keeps it graded
 
