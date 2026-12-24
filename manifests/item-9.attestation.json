@@ -269,7 +269,7 @@
         "role": "testbench",
         "path": "verification/run.sh",
         "passed": true,
-        "content_hash": "sha256:b7e9d3d643bf55d91bef1821d94b6909f0fa932e3ff4cd7e0c37ecf2f54c5320"
+        "content_hash": "sha256:9ddcc5a9029d34696cd10efb319f836fd36f14bd3c81e350a98d7e6c06869e7e"
       },
       {
         "check": "present",
@@ -587,13 +587,14 @@
           "icarus-verilog": "13.0",
           "klayout": "0.30.12",
           "klayout-tools": "0.10.9",
+          "librelane": "<3.1",
           "nextpnr-generic": "nextpnr-0.11.1-54-g861c57be",
           "openroad": "26Q3-1510-g6cb3f2b704",
           "yosys": "0.67+post"
         }
       }
     ],
-    "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261027-5171c5d envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py) and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json."
+    "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261027-5171c5d envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py) and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
   },
   "provenance": {
     "klt_version": "0.10.9",
@@ -607,7 +608,7 @@
         "path": "manifests/inventories/item-9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:41d5d7ab5d7a37385a16b707ef052b4122d817ad084c7171540ca6301d14318b"
+      "content_hash": "sha256:d4947aba1a81666ce764faabc7315def896e148bc568d7641cc738e028804a96"
     }
   }
 }
