@@ -1,0 +1,8 @@
+report: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-190/layout/records/20261224-83b43eb/x2y2/synthesize.json
+status: match
+  [OK] provenance.input.content_hash
+  [OK] provenance.deck.content_hash
+  [OK] parameters
+  [OK] defines
+  [OK] synthesis
+  [OK] netlist_sha256

@@ -10,20 +10,21 @@ once per abutment position of the 2×2 fabric (issue #190, ADR-0006).
 | `run.sh` | wrapper over the shared `flow/klt-flow.sh`: synthesize → place-and-route → DRC → extract/LVS → ERC → SPEF → STA for the tile of one position (`--position x1y1\|x1y2\|x2y1\|x2y2`; `--all` runs the four under one record id); single local flow |
 | `check-synth-fresh.sh` | cheap freshness check (no Yosys): re-hashes `rtl/common/rtl/*` and the record's committed `logic_tile_routed_synth.v` against its `synthesize.json` (T1 item 1; exit 3 = RTL edited without re-synthesis). `run.sh` copies the netlist into each record and runs the same check |
 | `check-pin-abutment.py` | checks a `place-and-route.json` `pins[]` against the same-letter facing pairs and, with `--position`, against `pin-plan.py` (`--self-test` for the negative cases); see `measurements/20261216-fabric-abutment.md` |
-| `records/<UTC date>-<short HEAD>/<pos>/` | one envelope per step plus `<step>.rc` for that position's tile; append-only, never overwritten |
-| `fabric-2x2/` | The 2×2 `LOGIC4` fabric layout: `assemble.py` places the four position-specific tiles on the tile pitch, stitches their supplies across the shared edges and derives the LVS reference, `run.sh` adds `klt drc` / `lvs` and a per-copy control (issues #189, #190); see [`fabric-2x2/README.md`](fabric-2x2/README.md) |
+| `records/<UTC date>-<short HEAD>/<pos>/` | one envelope per step plus `<step>.rc`, the routed stream and the netlists for that position's tile; append-only, never overwritten |
+| `fabric-2x2/` | The 2×2 `LOGIC4` fabric layout: `assemble.py` places the four position-specific tiles on the tile pitch, each bringing its supplies to its shared die edges, and derives the LVS reference, `run.sh` adds `klt drc` / `lvs` and a per-copy control (issues #189, #190); see [`fabric-2x2/README.md`](fabric-2x2/README.md) |
 
 Re-run against the pinned `klt` and the pinned KLayout engine
 (`flow/toolchain.json`) without touching the host install:
 
 ```bash
-KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.0 --with klayout==0.30.12 klt" layout/run.sh --all
+KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt" layout/run.sh --all
 ```
 
 The tile is position-specific (ADR-0006): each of the four corner positions of
 the 2×2 grid has its own routed layout, identical in die, core and slot grid,
 differing in where `clk` and `cfg[*]` sit. One record id holds the four
-(`records/20261216-55d0c0d/{x1y1,x2y1,x1y2,x2y2}/`), each a complete tile
+(`records/20261224-83b43eb/{x1y1,x2y1,x1y2,x2y2}/`, whose PDN reaches the die
+boundary; `records/20261216-55d0c0d/` before it), each a complete tile
 record. The pin plan the four requests come from is `pin-plan.py`; the crossed
 plan of #14 (`measurements/20261024-tile-pin-placement.md`) is retired, and
 `check-pin-abutment.py` rejects its records. `layout/sdf-verify.sh <id>/<pos>`
@@ -52,15 +53,22 @@ committed report is rewritten). `layout/sdf-verify.sh` runs cleanly under the
 `uvx --from klayout-tools@git+…@v0.9.0` without the extra is enough for
 `run.sh`/`smoke` verbs); the pin bump does not retroactively re-pin any
 recorded result. Record `20261221-ae04d82/x1y1` is the first whose SDF reports
-were made under klt v0.10.0 (the current pin;
+were made under klt v0.10.0 (the pin until issue #190;
 [`measurements/20261221-tile-klt-0.10-rerun.md`](../measurements/20261221-tile-klt-0.10-rerun.md)).
 
 Requirements and traps are those of [`flow/README.md`](../flow/README.md) (docker `openroad`
 wrapper mounts only `$PWD`; run from the repo, `PDK_ROOT` is exported by the script). Scratch
-output goes to the gitignored `flow/build/tile/`. The routed stream is also copied into each
+output goes to `flow/build/tile/`. The routed stream is also copied into each
 record as `logic_tile_routed.gds` (about 0.5 MB), committed so T1 item 2 can attest it
 (`manifests/item-2.attestation.json`); the P&R flow is byte-deterministic (a re-run of
-`20261030-09fa1bd` reproduced the `20261027-5171c5d` stream hash). The LVS envelope's
+`20261030-09fa1bd` reproduced the `20261027-5171c5d` stream hash). Since klt
+v0.10.9 the record also keeps the as-built netlists (`logic_tile_routed.routed.v`,
+`logic_tile_routed.gate.spice`), and DRC, LVS, ERC and the parasitic extraction read the
+record's copies of them and of the stream, not `flow/build/`: klt names no path for an
+input under a directory git excludes, which left the envelopes' `--check` passes nothing to
+re-hash. For the same reason the per-design directories under `flow/build/` are not
+excluded by `.gitignore` — they anchor the requests, and a request under an excluded
+directory gets no output paths — while everything in them stays ignored. The LVS envelope's
 `environment.layout_sha256` is the hash of the extracted gate-level netlist, not of the GDS. Interpretation of each record lives in
 [`measurements/`](../measurements/); envelopes embed absolute worktree paths and `--check` only
 passes in the tree that produced them.
@@ -87,15 +95,20 @@ in a clean checkout.
 - **`tapcell_master: null` is by klt's own design, and item 11 grades `met` on it.** klt documents
   `sg13g2_stdcell` as tapless and rejects a `power.tapcell` override
   (`docs/cli/place-and-route.md`, "Power delivery"), so the request cannot name one. The grader
-  changed, not the layout: the `klt` pinned in `.github/workflows/signoff.yml` (klt v0.10.0; that
+  changed, not the layout: the `klt` pinned in `.github/workflows/signoff.yml` (klt v0.10.9; that
   workflow is the pin's only home, per `manifests/README.md` § "Rules") reads `power.tapless` —
   `true` here — instead of grading a built PDN on a tapless library as a missing grid
   (klayout-tools#4250, closing #4199). The committed grade
   (`manifests/sg13g2-fpga.signoff.json`) is `met` on this record (`pdn: true`, `tapless: true`,
   `power_connectivity_status: "match"`); the layout and the ERC run are unchanged.
-- **The PDN stops at the core edge; the fabric stitches across the shared edges.**
-  pdngen's straps reach the core boundary and no further, and `klt
-  place-and-route` exposes no `add_pdn_stripe -extend_to_boundary` (klayout-tools#9946),
-  so two abutting tiles are each their own supply island until the fabric assembly
-  extends the straps copy to copy on TopMetal1/TopMetal2
-  ([`fabric-2x2/README.md`](fabric-2x2/README.md), ADR-0006).
+- **The PDN reaches the die boundary; the fabric adds nothing.** The tile request
+  writes the documented `sg13g2` recipe as explicit straps with `extend_to_boundary` on
+  the TopMetal1 and TopMetal2 straps (`layout/pin-plan.py`), which klt v0.10.9 carries for
+  klayout-tools#9946. On the 102.315 µm die the TopMetal2 straps of VDD and VSS span
+  x = 0 … 102.315 µm and the TopMetal1 straps y = 0 … 102.315 µm
+  ([`measurements/20261224-tile-supplies-to-die-edge.md`](../measurements/20261224-tile-supplies-to-die-edge.md)),
+  so two abutting tiles meet strap to strap across a shared edge and each supply is one
+  connected net over the 2×2 fabric by the abutment alone
+  ([`fabric-2x2/README.md`](fabric-2x2/README.md), ADR-0006). Before that pin the straps
+  stopped at the core edge (`records/20261216-55d0c0d/`) and the fabric assembly stitched
+  them.

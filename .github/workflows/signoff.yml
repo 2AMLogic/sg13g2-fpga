@@ -11,15 +11,15 @@
 # build.grading_ruleset_id) and a floating install would churn it. This is the
 # single place the pin is recorded. Bump it deliberately, together with a
 # regenerated manifests/sg13g2-fpga.signoff.json (see manifests/README.md).
-# Pinned commit: 9152898a2cde84ba0ec2d95b1053ba3274053108 (klayout-tools v0.10.0 release), a
-# descendant of the previous v0.9.0 pin and of b31f0aa (klayout-tools#4250), so
+# Pinned commit: af4268097dde4c1abbd3bc862dd3fa95b6c5e952 (klayout-tools v0.10.9 release), a
+# descendant of the previous v0.10.0 pin and of b31f0aa (klayout-tools#4250), so
 # `klt signoff` item 11 reads the `power.tapless` field instead of grading a
 # tapless library `no_pdn` (klayout-tools#4199). It keeps `klt synthesize
-# --check --netlist --skip-deck` (the item-1 freshness check) and item-2
-# `--attest 2 --input STREAM` (klayout-tools#4188). Bumped for the tile
-# re-record on the release that carries the per-invocation Yosys budget
-# (`KLT_YOSYS_TIMEOUT_S`, `--yosys-timeout-s`), operator ruling of 2026-12-21
-# on issue #79.
+# --check --netlist --skip-deck` (the item-1 freshness check), item-2
+# `--attest 2 --input STREAM` (klayout-tools#4188) and the per-invocation Yosys
+# budget (`KLT_YOSYS_TIMEOUT_S`, `--yosys-timeout-s`). Bumped for issue #190:
+# v0.10.9 carries `power.straps[].extend_to_boundary` (klayout-tools#9946),
+# with which the tile PDN reaches the die boundary.
 
 name: signoff
 
@@ -37,7 +37,7 @@ jobs:
     env:
       # The single place the pin is recorded (see the file header); the
       # install step and the tag-agreement check below both consume it.
-      KLT_PIN: 9152898a2cde84ba0ec2d95b1053ba3274053108
+      KLT_PIN: af4268097dde4c1abbd3bc862dd3fa95b6c5e952
     steps:
       - name: Check out the repo
         uses: actions/checkout@v4
@@ -145,7 +145,7 @@ jobs:
         run: python3 layout/pin-plan.py --check
 
       - name: Run the pin-abutment self-test on the committed position envelope
-        run: python3 layout/check-pin-abutment.py --self-test --position x1y1 layout/records/20261216-55d0c0d/x1y1/place-and-route.json
+        run: python3 layout/check-pin-abutment.py --self-test --position x1y1 layout/records/20261224-83b43eb/x1y1/place-and-route.json
 
       - name: Run the cost-per-LUT estimator self-test
         run: python3 measurements/cost-per-lut/estimate.py --self-test
@@ -154,15 +154,16 @@ jobs:
         run: |
           pip install "klayout==$(python3 -I -c 'import json; print(json.load(open("flow/toolchain.json"))["klayout"]["version"])')"
           args=(
-            --tile-record x1y1=layout/records/20261216-55d0c0d/x1y1
-            --tile-record x1y2=layout/records/20261216-55d0c0d/x1y2
-            --tile-record x2y1=layout/records/20261216-55d0c0d/x2y1
-            --tile-record x2y2=layout/records/20261216-55d0c0d/x2y2
+            --tile-record x1y1=layout/records/20261224-83b43eb/x1y1
+            --tile-record x1y2=layout/records/20261224-83b43eb/x1y2
+            --tile-record x2y1=layout/records/20261224-83b43eb/x2y1
+            --tile-record x2y2=layout/records/20261224-83b43eb/x2y2
             --fabric-csv rtl/fabric-2x2/fabric.csv
             --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv
           )
           python3 layout/fabric-2x2/assemble.py --self-test "${args[@]}"
+          python3 layout/fabric-2x2/assemble.py "${args[@]}" --check-tiles
           report=$(mktemp -d)
           python3 layout/fabric-2x2/assemble.py "${args[@]}" \
-            --check layout/fabric-2x2/records/20261216-55d0c0d/fabric_2x2.gds --out-dir "$report"
+            --check layout/fabric-2x2/records/20261224-d445c14/fabric_2x2.gds --out-dir "$report"
           jq -e '.mode == "check" and .check.status == "ok" and .check.fabric_links_joined == 32' "$report/check.json"

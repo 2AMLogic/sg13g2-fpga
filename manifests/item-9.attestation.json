@@ -17,14 +17,14 @@
         "role": "testbench",
         "path": "flow/klt-engine-gate.sh",
         "passed": true,
-        "content_hash": "sha256:d09505ced6a99ad92afa53229d3f3fb3d4f426d4b49e35c23167cf279dcfdff1"
+        "content_hash": "sha256:a4ef0b0adca1a635aa812d8ba5ce42d97824d2d554a61da0fe3245aef3580228"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "flow/klt-flow.sh",
         "passed": true,
-        "content_hash": "sha256:3172acf4bb51605b4aad42ab8788090b274487f96d195d901a61713d7e2310ae"
+        "content_hash": "sha256:17ad895f367eb6e041df9c22cba264a17b6db1abd94e70f864de4ba7d769ed84"
       },
       {
         "check": "present",
@@ -586,7 +586,7 @@
           "fabulous": "2.2.0",
           "icarus-verilog": "13.0",
           "klayout": "0.30.12",
-          "klayout-tools": "0.10.0",
+          "klayout-tools": "0.10.9",
           "librelane": "<3.1",
           "nextpnr-generic": "nextpnr-0.11.1-54-g861c57be",
           "openroad": "26Q3-1510-g6cb3f2b704",
@@ -597,9 +597,9 @@
     "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261027-5171c5d envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py) and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
   },
   "provenance": {
-    "klt_version": "0.10.0",
-    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
-    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
     "klayout_version": "0.30.12",
     "pdk": null,
     "deck": null,
@@ -608,7 +608,7 @@
         "path": "manifests/inventories/item-9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:32f64150f5208be7324eb4176e9993ff76f2106a67e433a72cfcd22fc7590aa8"
+      "content_hash": "sha256:d4947aba1a81666ce764faabc7315def896e148bc568d7641cc738e028804a96"
     }
   }
 }

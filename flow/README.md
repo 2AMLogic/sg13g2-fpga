@@ -10,7 +10,7 @@ in a block manifest or the spec.**
 | File | Pins |
 |---|---|
 | `pdk.json` | IHP-Open-PDK `v0.3.0`, full commit `5cccb161…bdca9e`, `sg13g2_stdcell` |
-| `toolchain.json` | klayout-tools `v0.10.0` (the `signoff.yml` pin), Yosys, OpenROAD, KLayout, Icarus |
+| `toolchain.json` | klayout-tools `v0.10.9` (the `signoff.yml` pin), Yosys, OpenROAD, KLayout, Icarus |
 
 **How the pins were established.** `klt pdk find` reports only a stamp
 (`fetched:0.3.0`), not a commit, and the local bundle has no git metadata, so
@@ -19,8 +19,9 @@ the PDK commit is the one the upstream tag `v0.3.0` points at
 bundle cannot be proven to equal that commit (klayout-tools#3786). The klt
 pin was first taken from the host install's `uv-receipt.toml`, then bumped
 for issue #14 to the commit containing klayout-tools#3887
-(`io.pin_constraints`), then the `v0.9.0` release tag (issue #99), and is
-now the `v0.10.0` release tag — the same
+(`io.pin_constraints`), then the `v0.9.0` (issue #99) and `v0.10.0` (issue
+#79) release tags, and is now the `v0.10.9` release tag, which carries
+`power.straps[].extend_to_boundary` (klayout-tools#9946) — the same
 commit as the `.github/workflows/signoff.yml` pin, which is the only place
 the full SHA lives (`manifests/README.md`, Rules).
 
@@ -32,7 +33,7 @@ ihp-sg13g2` resolves it) and `yosys`, `openroad`, `jq` on `PATH`:
 ```bash
 flow/smoke/run.sh [--pdk-root <dir containing ihp-sg13g2/>]
 # or, against the pinned klt without touching the host install:
-KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.0 --with klayout==0.30.12 klt" flow/smoke/run.sh
+KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt" flow/smoke/run.sh
 ```
 
 The `--with klayout==0.30.12` constraint selects the pinned KLayout engine in
@@ -72,8 +73,8 @@ comparing against the 0.30.12 records. See
 The script writes a new `flow/smoke/records/<UTC date>-<short HEAD>/` (it
 refuses to overwrite one; records are append-only evidence) containing one
 envelope per step, `<step>.rc` with its exit code, and `<step>.not-run` with a
-reason for any step that could not run. Scratch output goes to the gitignored
-`flow/build/`. The runner saves the record before returning the first failed
+reason for any step that could not run. Scratch output goes to `flow/build/`
+(see below). The runner saves the record before returning the first failed
 step or consistency check's exit code. A clean connectivity ERC with antenna
 `not_checked` keeps its raw exit code 4 in the record and allows the flow to
 succeed. Single local `klt` runs only; no corner or Monte Carlo grids.
@@ -142,7 +143,17 @@ Notes per step:
 - **`--check`.** `drc.check.rc`, `lvs.check.rc` and `erc.check.rc` are cheap-mode
   `klt <cmd> --check` runs on the envelopes just written (all 0). They re-hash
   the layout under `flow/build/`, so they only pass in the tree that produced
-  the record.
+  the record. (Records since `layout/records/20261224-83b43eb` read the
+  record's own copies, so their checks pass in any checkout.)
+- **Where klt reads its inputs (klt v0.10.9).** klt names no path for an input
+  under a directory git excludes, and it gives a request under one no output
+  paths either, which left the runner unable to find its synthesized netlist
+  and its `--check` passes with nothing to re-hash. The per-design directories
+  under `flow/build/` are therefore not excluded by `.gitignore` — they anchor
+  the requests — while everything in them stays ignored; and the runner keeps
+  the routed stream and the as-built netlists in the record and runs DRC, LVS,
+  ERC and the parasitic extraction on the record's copies, so every envelope
+  names a path a clean checkout has.
 
 ## Friction filed at 2AMLogic/klayout-tools
 

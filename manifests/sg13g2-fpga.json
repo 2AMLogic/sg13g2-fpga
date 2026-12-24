@@ -51,11 +51,11 @@
     },
     "9": {
       "file": "manifests/item-9.attestation.json",
-      "content_hash": "sha256:32f64150f5208be7324eb4176e9993ff76f2106a67e433a72cfcd22fc7590aa8"
+      "content_hash": "sha256:d4947aba1a81666ce764faabc7315def896e148bc568d7641cc738e028804a96"
     },
     "10": {
       "file": "manifests/item-10.attestation.json",
-      "content_hash": "sha256:3e2619845670ee9d4b1f530c4a05ca72db61526a9b3d7d5072c89687c6b7ae6d"
+      "content_hash": "sha256:da47ca6d1206efe6926f64e95e11d6d95ed07214e5cb08ee109a29e3e392c47d"
     },
     "11": [
       {

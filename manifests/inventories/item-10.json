@@ -7,7 +7,7 @@
   "checks": [
     {
       "name": "pin-abutment-self-test",
-      "argv": ["python3", "layout/check-pin-abutment.py", "--self-test", "--position", "x1y1", "layout/records/20261216-55d0c0d/x1y1/place-and-route.json"]
+      "argv": ["python3", "layout/check-pin-abutment.py", "--self-test", "--position", "x1y1", "layout/records/20261224-83b43eb/x1y1/place-and-route.json"]
     },
     {
       "name": "manifest-json-valid",

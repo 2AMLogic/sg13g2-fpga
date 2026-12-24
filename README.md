@@ -19,10 +19,12 @@ a cited public IHP shuttle price, labelled an estimate — is in
 [`measurements/20261119-cost-per-lut.md`](measurements/20261119-cost-per-lut.md).
 The 2×2 demonstration fabric is laid out and DRC- and LVS-clean: the tile is
 routed once per abutment position ([ADR-0006](spec/decisions/0006-position-specific-pin-plan.md),
-[`layout/records/20261216-55d0c0d/`](layout/records/20261216-55d0c0d/)), so
-its tracks meet their neighbours' and no clock or configuration port touches a
-neighbour's, and the fabric assembly stitches the supplies across the shared
-edges ([`measurements/20261216-fabric-abutment.md`](measurements/20261216-fabric-abutment.md)).
+[`layout/records/20261224-83b43eb/`](layout/records/20261224-83b43eb/)), so
+its tracks meet their neighbours', no clock or configuration port touches a
+neighbour's, and each tile's VDD and VSS straps reach its shared die edges, so
+the abutment alone joins them
+([`measurements/20261224-tile-supplies-to-die-edge.md`](measurements/20261224-tile-supplies-to-die-edge.md),
+[`measurements/20261216-fabric-abutment.md`](measurements/20261216-fabric-abutment.md)).
 Not every T1 evidence item is met: the committed grade is in
 [`manifests/`](manifests/).
 
@@ -144,7 +146,8 @@ Each step is a single local run; the toolchain pins are in `flow/`.
   the 2×2 fabric and writes an append-only record under
   `layout/records/<id>/<position>/` (see [layout/README.md](layout/README.md)).
 - **The 2×2 fabric layout**: `layout/fabric-2x2/run.sh`, the four
-  position-specific tiles on the tile pitch with their supplies stitched, plus
+  position-specific tiles on the tile pitch, each bringing its supplies to its
+  shared die edges, plus
   `klt drc` / `lvs` on them, which writes an append-only record under
   `layout/fabric-2x2/records/<id>/`
   (see [layout/fabric-2x2/README.md](layout/fabric-2x2/README.md)).

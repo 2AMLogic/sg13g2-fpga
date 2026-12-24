@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Assemble the 2x2 LOGIC4 fabric layout from the position-specific tile records,
-derive its LVS reference netlist, stitch the supplies across the shared edges,
-and check the result (issue #189; the abutment interface is ADR-0006, issue #190).
+derive its LVS reference netlist and check the result (issue #189; the abutment
+interface is ADR-0006, issue #190).
 
 One tile per LOGIC4 coordinate of rtl/fabric-2x2/fabric.csv under one new top
 cell `fabric_2x2`. The tiles are position-specific (layout/pin-plan.py): a
@@ -21,16 +21,13 @@ cells under the four tiles are shared: a child cell is copied once and reused
 by every tile that instantiates its name. The check compares each written
 tile hierarchy with its committed source, including the shared cell definitions.
 
-The tile PDN does not reach the tile boundary: klt place-and-route gives the
-pdngen straps of `power.preset: sg13g2` no `-extend_to_boundary`, so they stop
-at the core edge and two abutting tiles are each their own supply island (the
-20261215-0ef7e56 record; klayout-tools#9946). The assembly therefore stitches
-them: across every shared edge, a strap of a tile that runs up to the shared
-edge gets a same-layer, same-width extension on TopMetal1 or TopMetal2 (the
-layers spec row 2 reserves for power) from its end to the end of the facing
-strap of the same supply net in the neighbour. The stitch is fabric-level
-wiring: it lives in `fabric_2x2` itself, never in a tile copy, and the check
-re-derives the supply connectivity of the written stream from geometry alone.
+Each tile brings its own supplies to its shared die edges: the TopMetal1 and
+TopMetal2 straps of its PDN are drawn to the die bounds (layout/pin-plan.py;
+klayout-tools#9946), so across a shared edge a strap meets the facing strap of
+the same supply net, on the same layer at the same coordinate. Nothing is
+stitched and the fabric top carries no geometry. `--check-tiles` verifies the
+four standalone tile streams before anything is assembled, and the check of the
+assembled stream re-derives the supply connectivity from geometry alone.
 
 The reference `fabric_2x2.lvs.v` is flat: each tile's committed gate-level
 netlist (logic_tile_routed.routed.v) inlined once at its coordinate with its
@@ -48,10 +45,11 @@ and carries that tile's pin labels; every fabric link the description asks for
 is joined by the abutment, square to it; nothing else joins across a shared
 edge (a track the description does not ask for, or a configuration or clock
 port meeting a neighbour); and every supply net is one connected net over the
-four tiles, never touching the other supply on a power layer. The fabric top
-may carry geometry only on the two power layers. `--self-test` checks moved,
-rotated and swapped tiles, broken supply stitches, a signal bridge and supply
-via added at the fabric top, a missing shared via cut and a changed stream unit.
+four tiles, never touching the other supply on a power layer, and the
+fabric top carries no geometry at all. `--self-test` checks moved, rotated and
+swapped tiles, a tile whose supply straps stop short of a shared edge or whose
+supplies touch, geometry added at the fabric top, a missing shared via cut and
+a changed stream unit.
 
 Run under the pinned KLayout engine (flow/toolchain.json), klayout and the
 standard library only:
@@ -66,10 +64,15 @@ Usage: assemble.py --tile-record x1y1=DIR --tile-record x1y2=DIR --tile-record x
             finding
         assemble.py ... --check GDS [--out-dir DIR]
             the same check on an existing stream (report as DIR/check.json)
+        assemble.py ... --check-tiles [--out-dir DIR]
+            the standalone tiles (no assembly): VDD and VSS reach each shared
+            die edge of every tile, and facing tiles agree in layer and
+            position; write DIR/tiles.json; exit 1 on a finding
         assemble.py ... --self-test
             negative cases: the check must reject each
 """
 import argparse
+import copy
 import hashlib
 import json
 import os
@@ -88,14 +91,17 @@ DIRS = {"NORTH": "n", "EAST": "e", "SOUTH": "s", "WEST": "w"}
 NEIGHBOUR = {"n": (0, -1), "s": (0, 1), "e": (1, 0), "w": (-1, 0)}  # FABulous offsets: y grows southward
 TRACK_PIN = re.compile(r"[nesw]_(in|out)\[\d+\]$")
 CONFIG_PIN = re.compile(r"(cfg\[\d+\]|clk)$")
-# sg13g2 conductor drawing layers, bottom-up (klt decks/sg13g2.py, EXTRACTION_DECK.metals)
+SUPPLY_PIN = re.compile(r"(x\d+y\d+_)?(VDD|VSS)$")  # a supply label, in a tile or prefixed in the fabric
+# sg13g2 conductor drawing layers, bottom-up (klt decks/sg13g2.py, EXTRACTION_DECK.metals);
+# contacts() scans the signal ones for joins across a shared edge
 METALS = [(8, 0), (10, 0), (30, 0), (50, 0), (67, 0), (126, 0), (134, 0)]
 # TopMetal1, TopMetal2: reserved for power (spec/target-spec.md row 2). The PDN
-# straps of power.preset sg13g2 live here, and nowhere else does the stitch go.
+# straps of the tile's supply recipe (layout/pin-plan.py) live here.
 POWER_LAYERS = [(126, 0), (134, 0)]
 SUPPLY_NETS = ("VDD", "VSS")  # layout/requests/erc-spec.json, the nets of kind supply
 STRIP_UM = 1.0  # how far either side of a shared edge the contact scan looks
-STITCH_OVERLAP_UM = 0.5  # how far a stitch reaches into each strap it joins
+FACING = {"e": "w", "w": "e", "n": "s", "s": "n"}
+SIDE_NAME = {"e": "east", "w": "west", "n": "north", "s": "south"}
 _DETERMINISTIC = kdb.SaveLayoutOptions()
 _DETERMINISTIC.gds2_write_timestamps = False
 
@@ -454,78 +460,123 @@ def net_of(shape, prefix):
     return net[len(prefix):] if net.startswith(prefix) and net[len(prefix):] in SUPPLY_NETS else None
 
 
-def supply_straps(cell, ly, prefix):
-    """{(layer, net): [Box, ...]}: the PDN straps of a tile cell on the power layers, by supply net.
-
-    The routed stream draws each strap as a path and as the box of that path;
-    the two are one strap."""
+def supply_regions(cell, ly, prefix, trans=kdb.Trans()):
+    """{power layer: {supply net: Region}}: a tile cell's tagged supply shapes on each
+    power layer, placed by `trans`."""
     out = {}
     for layer in POWER_LAYERS:
         li = ly.find_layer(*layer)
         if li is None:
             continue
-        for s in cell.shapes(li).each():
-            if s.is_text():
-                continue
-            net = net_of(s, prefix)
-            if net is not None:
-                boxes = out.setdefault((layer, net), [])
-                if s.bbox() not in boxes:
-                    boxes.append(s.bbox())
+        out[layer] = {net: supply_region(cell, li, prefix, net, trans) for net in SUPPLY_NETS}
     return out
 
 
-def stitch_supplies(ly, top, placed, fab, pitch):
-    """Extend the PDN straps across every shared edge (see the module docstring).
+def edge_straps(regions, side, origin, pitch, dbu):
+    """[(layer, net, [lo, hi])]: where a tile's supply shapes reach one side of its pitch
+    square, `regions` being supply_regions() output in the frame `origin` is the square's
+    bottom-left corner in; lo and hi are the strap's extent along the edge."""
+    x0, y0 = origin
+    far = {"e": (x0 + pitch[0], "right", ("bottom", "top")), "w": (x0, "left", ("bottom", "top")),
+           "n": (y0 + pitch[1], "top", ("left", "right")), "s": (y0, "bottom", ("left", "right"))}[side]
+    tol = round(TOL_UM / dbu)
+    out = []
+    for layer, by_net in regions.items():
+        for net, region in by_net.items():
+            for poly in region.merged().each():
+                b = poly.bbox()
+                if abs(getattr(b, far[1]) - far[0]) <= tol:
+                    out.append((layer, net, [getattr(b, k) for k in far[2]]))
+    return sorted(out, key=lambda strap: (strap[0], strap[1], strap[2]))
 
-    Returns [{between, axis, layer, net, bbox_um}]."""
-    bridges = []
+
+def straps_um(straps, dbu):
+    return [{"layer": f"{layer[0]}/{layer[1]}", "net": net, "span_um": [round(v * dbu, 3) for v in span]}
+            for layer, net, span in straps]
+
+
+def check_tiles(tiles, fab):
+    """The standalone tiles: each supply reaches every shared die edge of its tile, and
+    facing tiles agree in layer and position. Returns (findings, report)."""
+    findings, report, edges = [], [], {}
+    for tile in fab.tiles:
+        t = tiles[tile]
+        regions = supply_regions(t.top, t.layout, "", kdb.Trans(kdb.Vector(-t.bbox.left, -t.bbox.bottom)))
+        sides = {}
+        for side, (dx, dy) in NEIGHBOUR.items():
+            if (tile[0] + dx, tile[1] + dy) not in fab.tiles:
+                continue
+            straps = edge_straps(regions, side, (0, 0), tiles.pitch, tiles.dbu)
+            edges[(tile, side)] = straps
+            sides[SIDE_NAME[side]] = straps_um(straps, tiles.dbu)
+            for net in SUPPLY_NETS:
+                if not any(n == net for _, n, _ in straps):
+                    findings.append(f"{coord(*tile).upper()}: {net} does not reach its {SIDE_NAME[side]} die edge")
+        for layer, by_net in regions.items():
+            if not by_net["VDD"].interacting(by_net["VSS"]).is_empty():
+                findings.append(f"{coord(*tile).upper()}: VDD and VSS touch on layer {layer[0]}/{layer[1]}")
+        report.append({"tile": coord(*tile).upper(), "record": t.record, "gds_sha256": t.gds_sha256, "shared_edges": sides})
+    tol = round(TOL_UM / tiles.dbu)
     for tile, side, other in fab.shared_edges():
-        p, q = placed[tile], placed[other]
-        axis = "x" if side == "e" else "y"
-        edge = p["origin"][0] + pitch[0] if axis == "x" else p["origin"][1] + pitch[1]
-        for (layer, net), boxes in sorted(supply_straps(p["cell"], ly, p["prefix"]).items()):
-            facing = supply_straps(q["cell"], ly, q["prefix"]).get((layer, net), [])
-            for b in boxes:
-                if axis == "x":
-                    if b.width() <= b.height():
-                        continue  # runs along the shared edge, not across it
-                    reach, span = p["origin"][0] + b.right, (p["origin"][1] + b.bottom, p["origin"][1] + b.top)
-                else:
-                    if b.height() <= b.width():
-                        continue
-                    reach, span = p["origin"][1] + b.top, (p["origin"][0] + b.left, p["origin"][0] + b.right)
-                if reach >= edge:
-                    continue  # the strap already reaches the shared edge
-                for c in facing:
-                    if axis == "x":
-                        if c.width() <= c.height():
-                            continue
-                        near, span_c = q["origin"][0] + c.left, (q["origin"][1] + c.bottom, q["origin"][1] + c.top)
-                    else:
-                        if c.height() <= c.width():
-                            continue
-                        near, span_c = q["origin"][1] + c.bottom, (q["origin"][0] + c.left, q["origin"][0] + c.right)
-                    if near <= edge or not close(span, span_c, round(TOL_UM / ly.dbu)):
-                        continue  # the facing strap does not start beyond the shared edge, or is another strap
-                    ov = round(STITCH_OVERLAP_UM / ly.dbu)
-                    if axis == "x":
-                        box = kdb.Box(reach - ov, span[0], near + ov, span[1])
-                    else:
-                        box = kdb.Box(span[0], reach - ov, span[1], near + ov)
-                    top.shapes(ly.find_layer(*layer)).insert(box)
-                    bridges.append({"between": [coord(*tile).upper(), coord(*other).upper()], "axis": axis,
-                                    "layer": f"{layer[0]}/{layer[1]}", "net": net, "bbox_um": box_um(box, ly.dbu)})
-                    break
-    return bridges
+        a, b = edges[(tile, side)], edges[(other, FACING[side])]
+        same = len(a) == len(b) and all(la == lb and n == m and close(sa, sb, tol)
+                                       for (la, n, sa), (lb, m, sb) in zip(a, b))
+        if not same:
+            findings.append(f"{coord(*tile).upper()} {SIDE_NAME[side]} and {coord(*other).upper()} "
+                            f"{SIDE_NAME[FACING[side]]}: the supply straps do not agree in layer and position")
+    return findings, report
 
 
-def build(tiles, fab, displacements=None, rotated=(), swapped=None, stitch=True):
-    """Place each position's tile at its LOGIC4 coordinate and stitch the supplies.
+def cut_straps(tile, side, depth_um):
+    """A copy of `tile` whose supply straps stop `depth_um` short of its `side` die edge:
+    a tile whose PDN was left inside the core."""
+    cut = copy.copy(tile)
+    cut.layout = tile.layout.dup()
+    cut.top = cut.layout.top_cell()
+    depth, b = round(depth_um / tile.layout.dbu), cut.top.bbox()
+    keep = {"e": kdb.Box(b.left, b.bottom, b.right - depth, b.top),
+            "w": kdb.Box(b.left + depth, b.bottom, b.right, b.top),
+            "n": kdb.Box(b.left, b.bottom, b.right, b.top - depth),
+            "s": kdb.Box(b.left, b.bottom + depth, b.right, b.top)}[side]
+    for layer in POWER_LAYERS:
+        shapes = cut.top.shapes(cut.layout.layer(*layer))
+        for s in list(shapes.each()):
+            if s.is_text() or net_of(s, "") is None or not edge_straps(
+                    {layer: {"VDD": kdb.Region(shape_geo(s)), "VSS": kdb.Region()}}, side,
+                    (b.left, b.bottom), (b.width(), b.height()), cut.layout.dbu):
+                continue
+            part = (kdb.Region(shape_geo(s)) & kdb.Region(keep)).merged()
+            props = dict(s.properties())
+            s.delete()
+            for poly in part.each():
+                n = shapes.insert(poly)
+                for k, v in props.items():
+                    n.set_property(k, v)
+    cut.digest, cut.items = geometry_digest(cut.layout, cut.top)
+    return cut
+
+
+def short_supplies(tile):
+    """A copy of `tile` with a VSS shape laid over the VDD strap on TopMetal2."""
+    bad = copy.copy(tile)
+    bad.layout = tile.layout.dup()
+    bad.top = bad.layout.top_cell()
+    for s in list(bad.top.shapes(bad.layout.layer(*POWER_LAYERS[1])).each()):
+        if not s.is_text() and net_of(s, "") == "VDD":
+            box = s.bbox()
+            over = bad.top.shapes(bad.layout.layer(*POWER_LAYERS[1])).insert(
+                kdb.Box(box.left, box.bottom, box.left + round(1.0 / tile.layout.dbu), box.top))
+            over.set_property(DEF_NET_PROP, "VSS")
+            break
+    bad.digest, bad.items = geometry_digest(bad.layout, bad.top)
+    return bad
+
+
+def build(tiles, fab, displacements=None, rotated=(), swapped=None):
+    """Place each position's tile at its LOGIC4 coordinate; the fabric top gets no geometry.
 
     `displacements` and `rotated` corrupt a copy's placement and `swapped` puts
-    one position's tile at another's origin; `stitch` off leaves the supplies
-    as the tiles brought them. The self-test uses each."""
+    one position's tile at another's origin. The self-test uses each."""
     displacements, swapped = displacements or {}, swapped or {}
     ly = kdb.Layout()
     ly.dbu = tiles.dbu
@@ -540,14 +591,15 @@ def build(tiles, fab, displacements=None, rotated=(), swapped=None, stitch=True)
         top.insert(kdb.CellInstArray(cell.cell_index(), kdb.Trans(
             kdb.Trans.R90 if tile in rotated else kdb.Trans.R0, kdb.Vector(ox - t.bbox.left + dx, oy - t.bbox.bottom + dy))))
         placed[tile] = {"cell": cell, "prefix": t.prefix, "origin": (ox, oy)}
-    bridges = stitch_supplies(ly, top, placed, fab, pitch) if stitch else []
-    return ly, bridges
+    return ly
 
 
 # ------------------------------------------------------------------ check
 
 def pin_shapes(ly, cell):
-    """{label: (layer number, Box)}: the x/2 pin shape under each x/25 label of the cell."""
+    """{label: [(layer number, Box), ...]}: the x/2 pin shape under each x/25 label of the cell.
+
+    A supply net carries one pin per strap layer, so its label appears more than once."""
     pins = {}
     for li in ly.layer_indexes():
         info = ly.get_info(li)
@@ -559,9 +611,9 @@ def pin_shapes(ly, cell):
             if not s.is_text():
                 continue
             hits = [b for b in boxes if b.contains(s.text_pos)]
-            if len(hits) != 1 or s.text_string in pins:
+            if len(hits) != 1 or (s.text_string in pins and not SUPPLY_PIN.fullmatch(s.text_string)):
                 raise SystemExit(f"{cell.name}: pin label {s.text_string} is ambiguous ({len(hits)} shapes under it)")
-            pins[s.text_string] = (info.layer, hits[0])
+            pins.setdefault(s.text_string, []).append((info.layer, hits[0]))
     return pins
 
 
@@ -583,6 +635,8 @@ def contacts(ly, west_south, east_north, axis, at, strip):
         halves = (kdb.Box(x0, at - strip, x1, at), kdb.Box(x0, at, x1, at + strip))
     out = []
     for layer in METALS:
+        if layer in POWER_LAYERS:
+            continue  # what joins there is the supplies', which check_supplies judges
         li = ly.find_layer(*layer)
         if li is None:
             continue
@@ -594,8 +648,8 @@ def contacts(ly, west_south, east_north, axis, at, strip):
                 continue
 
             def names(p, poly=poly, layer=layer):
-                return sorted(n for n, (ln, b) in p["pins"].items()
-                              if ln == layer[0] and not kdb.Region(b.transformed(p["trans"])).overlapping(kdb.Region(poly)).is_empty())
+                return sorted({n for n, pins in p["pins"].items() for ln, b in pins
+                               if ln == layer[0] and not kdb.Region(b.transformed(p["trans"])).overlapping(kdb.Region(poly)).is_empty()})
             out.append({"layer": f"{layer[0]}/{layer[1]}", "a": names(west_south) or [None], "b": names(east_north) or [None],
                         "bbox_um": box_um(poly.bbox(), ly.dbu)})
     return out
@@ -620,61 +674,44 @@ def supply_region(cell, layer, prefix, net, trans):
 
 
 def check_supplies(ly, top, fab, placed, pitch, findings):
-    """Verify same-layer stitches between the internally connected tile supplies."""
+    """Verify, from the written geometry alone, that the tiles' supplies join across every shared edge."""
     supply = {"shared_edges": [], "connectivity": {}, "shorts": 0}
-    layers = []
+    regions = {tile: supply_regions(p["cell"], ly, p["prefix"], p["trans"]) for tile, p in placed.items()}
     for layer in POWER_LAYERS:
-        li = ly.find_layer(*layer)
-        if li is None:
-            continue
-        regions = {(tile, net): supply_region(p["cell"], li, p["prefix"], net, p["trans"])
-                   for tile, p in placed.items() for net in SUPPLY_NETS}
-        net_metal = {net: kdb.Region() for net in SUPPLY_NETS}
-        for (_, net), region in regions.items():
-            net_metal[net] += region
-        vdd, vss = (net_metal[net].merged() for net in SUPPLY_NETS)
-        layer_name = f"{layer[0]}/{layer[1]}"
+        metal = {net: kdb.Region() for net in SUPPLY_NETS}
+        for tile in placed:
+            for net in SUPPLY_NETS:
+                metal[net] += regions[tile].get(layer, {}).get(net, kdb.Region())
+        vdd, vss = (metal[net].merged() for net in SUPPLY_NETS)
         if not vdd.interacting(vss).is_empty():
             supply["shorts"] += 1
-            findings.append(f"VDD and VSS touch on layer {layer_name}")
-
-        # Classify connected top-level metal before checking any edges. A chain
-        # of touching stitch shapes can reach a strap through another stitch.
-        stitches = {net: kdb.Region() for net in SUPPLY_NETS}
-        top_metal = kdb.Region(top.shapes(li)).merged()
-        for poly in top_metal.each():
-            piece = kdb.Region(poly)
-            touched = [net for net in SUPPLY_NETS if not piece.interacting(net_metal[net]).is_empty()]
-            if len(touched) == 1:
-                stitches[touched[0]].insert(poly)
-            elif not touched:
-                findings.append(f"shape on {layer_name} at {box_um(poly.bbox(), ly.dbu)} reaches no supply strap")
-            else:
-                supply["shorts"] += 1
-                findings.append(f"a stitch on {layer_name} at {box_um(poly.bbox(), ly.dbu)} joins VDD to VSS")
-        layers.append((regions, stitches))
+            findings.append(f"VDD and VSS touch on layer {layer[0]}/{layer[1]}")
 
     groups = {net: [{tile} for tile in placed] for net in SUPPLY_NETS}
-    for tile, _, other in fab.shared_edges():
+    tol = round(TOL_UM / ly.dbu)
+    for tile, side, other in fab.shared_edges():
         if tile not in placed or other not in placed:
             continue
-        x0, y0 = placed[tile]["origin"]
-        x1, y1 = placed[other]["origin"]
-        pair = kdb.Region(kdb.Box(x0, y0, x1 + pitch[0], y1 + pitch[1]))
-        edge = {"between": [coord(*tile).upper(), coord(*other).upper()], "joined": {}}
+        p, q = placed[tile], placed[other]
+        a = edge_straps(regions[tile], side, p["origin"], pitch, ly.dbu)
+        b = edge_straps(regions[other], FACING[side], q["origin"], pitch, ly.dbu)
+        edge = {"between": [coord(*tile).upper(), coord(*other).upper()], "axis": "x" if side == "e" else "y",
+                "at_um": ((p["origin"][0] + pitch[0]) if side == "e" else (p["origin"][1] + pitch[1])) * ly.dbu,
+                "contacts": [], "joined": {}}
         supply["shared_edges"].append(edge)
         for net in SUPPLY_NETS:
-            ok = False
-            for regions, stitches in layers:
-                a, b = regions[(tile, net)], regions[(other, net)]
-                conductor = ((a + b + stitches[net]) & pair).merged()
-                if not conductor.interacting(a).interacting(b).is_empty():
-                    ok = True
-                    break
-            edge["joined"][net] = ok
-            if not ok:
-                findings.append(f"{net} does not cross the shared edge of {coord(*tile).upper()} and {coord(*other).upper()}")
+            here = [(l, sp) for l, n, sp in a if n == net]
+            there = [(l, sp) for l, n, sp in b if n == net]
+            pairs = [(l, sp) for l, sp in here if any(l == m and close(sp, sq, tol) for m, sq in there)]
+            if not here or len(pairs) != len(here) or len(here) != len(there):
+                edge["joined"][net] = False
+                what = (f"does not reach its {SIDE_NAME[side]} die edge" if not here else
+                        "straps do not meet the facing straps in layer and position" if len(pairs) != len(here) or len(here) != len(there)
+                        else "does not cross")
+                findings.append(f"{coord(*tile).upper()}: {net} {what} across the edge shared with {coord(*other).upper()}")
                 continue
+            edge["joined"][net] = True
+            edge["contacts"] += straps_um([(l, net, sp) for l, sp in pairs], ly.dbu)
             touching = [g for g in groups[net] if tile in g or other in g]
             groups[net] = [g for g in groups[net] if g not in touching] + [set().union(*touching)]
     for net in SUPPLY_NETS:
@@ -711,8 +748,9 @@ def check(ly, fab, tiles):
     top = tops[0]
     for li in ly.layer_indexes():
         info = ly.get_info(li)
-        if (info.layer, info.datatype) not in POWER_LAYERS and any(not s.is_text() for s in top.shapes(li).each()):
-            findings.append(f"{FABRIC_TOP}: unexpected geometry on layer {info.layer}/{info.datatype}")
+        if any(not s.is_text() for s in top.shapes(li).each()):
+            findings.append(f"{FABRIC_TOP}: unexpected geometry on layer {info.layer}/{info.datatype}; "
+                            "the tiles bring their own supplies")
     insts = list(top.each_inst())
     if len(insts) != len(fab.tiles):
         findings.append(f"{len(insts)} tile instances under {FABRIC_TOP}, expected {len(fab.tiles)}")
@@ -758,8 +796,8 @@ def check(ly, fab, tiles):
         for c in contacts(ly, p, q, axis, at, round(STRIP_UM / dbu)):
             for a in c["a"]:
                 for b in c["b"]:
-                    ba = p["pins"][a][1].transformed(p["trans"]) if a else None
-                    bb = q["pins"][b][1].transformed(q["trans"]) if b else None
+                    ba = p["pins"][a][0][1].transformed(p["trans"]) if a else None
+                    bb = q["pins"][b][0][1].transformed(q["trans"]) if b else None
                     cross = ("bottom", "top") if axis == "x" else ("left", "right")
                     offset = max(abs(getattr(ba, k) - getattr(bb, k)) for k in cross) if ba and bb else None
                     joins.append({"between": [coord(*tile).upper(), coord(*other).upper()], "axis": axis, "at_um": at * dbu,
@@ -786,7 +824,7 @@ def check(ly, fab, tiles):
     # every track pin on a shared edge joins exactly one facing pin, square to it, and no
     # configuration or clock port sits on a shared edge at all
     for tile, p in sorted(placed.items()):
-        for name, (_, b) in sorted(p["pins"].items()):
+        for name, (_, b) in sorted((n, pins[0]) for n, pins in p["pins"].items()):
             if not (TRACK_PIN.search(name) or CONFIG_PIN.search(name)):
                 continue
             dx, dy = NEIGHBOUR.get(side_of(b, kdb.Box(0, 0, pitch[0], pitch[1])), (0, 0))
@@ -806,7 +844,7 @@ def check(ly, fab, tiles):
     report = {
         "tiles": [{"tile": coord(*tile).upper(), "cell": p["cell"].name, "tile_gds_sha256": tiles[tile].gds_sha256,
                    "origin_um": {"x": p["origin"][0] * dbu, "y": p["origin"][1] * dbu}, "geometry_sha256": p["digest"],
-                   "geometry_items": p["items"], "pin_labels": len(p["pins"])} for tile, p in sorted(placed.items())],
+                   "geometry_items": p["items"], "pin_labels": sum(len(v) for v in p["pins"].values())} for tile, p in sorted(placed.items())],
         "fabric_links": [{"from": f"{coord(*s)}_{d}_out[{t}]", "to": f"{coord(*e)}_{d}_in[{t}]",
                           "joined": frozenset((f"{coord(*s)}_{d}_out[{t}]", f"{coord(*e)}_{d}_in[{t}]")) in joined}
                          for s, d, t, e in fabric.values()],
@@ -817,45 +855,6 @@ def check(ly, fab, tiles):
 
 
 # ------------------------------------------------------------------ main
-
-def test_split_vdd(ly, stitches, fab, tiles):
-    """Remove both east–west VDD bridges, then overlay existing VSS metal."""
-    top = ly.top_cell()
-    layer = ly.find_layer(134, 0)
-    shapes = top.shapes(layer)
-
-    def bridges(net):
-        boxes = [b["bbox_um"] for b in stitches if b["layer"] == "134/0" and b["axis"] == "x" and b["net"] == net]
-        return [shape for shape in shapes.each() if box_um(shape.bbox(), ly.dbu) in boxes]
-
-    removed = bridges("VDD")
-    if len(removed) != 2:
-        print(f"split VDD fixture: expected two bridges to remove, found {len(removed)}")
-        return False
-    vss_bridges = kdb.Region()
-    for shape in bridges("VSS"):
-        vss_bridges.insert(shape_geo(shape))
-    for shape in removed:
-        shape.delete()
-    metal = kdb.Region(top.begin_shapes_rec(layer)).merged()
-
-    def reports_split(name):
-        findings, report = check(ly, fab, tiles)
-        supply = report["supply"]
-        ok = ("VDD reaches 2 groups of tiles, expected 1" in findings
-              and len(supply["connectivity"]["VSS"]) == 1 and supply["shorts"] == 0)
-        print(f"{name}: {'split detected' if ok else 'failed'}")
-        return ok
-
-    without_bridges = reports_split("VDD bridges removed")
-    for poly in metal.overlapping(vss_bridges).each():
-        shapes.insert(poly)
-    if vss_bridges.is_empty() or not (metal ^ kdb.Region(top.begin_shapes_rec(layer)).merged()).is_empty():
-        print("split VDD fixture: VSS overlay must duplicate existing metal")
-        return False
-    with_overlay = reports_split("VDD bridges removed with same-layer VSS overlays")
-    return without_bridges and with_overlay
-
 
 def test_stream_changes(ly, fab, tiles):
     """Re-read two independent GDS edits that preserve the tile placements."""
@@ -883,21 +882,32 @@ def test_stream_changes(ly, fab, tiles):
 
 def self_test(fab, tiles):
     """Negative cases, each of which the check must reject."""
-    ly, stitches = build(tiles, fab)
+    ly = build(tiles, fab)
     real, _ = check(ly, fab, tiles)
     t = fab.tiles  # sorted by FABulous coordinate: x1y1, x1y2, x2y1, x2y2
     x1y2, x2y1, x2y2 = t[1], t[2], t[3]
+
+    def variant(name, tile, corrupt, expected, standalone_expected):
+        """Assemble and check `tiles` with one corrupted copy taken as the committed tile."""
+        bad = copy.copy(tiles)
+        bad.by_tile = dict(tiles.by_tile)
+        bad.by_tile[tile] = corrupt(tiles[tile])
+        found, _ = check(build(bad, fab), fab, bad)
+        standalone = check_tiles(bad, fab)[0]
+        rejected = any(expected in f for f in found) and any(standalone_expected in f for f in standalone)
+        print(f"{name}: {'rejected' if rejected else 'accepted'} ({len(found)} finding(s) in the fabric, "
+              f"{len(standalone)} in the standalone tiles)")
+        return rejected
+
     cases = [("real assembly", {}),
              (f"{coord(*x1y2)} displaced +1.0 um in x", {"displacements": {x1y2: (round(1.0 / ly.dbu), 0)}}),
              (f"{coord(*x2y1)} displaced 1 dbu in y", {"displacements": {x2y1: (0, 1)}}),
              (f"{coord(*x2y2)} rotated 90 degrees", {"rotated": (x2y2,)}),
-             (f"{coord(*t[0])} and {coord(*x2y1)} given each other's tile", {"swapped": {t[0]: x2y1, x2y1: t[0]}}),
-             ("supplies left unstitched", {"stitch": False})]
+             (f"{coord(*t[0])} and {coord(*x2y1)} given each other's tile", {"swapped": {t[0]: x2y1, x2y1: t[0]}})]
     ok = True
     for name, kwargs in cases:
         if kwargs:
-            bad, _ = build(tiles, fab, **kwargs)
-            found, _ = check(bad, fab, tiles)
+            found, _ = check(build(tiles, fab, **kwargs), fab, tiles)
         else:
             found = real
         want_bad = name != "real assembly"
@@ -906,6 +916,7 @@ def self_test(fab, tiles):
             ok = False
     for name, layer, bounds in (
         ("fabric-top signal bridge", (30, 0), (102.215, 104.350, 102.415, 105.250)),
+        ("fabric-top supply strap", (134, 0), (102.115, 20.06, 102.515, 22.26)),
         ("fabric-top VDD-to-VSS via", (133, 0), (23.670, 20.710, 24.570, 21.610)),
     ):
         box = kdb.Box(*(round(value / ly.dbu) for value in bounds))
@@ -915,8 +926,16 @@ def self_test(fab, tiles):
         rejected = any(f"unexpected geometry on layer {layer[0]}/{layer[1]}" in f for f in found)
         print(f"{name}: {'rejected' if rejected else 'accepted'}")
         ok = rejected and ok
+    east = t[0]
+    ok = variant(f"{coord(*east)} supply straps cut 2 um short of its east die edge", east,
+                 lambda tile: cut_straps(tile, "e", 2.0), "VDD does not reach its east die edge",
+                 "VDD does not reach its east die edge") and ok
+    ok = variant(f"{coord(*east)} VSS laid over its VDD strap", east, short_supplies,
+                 "VDD and VSS touch on layer 134/0", "VDD and VSS touch on layer 134/0") and ok
+    found, _ = check_tiles(tiles, fab)
+    print(f"standalone tiles: {'FAIL' if found else 'ok'} ({len(found)} findings)")
+    ok = ok and not found
     ok = test_stream_changes(ly, fab, tiles) and ok
-    ok = test_split_vdd(ly, stitches, fab, tiles) and ok
     print("self-test passed" if ok else "self-test failed")
     return 0 if ok else 1
 
@@ -929,6 +948,8 @@ def main(argv):
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--out-dir")
     ap.add_argument("--check", metavar="GDS")
+    ap.add_argument("--check-tiles", action="store_true",
+                    help="the standalone tiles only: every supply reaches each shared die edge")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     records = {}
@@ -943,16 +964,34 @@ def main(argv):
 
     if a.self_test:
         return self_test(fab, tiles)
-    if not a.check and not a.out_dir:
-        ap.error("one of --out-dir, --check, --self-test")
+    if not a.check and not a.out_dir and not a.check_tiles:
+        ap.error("one of --out-dir, --check, --check-tiles, --self-test")
+    if a.check_tiles:
+        findings, report = check_tiles(tiles, fab)
+        for f in findings:
+            print(f)
+        print(f"standalone tiles: {'ok' if not findings else 'violations'} ({len(findings)} findings)")
+        if a.out_dir:
+            os.makedirs(a.out_dir, exist_ok=True)
+            inputs = {f"tile_{coord(*t)}_gds": tiles[t].gds for t in fab.tiles}
+            with open(os.path.join(a.out_dir, "tiles.json"), "w") as fh:
+                json.dump({"schema_version": 1, "tool": "layout/fabric-2x2/assemble.py --check-tiles",
+                           "klayout_version": klayout.__version__, "python_version": sys.version.split()[0],
+                           "mode": "check-tiles",
+                           "inputs": {k: {"path": p, "sha256": sha256_file(p)} for k, p in inputs.items()},
+                           "tolerance_um": TOL_UM, "tiles": report,
+                           "check": {"status": "ok" if not findings else "violations", "findings": findings}},
+                          fh, indent=2)
+                fh.write("\n")
+        return 1 if findings else 0
 
-    reference = stitches = None
+    reference = None
     if a.check:
         ly = kdb.Layout()
         ly.read(a.check)
         stream, gds = a.check, sha256_file(a.check)
     else:
-        built, stitches = build(tiles, fab)
+        built = build(tiles, fab)
         os.makedirs(a.out_dir, exist_ok=True)
         stream = os.path.join(a.out_dir, FABRIC_TOP + ".gds")
         built.write(stream, _DETERMINISTIC)  # no timestamps: a re-assembly reproduces the stream byte for byte
@@ -989,7 +1028,7 @@ def main(argv):
             inputs[f"tile_{coord(*t)}_verilog"] = tiles[t].verilog
         top = ly.cell(FABRIC_TOP)
         out = {
-            "schema_version": 2,
+            "schema_version": 3,
             "tool": "layout/fabric-2x2/assemble.py",
             "klayout_version": klayout.__version__,
             "python_version": sys.version.split()[0],
@@ -1006,10 +1045,9 @@ def main(argv):
                        "grid": grid, "logic_tiles": [coord(*t).upper() for t in coords],
                        "annotation_prefix": "every pin label and DEF net-name property of a copy is prefixed with its "
                                             "fabric coordinate (x1y1_); shapes, instances and instance properties are unchanged",
-                       "supply_stitch": "TopMetal1/TopMetal2 extensions in fabric_2x2 from each tile's PDN straps to the "
-                                        "facing straps of the neighbour across every shared edge (the tile PDN stops at "
-                                        "the core edge: klayout-tools#9946)",
-                       "supply_stitches": stitches,
+                       "supplies": "no stitch: each tile's TopMetal1/TopMetal2 straps run to its die bounds "
+                                   "(layout/pin-plan.py, klayout-tools#9946), so facing straps meet across every "
+                                   "shared edge; fabric_2x2 itself carries no geometry",
                        "span_wires": [{"dir": d, "dx": dx, "dy": dy, "wires": n} for d, (dx, dy, n) in fab.wires.items()],
                        "internal_connections": [{"from": f"{coord(*s).upper()}.{d.upper()}1BEG{t}", "to": f"{coord(*e).upper()}.{d.upper()}1END{t}",
                                                  "verilog": f"{coord(*s)}_{d}_out[{t}] -> {coord(*e)}_{d}_in[{t}]"} for s, d, t, e in fab.internal]},

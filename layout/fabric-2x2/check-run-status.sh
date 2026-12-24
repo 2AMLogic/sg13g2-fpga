@@ -12,7 +12,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
 cd "$REPO" || exit 2
 : "${KLT:?set KLT to the pinned klt command (see layout/fabric-2x2/README.md)}"
-TILES=layout/records/20261216-55d0c0d
+TILES=layout/records/20261224-83b43eb
 TMP=$(mktemp -d); REC="$HERE/records"
 trap 'rm -rf "$TMP" "$REC/check-status-ok" "$REC/check-status-fail"' EXIT
 FAIL=0

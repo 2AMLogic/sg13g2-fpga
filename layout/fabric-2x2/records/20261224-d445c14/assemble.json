@@ -1,0 +1,1706 @@
+{
+  "schema_version": 3,
+  "tool": "layout/fabric-2x2/assemble.py",
+  "klayout_version": "0.30.12",
+  "python_version": "3.13.18",
+  "mode": "assemble",
+  "inputs": {
+    "fabric_csv": {
+      "path": "rtl/fabric-2x2/fabric.csv",
+      "sha256": "209bfec3752b3955b69003ab70d674e18a28871ef8cef8ff96ad48558e75328a"
+    },
+    "tile_csv": {
+      "path": "rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv",
+      "sha256": "bcb5e1322959a1e8e1fba7748a3c32030431b6e51ffe8d9c8293f099c332de61"
+    },
+    "tile_x1y1_gds": {
+      "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.gds",
+      "sha256": "515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b"
+    },
+    "tile_x1y1_verilog": {
+      "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.routed.v",
+      "sha256": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3"
+    },
+    "tile_x1y2_gds": {
+      "path": "layout/records/20261224-83b43eb/x1y2/logic_tile_routed.gds",
+      "sha256": "1db4342db63c43f8b665df1ec99f7f3ee1f9d6a2cd85204a8241947ed9f49862"
+    },
+    "tile_x1y2_verilog": {
+      "path": "layout/records/20261224-83b43eb/x1y2/logic_tile_routed.routed.v",
+      "sha256": "aa1b4f78703e998ce12b105e3f2a515e93e60211a62bfbf6bfb479be247d7289"
+    },
+    "tile_x2y1_gds": {
+      "path": "layout/records/20261224-83b43eb/x2y1/logic_tile_routed.gds",
+      "sha256": "c6299871e414e31675a65b3ba6be0d19276c2a8165f3aa2710d2ecbbd3401154"
+    },
+    "tile_x2y1_verilog": {
+      "path": "layout/records/20261224-83b43eb/x2y1/logic_tile_routed.routed.v",
+      "sha256": "8a9fd89da434c4c8564ef90a47cd7b8d66a2646be761d1605721f3e0762cfa69"
+    },
+    "tile_x2y2_gds": {
+      "path": "layout/records/20261224-83b43eb/x2y2/logic_tile_routed.gds",
+      "sha256": "b7a1d4420677e3ceba381d0a5b3c54b8ba7531a867a61d61943b928b9bd5e37d"
+    },
+    "tile_x2y2_verilog": {
+      "path": "layout/records/20261224-83b43eb/x2y2/logic_tile_routed.routed.v",
+      "sha256": "3a2aa561cdd64c06d8deb48a1d63ed5823696f2e01c5810a2318430cecc65cc3"
+    }
+  },
+  "tiles": {
+    "X1Y1": {
+      "cell": "logic_tile_routed",
+      "record": "layout/records/20261224-83b43eb/x1y1",
+      "bbox_um": {
+        "left": 0.0,
+        "bottom": 0.0,
+        "right": 102.315,
+        "top": 102.315
+      },
+      "geometry_sha256": "4dd47f4d226aa9218d4de542a9342826e1a61ffbc52f2a7abc1447b35351641f",
+      "geometry_items": 7046,
+      "pin_labels": 193,
+      "netlist_sha256": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3"
+    },
+    "X1Y2": {
+      "cell": "logic_tile_routed",
+      "record": "layout/records/20261224-83b43eb/x1y2",
+      "bbox_um": {
+        "left": 0.0,
+        "bottom": 0.0,
+        "right": 102.315,
+        "top": 102.315
+      },
+      "geometry_sha256": "d7937c7503b5af3f8050ecbb45ad0f12632aeac4671833e957e9940772b5824d",
+      "geometry_items": 6996,
+      "pin_labels": 193,
+      "netlist_sha256": "aa1b4f78703e998ce12b105e3f2a515e93e60211a62bfbf6bfb479be247d7289"
+    },
+    "X2Y1": {
+      "cell": "logic_tile_routed",
+      "record": "layout/records/20261224-83b43eb/x2y1",
+      "bbox_um": {
+        "left": 0.0,
+        "bottom": 0.0,
+        "right": 102.315,
+        "top": 102.315
+      },
+      "geometry_sha256": "d649d9a99575b0c1026f89aecd26a0839fb1ef5bcc87ed600c4478a60e7ddacc",
+      "geometry_items": 7107,
+      "pin_labels": 193,
+      "netlist_sha256": "8a9fd89da434c4c8564ef90a47cd7b8d66a2646be761d1605721f3e0762cfa69"
+    },
+    "X2Y2": {
+      "cell": "logic_tile_routed",
+      "record": "layout/records/20261224-83b43eb/x2y2",
+      "bbox_um": {
+        "left": 0.0,
+        "bottom": 0.0,
+        "right": 102.315,
+        "top": 102.315
+      },
+      "geometry_sha256": "a2e03f859c4a34792fbb432ea7e584f58581315e1f2f02189a916f00e62324e7",
+      "geometry_items": 7021,
+      "pin_labels": 193,
+      "netlist_sha256": "3a2aa561cdd64c06d8deb48a1d63ed5823696f2e01c5810a2318430cecc65cc3"
+    }
+  },
+  "pitch_um": {
+    "x": 102.315,
+    "y": 102.315
+  },
+  "fabric": {
+    "top": "fabric_2x2",
+    "gds": "flow/build/fabric-2x2/fabric_2x2.gds",
+    "gds_sha256": "ab999e93eb47065e5574a99e09f8b873a52848426658d0ce688fa598a8a9c781",
+    "bbox_um": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 204.63,
+      "top": 204.63
+    },
+    "layers": [
+      [
+        1,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        8,
+        25
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        2
+      ],
+      [
+        10,
+        25
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        19,
+        0
+      ],
+      [
+        29,
+        0
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        30,
+        2
+      ],
+      [
+        30,
+        25
+      ],
+      [
+        31,
+        0
+      ],
+      [
+        49,
+        0
+      ],
+      [
+        50,
+        0
+      ],
+      [
+        66,
+        0
+      ],
+      [
+        67,
+        0
+      ],
+      [
+        125,
+        0
+      ],
+      [
+        126,
+        0
+      ],
+      [
+        126,
+        2
+      ],
+      [
+        126,
+        25
+      ],
+      [
+        133,
+        0
+      ],
+      [
+        134,
+        0
+      ],
+      [
+        134,
+        2
+      ],
+      [
+        134,
+        25
+      ],
+      [
+        189,
+        4
+      ]
+    ],
+    "grid": [
+      [
+        "NULL",
+        "CAP_N",
+        "CAP_N",
+        "NULL"
+      ],
+      [
+        "CAP_W",
+        "LOGIC4",
+        "LOGIC4",
+        "CAP_E"
+      ],
+      [
+        "CAP_W",
+        "LOGIC4",
+        "LOGIC4",
+        "CAP_E"
+      ],
+      [
+        "NULL",
+        "CAP_S",
+        "CAP_S",
+        "NULL"
+      ]
+    ],
+    "logic_tiles": [
+      "X1Y1",
+      "X1Y2",
+      "X2Y1",
+      "X2Y2"
+    ],
+    "annotation_prefix": "every pin label and DEF net-name property of a copy is prefixed with its fabric coordinate (x1y1_); shapes, instances and instance properties are unchanged",
+    "supplies": "no stitch: each tile's TopMetal1/TopMetal2 straps run to its die bounds (layout/pin-plan.py, klayout-tools#9946), so facing straps meet across every shared edge; fabric_2x2 itself carries no geometry",
+    "span_wires": [
+      {
+        "dir": "n",
+        "dx": 0,
+        "dy": -1,
+        "wires": 4
+      },
+      {
+        "dir": "e",
+        "dx": 1,
+        "dy": 0,
+        "wires": 4
+      },
+      {
+        "dir": "s",
+        "dx": 0,
+        "dy": 1,
+        "wires": 4
+      },
+      {
+        "dir": "w",
+        "dx": -1,
+        "dy": 0,
+        "wires": 4
+      }
+    ],
+    "internal_connections": [
+      {
+        "from": "X1Y1.E1BEG0",
+        "to": "X2Y1.E1END0",
+        "verilog": "x1y1_e_out[0] -> x2y1_e_in[0]"
+      },
+      {
+        "from": "X1Y1.E1BEG1",
+        "to": "X2Y1.E1END1",
+        "verilog": "x1y1_e_out[1] -> x2y1_e_in[1]"
+      },
+      {
+        "from": "X1Y1.E1BEG2",
+        "to": "X2Y1.E1END2",
+        "verilog": "x1y1_e_out[2] -> x2y1_e_in[2]"
+      },
+      {
+        "from": "X1Y1.E1BEG3",
+        "to": "X2Y1.E1END3",
+        "verilog": "x1y1_e_out[3] -> x2y1_e_in[3]"
+      },
+      {
+        "from": "X1Y1.S1BEG0",
+        "to": "X1Y2.S1END0",
+        "verilog": "x1y1_s_out[0] -> x1y2_s_in[0]"
+      },
+      {
+        "from": "X1Y1.S1BEG1",
+        "to": "X1Y2.S1END1",
+        "verilog": "x1y1_s_out[1] -> x1y2_s_in[1]"
+      },
+      {
+        "from": "X1Y1.S1BEG2",
+        "to": "X1Y2.S1END2",
+        "verilog": "x1y1_s_out[2] -> x1y2_s_in[2]"
+      },
+      {
+        "from": "X1Y1.S1BEG3",
+        "to": "X1Y2.S1END3",
+        "verilog": "x1y1_s_out[3] -> x1y2_s_in[3]"
+      },
+      {
+        "from": "X1Y2.N1BEG0",
+        "to": "X1Y1.N1END0",
+        "verilog": "x1y2_n_out[0] -> x1y1_n_in[0]"
+      },
+      {
+        "from": "X1Y2.N1BEG1",
+        "to": "X1Y1.N1END1",
+        "verilog": "x1y2_n_out[1] -> x1y1_n_in[1]"
+      },
+      {
+        "from": "X1Y2.N1BEG2",
+        "to": "X1Y1.N1END2",
+        "verilog": "x1y2_n_out[2] -> x1y1_n_in[2]"
+      },
+      {
+        "from": "X1Y2.N1BEG3",
+        "to": "X1Y1.N1END3",
+        "verilog": "x1y2_n_out[3] -> x1y1_n_in[3]"
+      },
+      {
+        "from": "X1Y2.E1BEG0",
+        "to": "X2Y2.E1END0",
+        "verilog": "x1y2_e_out[0] -> x2y2_e_in[0]"
+      },
+      {
+        "from": "X1Y2.E1BEG1",
+        "to": "X2Y2.E1END1",
+        "verilog": "x1y2_e_out[1] -> x2y2_e_in[1]"
+      },
+      {
+        "from": "X1Y2.E1BEG2",
+        "to": "X2Y2.E1END2",
+        "verilog": "x1y2_e_out[2] -> x2y2_e_in[2]"
+      },
+      {
+        "from": "X1Y2.E1BEG3",
+        "to": "X2Y2.E1END3",
+        "verilog": "x1y2_e_out[3] -> x2y2_e_in[3]"
+      },
+      {
+        "from": "X2Y1.S1BEG0",
+        "to": "X2Y2.S1END0",
+        "verilog": "x2y1_s_out[0] -> x2y2_s_in[0]"
+      },
+      {
+        "from": "X2Y1.S1BEG1",
+        "to": "X2Y2.S1END1",
+        "verilog": "x2y1_s_out[1] -> x2y2_s_in[1]"
+      },
+      {
+        "from": "X2Y1.S1BEG2",
+        "to": "X2Y2.S1END2",
+        "verilog": "x2y1_s_out[2] -> x2y2_s_in[2]"
+      },
+      {
+        "from": "X2Y1.S1BEG3",
+        "to": "X2Y2.S1END3",
+        "verilog": "x2y1_s_out[3] -> x2y2_s_in[3]"
+      },
+      {
+        "from": "X2Y1.W1BEG0",
+        "to": "X1Y1.W1END0",
+        "verilog": "x2y1_w_out[0] -> x1y1_w_in[0]"
+      },
+      {
+        "from": "X2Y1.W1BEG1",
+        "to": "X1Y1.W1END1",
+        "verilog": "x2y1_w_out[1] -> x1y1_w_in[1]"
+      },
+      {
+        "from": "X2Y1.W1BEG2",
+        "to": "X1Y1.W1END2",
+        "verilog": "x2y1_w_out[2] -> x1y1_w_in[2]"
+      },
+      {
+        "from": "X2Y1.W1BEG3",
+        "to": "X1Y1.W1END3",
+        "verilog": "x2y1_w_out[3] -> x1y1_w_in[3]"
+      },
+      {
+        "from": "X2Y2.N1BEG0",
+        "to": "X2Y1.N1END0",
+        "verilog": "x2y2_n_out[0] -> x2y1_n_in[0]"
+      },
+      {
+        "from": "X2Y2.N1BEG1",
+        "to": "X2Y1.N1END1",
+        "verilog": "x2y2_n_out[1] -> x2y1_n_in[1]"
+      },
+      {
+        "from": "X2Y2.N1BEG2",
+        "to": "X2Y1.N1END2",
+        "verilog": "x2y2_n_out[2] -> x2y1_n_in[2]"
+      },
+      {
+        "from": "X2Y2.N1BEG3",
+        "to": "X2Y1.N1END3",
+        "verilog": "x2y2_n_out[3] -> x2y1_n_in[3]"
+      },
+      {
+        "from": "X2Y2.W1BEG0",
+        "to": "X1Y2.W1END0",
+        "verilog": "x2y2_w_out[0] -> x1y2_w_in[0]"
+      },
+      {
+        "from": "X2Y2.W1BEG1",
+        "to": "X1Y2.W1END1",
+        "verilog": "x2y2_w_out[1] -> x1y2_w_in[1]"
+      },
+      {
+        "from": "X2Y2.W1BEG2",
+        "to": "X1Y2.W1END2",
+        "verilog": "x2y2_w_out[2] -> x1y2_w_in[2]"
+      },
+      {
+        "from": "X2Y2.W1BEG3",
+        "to": "X1Y2.W1END3",
+        "verilog": "x2y2_w_out[3] -> x1y2_w_in[3]"
+      }
+    ]
+  },
+  "reference": {
+    "path": "flow/build/fabric-2x2/fabric_2x2.lvs.v",
+    "sha256": "c7f6521ea9d3a66ebabe69c83e76038953146a421f13e63c3ebb7a1558ba4c66",
+    "top": "fabric_2x2",
+    "tile_module": "logic_tile_routed",
+    "form": "flat: each position's committed gate-level tile inlined once at its coordinate, cells and internal nets prefixed with the coordinate",
+    "tile_netlists": {
+      "X1Y1": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3",
+      "X1Y2": "aa1b4f78703e998ce12b105e3f2a515e93e60211a62bfbf6bfb479be247d7289",
+      "X2Y1": "8a9fd89da434c4c8564ef90a47cd7b8d66a2646be761d1605721f3e0762cfa69",
+      "X2Y2": "3a2aa561cdd64c06d8deb48a1d63ed5823696f2e01c5810a2318430cecc65cc3"
+    },
+    "cells_per_tile": {
+      "X1Y1": 188,
+      "X1Y2": 188,
+      "X2Y1": 188,
+      "X2Y2": 188
+    },
+    "cell_count": 752,
+    "port_count": 24,
+    "ports": [
+      {
+        "name": "x1y1_clk",
+        "direction": "input",
+        "width": 1
+      },
+      {
+        "name": "x1y1_cfg",
+        "direction": "input",
+        "width": 158
+      },
+      {
+        "name": "x1y1_e_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x1y1_n_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x1y1_s_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x1y1_w_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x1y2_clk",
+        "direction": "input",
+        "width": 1
+      },
+      {
+        "name": "x1y2_cfg",
+        "direction": "input",
+        "width": 158
+      },
+      {
+        "name": "x1y2_e_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x1y2_n_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x1y2_s_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x1y2_w_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y1_clk",
+        "direction": "input",
+        "width": 1
+      },
+      {
+        "name": "x2y1_cfg",
+        "direction": "input",
+        "width": 158
+      },
+      {
+        "name": "x2y1_e_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y1_n_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y1_s_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x2y1_w_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x2y2_clk",
+        "direction": "input",
+        "width": 1
+      },
+      {
+        "name": "x2y2_cfg",
+        "direction": "input",
+        "width": 158
+      },
+      {
+        "name": "x2y2_e_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y2_n_in",
+        "direction": "input",
+        "width": 4
+      },
+      {
+        "name": "x2y2_s_out",
+        "direction": "output",
+        "width": 4
+      },
+      {
+        "name": "x2y2_w_in",
+        "direction": "input",
+        "width": 4
+      }
+    ],
+    "internal_wires": [
+      "x1y1_e_out",
+      "x1y1_s_out",
+      "x1y2_e_out",
+      "x1y2_n_out",
+      "x2y1_s_out",
+      "x2y1_w_out",
+      "x2y2_n_out",
+      "x2y2_w_out"
+    ]
+  },
+  "check": {
+    "tolerance_um": 0.005,
+    "status": "ok",
+    "findings": [],
+    "tiles": [
+      {
+        "tile": "X1Y1",
+        "cell": "logic_tile_routed_x1y1",
+        "tile_gds_sha256": "515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b",
+        "origin_um": {
+          "x": 0.0,
+          "y": 102.315
+        },
+        "geometry_sha256": "4dd47f4d226aa9218d4de542a9342826e1a61ffbc52f2a7abc1447b35351641f",
+        "geometry_items": 7046,
+        "pin_labels": 195
+      },
+      {
+        "tile": "X1Y2",
+        "cell": "logic_tile_routed_x1y2",
+        "tile_gds_sha256": "1db4342db63c43f8b665df1ec99f7f3ee1f9d6a2cd85204a8241947ed9f49862",
+        "origin_um": {
+          "x": 0.0,
+          "y": 0.0
+        },
+        "geometry_sha256": "d7937c7503b5af3f8050ecbb45ad0f12632aeac4671833e957e9940772b5824d",
+        "geometry_items": 6996,
+        "pin_labels": 195
+      },
+      {
+        "tile": "X2Y1",
+        "cell": "logic_tile_routed_x2y1",
+        "tile_gds_sha256": "c6299871e414e31675a65b3ba6be0d19276c2a8165f3aa2710d2ecbbd3401154",
+        "origin_um": {
+          "x": 102.315,
+          "y": 102.315
+        },
+        "geometry_sha256": "d649d9a99575b0c1026f89aecd26a0839fb1ef5bcc87ed600c4478a60e7ddacc",
+        "geometry_items": 7107,
+        "pin_labels": 195
+      },
+      {
+        "tile": "X2Y2",
+        "cell": "logic_tile_routed_x2y2",
+        "tile_gds_sha256": "b7a1d4420677e3ceba381d0a5b3c54b8ba7531a867a61d61943b928b9bd5e37d",
+        "origin_um": {
+          "x": 102.315,
+          "y": 0.0
+        },
+        "geometry_sha256": "a2e03f859c4a34792fbb432ea7e584f58581315e1f2f02189a916f00e62324e7",
+        "geometry_items": 7021,
+        "pin_labels": 195
+      }
+    ],
+    "fabric_links": 32,
+    "fabric_links_joined": 32,
+    "joins": {
+      "fabric_link": 32,
+      "track": 0,
+      "other": 0
+    },
+    "shared_edges": [
+      [
+        "X1Y1",
+        "X2Y1"
+      ],
+      [
+        "X1Y2",
+        "X1Y1"
+      ],
+      [
+        "X1Y2",
+        "X2Y2"
+      ],
+      [
+        "X2Y2",
+        "X2Y1"
+      ]
+    ],
+    "supply": {
+      "shared_edges": [
+        {
+          "between": [
+            "X1Y1",
+            "X2Y1"
+          ],
+          "axis": "x",
+          "at_um": 102.315,
+          "contacts": [
+            {
+              "layer": "134/0",
+              "net": "VDD",
+              "span_um": [
+                128.575,
+                130.775
+              ]
+            },
+            {
+              "layer": "134/0",
+              "net": "VSS",
+              "span_um": [
+                122.375,
+                124.575
+              ]
+            },
+            {
+              "layer": "134/0",
+              "net": "VSS",
+              "span_um": [
+                197.975,
+                200.175
+              ]
+            }
+          ],
+          "joined": {
+            "VDD": true,
+            "VSS": true
+          }
+        },
+        {
+          "between": [
+            "X1Y2",
+            "X2Y2"
+          ],
+          "axis": "x",
+          "at_um": 102.315,
+          "contacts": [
+            {
+              "layer": "134/0",
+              "net": "VDD",
+              "span_um": [
+                26.26,
+                28.46
+              ]
+            },
+            {
+              "layer": "134/0",
+              "net": "VSS",
+              "span_um": [
+                20.06,
+                22.26
+              ]
+            },
+            {
+              "layer": "134/0",
+              "net": "VSS",
+              "span_um": [
+                95.66,
+                97.86
+              ]
+            }
+          ],
+          "joined": {
+            "VDD": true,
+            "VSS": true
+          }
+        },
+        {
+          "between": [
+            "X1Y2",
+            "X1Y1"
+          ],
+          "axis": "y",
+          "at_um": 102.315,
+          "contacts": [
+            {
+              "layer": "126/0",
+              "net": "VDD",
+              "span_um": [
+                23.02,
+                25.22
+              ]
+            },
+            {
+              "layer": "126/0",
+              "net": "VSS",
+              "span_um": [
+                16.82,
+                19.02
+              ]
+            },
+            {
+              "layer": "126/0",
+              "net": "VSS",
+              "span_um": [
+                92.42,
+                94.62
+              ]
+            }
+          ],
+          "joined": {
+            "VDD": true,
+            "VSS": true
+          }
+        },
+        {
+          "between": [
+            "X2Y2",
+            "X2Y1"
+          ],
+          "axis": "y",
+          "at_um": 102.315,
+          "contacts": [
+            {
+              "layer": "126/0",
+              "net": "VDD",
+              "span_um": [
+                125.335,
+                127.535
+              ]
+            },
+            {
+              "layer": "126/0",
+              "net": "VSS",
+              "span_um": [
+                119.135,
+                121.335
+              ]
+            },
+            {
+              "layer": "126/0",
+              "net": "VSS",
+              "span_um": [
+                194.735,
+                196.935
+              ]
+            }
+          ],
+          "joined": {
+            "VDD": true,
+            "VSS": true
+          }
+        }
+      ],
+      "connectivity": {
+        "VDD": [
+          [
+            "x1y1",
+            "x1y2",
+            "x2y1",
+            "x2y2"
+          ]
+        ],
+        "VSS": [
+          [
+            "x1y1",
+            "x1y2",
+            "x2y1",
+            "x2y2"
+          ]
+        ]
+      },
+      "shorts": 0
+    },
+    "fabric_link_detail": [
+      {
+        "from": "x1y1_e_out[0]",
+        "to": "x2y1_e_in[0]",
+        "joined": true
+      },
+      {
+        "from": "x1y1_e_out[1]",
+        "to": "x2y1_e_in[1]",
+        "joined": true
+      },
+      {
+        "from": "x1y1_e_out[2]",
+        "to": "x2y1_e_in[2]",
+        "joined": true
+      },
+      {
+        "from": "x1y1_e_out[3]",
+        "to": "x2y1_e_in[3]",
+        "joined": true
+      },
+      {
+        "from": "x1y1_s_out[0]",
+        "to": "x1y2_s_in[0]",
+        "joined": true
+      },
+      {
+        "from": "x1y1_s_out[1]",
+        "to": "x1y2_s_in[1]",
+        "joined": true
+      },
+      {
+        "from": "x1y1_s_out[2]",
+        "to": "x1y2_s_in[2]",
+        "joined": true
+      },
+      {
+        "from": "x1y1_s_out[3]",
+        "to": "x1y2_s_in[3]",
+        "joined": true
+      },
+      {
+        "from": "x1y2_n_out[0]",
+        "to": "x1y1_n_in[0]",
+        "joined": true
+      },
+      {
+        "from": "x1y2_n_out[1]",
+        "to": "x1y1_n_in[1]",
+        "joined": true
+      },
+      {
+        "from": "x1y2_n_out[2]",
+        "to": "x1y1_n_in[2]",
+        "joined": true
+      },
+      {
+        "from": "x1y2_n_out[3]",
+        "to": "x1y1_n_in[3]",
+        "joined": true
+      },
+      {
+        "from": "x1y2_e_out[0]",
+        "to": "x2y2_e_in[0]",
+        "joined": true
+      },
+      {
+        "from": "x1y2_e_out[1]",
+        "to": "x2y2_e_in[1]",
+        "joined": true
+      },
+      {
+        "from": "x1y2_e_out[2]",
+        "to": "x2y2_e_in[2]",
+        "joined": true
+      },
+      {
+        "from": "x1y2_e_out[3]",
+        "to": "x2y2_e_in[3]",
+        "joined": true
+      },
+      {
+        "from": "x2y1_s_out[0]",
+        "to": "x2y2_s_in[0]",
+        "joined": true
+      },
+      {
+        "from": "x2y1_s_out[1]",
+        "to": "x2y2_s_in[1]",
+        "joined": true
+      },
+      {
+        "from": "x2y1_s_out[2]",
+        "to": "x2y2_s_in[2]",
+        "joined": true
+      },
+      {
+        "from": "x2y1_s_out[3]",
+        "to": "x2y2_s_in[3]",
+        "joined": true
+      },
+      {
+        "from": "x2y1_w_out[0]",
+        "to": "x1y1_w_in[0]",
+        "joined": true
+      },
+      {
+        "from": "x2y1_w_out[1]",
+        "to": "x1y1_w_in[1]",
+        "joined": true
+      },
+      {
+        "from": "x2y1_w_out[2]",
+        "to": "x1y1_w_in[2]",
+        "joined": true
+      },
+      {
+        "from": "x2y1_w_out[3]",
+        "to": "x1y1_w_in[3]",
+        "joined": true
+      },
+      {
+        "from": "x2y2_n_out[0]",
+        "to": "x2y1_n_in[0]",
+        "joined": true
+      },
+      {
+        "from": "x2y2_n_out[1]",
+        "to": "x2y1_n_in[1]",
+        "joined": true
+      },
+      {
+        "from": "x2y2_n_out[2]",
+        "to": "x2y1_n_in[2]",
+        "joined": true
+      },
+      {
+        "from": "x2y2_n_out[3]",
+        "to": "x2y1_n_in[3]",
+        "joined": true
+      },
+      {
+        "from": "x2y2_w_out[0]",
+        "to": "x1y2_w_in[0]",
+        "joined": true
+      },
+      {
+        "from": "x2y2_w_out[1]",
+        "to": "x1y2_w_in[1]",
+        "joined": true
+      },
+      {
+        "from": "x2y2_w_out[2]",
+        "to": "x1y2_w_in[2]",
+        "joined": true
+      },
+      {
+        "from": "x2y2_w_out[3]",
+        "to": "x1y2_w_in[3]",
+        "joined": true
+      }
+    ],
+    "join_detail": [
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_out[0]",
+          "x2y1_e_in[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 104.315,
+          "right": 103.315,
+          "top": 104.515
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_out[1]",
+          "x2y1_e_in[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 105.155,
+          "right": 103.315,
+          "top": 105.355
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_out[2]",
+          "x2y1_e_in[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 105.995,
+          "right": 103.315,
+          "top": 106.19500000000001
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_e_out[3]",
+          "x2y1_e_in[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 106.83500000000001,
+          "right": 103.315,
+          "top": 107.035
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_w_in[0]",
+          "x2y1_w_out[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 107.675,
+          "right": 103.315,
+          "top": 107.875
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_w_in[1]",
+          "x2y1_w_out[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 108.515,
+          "right": 103.315,
+          "top": 108.715
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_w_in[2]",
+          "x2y1_w_out[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 109.355,
+          "right": 103.315,
+          "top": 109.555
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y1",
+          "X2Y1"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y1_w_in[3]",
+          "x2y1_w_out[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 110.19500000000001,
+          "right": 103.315,
+          "top": 110.395
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_out[0]",
+          "x2y2_e_in[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 2.0,
+          "right": 103.315,
+          "top": 2.2
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_out[1]",
+          "x2y2_e_in[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 2.84,
+          "right": 103.315,
+          "top": 3.04
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_out[2]",
+          "x2y2_e_in[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 3.68,
+          "right": 103.315,
+          "top": 3.88
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_e_out[3]",
+          "x2y2_e_in[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 4.5200000000000005,
+          "right": 103.315,
+          "top": 4.72
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_w_in[0]",
+          "x2y2_w_out[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 5.355,
+          "right": 103.315,
+          "top": 5.98
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_w_in[1]",
+          "x2y2_w_out[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 6.2,
+          "right": 103.315,
+          "top": 6.4
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_w_in[2]",
+          "x2y2_w_out[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 6.62,
+          "right": 103.315,
+          "top": 7.24
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X2Y2"
+        ],
+        "axis": "x",
+        "at_um": 102.315,
+        "layer": "30/0",
+        "pins": [
+          "x1y2_w_in[3]",
+          "x2y2_w_out[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 101.315,
+          "bottom": 7.88,
+          "right": 103.315,
+          "top": 9.76
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_s_in[0]",
+          "x1y1_s_out[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 6.135,
+          "bottom": 101.315,
+          "right": 6.345,
+          "top": 103.3
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_s_in[2]",
+          "x1y1_s_out[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 8.055,
+          "bottom": 101.315,
+          "right": 8.265,
+          "top": 103.3
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_out[0]",
+          "x1y1_n_in[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 2.3000000000000003,
+          "bottom": 101.315,
+          "right": 2.5,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_out[1]",
+          "x1y1_n_in[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 3.2600000000000002,
+          "bottom": 101.315,
+          "right": 3.46,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_out[2]",
+          "x1y1_n_in[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 4.22,
+          "bottom": 101.315,
+          "right": 4.42,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_n_out[3]",
+          "x1y1_n_in[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 5.18,
+          "bottom": 101.315,
+          "right": 5.38,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_s_in[1]",
+          "x1y1_s_out[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 7.1000000000000005,
+          "bottom": 101.315,
+          "right": 7.3,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X1Y2",
+          "X1Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x1y2_s_in[3]",
+          "x1y1_s_out[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 9.02,
+          "bottom": 101.315,
+          "right": 9.22,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_s_in[0]",
+          "x2y1_s_out[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 108.45,
+          "bottom": 101.315,
+          "right": 108.66,
+          "top": 103.3
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_s_in[1]",
+          "x2y1_s_out[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 109.41,
+          "bottom": 101.315,
+          "right": 109.62,
+          "top": 103.3
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_out[0]",
+          "x2y1_n_in[0]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 104.61500000000001,
+          "bottom": 101.315,
+          "right": 104.815,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_out[1]",
+          "x2y1_n_in[1]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 105.575,
+          "bottom": 101.315,
+          "right": 105.775,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_out[2]",
+          "x2y1_n_in[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 106.535,
+          "bottom": 101.315,
+          "right": 106.735,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_n_out[3]",
+          "x2y1_n_in[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 107.495,
+          "bottom": 101.315,
+          "right": 107.69500000000001,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_s_in[2]",
+          "x2y1_s_out[2]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 110.375,
+          "bottom": 101.315,
+          "right": 110.575,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      },
+      {
+        "between": [
+          "X2Y2",
+          "X2Y1"
+        ],
+        "axis": "y",
+        "at_um": 102.315,
+        "layer": "10/0",
+        "pins": [
+          "x2y2_s_in[3]",
+          "x2y1_s_out[3]"
+        ],
+        "cross_offset_um": 0.0,
+        "bbox_um": {
+          "left": 111.33500000000001,
+          "bottom": 101.315,
+          "right": 111.535,
+          "top": 103.315
+        },
+        "kind": "fabric_link"
+      }
+    ]
+  }
+}

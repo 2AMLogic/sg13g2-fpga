@@ -56,7 +56,7 @@
       "revision": "5cccb161f7492697cfa52eb14dc03beb00bdca9e"
     },
     "tools": {
-      "klayout-tools": "0.10.0",
+      "klayout-tools": "0.10.9",
       "yosys": "0.67+post",
       "openroad": "26Q3-1510-g6cb3f2b704",
       "klayout": "0.30.12",

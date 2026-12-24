@@ -17,7 +17,7 @@
         "role": "hygiene",
         "path": ".github/workflows/signoff.yml",
         "passed": true,
-        "content_hash": "sha256:ca9fee46ce5dfae1a90f3aabca985250e589cefc7f7011d3f608a1dfa33cf263"
+        "content_hash": "sha256:9b6449c2279cec637a54570da7db2a349766d9d2cad9e7c2593816807c825bf6"
       },
       {
         "check": "present",
@@ -38,7 +38,7 @@
         "role": "hygiene",
         "path": "README.md",
         "passed": true,
-        "content_hash": "sha256:357c826dac8275d93f333bc4ba60b478ca7872b86fcb12e0e5f5f3f31758dac2"
+        "content_hash": "sha256:8901af8e7e0fd2a1115edb2a67fc7c01fa192da53d9d56a85f623ee690fea8c7"
       },
       {
         "check": "command",
@@ -50,7 +50,7 @@
           "--self-test",
           "--position",
           "x1y1",
-          "layout/records/20261216-55d0c0d/x1y1/place-and-route.json"
+          "layout/records/20261224-83b43eb/x1y1/place-and-route.json"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -74,9 +74,9 @@
     "description": "Repo hygiene: README, license, and the CI workflows that keep the evidence formats valid and re-run the benches behind the results."
   },
   "provenance": {
-    "klt_version": "0.10.0",
-    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
-    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
     "klayout_version": "0.30.12",
     "pdk": null,
     "deck": null,
@@ -85,7 +85,7 @@
         "path": "manifests/inventories/item-10.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:3e2619845670ee9d4b1f530c4a05ca72db61526a9b3d7d5072c89687c6b7ae6d"
+      "content_hash": "sha256:da47ca6d1206efe6926f64e95e11d6d95ed07214e5cb08ee109a29e3e392c47d"
     }
   }
 }
