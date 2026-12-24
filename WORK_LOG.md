@@ -10,6 +10,10 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ### 2026-12-24
 
+- **PR #216**: feat(signoff): re-cite the manifest on the position-specific X1Y1 tile (#215)
+- **PR #209**: feat(layout): draw the tile PDN to the die boundary and abut the 2×2 fabric with no stitch (klt v0.10.9)
+- **Issue #215** (closed): Signoff report cites stale and unverifiable DRC/LVS evidence; repoint the manifest at current records
+- **Issue #190** (closed): Extend standalone routed tile VDD/VSS to shared die edges for direct 2×2 abutment
 - **PR #212**: fix(verification): bound librelane below 3.1 so the cold start imports FABulous 2.2.0
 - **Issue #210** (closed): verification cold start: FABulous 2.2.0 no longer imports since librelane 3.1.0 (2026-12-23); the benches job fails at setup
 - **Issue #213** (closed): Consider an exact librelane pin instead of the `<3.1` range for cold-start reproducibility
