@@ -62,6 +62,7 @@ SIM_KILL_AFTER_SECONDS="${SIM_KILL_AFTER_SECONDS:-10}"
 source "$REPO/verification/common/flow/toolchain-pins.sh"
 ICARUS_PIN="$(pin icarus-verilog version)"
 FAB_PIN="$(pin fabulous version)"
+FAB_LIBRELANE_SPEC="$(pin fabulous dependency_bounds librelane spec)"
 NEXTPNR_PIN="$(pin nextpnr-generic version)"
 OSS_URL="$(pin nextpnr-generic tarball url)"
 OSS_SHA="$(pin nextpnr-generic tarball sha256)"
@@ -78,7 +79,7 @@ if [[ "${1:-}" == "--setup" ]]; then
     fi
     if [[ ! -x "$VENV/bin/FABulous" ]]; then
         uv venv --python 3.12 "$VENV"
-        uv pip install --python "$VENV/bin/python" "fabulous-fpga==$FAB_PIN"
+        uv pip install --python "$VENV/bin/python" "fabulous-fpga==$FAB_PIN" "$FAB_LIBRELANE_SPEC"
     fi
     echo "toolchain ready under flow/build/"
     exit 0

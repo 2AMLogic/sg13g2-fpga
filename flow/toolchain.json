@@ -30,7 +30,14 @@
     "version": "2.2.0",
     "reported_version": "FABulous CLI 2.2.0",
     "source": "PyPI fabulous-fpga==2.2.0 (tag v2.2.0, 432bb2873b83585d5178a8ba411f38254387ce94, per the sky130-fpga flow/tool_versions.sh pin; the commit was not re-verified here)",
-    "obtained": "throwaway venv, never a host-wide install: uv venv --python 3.12 .venv-fab && uv pip install --python .venv-fab/bin/python fabulous-fpga==2.2.0",
+    "obtained": "throwaway venv, never a host-wide install: uv venv --python 3.12 .venv-fab && uv pip install --python .venv-fab/bin/python fabulous-fpga==2.2.0 'librelane<3.1' (the constraint is dependency_bounds.librelane.spec below, the one copy, which verification/run.sh --setup reads from this file)",
+    "dependency_bounds": {
+      "librelane": {
+        "spec": "librelane<3.1",
+        "resolved": "3.0.20",
+        "reason": "fabulous-fpga 2.2.0 requires librelane>=3.0.0 with no upper bound, and librelane 3.1.0 (PyPI, 2026-12-23T17:29Z) no longer ships librelane.steps.common_variables, which fabulous/fabric_generator/gds_generator/flows/fabric_macro_flow.py imports: a fresh venv resolved 3.1.0 and FABulous --version exited 1 with ModuleNotFoundError, so verification/run.sh --setup stopped the cold start before any bench (issue #210). Bounded below 3.1, a fresh venv resolved 3.0.20 on 2026-12-24 and FABulous --version printed FABulous CLI 2.2.0."
+      }
+    },
     "used_by": ["measurements/g1-fabulous-generation", "verification/run.sh", "verification/fabric-2x2.sh", "verification/fabric-2x2-bitstream.sh", "verification/fabulous-generation.sh"]
   },
   "nextpnr-generic": {

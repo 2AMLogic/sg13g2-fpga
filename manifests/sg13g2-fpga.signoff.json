@@ -430,7 +430,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:e2fa6eddf11ab25f97937c0319ec3e8d3b694359551343621c6cfcdcd9d95d56",
+        "content_hash": "sha256:32f64150f5208be7324eb4176e9993ff76f2106a67e433a72cfcd22fc7590aa8",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -439,7 +439,7 @@
             "path": "manifests/inventories/item-9.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:e2fa6eddf11ab25f97937c0319ec3e8d3b694359551343621c6cfcdcd9d95d56",
+          "content_hash": "sha256:32f64150f5208be7324eb4176e9993ff76f2106a67e433a72cfcd22fc7590aa8",
           "input_verified": true,
           "summary": "T1 item 9 (Testbenches shipped): 81/81 attestation checks passed (klt signoff --attest)",
           "source": "manifests/inventories/item-9.json",
@@ -448,7 +448,7 @@
             "inventory_schema_version": 1,
             "check_count": 81,
             "passed_count": 81,
-            "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261027-5171c5d envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py) and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json."
+            "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261027-5171c5d envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py) and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
           }
         }
       }
