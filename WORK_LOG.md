@@ -8,6 +8,12 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ## Entries
 
+### 2026-12-24
+
+- **PR #212**: fix(verification): bound librelane below 3.1 so the cold start imports FABulous 2.2.0
+- **Issue #210** (closed): verification cold start: FABulous 2.2.0 no longer imports since librelane 3.1.0 (2026-12-23); the benches job fails at setup
+- **Issue #213** (closed): Consider an exact librelane pin instead of the `<3.1` range for cold-start reproducibility
+
 ### 2026-12-21
 
 - **PR #205**: feat(flow): pin klt v0.10.0, pass --pdk to ERC, re-record the tile
@@ -194,17 +200,4 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 - **PR #43**: feat(erc): declare VDD/VSS supplies and substrate tie in ERC spec, re-cite item 11
 - **Issue #42** (closed): T1 item 11 (power delivery): add nets[]/ties[] to the ERC supply spec and resolve tapcell_master null
-
-### 2026-10-24
-
-- **PR #34**: feat(layout): constrain tile track pins to facing edges for abutment
-- **Issue #28** (closed): Remove five stamped benches this repo cannot drive (permanent NOT-RUN)
-- **Issue #14** (closed): Tile pin placement for grid abutment once klt can constrain I/O pins
-
-### 2026-10-23
-
-- **PR #30**: feat: SDF-annotated gate-level re-simulation of the routed tile at slow and fast corners
-- **Issue #27** (closed): SDF-annotated gate-level re-simulation of the routed tile at the claim corners (T1 item 7)
-- **PR #29**: feat(signoff): cite committed tile envelopes in the klt signoff manifest
-- **Issue #26** (closed): Cite the committed tile envelopes in the klt signoff manifest and regenerate the verdict record
 
