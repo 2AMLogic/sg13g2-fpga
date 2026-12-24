@@ -145,7 +145,7 @@ jobs:
         run: python3 layout/pin-plan.py --check
 
       - name: Run the pin-abutment self-test on the committed position envelope
-        run: python3 layout/check-pin-abutment.py --self-test --position x1y1 layout/records/20261216-55d0c0d/x1y1/place-and-route.json
+        run: python3 layout/check-pin-abutment.py --self-test --position x1y1 layout/records/20261224-83b43eb/x1y1/place-and-route.json
 
       - name: Run the cost-per-LUT estimator self-test
         run: python3 measurements/cost-per-lut/estimate.py --self-test
@@ -154,15 +154,16 @@ jobs:
         run: |
           pip install "klayout==$(python3 -I -c 'import json; print(json.load(open("flow/toolchain.json"))["klayout"]["version"])')"
           args=(
-            --tile-record x1y1=layout/records/20261216-55d0c0d/x1y1
-            --tile-record x1y2=layout/records/20261216-55d0c0d/x1y2
-            --tile-record x2y1=layout/records/20261216-55d0c0d/x2y1
-            --tile-record x2y2=layout/records/20261216-55d0c0d/x2y2
+            --tile-record x1y1=layout/records/20261224-83b43eb/x1y1
+            --tile-record x1y2=layout/records/20261224-83b43eb/x1y2
+            --tile-record x2y1=layout/records/20261224-83b43eb/x2y1
+            --tile-record x2y2=layout/records/20261224-83b43eb/x2y2
             --fabric-csv rtl/fabric-2x2/fabric.csv
             --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv
           )
           python3 layout/fabric-2x2/assemble.py --self-test "${args[@]}"
+          python3 layout/fabric-2x2/assemble.py "${args[@]}" --check-tiles
           report=$(mktemp -d)
           python3 layout/fabric-2x2/assemble.py "${args[@]}" \
-            --check layout/fabric-2x2/records/20261216-55d0c0d/fabric_2x2.gds --out-dir "$report"
+            --check layout/fabric-2x2/records/20261224-d445c14/fabric_2x2.gds --out-dir "$report"
           jq -e '.mode == "check" and .check.status == "ok" and .check.fabric_links_joined == 32' "$report/check.json"

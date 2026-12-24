@@ -1,0 +1,3743 @@
+* extracted by klt extract --deck sg13g2
+
+* cell logic_tile_routed
+* pin VDD
+* pin VSS
+* pin bel_en[0]
+* pin bel_en[1]
+* pin bel_en[2]
+* pin bel_en[3]
+* pin bel_o[0]
+* pin bel_o[1]
+* pin bel_o[2]
+* pin bel_o[3]
+* pin bel_sr[0]
+* pin cfg[0]
+* pin cfg[100]
+* pin cfg[101]
+* pin cfg[102]
+* pin cfg[103]
+* pin cfg[104]
+* pin cfg[105]
+* pin cfg[106]
+* pin cfg[107]
+* pin cfg[108]
+* pin cfg[109]
+* pin cfg[10]
+* pin cfg[110]
+* pin cfg[111]
+* pin cfg[112]
+* pin cfg[113]
+* pin cfg[114]
+* pin cfg[115]
+* pin cfg[116]
+* pin cfg[117]
+* pin cfg[118]
+* pin cfg[119]
+* pin cfg[11]
+* pin cfg[120]
+* pin cfg[121]
+* pin cfg[122]
+* pin cfg[123]
+* pin cfg[124]
+* pin cfg[125]
+* pin cfg[126]
+* pin cfg[127]
+* pin cfg[128]
+* pin cfg[129]
+* pin cfg[12]
+* pin cfg[130]
+* pin cfg[131]
+* pin cfg[132]
+* pin cfg[133]
+* pin cfg[134]
+* pin cfg[135]
+* pin cfg[136]
+* pin cfg[137]
+* pin cfg[138]
+* pin cfg[139]
+* pin cfg[13]
+* pin cfg[140]
+* pin cfg[141]
+* pin cfg[142]
+* pin cfg[143]
+* pin cfg[144]
+* pin cfg[145]
+* pin cfg[146]
+* pin cfg[147]
+* pin cfg[148]
+* pin cfg[149]
+* pin cfg[14]
+* pin cfg[150]
+* pin cfg[151]
+* pin cfg[152]
+* pin cfg[153]
+* pin cfg[154]
+* pin cfg[155]
+* pin cfg[156]
+* pin cfg[157]
+* pin cfg[15]
+* pin cfg[16]
+* pin cfg[17]
+* pin cfg[18]
+* pin cfg[19]
+* pin cfg[1]
+* pin cfg[20]
+* pin cfg[21]
+* pin cfg[22]
+* pin cfg[23]
+* pin cfg[24]
+* pin cfg[25]
+* pin cfg[26]
+* pin cfg[27]
+* pin cfg[28]
+* pin cfg[29]
+* pin cfg[2]
+* pin cfg[30]
+* pin cfg[31]
+* pin cfg[32]
+* pin cfg[33]
+* pin cfg[34]
+* pin cfg[35]
+* pin cfg[36]
+* pin cfg[37]
+* pin cfg[38]
+* pin cfg[39]
+* pin cfg[3]
+* pin cfg[40]
+* pin cfg[41]
+* pin cfg[42]
+* pin cfg[43]
+* pin cfg[44]
+* pin cfg[45]
+* pin cfg[46]
+* pin cfg[47]
+* pin cfg[48]
+* pin cfg[49]
+* pin cfg[4]
+* pin cfg[50]
+* pin cfg[51]
+* pin cfg[52]
+* pin cfg[53]
+* pin cfg[54]
+* pin cfg[55]
+* pin cfg[56]
+* pin cfg[57]
+* pin cfg[58]
+* pin cfg[59]
+* pin cfg[5]
+* pin cfg[60]
+* pin cfg[61]
+* pin cfg[62]
+* pin cfg[63]
+* pin cfg[64]
+* pin cfg[65]
+* pin cfg[66]
+* pin cfg[67]
+* pin cfg[68]
+* pin cfg[69]
+* pin cfg[6]
+* pin cfg[70]
+* pin cfg[71]
+* pin cfg[72]
+* pin cfg[73]
+* pin cfg[74]
+* pin cfg[75]
+* pin cfg[76]
+* pin cfg[77]
+* pin cfg[78]
+* pin cfg[79]
+* pin cfg[7]
+* pin cfg[80]
+* pin cfg[81]
+* pin cfg[82]
+* pin cfg[83]
+* pin cfg[84]
+* pin cfg[85]
+* pin cfg[86]
+* pin cfg[87]
+* pin cfg[88]
+* pin cfg[89]
+* pin cfg[8]
+* pin cfg[90]
+* pin cfg[91]
+* pin cfg[92]
+* pin cfg[93]
+* pin cfg[94]
+* pin cfg[95]
+* pin cfg[96]
+* pin cfg[97]
+* pin cfg[98]
+* pin cfg[99]
+* pin cfg[9]
+* pin clk
+* pin clknet_0_clk
+* pin clknet_1_0__leaf_clk
+* pin clknet_1_1__leaf_clk
+* pin e_in[0]
+* pin e_in[1]
+* pin e_in[2]
+* pin e_in[3]
+* pin e_out[0]
+* pin e_out[1]
+* pin e_out[2]
+* pin e_out[3]
+* pin g_slice[0]_u_slice/_00_
+* pin g_slice[0]_u_slice/_01_
+* pin g_slice[0]_u_slice/_02_
+* pin g_slice[0]_u_slice/_03_
+* pin g_slice[0]_u_slice/_04_
+* pin g_slice[0]_u_slice/_05_
+* pin g_slice[0]_u_slice/_06_
+* pin g_slice[0]_u_slice/_07_
+* pin g_slice[0]_u_slice/_08_
+* pin g_slice[0]_u_slice/ff_q
+* pin g_slice[1]_u_slice/_00_
+* pin g_slice[1]_u_slice/_01_
+* pin g_slice[1]_u_slice/_02_
+* pin g_slice[1]_u_slice/_03_
+* pin g_slice[1]_u_slice/_04_
+* pin g_slice[1]_u_slice/_05_
+* pin g_slice[1]_u_slice/_06_
+* pin g_slice[1]_u_slice/_07_
+* pin g_slice[1]_u_slice/_08_
+* pin g_slice[1]_u_slice/ff_q
+* pin g_slice[2]_u_slice/_00_
+* pin g_slice[2]_u_slice/_01_
+* pin g_slice[2]_u_slice/_02_
+* pin g_slice[2]_u_slice/_03_
+* pin g_slice[2]_u_slice/_04_
+* pin g_slice[2]_u_slice/_05_
+* pin g_slice[2]_u_slice/_06_
+* pin g_slice[2]_u_slice/_07_
+* pin g_slice[2]_u_slice/_08_
+* pin g_slice[2]_u_slice/ff_q
+* pin g_slice[3]_u_slice/_00_
+* pin g_slice[3]_u_slice/_01_
+* pin g_slice[3]_u_slice/_02_
+* pin g_slice[3]_u_slice/_03_
+* pin g_slice[3]_u_slice/_04_
+* pin g_slice[3]_u_slice/_05_
+* pin g_slice[3]_u_slice/_06_
+* pin g_slice[3]_u_slice/_07_
+* pin g_slice[3]_u_slice/_08_
+* pin g_slice[3]_u_slice/ff_q
+* pin lut_in[0]
+* pin lut_in[10]
+* pin lut_in[11]
+* pin lut_in[12]
+* pin lut_in[13]
+* pin lut_in[14]
+* pin lut_in[15]
+* pin lut_in[1]
+* pin lut_in[2]
+* pin lut_in[3]
+* pin lut_in[4]
+* pin lut_in[5]
+* pin lut_in[6]
+* pin lut_in[7]
+* pin lut_in[8]
+* pin lut_in[9]
+* pin n_in[0]
+* pin n_in[1]
+* pin n_in[2]
+* pin n_in[3]
+* pin n_out[0]
+* pin n_out[1]
+* pin n_out[2]
+* pin n_out[3]
+* pin s_in[0]
+* pin s_in[1]
+* pin s_in[2]
+* pin s_in[3]
+* pin s_out[0]
+* pin s_out[1]
+* pin s_out[2]
+* pin s_out[3]
+* pin u_sm/_000_
+* pin u_sm/_002_
+* pin u_sm/_003_
+* pin u_sm/_005_
+* pin u_sm/_008_
+* pin u_sm/_009_
+* pin u_sm/_010_
+* pin u_sm/_011_
+* pin u_sm/_012_
+* pin u_sm/_013_
+* pin u_sm/_014_
+* pin u_sm/_015_
+* pin u_sm/_016_
+* pin u_sm/_017_
+* pin u_sm/_018_
+* pin u_sm/_019_
+* pin u_sm/_020_
+* pin u_sm/_021_
+* pin u_sm/_022_
+* pin u_sm/_023_
+* pin u_sm/_024_
+* pin u_sm/_025_
+* pin u_sm/_026_
+* pin u_sm/_027_
+* pin u_sm/_028_
+* pin u_sm/_029_
+* pin u_sm/_030_
+* pin u_sm/_031_
+* pin u_sm/_032_
+* pin u_sm/_033_
+* pin u_sm/_034_
+* pin u_sm/_035_
+* pin u_sm/_036_
+* pin u_sm/_037_
+* pin u_sm/_038_
+* pin u_sm/_039_
+* pin u_sm/_040_
+* pin u_sm/_041_
+* pin u_sm/_042_
+* pin u_sm/_043_
+* pin u_sm/_044_
+* pin u_sm/_045_
+* pin u_sm/_046_
+* pin u_sm/_047_
+* pin u_sm/_048_
+* pin u_sm/_049_
+* pin u_sm/_050_
+* pin u_sm/_051_
+* pin u_sm/_052_
+* pin u_sm/_053_
+* pin u_sm/_054_
+* pin u_sm/_055_
+* pin u_sm/_056_
+* pin u_sm/_057_
+* pin u_sm/_058_
+* pin u_sm/_059_
+* pin u_sm/_060_
+* pin u_sm/_061_
+* pin u_sm/_062_
+* pin u_sm/_063_
+* pin u_sm/_064_
+* pin u_sm/_065_
+* pin u_sm/_066_
+* pin u_sm/_067_
+* pin u_sm/_068_
+* pin u_sm/_069_
+* pin u_sm/_070_
+* pin u_sm/_071_
+* pin u_sm/_072_
+* pin u_sm/_073_
+* pin u_sm/_074_
+* pin u_sm/_075_
+* pin u_sm/_076_
+* pin u_sm/_077_
+* pin u_sm/_078_
+* pin u_sm/_079_
+* pin u_sm/_080_
+* pin u_sm/_081_
+* pin u_sm/_082_
+* pin u_sm/_083_
+* pin u_sm/_084_
+* pin u_sm/_085_
+* pin u_sm/_086_
+* pin u_sm/_087_
+* pin u_sm/_088_
+* pin u_sm/_089_
+* pin u_sm/_090_
+* pin u_sm/_091_
+* pin u_sm/_092_
+* pin u_sm/_093_
+* pin u_sm/_094_
+* pin u_sm/_095_
+* pin u_sm/_096_
+* pin u_sm/_097_
+* pin u_sm/_098_
+* pin u_sm/_099_
+* pin u_sm/net13
+* pin u_sm/net14
+* pin u_sm/net15
+* pin u_sm/net16
+* pin u_sm/net17
+* pin u_sm/net18
+* pin u_sm/net19
+* pin u_sm/net20
+* pin w_in[0]
+* pin w_in[1]
+* pin w_in[2]
+* pin w_in[3]
+* pin w_out[0]
+* pin w_out[1]
+* pin w_out[2]
+* pin w_out[3]
+.SUBCKT logic_tile_routed VDD VSS bel_en[0] bel_en[1] bel_en[2] bel_en[3]
++ bel_o[0] bel_o[1] bel_o[2] bel_o[3] bel_sr[0] cfg[0] cfg[100] cfg[101]
++ cfg[102] cfg[103] cfg[104] cfg[105] cfg[106] cfg[107] cfg[108] cfg[109]
++ cfg[10] cfg[110] cfg[111] cfg[112] cfg[113] cfg[114] cfg[115] cfg[116]
++ cfg[117] cfg[118] cfg[119] cfg[11] cfg[120] cfg[121] cfg[122] cfg[123]
++ cfg[124] cfg[125] cfg[126] cfg[127] cfg[128] cfg[129] cfg[12] cfg[130]
++ cfg[131] cfg[132] cfg[133] cfg[134] cfg[135] cfg[136] cfg[137] cfg[138]
++ cfg[139] cfg[13] cfg[140] cfg[141] cfg[142] cfg[143] cfg[144] cfg[145]
++ cfg[146] cfg[147] cfg[148] cfg[149] cfg[14] cfg[150] cfg[151] cfg[152]
++ cfg[153] cfg[154] cfg[155] cfg[156] cfg[157] cfg[15] cfg[16] cfg[17] cfg[18]
++ cfg[19] cfg[1] cfg[20] cfg[21] cfg[22] cfg[23] cfg[24] cfg[25] cfg[26]
++ cfg[27] cfg[28] cfg[29] cfg[2] cfg[30] cfg[31] cfg[32] cfg[33] cfg[34]
++ cfg[35] cfg[36] cfg[37] cfg[38] cfg[39] cfg[3] cfg[40] cfg[41] cfg[42]
++ cfg[43] cfg[44] cfg[45] cfg[46] cfg[47] cfg[48] cfg[49] cfg[4] cfg[50]
++ cfg[51] cfg[52] cfg[53] cfg[54] cfg[55] cfg[56] cfg[57] cfg[58] cfg[59]
++ cfg[5] cfg[60] cfg[61] cfg[62] cfg[63] cfg[64] cfg[65] cfg[66] cfg[67]
++ cfg[68] cfg[69] cfg[6] cfg[70] cfg[71] cfg[72] cfg[73] cfg[74] cfg[75]
++ cfg[76] cfg[77] cfg[78] cfg[79] cfg[7] cfg[80] cfg[81] cfg[82] cfg[83]
++ cfg[84] cfg[85] cfg[86] cfg[87] cfg[88] cfg[89] cfg[8] cfg[90] cfg[91]
++ cfg[92] cfg[93] cfg[94] cfg[95] cfg[96] cfg[97] cfg[98] cfg[99] cfg[9] clk
++ clknet_0_clk clknet_1_0__leaf_clk clknet_1_1__leaf_clk e_in[0] e_in[1]
++ e_in[2] e_in[3] e_out[0] e_out[1] e_out[2] e_out[3] g_slice[0]_u_slice/_00_
++ g_slice[0]_u_slice/_01_ g_slice[0]_u_slice/_02_ g_slice[0]_u_slice/_03_
++ g_slice[0]_u_slice/_04_ g_slice[0]_u_slice/_05_ g_slice[0]_u_slice/_06_
++ g_slice[0]_u_slice/_07_ g_slice[0]_u_slice/_08_ g_slice[0]_u_slice/ff_q
++ g_slice[1]_u_slice/_00_ g_slice[1]_u_slice/_01_ g_slice[1]_u_slice/_02_
++ g_slice[1]_u_slice/_03_ g_slice[1]_u_slice/_04_ g_slice[1]_u_slice/_05_
++ g_slice[1]_u_slice/_06_ g_slice[1]_u_slice/_07_ g_slice[1]_u_slice/_08_
++ g_slice[1]_u_slice/ff_q g_slice[2]_u_slice/_00_ g_slice[2]_u_slice/_01_
++ g_slice[2]_u_slice/_02_ g_slice[2]_u_slice/_03_ g_slice[2]_u_slice/_04_
++ g_slice[2]_u_slice/_05_ g_slice[2]_u_slice/_06_ g_slice[2]_u_slice/_07_
++ g_slice[2]_u_slice/_08_ g_slice[2]_u_slice/ff_q g_slice[3]_u_slice/_00_
++ g_slice[3]_u_slice/_01_ g_slice[3]_u_slice/_02_ g_slice[3]_u_slice/_03_
++ g_slice[3]_u_slice/_04_ g_slice[3]_u_slice/_05_ g_slice[3]_u_slice/_06_
++ g_slice[3]_u_slice/_07_ g_slice[3]_u_slice/_08_ g_slice[3]_u_slice/ff_q
++ lut_in[0] lut_in[10] lut_in[11] lut_in[12] lut_in[13] lut_in[14] lut_in[15]
++ lut_in[1] lut_in[2] lut_in[3] lut_in[4] lut_in[5] lut_in[6] lut_in[7]
++ lut_in[8] lut_in[9] n_in[0] n_in[1] n_in[2] n_in[3] n_out[0] n_out[1]
++ n_out[2] n_out[3] s_in[0] s_in[1] s_in[2] s_in[3] s_out[0] s_out[1] s_out[2]
++ s_out[3] u_sm/_000_ u_sm/_002_ u_sm/_003_ u_sm/_005_ u_sm/_008_ u_sm/_009_
++ u_sm/_010_ u_sm/_011_ u_sm/_012_ u_sm/_013_ u_sm/_014_ u_sm/_015_ u_sm/_016_
++ u_sm/_017_ u_sm/_018_ u_sm/_019_ u_sm/_020_ u_sm/_021_ u_sm/_022_ u_sm/_023_
++ u_sm/_024_ u_sm/_025_ u_sm/_026_ u_sm/_027_ u_sm/_028_ u_sm/_029_ u_sm/_030_
++ u_sm/_031_ u_sm/_032_ u_sm/_033_ u_sm/_034_ u_sm/_035_ u_sm/_036_ u_sm/_037_
++ u_sm/_038_ u_sm/_039_ u_sm/_040_ u_sm/_041_ u_sm/_042_ u_sm/_043_ u_sm/_044_
++ u_sm/_045_ u_sm/_046_ u_sm/_047_ u_sm/_048_ u_sm/_049_ u_sm/_050_ u_sm/_051_
++ u_sm/_052_ u_sm/_053_ u_sm/_054_ u_sm/_055_ u_sm/_056_ u_sm/_057_ u_sm/_058_
++ u_sm/_059_ u_sm/_060_ u_sm/_061_ u_sm/_062_ u_sm/_063_ u_sm/_064_ u_sm/_065_
++ u_sm/_066_ u_sm/_067_ u_sm/_068_ u_sm/_069_ u_sm/_070_ u_sm/_071_ u_sm/_072_
++ u_sm/_073_ u_sm/_074_ u_sm/_075_ u_sm/_076_ u_sm/_077_ u_sm/_078_ u_sm/_079_
++ u_sm/_080_ u_sm/_081_ u_sm/_082_ u_sm/_083_ u_sm/_084_ u_sm/_085_ u_sm/_086_
++ u_sm/_087_ u_sm/_088_ u_sm/_089_ u_sm/_090_ u_sm/_091_ u_sm/_092_ u_sm/_093_
++ u_sm/_094_ u_sm/_095_ u_sm/_096_ u_sm/_097_ u_sm/_098_ u_sm/_099_ u_sm/net13
++ u_sm/net14 u_sm/net15 u_sm/net16 u_sm/net17 u_sm/net18 u_sm/net19 u_sm/net20
++ w_in[0] w_in[1] w_in[2] w_in[3] w_out[0] w_out[1] w_out[2] w_out[3]
+* cell instance sg13g2_a21oi_1_0 r0 *1 0,0
+Xsg13g2_a21oi_1_0 cfg[69] u_sm/_097_ u_sm/_099_ VDD VSS n_out[0] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_1 r0 *1 0,0
+Xsg13g2_a21oi_1_1 cfg[75] u_sm/_005_ u_sm/_009_ VDD VSS n_out[2] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_2 r0 *1 0,0
+Xsg13g2_a21oi_1_2 cfg[71] u_sm/_091_ u_sm/_093_ VDD VSS n_out[1] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_3 r0 *1 0,0
+Xsg13g2_a21oi_1_3 cfg[78] u_sm/_013_ u_sm/_015_ VDD VSS n_out[3] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_4 r0 *1 0,0
+Xsg13g2_a21oi_1_4 cfg[108] u_sm/_073_ u_sm/_075_ VDD VSS w_out[1] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_5 r0 *1 0,0
+Xsg13g2_a21oi_1_5 cfg[111] u_sm/_079_ u_sm/_081_ VDD VSS w_out[2] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_6 r0 *1 0,0
+Xsg13g2_a21oi_1_6 cfg[114] u_sm/_085_ u_sm/_087_ VDD VSS w_out[3] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_7 r0 *1 0,0
+Xsg13g2_a21oi_1_7 cfg[96] u_sm/_049_ u_sm/_051_ VDD VSS s_out[1] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_8 r0 *1 0,0
+Xsg13g2_a21oi_1_8 cfg[99] u_sm/_055_ u_sm/_057_ VDD VSS s_out[2] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_9 r0 *1 0,0
+Xsg13g2_a21oi_1_9 cfg[105] u_sm/_067_ u_sm/_069_ VDD VSS w_out[0] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_10 r0 *1 0,0
+Xsg13g2_a21oi_1_10 cfg[93] u_sm/_043_ u_sm/_045_ VDD VSS s_out[0] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_11 r0 *1 0,0
+Xsg13g2_a21oi_1_11 cfg[102] u_sm/_061_ u_sm/_063_ VDD VSS s_out[3]
++ sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_12 r0 *1 0,0
+Xsg13g2_a21oi_1_12 cfg[87] u_sm/_031_ u_sm/_033_ VDD VSS e_out[2] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_13 r0 *1 0,0
+Xsg13g2_a21oi_1_13 cfg[90] u_sm/_037_ u_sm/_039_ VDD VSS e_out[3] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_14 r0 *1 0,0
+Xsg13g2_a21oi_1_14 cfg[84] u_sm/_025_ u_sm/_027_ VDD VSS e_out[1] sg13g2_a21oi_1
+* cell instance sg13g2_a21oi_1_15 r0 *1 0,0
+Xsg13g2_a21oi_1_15 cfg[81] u_sm/_019_ u_sm/_021_ VDD VSS e_out[0] sg13g2_a21oi_1
+* cell instance sg13g2_a22oi_1_0 r0 *1 0,0
+Xsg13g2_a22oi_1_0 u_sm/_094_ u_sm/_095_ u_sm/_096_ bel_o[0] VDD VSS u_sm/_097_
++ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_1 r0 *1 0,0
+Xsg13g2_a22oi_1_1 u_sm/_000_ u_sm/_002_ u_sm/_003_ bel_o[0] VDD VSS u_sm/_005_
++ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_2 r0 *1 0,0
+Xsg13g2_a22oi_1_2 u_sm/_088_ u_sm/_089_ u_sm/_090_ bel_o[0] VDD VSS u_sm/_091_
++ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_3 r0 *1 0,0
+Xsg13g2_a22oi_1_3 u_sm/_010_ u_sm/_011_ u_sm/_012_ bel_o[0] VDD VSS u_sm/_013_
++ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_4 r0 *1 0,0
+Xsg13g2_a22oi_1_4 u_sm/_070_ u_sm/_071_ u_sm/_072_ u_sm/net20 VDD VSS
++ u_sm/_073_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_5 r0 *1 0,0
+Xsg13g2_a22oi_1_5 u_sm/_082_ u_sm/_083_ u_sm/_084_ u_sm/net20 VDD VSS
++ u_sm/_085_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_6 r0 *1 0,0
+Xsg13g2_a22oi_1_6 u_sm/_076_ u_sm/_077_ u_sm/_078_ u_sm/net20 VDD VSS
++ u_sm/_079_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_7 r0 *1 0,0
+Xsg13g2_a22oi_1_7 u_sm/_052_ u_sm/_053_ u_sm/_054_ u_sm/net19 VDD VSS
++ u_sm/_055_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_8 r0 *1 0,0
+Xsg13g2_a22oi_1_8 u_sm/_046_ u_sm/_047_ u_sm/_048_ u_sm/net19 VDD VSS
++ u_sm/_049_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_9 r0 *1 0,0
+Xsg13g2_a22oi_1_9 u_sm/_040_ u_sm/_041_ u_sm/_042_ u_sm/net19 VDD VSS
++ u_sm/_043_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_10 r0 *1 0,0
+Xsg13g2_a22oi_1_10 u_sm/_058_ u_sm/_059_ u_sm/_060_ u_sm/net19 VDD VSS
++ u_sm/_061_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_11 r0 *1 0,0
+Xsg13g2_a22oi_1_11 u_sm/_064_ u_sm/_065_ u_sm/_066_ u_sm/net20 VDD VSS
++ u_sm/_067_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_12 r0 *1 0,0
+Xsg13g2_a22oi_1_12 u_sm/_034_ u_sm/_035_ u_sm/_036_ u_sm/net19 VDD VSS
++ u_sm/_037_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_13 r0 *1 0,0
+Xsg13g2_a22oi_1_13 u_sm/_022_ u_sm/_023_ u_sm/_024_ u_sm/net19 VDD VSS
++ u_sm/_025_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_14 r0 *1 0,0
+Xsg13g2_a22oi_1_14 u_sm/_028_ u_sm/_029_ u_sm/_030_ u_sm/net19 VDD VSS
++ u_sm/_031_ sg13g2_a22oi_1
+* cell instance sg13g2_a22oi_1_15 r0 *1 0,0
+Xsg13g2_a22oi_1_15 u_sm/_016_ u_sm/_017_ u_sm/_018_ u_sm/net19 VDD VSS
++ u_sm/_019_ sg13g2_a22oi_1
+* cell instance sg13g2_buf_1_0 r0 *1 0,0
+Xsg13g2_buf_1_0 bel_o[3] VDD VSS u_sm/net14 sg13g2_buf_1
+* cell instance sg13g2_buf_1_1 r0 *1 0,0
+Xsg13g2_buf_1_1 bel_o[0] VDD VSS u_sm/net20 sg13g2_buf_1
+* cell instance sg13g2_buf_1_2 r0 *1 0,0
+Xsg13g2_buf_1_2 u_sm/net20 VDD VSS u_sm/net19 sg13g2_buf_1
+* cell instance sg13g2_buf_1_3 r0 *1 0,0
+Xsg13g2_buf_1_3 u_sm/net14 VDD VSS u_sm/net13 sg13g2_buf_1
+* cell instance sg13g2_buf_1_4 r0 *1 0,0
+Xsg13g2_buf_1_4 u_sm/net18 VDD VSS u_sm/net17 sg13g2_buf_1
+* cell instance sg13g2_buf_1_5 r0 *1 0,0
+Xsg13g2_buf_1_5 bel_o[1] VDD VSS u_sm/net18 sg13g2_buf_1
+* cell instance sg13g2_buf_1_6 r0 *1 0,0
+Xsg13g2_buf_1_6 u_sm/net16 VDD VSS u_sm/net15 sg13g2_buf_1
+* cell instance sg13g2_buf_1_7 r0 *1 0,0
+Xsg13g2_buf_1_7 bel_o[2] VDD VSS u_sm/net16 sg13g2_buf_1
+* cell instance sg13g2_buf_16_0 r0 *1 0,0
+Xsg13g2_buf_16_0 clk VDD VSS clknet_0_clk sg13g2_buf_16
+* cell instance sg13g2_buf_16_1 r0 *1 0,0
+Xsg13g2_buf_16_1 clknet_0_clk VDD VSS clknet_1_0__leaf_clk sg13g2_buf_16
+* cell instance sg13g2_buf_16_2 r0 *1 0,0
+Xsg13g2_buf_16_2 clknet_0_clk VDD VSS clknet_1_1__leaf_clk sg13g2_buf_16
+* cell instance sg13g2_dfrbpq_1_0 r0 *1 0,0
+Xsg13g2_dfrbpq_1_0 clknet_1_1__leaf_clk g_slice[3]_u_slice/_00_
++ g_slice[3]_u_slice/ff_q g_slice[3]_u_slice/_08_ VDD VSS sg13g2_dfrbpq_1
+* cell instance sg13g2_dfrbpq_1_1 r0 *1 0,0
+Xsg13g2_dfrbpq_1_1 clknet_1_0__leaf_clk g_slice[0]_u_slice/_00_
++ g_slice[0]_u_slice/ff_q g_slice[0]_u_slice/_08_ VDD VSS sg13g2_dfrbpq_1
+* cell instance sg13g2_dfrbpq_1_2 r0 *1 0,0
+Xsg13g2_dfrbpq_1_2 clknet_1_0__leaf_clk g_slice[1]_u_slice/_00_
++ g_slice[1]_u_slice/ff_q g_slice[1]_u_slice/_08_ VDD VSS sg13g2_dfrbpq_1
+* cell instance sg13g2_dfrbpq_1_3 r0 *1 0,0
+Xsg13g2_dfrbpq_1_3 clknet_1_1__leaf_clk g_slice[2]_u_slice/_00_
++ g_slice[2]_u_slice/ff_q g_slice[2]_u_slice/_08_ VDD VSS sg13g2_dfrbpq_1
+* cell instance sg13g2_fill_1_0 r0 *1 0,0
+Xsg13g2_fill_1_0 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_1 r0 *1 0,0
+Xsg13g2_fill_1_1 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_2 r0 *1 0,0
+Xsg13g2_fill_1_2 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_3 r0 *1 0,0
+Xsg13g2_fill_1_3 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_4 r0 *1 0,0
+Xsg13g2_fill_1_4 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_5 r0 *1 0,0
+Xsg13g2_fill_1_5 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_6 r0 *1 0,0
+Xsg13g2_fill_1_6 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_7 r0 *1 0,0
+Xsg13g2_fill_1_7 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_8 r0 *1 0,0
+Xsg13g2_fill_1_8 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_9 r0 *1 0,0
+Xsg13g2_fill_1_9 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_10 r0 *1 0,0
+Xsg13g2_fill_1_10 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_11 r0 *1 0,0
+Xsg13g2_fill_1_11 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_12 r0 *1 0,0
+Xsg13g2_fill_1_12 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_13 r0 *1 0,0
+Xsg13g2_fill_1_13 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_14 r0 *1 0,0
+Xsg13g2_fill_1_14 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_15 r0 *1 0,0
+Xsg13g2_fill_1_15 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_16 r0 *1 0,0
+Xsg13g2_fill_1_16 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_17 r0 *1 0,0
+Xsg13g2_fill_1_17 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_18 r0 *1 0,0
+Xsg13g2_fill_1_18 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_19 r0 *1 0,0
+Xsg13g2_fill_1_19 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_20 r0 *1 0,0
+Xsg13g2_fill_1_20 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_21 r0 *1 0,0
+Xsg13g2_fill_1_21 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_22 r0 *1 0,0
+Xsg13g2_fill_1_22 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_23 r0 *1 0,0
+Xsg13g2_fill_1_23 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_24 r0 *1 0,0
+Xsg13g2_fill_1_24 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_25 r0 *1 0,0
+Xsg13g2_fill_1_25 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_26 r0 *1 0,0
+Xsg13g2_fill_1_26 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_27 r0 *1 0,0
+Xsg13g2_fill_1_27 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_28 r0 *1 0,0
+Xsg13g2_fill_1_28 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_29 r0 *1 0,0
+Xsg13g2_fill_1_29 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_30 r0 *1 0,0
+Xsg13g2_fill_1_30 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_31 r0 *1 0,0
+Xsg13g2_fill_1_31 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_32 r0 *1 0,0
+Xsg13g2_fill_1_32 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_33 r0 *1 0,0
+Xsg13g2_fill_1_33 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_34 r0 *1 0,0
+Xsg13g2_fill_1_34 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_35 r0 *1 0,0
+Xsg13g2_fill_1_35 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_36 r0 *1 0,0
+Xsg13g2_fill_1_36 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_37 r0 *1 0,0
+Xsg13g2_fill_1_37 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_38 r0 *1 0,0
+Xsg13g2_fill_1_38 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_39 r0 *1 0,0
+Xsg13g2_fill_1_39 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_40 r0 *1 0,0
+Xsg13g2_fill_1_40 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_41 r0 *1 0,0
+Xsg13g2_fill_1_41 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_42 r0 *1 0,0
+Xsg13g2_fill_1_42 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_43 r0 *1 0,0
+Xsg13g2_fill_1_43 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_44 r0 *1 0,0
+Xsg13g2_fill_1_44 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_45 r0 *1 0,0
+Xsg13g2_fill_1_45 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_46 r0 *1 0,0
+Xsg13g2_fill_1_46 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_47 r0 *1 0,0
+Xsg13g2_fill_1_47 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_48 r0 *1 0,0
+Xsg13g2_fill_1_48 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_49 r0 *1 0,0
+Xsg13g2_fill_1_49 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_50 r0 *1 0,0
+Xsg13g2_fill_1_50 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_51 r0 *1 0,0
+Xsg13g2_fill_1_51 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_52 r0 *1 0,0
+Xsg13g2_fill_1_52 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_53 r0 *1 0,0
+Xsg13g2_fill_1_53 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_54 r0 *1 0,0
+Xsg13g2_fill_1_54 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_55 r0 *1 0,0
+Xsg13g2_fill_1_55 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_56 r0 *1 0,0
+Xsg13g2_fill_1_56 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_57 r0 *1 0,0
+Xsg13g2_fill_1_57 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_58 r0 *1 0,0
+Xsg13g2_fill_1_58 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_59 r0 *1 0,0
+Xsg13g2_fill_1_59 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_60 r0 *1 0,0
+Xsg13g2_fill_1_60 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_61 r0 *1 0,0
+Xsg13g2_fill_1_61 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_62 r0 *1 0,0
+Xsg13g2_fill_1_62 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_63 r0 *1 0,0
+Xsg13g2_fill_1_63 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_64 r0 *1 0,0
+Xsg13g2_fill_1_64 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_65 r0 *1 0,0
+Xsg13g2_fill_1_65 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_66 r0 *1 0,0
+Xsg13g2_fill_1_66 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_67 r0 *1 0,0
+Xsg13g2_fill_1_67 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_68 r0 *1 0,0
+Xsg13g2_fill_1_68 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_69 r0 *1 0,0
+Xsg13g2_fill_1_69 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_70 r0 *1 0,0
+Xsg13g2_fill_1_70 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_71 r0 *1 0,0
+Xsg13g2_fill_1_71 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_72 r0 *1 0,0
+Xsg13g2_fill_1_72 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_73 r0 *1 0,0
+Xsg13g2_fill_1_73 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_74 r0 *1 0,0
+Xsg13g2_fill_1_74 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_75 r0 *1 0,0
+Xsg13g2_fill_1_75 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_76 r0 *1 0,0
+Xsg13g2_fill_1_76 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_77 r0 *1 0,0
+Xsg13g2_fill_1_77 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_78 r0 *1 0,0
+Xsg13g2_fill_1_78 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_79 r0 *1 0,0
+Xsg13g2_fill_1_79 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_80 r0 *1 0,0
+Xsg13g2_fill_1_80 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_81 r0 *1 0,0
+Xsg13g2_fill_1_81 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_82 r0 *1 0,0
+Xsg13g2_fill_1_82 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_83 r0 *1 0,0
+Xsg13g2_fill_1_83 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_84 r0 *1 0,0
+Xsg13g2_fill_1_84 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_85 r0 *1 0,0
+Xsg13g2_fill_1_85 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_86 r0 *1 0,0
+Xsg13g2_fill_1_86 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_87 r0 *1 0,0
+Xsg13g2_fill_1_87 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_88 r0 *1 0,0
+Xsg13g2_fill_1_88 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_89 r0 *1 0,0
+Xsg13g2_fill_1_89 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_90 r0 *1 0,0
+Xsg13g2_fill_1_90 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_1_91 r0 *1 0,0
+Xsg13g2_fill_1_91 VDD VSS sg13g2_fill_1
+* cell instance sg13g2_fill_2_0 r0 *1 0,0
+Xsg13g2_fill_2_0 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1 r0 *1 0,0
+Xsg13g2_fill_2_1 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_2 r0 *1 0,0
+Xsg13g2_fill_2_2 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_3 r0 *1 0,0
+Xsg13g2_fill_2_3 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_4 r0 *1 0,0
+Xsg13g2_fill_2_4 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_5 r0 *1 0,0
+Xsg13g2_fill_2_5 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_6 r0 *1 0,0
+Xsg13g2_fill_2_6 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_7 r0 *1 0,0
+Xsg13g2_fill_2_7 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_8 r0 *1 0,0
+Xsg13g2_fill_2_8 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_9 r0 *1 0,0
+Xsg13g2_fill_2_9 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_10 r0 *1 0,0
+Xsg13g2_fill_2_10 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_11 r0 *1 0,0
+Xsg13g2_fill_2_11 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_12 r0 *1 0,0
+Xsg13g2_fill_2_12 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_13 r0 *1 0,0
+Xsg13g2_fill_2_13 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_14 r0 *1 0,0
+Xsg13g2_fill_2_14 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_15 r0 *1 0,0
+Xsg13g2_fill_2_15 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_16 r0 *1 0,0
+Xsg13g2_fill_2_16 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_17 r0 *1 0,0
+Xsg13g2_fill_2_17 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_18 r0 *1 0,0
+Xsg13g2_fill_2_18 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_19 r0 *1 0,0
+Xsg13g2_fill_2_19 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_20 r0 *1 0,0
+Xsg13g2_fill_2_20 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_21 r0 *1 0,0
+Xsg13g2_fill_2_21 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_22 r0 *1 0,0
+Xsg13g2_fill_2_22 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_23 r0 *1 0,0
+Xsg13g2_fill_2_23 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_24 r0 *1 0,0
+Xsg13g2_fill_2_24 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_25 r0 *1 0,0
+Xsg13g2_fill_2_25 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_26 r0 *1 0,0
+Xsg13g2_fill_2_26 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_27 r0 *1 0,0
+Xsg13g2_fill_2_27 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_28 r0 *1 0,0
+Xsg13g2_fill_2_28 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_29 r0 *1 0,0
+Xsg13g2_fill_2_29 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_30 r0 *1 0,0
+Xsg13g2_fill_2_30 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_31 r0 *1 0,0
+Xsg13g2_fill_2_31 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_32 r0 *1 0,0
+Xsg13g2_fill_2_32 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_33 r0 *1 0,0
+Xsg13g2_fill_2_33 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_34 r0 *1 0,0
+Xsg13g2_fill_2_34 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_35 r0 *1 0,0
+Xsg13g2_fill_2_35 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_36 r0 *1 0,0
+Xsg13g2_fill_2_36 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_37 r0 *1 0,0
+Xsg13g2_fill_2_37 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_38 r0 *1 0,0
+Xsg13g2_fill_2_38 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_39 r0 *1 0,0
+Xsg13g2_fill_2_39 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_40 r0 *1 0,0
+Xsg13g2_fill_2_40 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_41 r0 *1 0,0
+Xsg13g2_fill_2_41 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_42 r0 *1 0,0
+Xsg13g2_fill_2_42 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_43 r0 *1 0,0
+Xsg13g2_fill_2_43 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_44 r0 *1 0,0
+Xsg13g2_fill_2_44 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_45 r0 *1 0,0
+Xsg13g2_fill_2_45 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_46 r0 *1 0,0
+Xsg13g2_fill_2_46 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_47 r0 *1 0,0
+Xsg13g2_fill_2_47 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_48 r0 *1 0,0
+Xsg13g2_fill_2_48 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_49 r0 *1 0,0
+Xsg13g2_fill_2_49 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_50 r0 *1 0,0
+Xsg13g2_fill_2_50 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_51 r0 *1 0,0
+Xsg13g2_fill_2_51 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_52 r0 *1 0,0
+Xsg13g2_fill_2_52 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_53 r0 *1 0,0
+Xsg13g2_fill_2_53 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_54 r0 *1 0,0
+Xsg13g2_fill_2_54 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_55 r0 *1 0,0
+Xsg13g2_fill_2_55 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_56 r0 *1 0,0
+Xsg13g2_fill_2_56 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_57 r0 *1 0,0
+Xsg13g2_fill_2_57 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_58 r0 *1 0,0
+Xsg13g2_fill_2_58 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_59 r0 *1 0,0
+Xsg13g2_fill_2_59 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_60 r0 *1 0,0
+Xsg13g2_fill_2_60 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_61 r0 *1 0,0
+Xsg13g2_fill_2_61 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_62 r0 *1 0,0
+Xsg13g2_fill_2_62 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_63 r0 *1 0,0
+Xsg13g2_fill_2_63 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_64 r0 *1 0,0
+Xsg13g2_fill_2_64 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_65 r0 *1 0,0
+Xsg13g2_fill_2_65 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_66 r0 *1 0,0
+Xsg13g2_fill_2_66 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_67 r0 *1 0,0
+Xsg13g2_fill_2_67 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_68 r0 *1 0,0
+Xsg13g2_fill_2_68 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_69 r0 *1 0,0
+Xsg13g2_fill_2_69 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_70 r0 *1 0,0
+Xsg13g2_fill_2_70 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_71 r0 *1 0,0
+Xsg13g2_fill_2_71 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_72 r0 *1 0,0
+Xsg13g2_fill_2_72 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_73 r0 *1 0,0
+Xsg13g2_fill_2_73 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_74 r0 *1 0,0
+Xsg13g2_fill_2_74 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_75 r0 *1 0,0
+Xsg13g2_fill_2_75 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_76 r0 *1 0,0
+Xsg13g2_fill_2_76 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_77 r0 *1 0,0
+Xsg13g2_fill_2_77 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_78 r0 *1 0,0
+Xsg13g2_fill_2_78 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_79 r0 *1 0,0
+Xsg13g2_fill_2_79 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_80 r0 *1 0,0
+Xsg13g2_fill_2_80 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_81 r0 *1 0,0
+Xsg13g2_fill_2_81 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_82 r0 *1 0,0
+Xsg13g2_fill_2_82 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_83 r0 *1 0,0
+Xsg13g2_fill_2_83 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_84 r0 *1 0,0
+Xsg13g2_fill_2_84 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_85 r0 *1 0,0
+Xsg13g2_fill_2_85 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_86 r0 *1 0,0
+Xsg13g2_fill_2_86 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_87 r0 *1 0,0
+Xsg13g2_fill_2_87 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_88 r0 *1 0,0
+Xsg13g2_fill_2_88 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_89 r0 *1 0,0
+Xsg13g2_fill_2_89 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_90 r0 *1 0,0
+Xsg13g2_fill_2_90 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_91 r0 *1 0,0
+Xsg13g2_fill_2_91 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_92 r0 *1 0,0
+Xsg13g2_fill_2_92 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_93 r0 *1 0,0
+Xsg13g2_fill_2_93 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_94 r0 *1 0,0
+Xsg13g2_fill_2_94 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_95 r0 *1 0,0
+Xsg13g2_fill_2_95 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_96 r0 *1 0,0
+Xsg13g2_fill_2_96 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_97 r0 *1 0,0
+Xsg13g2_fill_2_97 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_98 r0 *1 0,0
+Xsg13g2_fill_2_98 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_99 r0 *1 0,0
+Xsg13g2_fill_2_99 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_100 r0 *1 0,0
+Xsg13g2_fill_2_100 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_101 r0 *1 0,0
+Xsg13g2_fill_2_101 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_102 r0 *1 0,0
+Xsg13g2_fill_2_102 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_103 r0 *1 0,0
+Xsg13g2_fill_2_103 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_104 r0 *1 0,0
+Xsg13g2_fill_2_104 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_105 r0 *1 0,0
+Xsg13g2_fill_2_105 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_106 r0 *1 0,0
+Xsg13g2_fill_2_106 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_107 r0 *1 0,0
+Xsg13g2_fill_2_107 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_108 r0 *1 0,0
+Xsg13g2_fill_2_108 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_109 r0 *1 0,0
+Xsg13g2_fill_2_109 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_110 r0 *1 0,0
+Xsg13g2_fill_2_110 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_111 r0 *1 0,0
+Xsg13g2_fill_2_111 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_112 r0 *1 0,0
+Xsg13g2_fill_2_112 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_113 r0 *1 0,0
+Xsg13g2_fill_2_113 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_114 r0 *1 0,0
+Xsg13g2_fill_2_114 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_115 r0 *1 0,0
+Xsg13g2_fill_2_115 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_116 r0 *1 0,0
+Xsg13g2_fill_2_116 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_117 r0 *1 0,0
+Xsg13g2_fill_2_117 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_118 r0 *1 0,0
+Xsg13g2_fill_2_118 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_119 r0 *1 0,0
+Xsg13g2_fill_2_119 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_120 r0 *1 0,0
+Xsg13g2_fill_2_120 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_121 r0 *1 0,0
+Xsg13g2_fill_2_121 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_122 r0 *1 0,0
+Xsg13g2_fill_2_122 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_123 r0 *1 0,0
+Xsg13g2_fill_2_123 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_124 r0 *1 0,0
+Xsg13g2_fill_2_124 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_125 r0 *1 0,0
+Xsg13g2_fill_2_125 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_126 r0 *1 0,0
+Xsg13g2_fill_2_126 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_127 r0 *1 0,0
+Xsg13g2_fill_2_127 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_128 r0 *1 0,0
+Xsg13g2_fill_2_128 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_129 r0 *1 0,0
+Xsg13g2_fill_2_129 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_130 r0 *1 0,0
+Xsg13g2_fill_2_130 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_131 r0 *1 0,0
+Xsg13g2_fill_2_131 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_132 r0 *1 0,0
+Xsg13g2_fill_2_132 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_133 r0 *1 0,0
+Xsg13g2_fill_2_133 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_134 r0 *1 0,0
+Xsg13g2_fill_2_134 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_135 r0 *1 0,0
+Xsg13g2_fill_2_135 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_136 r0 *1 0,0
+Xsg13g2_fill_2_136 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_137 r0 *1 0,0
+Xsg13g2_fill_2_137 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_138 r0 *1 0,0
+Xsg13g2_fill_2_138 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_139 r0 *1 0,0
+Xsg13g2_fill_2_139 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_140 r0 *1 0,0
+Xsg13g2_fill_2_140 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_141 r0 *1 0,0
+Xsg13g2_fill_2_141 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_142 r0 *1 0,0
+Xsg13g2_fill_2_142 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_143 r0 *1 0,0
+Xsg13g2_fill_2_143 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_144 r0 *1 0,0
+Xsg13g2_fill_2_144 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_145 r0 *1 0,0
+Xsg13g2_fill_2_145 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_146 r0 *1 0,0
+Xsg13g2_fill_2_146 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_147 r0 *1 0,0
+Xsg13g2_fill_2_147 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_148 r0 *1 0,0
+Xsg13g2_fill_2_148 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_149 r0 *1 0,0
+Xsg13g2_fill_2_149 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_150 r0 *1 0,0
+Xsg13g2_fill_2_150 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_151 r0 *1 0,0
+Xsg13g2_fill_2_151 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_152 r0 *1 0,0
+Xsg13g2_fill_2_152 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_153 r0 *1 0,0
+Xsg13g2_fill_2_153 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_154 r0 *1 0,0
+Xsg13g2_fill_2_154 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_155 r0 *1 0,0
+Xsg13g2_fill_2_155 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_156 r0 *1 0,0
+Xsg13g2_fill_2_156 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_157 r0 *1 0,0
+Xsg13g2_fill_2_157 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_158 r0 *1 0,0
+Xsg13g2_fill_2_158 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_159 r0 *1 0,0
+Xsg13g2_fill_2_159 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_160 r0 *1 0,0
+Xsg13g2_fill_2_160 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_161 r0 *1 0,0
+Xsg13g2_fill_2_161 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_162 r0 *1 0,0
+Xsg13g2_fill_2_162 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_163 r0 *1 0,0
+Xsg13g2_fill_2_163 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_164 r0 *1 0,0
+Xsg13g2_fill_2_164 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_165 r0 *1 0,0
+Xsg13g2_fill_2_165 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_166 r0 *1 0,0
+Xsg13g2_fill_2_166 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_167 r0 *1 0,0
+Xsg13g2_fill_2_167 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_168 r0 *1 0,0
+Xsg13g2_fill_2_168 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_169 r0 *1 0,0
+Xsg13g2_fill_2_169 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_170 r0 *1 0,0
+Xsg13g2_fill_2_170 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_171 r0 *1 0,0
+Xsg13g2_fill_2_171 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_172 r0 *1 0,0
+Xsg13g2_fill_2_172 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_173 r0 *1 0,0
+Xsg13g2_fill_2_173 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_174 r0 *1 0,0
+Xsg13g2_fill_2_174 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_175 r0 *1 0,0
+Xsg13g2_fill_2_175 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_176 r0 *1 0,0
+Xsg13g2_fill_2_176 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_177 r0 *1 0,0
+Xsg13g2_fill_2_177 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_178 r0 *1 0,0
+Xsg13g2_fill_2_178 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_179 r0 *1 0,0
+Xsg13g2_fill_2_179 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_180 r0 *1 0,0
+Xsg13g2_fill_2_180 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_181 r0 *1 0,0
+Xsg13g2_fill_2_181 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_182 r0 *1 0,0
+Xsg13g2_fill_2_182 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_183 r0 *1 0,0
+Xsg13g2_fill_2_183 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_184 r0 *1 0,0
+Xsg13g2_fill_2_184 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_185 r0 *1 0,0
+Xsg13g2_fill_2_185 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_186 r0 *1 0,0
+Xsg13g2_fill_2_186 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_187 r0 *1 0,0
+Xsg13g2_fill_2_187 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_188 r0 *1 0,0
+Xsg13g2_fill_2_188 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_189 r0 *1 0,0
+Xsg13g2_fill_2_189 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_190 r0 *1 0,0
+Xsg13g2_fill_2_190 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_191 r0 *1 0,0
+Xsg13g2_fill_2_191 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_192 r0 *1 0,0
+Xsg13g2_fill_2_192 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_193 r0 *1 0,0
+Xsg13g2_fill_2_193 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_194 r0 *1 0,0
+Xsg13g2_fill_2_194 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_195 r0 *1 0,0
+Xsg13g2_fill_2_195 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_196 r0 *1 0,0
+Xsg13g2_fill_2_196 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_197 r0 *1 0,0
+Xsg13g2_fill_2_197 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_198 r0 *1 0,0
+Xsg13g2_fill_2_198 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_199 r0 *1 0,0
+Xsg13g2_fill_2_199 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_200 r0 *1 0,0
+Xsg13g2_fill_2_200 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_201 r0 *1 0,0
+Xsg13g2_fill_2_201 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_202 r0 *1 0,0
+Xsg13g2_fill_2_202 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_203 r0 *1 0,0
+Xsg13g2_fill_2_203 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_204 r0 *1 0,0
+Xsg13g2_fill_2_204 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_205 r0 *1 0,0
+Xsg13g2_fill_2_205 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_206 r0 *1 0,0
+Xsg13g2_fill_2_206 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_207 r0 *1 0,0
+Xsg13g2_fill_2_207 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_208 r0 *1 0,0
+Xsg13g2_fill_2_208 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_209 r0 *1 0,0
+Xsg13g2_fill_2_209 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_210 r0 *1 0,0
+Xsg13g2_fill_2_210 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_211 r0 *1 0,0
+Xsg13g2_fill_2_211 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_212 r0 *1 0,0
+Xsg13g2_fill_2_212 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_213 r0 *1 0,0
+Xsg13g2_fill_2_213 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_214 r0 *1 0,0
+Xsg13g2_fill_2_214 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_215 r0 *1 0,0
+Xsg13g2_fill_2_215 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_216 r0 *1 0,0
+Xsg13g2_fill_2_216 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_217 r0 *1 0,0
+Xsg13g2_fill_2_217 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_218 r0 *1 0,0
+Xsg13g2_fill_2_218 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_219 r0 *1 0,0
+Xsg13g2_fill_2_219 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_220 r0 *1 0,0
+Xsg13g2_fill_2_220 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_221 r0 *1 0,0
+Xsg13g2_fill_2_221 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_222 r0 *1 0,0
+Xsg13g2_fill_2_222 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_223 r0 *1 0,0
+Xsg13g2_fill_2_223 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_224 r0 *1 0,0
+Xsg13g2_fill_2_224 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_225 r0 *1 0,0
+Xsg13g2_fill_2_225 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_226 r0 *1 0,0
+Xsg13g2_fill_2_226 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_227 r0 *1 0,0
+Xsg13g2_fill_2_227 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_228 r0 *1 0,0
+Xsg13g2_fill_2_228 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_229 r0 *1 0,0
+Xsg13g2_fill_2_229 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_230 r0 *1 0,0
+Xsg13g2_fill_2_230 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_231 r0 *1 0,0
+Xsg13g2_fill_2_231 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_232 r0 *1 0,0
+Xsg13g2_fill_2_232 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_233 r0 *1 0,0
+Xsg13g2_fill_2_233 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_234 r0 *1 0,0
+Xsg13g2_fill_2_234 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_235 r0 *1 0,0
+Xsg13g2_fill_2_235 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_236 r0 *1 0,0
+Xsg13g2_fill_2_236 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_237 r0 *1 0,0
+Xsg13g2_fill_2_237 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_238 r0 *1 0,0
+Xsg13g2_fill_2_238 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_239 r0 *1 0,0
+Xsg13g2_fill_2_239 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_240 r0 *1 0,0
+Xsg13g2_fill_2_240 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_241 r0 *1 0,0
+Xsg13g2_fill_2_241 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_242 r0 *1 0,0
+Xsg13g2_fill_2_242 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_243 r0 *1 0,0
+Xsg13g2_fill_2_243 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_244 r0 *1 0,0
+Xsg13g2_fill_2_244 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_245 r0 *1 0,0
+Xsg13g2_fill_2_245 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_246 r0 *1 0,0
+Xsg13g2_fill_2_246 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_247 r0 *1 0,0
+Xsg13g2_fill_2_247 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_248 r0 *1 0,0
+Xsg13g2_fill_2_248 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_249 r0 *1 0,0
+Xsg13g2_fill_2_249 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_250 r0 *1 0,0
+Xsg13g2_fill_2_250 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_251 r0 *1 0,0
+Xsg13g2_fill_2_251 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_252 r0 *1 0,0
+Xsg13g2_fill_2_252 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_253 r0 *1 0,0
+Xsg13g2_fill_2_253 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_254 r0 *1 0,0
+Xsg13g2_fill_2_254 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_255 r0 *1 0,0
+Xsg13g2_fill_2_255 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_256 r0 *1 0,0
+Xsg13g2_fill_2_256 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_257 r0 *1 0,0
+Xsg13g2_fill_2_257 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_258 r0 *1 0,0
+Xsg13g2_fill_2_258 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_259 r0 *1 0,0
+Xsg13g2_fill_2_259 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_260 r0 *1 0,0
+Xsg13g2_fill_2_260 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_261 r0 *1 0,0
+Xsg13g2_fill_2_261 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_262 r0 *1 0,0
+Xsg13g2_fill_2_262 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_263 r0 *1 0,0
+Xsg13g2_fill_2_263 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_264 r0 *1 0,0
+Xsg13g2_fill_2_264 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_265 r0 *1 0,0
+Xsg13g2_fill_2_265 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_266 r0 *1 0,0
+Xsg13g2_fill_2_266 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_267 r0 *1 0,0
+Xsg13g2_fill_2_267 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_268 r0 *1 0,0
+Xsg13g2_fill_2_268 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_269 r0 *1 0,0
+Xsg13g2_fill_2_269 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_270 r0 *1 0,0
+Xsg13g2_fill_2_270 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_271 r0 *1 0,0
+Xsg13g2_fill_2_271 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_272 r0 *1 0,0
+Xsg13g2_fill_2_272 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_273 r0 *1 0,0
+Xsg13g2_fill_2_273 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_274 r0 *1 0,0
+Xsg13g2_fill_2_274 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_275 r0 *1 0,0
+Xsg13g2_fill_2_275 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_276 r0 *1 0,0
+Xsg13g2_fill_2_276 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_277 r0 *1 0,0
+Xsg13g2_fill_2_277 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_278 r0 *1 0,0
+Xsg13g2_fill_2_278 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_279 r0 *1 0,0
+Xsg13g2_fill_2_279 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_280 r0 *1 0,0
+Xsg13g2_fill_2_280 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_281 r0 *1 0,0
+Xsg13g2_fill_2_281 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_282 r0 *1 0,0
+Xsg13g2_fill_2_282 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_283 r0 *1 0,0
+Xsg13g2_fill_2_283 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_284 r0 *1 0,0
+Xsg13g2_fill_2_284 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_285 r0 *1 0,0
+Xsg13g2_fill_2_285 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_286 r0 *1 0,0
+Xsg13g2_fill_2_286 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_287 r0 *1 0,0
+Xsg13g2_fill_2_287 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_288 r0 *1 0,0
+Xsg13g2_fill_2_288 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_289 r0 *1 0,0
+Xsg13g2_fill_2_289 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_290 r0 *1 0,0
+Xsg13g2_fill_2_290 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_291 r0 *1 0,0
+Xsg13g2_fill_2_291 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_292 r0 *1 0,0
+Xsg13g2_fill_2_292 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_293 r0 *1 0,0
+Xsg13g2_fill_2_293 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_294 r0 *1 0,0
+Xsg13g2_fill_2_294 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_295 r0 *1 0,0
+Xsg13g2_fill_2_295 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_296 r0 *1 0,0
+Xsg13g2_fill_2_296 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_297 r0 *1 0,0
+Xsg13g2_fill_2_297 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_298 r0 *1 0,0
+Xsg13g2_fill_2_298 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_299 r0 *1 0,0
+Xsg13g2_fill_2_299 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_300 r0 *1 0,0
+Xsg13g2_fill_2_300 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_301 r0 *1 0,0
+Xsg13g2_fill_2_301 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_302 r0 *1 0,0
+Xsg13g2_fill_2_302 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_303 r0 *1 0,0
+Xsg13g2_fill_2_303 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_304 r0 *1 0,0
+Xsg13g2_fill_2_304 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_305 r0 *1 0,0
+Xsg13g2_fill_2_305 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_306 r0 *1 0,0
+Xsg13g2_fill_2_306 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_307 r0 *1 0,0
+Xsg13g2_fill_2_307 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_308 r0 *1 0,0
+Xsg13g2_fill_2_308 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_309 r0 *1 0,0
+Xsg13g2_fill_2_309 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_310 r0 *1 0,0
+Xsg13g2_fill_2_310 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_311 r0 *1 0,0
+Xsg13g2_fill_2_311 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_312 r0 *1 0,0
+Xsg13g2_fill_2_312 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_313 r0 *1 0,0
+Xsg13g2_fill_2_313 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_314 r0 *1 0,0
+Xsg13g2_fill_2_314 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_315 r0 *1 0,0
+Xsg13g2_fill_2_315 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_316 r0 *1 0,0
+Xsg13g2_fill_2_316 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_317 r0 *1 0,0
+Xsg13g2_fill_2_317 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_318 r0 *1 0,0
+Xsg13g2_fill_2_318 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_319 r0 *1 0,0
+Xsg13g2_fill_2_319 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_320 r0 *1 0,0
+Xsg13g2_fill_2_320 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_321 r0 *1 0,0
+Xsg13g2_fill_2_321 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_322 r0 *1 0,0
+Xsg13g2_fill_2_322 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_323 r0 *1 0,0
+Xsg13g2_fill_2_323 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_324 r0 *1 0,0
+Xsg13g2_fill_2_324 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_325 r0 *1 0,0
+Xsg13g2_fill_2_325 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_326 r0 *1 0,0
+Xsg13g2_fill_2_326 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_327 r0 *1 0,0
+Xsg13g2_fill_2_327 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_328 r0 *1 0,0
+Xsg13g2_fill_2_328 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_329 r0 *1 0,0
+Xsg13g2_fill_2_329 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_330 r0 *1 0,0
+Xsg13g2_fill_2_330 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_331 r0 *1 0,0
+Xsg13g2_fill_2_331 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_332 r0 *1 0,0
+Xsg13g2_fill_2_332 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_333 r0 *1 0,0
+Xsg13g2_fill_2_333 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_334 r0 *1 0,0
+Xsg13g2_fill_2_334 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_335 r0 *1 0,0
+Xsg13g2_fill_2_335 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_336 r0 *1 0,0
+Xsg13g2_fill_2_336 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_337 r0 *1 0,0
+Xsg13g2_fill_2_337 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_338 r0 *1 0,0
+Xsg13g2_fill_2_338 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_339 r0 *1 0,0
+Xsg13g2_fill_2_339 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_340 r0 *1 0,0
+Xsg13g2_fill_2_340 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_341 r0 *1 0,0
+Xsg13g2_fill_2_341 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_342 r0 *1 0,0
+Xsg13g2_fill_2_342 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_343 r0 *1 0,0
+Xsg13g2_fill_2_343 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_344 r0 *1 0,0
+Xsg13g2_fill_2_344 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_345 r0 *1 0,0
+Xsg13g2_fill_2_345 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_346 r0 *1 0,0
+Xsg13g2_fill_2_346 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_347 r0 *1 0,0
+Xsg13g2_fill_2_347 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_348 r0 *1 0,0
+Xsg13g2_fill_2_348 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_349 r0 *1 0,0
+Xsg13g2_fill_2_349 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_350 r0 *1 0,0
+Xsg13g2_fill_2_350 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_351 r0 *1 0,0
+Xsg13g2_fill_2_351 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_352 r0 *1 0,0
+Xsg13g2_fill_2_352 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_353 r0 *1 0,0
+Xsg13g2_fill_2_353 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_354 r0 *1 0,0
+Xsg13g2_fill_2_354 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_355 r0 *1 0,0
+Xsg13g2_fill_2_355 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_356 r0 *1 0,0
+Xsg13g2_fill_2_356 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_357 r0 *1 0,0
+Xsg13g2_fill_2_357 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_358 r0 *1 0,0
+Xsg13g2_fill_2_358 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_359 r0 *1 0,0
+Xsg13g2_fill_2_359 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_360 r0 *1 0,0
+Xsg13g2_fill_2_360 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_361 r0 *1 0,0
+Xsg13g2_fill_2_361 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_362 r0 *1 0,0
+Xsg13g2_fill_2_362 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_363 r0 *1 0,0
+Xsg13g2_fill_2_363 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_364 r0 *1 0,0
+Xsg13g2_fill_2_364 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_365 r0 *1 0,0
+Xsg13g2_fill_2_365 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_366 r0 *1 0,0
+Xsg13g2_fill_2_366 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_367 r0 *1 0,0
+Xsg13g2_fill_2_367 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_368 r0 *1 0,0
+Xsg13g2_fill_2_368 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_369 r0 *1 0,0
+Xsg13g2_fill_2_369 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_370 r0 *1 0,0
+Xsg13g2_fill_2_370 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_371 r0 *1 0,0
+Xsg13g2_fill_2_371 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_372 r0 *1 0,0
+Xsg13g2_fill_2_372 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_373 r0 *1 0,0
+Xsg13g2_fill_2_373 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_374 r0 *1 0,0
+Xsg13g2_fill_2_374 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_375 r0 *1 0,0
+Xsg13g2_fill_2_375 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_376 r0 *1 0,0
+Xsg13g2_fill_2_376 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_377 r0 *1 0,0
+Xsg13g2_fill_2_377 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_378 r0 *1 0,0
+Xsg13g2_fill_2_378 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_379 r0 *1 0,0
+Xsg13g2_fill_2_379 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_380 r0 *1 0,0
+Xsg13g2_fill_2_380 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_381 r0 *1 0,0
+Xsg13g2_fill_2_381 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_382 r0 *1 0,0
+Xsg13g2_fill_2_382 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_383 r0 *1 0,0
+Xsg13g2_fill_2_383 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_384 r0 *1 0,0
+Xsg13g2_fill_2_384 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_385 r0 *1 0,0
+Xsg13g2_fill_2_385 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_386 r0 *1 0,0
+Xsg13g2_fill_2_386 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_387 r0 *1 0,0
+Xsg13g2_fill_2_387 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_388 r0 *1 0,0
+Xsg13g2_fill_2_388 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_389 r0 *1 0,0
+Xsg13g2_fill_2_389 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_390 r0 *1 0,0
+Xsg13g2_fill_2_390 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_391 r0 *1 0,0
+Xsg13g2_fill_2_391 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_392 r0 *1 0,0
+Xsg13g2_fill_2_392 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_393 r0 *1 0,0
+Xsg13g2_fill_2_393 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_394 r0 *1 0,0
+Xsg13g2_fill_2_394 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_395 r0 *1 0,0
+Xsg13g2_fill_2_395 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_396 r0 *1 0,0
+Xsg13g2_fill_2_396 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_397 r0 *1 0,0
+Xsg13g2_fill_2_397 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_398 r0 *1 0,0
+Xsg13g2_fill_2_398 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_399 r0 *1 0,0
+Xsg13g2_fill_2_399 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_400 r0 *1 0,0
+Xsg13g2_fill_2_400 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_401 r0 *1 0,0
+Xsg13g2_fill_2_401 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_402 r0 *1 0,0
+Xsg13g2_fill_2_402 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_403 r0 *1 0,0
+Xsg13g2_fill_2_403 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_404 r0 *1 0,0
+Xsg13g2_fill_2_404 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_405 r0 *1 0,0
+Xsg13g2_fill_2_405 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_406 r0 *1 0,0
+Xsg13g2_fill_2_406 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_407 r0 *1 0,0
+Xsg13g2_fill_2_407 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_408 r0 *1 0,0
+Xsg13g2_fill_2_408 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_409 r0 *1 0,0
+Xsg13g2_fill_2_409 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_410 r0 *1 0,0
+Xsg13g2_fill_2_410 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_411 r0 *1 0,0
+Xsg13g2_fill_2_411 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_412 r0 *1 0,0
+Xsg13g2_fill_2_412 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_413 r0 *1 0,0
+Xsg13g2_fill_2_413 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_414 r0 *1 0,0
+Xsg13g2_fill_2_414 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_415 r0 *1 0,0
+Xsg13g2_fill_2_415 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_416 r0 *1 0,0
+Xsg13g2_fill_2_416 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_417 r0 *1 0,0
+Xsg13g2_fill_2_417 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_418 r0 *1 0,0
+Xsg13g2_fill_2_418 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_419 r0 *1 0,0
+Xsg13g2_fill_2_419 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_420 r0 *1 0,0
+Xsg13g2_fill_2_420 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_421 r0 *1 0,0
+Xsg13g2_fill_2_421 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_422 r0 *1 0,0
+Xsg13g2_fill_2_422 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_423 r0 *1 0,0
+Xsg13g2_fill_2_423 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_424 r0 *1 0,0
+Xsg13g2_fill_2_424 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_425 r0 *1 0,0
+Xsg13g2_fill_2_425 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_426 r0 *1 0,0
+Xsg13g2_fill_2_426 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_427 r0 *1 0,0
+Xsg13g2_fill_2_427 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_428 r0 *1 0,0
+Xsg13g2_fill_2_428 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_429 r0 *1 0,0
+Xsg13g2_fill_2_429 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_430 r0 *1 0,0
+Xsg13g2_fill_2_430 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_431 r0 *1 0,0
+Xsg13g2_fill_2_431 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_432 r0 *1 0,0
+Xsg13g2_fill_2_432 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_433 r0 *1 0,0
+Xsg13g2_fill_2_433 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_434 r0 *1 0,0
+Xsg13g2_fill_2_434 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_435 r0 *1 0,0
+Xsg13g2_fill_2_435 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_436 r0 *1 0,0
+Xsg13g2_fill_2_436 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_437 r0 *1 0,0
+Xsg13g2_fill_2_437 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_438 r0 *1 0,0
+Xsg13g2_fill_2_438 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_439 r0 *1 0,0
+Xsg13g2_fill_2_439 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_440 r0 *1 0,0
+Xsg13g2_fill_2_440 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_441 r0 *1 0,0
+Xsg13g2_fill_2_441 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_442 r0 *1 0,0
+Xsg13g2_fill_2_442 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_443 r0 *1 0,0
+Xsg13g2_fill_2_443 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_444 r0 *1 0,0
+Xsg13g2_fill_2_444 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_445 r0 *1 0,0
+Xsg13g2_fill_2_445 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_446 r0 *1 0,0
+Xsg13g2_fill_2_446 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_447 r0 *1 0,0
+Xsg13g2_fill_2_447 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_448 r0 *1 0,0
+Xsg13g2_fill_2_448 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_449 r0 *1 0,0
+Xsg13g2_fill_2_449 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_450 r0 *1 0,0
+Xsg13g2_fill_2_450 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_451 r0 *1 0,0
+Xsg13g2_fill_2_451 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_452 r0 *1 0,0
+Xsg13g2_fill_2_452 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_453 r0 *1 0,0
+Xsg13g2_fill_2_453 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_454 r0 *1 0,0
+Xsg13g2_fill_2_454 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_455 r0 *1 0,0
+Xsg13g2_fill_2_455 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_456 r0 *1 0,0
+Xsg13g2_fill_2_456 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_457 r0 *1 0,0
+Xsg13g2_fill_2_457 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_458 r0 *1 0,0
+Xsg13g2_fill_2_458 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_459 r0 *1 0,0
+Xsg13g2_fill_2_459 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_460 r0 *1 0,0
+Xsg13g2_fill_2_460 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_461 r0 *1 0,0
+Xsg13g2_fill_2_461 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_462 r0 *1 0,0
+Xsg13g2_fill_2_462 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_463 r0 *1 0,0
+Xsg13g2_fill_2_463 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_464 r0 *1 0,0
+Xsg13g2_fill_2_464 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_465 r0 *1 0,0
+Xsg13g2_fill_2_465 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_466 r0 *1 0,0
+Xsg13g2_fill_2_466 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_467 r0 *1 0,0
+Xsg13g2_fill_2_467 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_468 r0 *1 0,0
+Xsg13g2_fill_2_468 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_469 r0 *1 0,0
+Xsg13g2_fill_2_469 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_470 r0 *1 0,0
+Xsg13g2_fill_2_470 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_471 r0 *1 0,0
+Xsg13g2_fill_2_471 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_472 r0 *1 0,0
+Xsg13g2_fill_2_472 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_473 r0 *1 0,0
+Xsg13g2_fill_2_473 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_474 r0 *1 0,0
+Xsg13g2_fill_2_474 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_475 r0 *1 0,0
+Xsg13g2_fill_2_475 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_476 r0 *1 0,0
+Xsg13g2_fill_2_476 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_477 r0 *1 0,0
+Xsg13g2_fill_2_477 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_478 r0 *1 0,0
+Xsg13g2_fill_2_478 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_479 r0 *1 0,0
+Xsg13g2_fill_2_479 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_480 r0 *1 0,0
+Xsg13g2_fill_2_480 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_481 r0 *1 0,0
+Xsg13g2_fill_2_481 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_482 r0 *1 0,0
+Xsg13g2_fill_2_482 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_483 r0 *1 0,0
+Xsg13g2_fill_2_483 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_484 r0 *1 0,0
+Xsg13g2_fill_2_484 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_485 r0 *1 0,0
+Xsg13g2_fill_2_485 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_486 r0 *1 0,0
+Xsg13g2_fill_2_486 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_487 r0 *1 0,0
+Xsg13g2_fill_2_487 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_488 r0 *1 0,0
+Xsg13g2_fill_2_488 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_489 r0 *1 0,0
+Xsg13g2_fill_2_489 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_490 r0 *1 0,0
+Xsg13g2_fill_2_490 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_491 r0 *1 0,0
+Xsg13g2_fill_2_491 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_492 r0 *1 0,0
+Xsg13g2_fill_2_492 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_493 r0 *1 0,0
+Xsg13g2_fill_2_493 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_494 r0 *1 0,0
+Xsg13g2_fill_2_494 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_495 r0 *1 0,0
+Xsg13g2_fill_2_495 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_496 r0 *1 0,0
+Xsg13g2_fill_2_496 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_497 r0 *1 0,0
+Xsg13g2_fill_2_497 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_498 r0 *1 0,0
+Xsg13g2_fill_2_498 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_499 r0 *1 0,0
+Xsg13g2_fill_2_499 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_500 r0 *1 0,0
+Xsg13g2_fill_2_500 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_501 r0 *1 0,0
+Xsg13g2_fill_2_501 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_502 r0 *1 0,0
+Xsg13g2_fill_2_502 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_503 r0 *1 0,0
+Xsg13g2_fill_2_503 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_504 r0 *1 0,0
+Xsg13g2_fill_2_504 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_505 r0 *1 0,0
+Xsg13g2_fill_2_505 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_506 r0 *1 0,0
+Xsg13g2_fill_2_506 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_507 r0 *1 0,0
+Xsg13g2_fill_2_507 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_508 r0 *1 0,0
+Xsg13g2_fill_2_508 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_509 r0 *1 0,0
+Xsg13g2_fill_2_509 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_510 r0 *1 0,0
+Xsg13g2_fill_2_510 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_511 r0 *1 0,0
+Xsg13g2_fill_2_511 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_512 r0 *1 0,0
+Xsg13g2_fill_2_512 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_513 r0 *1 0,0
+Xsg13g2_fill_2_513 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_514 r0 *1 0,0
+Xsg13g2_fill_2_514 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_515 r0 *1 0,0
+Xsg13g2_fill_2_515 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_516 r0 *1 0,0
+Xsg13g2_fill_2_516 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_517 r0 *1 0,0
+Xsg13g2_fill_2_517 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_518 r0 *1 0,0
+Xsg13g2_fill_2_518 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_519 r0 *1 0,0
+Xsg13g2_fill_2_519 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_520 r0 *1 0,0
+Xsg13g2_fill_2_520 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_521 r0 *1 0,0
+Xsg13g2_fill_2_521 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_522 r0 *1 0,0
+Xsg13g2_fill_2_522 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_523 r0 *1 0,0
+Xsg13g2_fill_2_523 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_524 r0 *1 0,0
+Xsg13g2_fill_2_524 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_525 r0 *1 0,0
+Xsg13g2_fill_2_525 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_526 r0 *1 0,0
+Xsg13g2_fill_2_526 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_527 r0 *1 0,0
+Xsg13g2_fill_2_527 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_528 r0 *1 0,0
+Xsg13g2_fill_2_528 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_529 r0 *1 0,0
+Xsg13g2_fill_2_529 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_530 r0 *1 0,0
+Xsg13g2_fill_2_530 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_531 r0 *1 0,0
+Xsg13g2_fill_2_531 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_532 r0 *1 0,0
+Xsg13g2_fill_2_532 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_533 r0 *1 0,0
+Xsg13g2_fill_2_533 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_534 r0 *1 0,0
+Xsg13g2_fill_2_534 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_535 r0 *1 0,0
+Xsg13g2_fill_2_535 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_536 r0 *1 0,0
+Xsg13g2_fill_2_536 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_537 r0 *1 0,0
+Xsg13g2_fill_2_537 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_538 r0 *1 0,0
+Xsg13g2_fill_2_538 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_539 r0 *1 0,0
+Xsg13g2_fill_2_539 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_540 r0 *1 0,0
+Xsg13g2_fill_2_540 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_541 r0 *1 0,0
+Xsg13g2_fill_2_541 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_542 r0 *1 0,0
+Xsg13g2_fill_2_542 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_543 r0 *1 0,0
+Xsg13g2_fill_2_543 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_544 r0 *1 0,0
+Xsg13g2_fill_2_544 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_545 r0 *1 0,0
+Xsg13g2_fill_2_545 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_546 r0 *1 0,0
+Xsg13g2_fill_2_546 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_547 r0 *1 0,0
+Xsg13g2_fill_2_547 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_548 r0 *1 0,0
+Xsg13g2_fill_2_548 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_549 r0 *1 0,0
+Xsg13g2_fill_2_549 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_550 r0 *1 0,0
+Xsg13g2_fill_2_550 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_551 r0 *1 0,0
+Xsg13g2_fill_2_551 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_552 r0 *1 0,0
+Xsg13g2_fill_2_552 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_553 r0 *1 0,0
+Xsg13g2_fill_2_553 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_554 r0 *1 0,0
+Xsg13g2_fill_2_554 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_555 r0 *1 0,0
+Xsg13g2_fill_2_555 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_556 r0 *1 0,0
+Xsg13g2_fill_2_556 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_557 r0 *1 0,0
+Xsg13g2_fill_2_557 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_558 r0 *1 0,0
+Xsg13g2_fill_2_558 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_559 r0 *1 0,0
+Xsg13g2_fill_2_559 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_560 r0 *1 0,0
+Xsg13g2_fill_2_560 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_561 r0 *1 0,0
+Xsg13g2_fill_2_561 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_562 r0 *1 0,0
+Xsg13g2_fill_2_562 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_563 r0 *1 0,0
+Xsg13g2_fill_2_563 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_564 r0 *1 0,0
+Xsg13g2_fill_2_564 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_565 r0 *1 0,0
+Xsg13g2_fill_2_565 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_566 r0 *1 0,0
+Xsg13g2_fill_2_566 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_567 r0 *1 0,0
+Xsg13g2_fill_2_567 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_568 r0 *1 0,0
+Xsg13g2_fill_2_568 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_569 r0 *1 0,0
+Xsg13g2_fill_2_569 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_570 r0 *1 0,0
+Xsg13g2_fill_2_570 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_571 r0 *1 0,0
+Xsg13g2_fill_2_571 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_572 r0 *1 0,0
+Xsg13g2_fill_2_572 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_573 r0 *1 0,0
+Xsg13g2_fill_2_573 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_574 r0 *1 0,0
+Xsg13g2_fill_2_574 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_575 r0 *1 0,0
+Xsg13g2_fill_2_575 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_576 r0 *1 0,0
+Xsg13g2_fill_2_576 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_577 r0 *1 0,0
+Xsg13g2_fill_2_577 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_578 r0 *1 0,0
+Xsg13g2_fill_2_578 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_579 r0 *1 0,0
+Xsg13g2_fill_2_579 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_580 r0 *1 0,0
+Xsg13g2_fill_2_580 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_581 r0 *1 0,0
+Xsg13g2_fill_2_581 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_582 r0 *1 0,0
+Xsg13g2_fill_2_582 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_583 r0 *1 0,0
+Xsg13g2_fill_2_583 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_584 r0 *1 0,0
+Xsg13g2_fill_2_584 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_585 r0 *1 0,0
+Xsg13g2_fill_2_585 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_586 r0 *1 0,0
+Xsg13g2_fill_2_586 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_587 r0 *1 0,0
+Xsg13g2_fill_2_587 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_588 r0 *1 0,0
+Xsg13g2_fill_2_588 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_589 r0 *1 0,0
+Xsg13g2_fill_2_589 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_590 r0 *1 0,0
+Xsg13g2_fill_2_590 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_591 r0 *1 0,0
+Xsg13g2_fill_2_591 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_592 r0 *1 0,0
+Xsg13g2_fill_2_592 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_593 r0 *1 0,0
+Xsg13g2_fill_2_593 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_594 r0 *1 0,0
+Xsg13g2_fill_2_594 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_595 r0 *1 0,0
+Xsg13g2_fill_2_595 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_596 r0 *1 0,0
+Xsg13g2_fill_2_596 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_597 r0 *1 0,0
+Xsg13g2_fill_2_597 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_598 r0 *1 0,0
+Xsg13g2_fill_2_598 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_599 r0 *1 0,0
+Xsg13g2_fill_2_599 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_600 r0 *1 0,0
+Xsg13g2_fill_2_600 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_601 r0 *1 0,0
+Xsg13g2_fill_2_601 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_602 r0 *1 0,0
+Xsg13g2_fill_2_602 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_603 r0 *1 0,0
+Xsg13g2_fill_2_603 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_604 r0 *1 0,0
+Xsg13g2_fill_2_604 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_605 r0 *1 0,0
+Xsg13g2_fill_2_605 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_606 r0 *1 0,0
+Xsg13g2_fill_2_606 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_607 r0 *1 0,0
+Xsg13g2_fill_2_607 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_608 r0 *1 0,0
+Xsg13g2_fill_2_608 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_609 r0 *1 0,0
+Xsg13g2_fill_2_609 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_610 r0 *1 0,0
+Xsg13g2_fill_2_610 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_611 r0 *1 0,0
+Xsg13g2_fill_2_611 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_612 r0 *1 0,0
+Xsg13g2_fill_2_612 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_613 r0 *1 0,0
+Xsg13g2_fill_2_613 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_614 r0 *1 0,0
+Xsg13g2_fill_2_614 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_615 r0 *1 0,0
+Xsg13g2_fill_2_615 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_616 r0 *1 0,0
+Xsg13g2_fill_2_616 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_617 r0 *1 0,0
+Xsg13g2_fill_2_617 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_618 r0 *1 0,0
+Xsg13g2_fill_2_618 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_619 r0 *1 0,0
+Xsg13g2_fill_2_619 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_620 r0 *1 0,0
+Xsg13g2_fill_2_620 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_621 r0 *1 0,0
+Xsg13g2_fill_2_621 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_622 r0 *1 0,0
+Xsg13g2_fill_2_622 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_623 r0 *1 0,0
+Xsg13g2_fill_2_623 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_624 r0 *1 0,0
+Xsg13g2_fill_2_624 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_625 r0 *1 0,0
+Xsg13g2_fill_2_625 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_626 r0 *1 0,0
+Xsg13g2_fill_2_626 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_627 r0 *1 0,0
+Xsg13g2_fill_2_627 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_628 r0 *1 0,0
+Xsg13g2_fill_2_628 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_629 r0 *1 0,0
+Xsg13g2_fill_2_629 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_630 r0 *1 0,0
+Xsg13g2_fill_2_630 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_631 r0 *1 0,0
+Xsg13g2_fill_2_631 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_632 r0 *1 0,0
+Xsg13g2_fill_2_632 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_633 r0 *1 0,0
+Xsg13g2_fill_2_633 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_634 r0 *1 0,0
+Xsg13g2_fill_2_634 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_635 r0 *1 0,0
+Xsg13g2_fill_2_635 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_636 r0 *1 0,0
+Xsg13g2_fill_2_636 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_637 r0 *1 0,0
+Xsg13g2_fill_2_637 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_638 r0 *1 0,0
+Xsg13g2_fill_2_638 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_639 r0 *1 0,0
+Xsg13g2_fill_2_639 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_640 r0 *1 0,0
+Xsg13g2_fill_2_640 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_641 r0 *1 0,0
+Xsg13g2_fill_2_641 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_642 r0 *1 0,0
+Xsg13g2_fill_2_642 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_643 r0 *1 0,0
+Xsg13g2_fill_2_643 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_644 r0 *1 0,0
+Xsg13g2_fill_2_644 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_645 r0 *1 0,0
+Xsg13g2_fill_2_645 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_646 r0 *1 0,0
+Xsg13g2_fill_2_646 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_647 r0 *1 0,0
+Xsg13g2_fill_2_647 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_648 r0 *1 0,0
+Xsg13g2_fill_2_648 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_649 r0 *1 0,0
+Xsg13g2_fill_2_649 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_650 r0 *1 0,0
+Xsg13g2_fill_2_650 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_651 r0 *1 0,0
+Xsg13g2_fill_2_651 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_652 r0 *1 0,0
+Xsg13g2_fill_2_652 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_653 r0 *1 0,0
+Xsg13g2_fill_2_653 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_654 r0 *1 0,0
+Xsg13g2_fill_2_654 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_655 r0 *1 0,0
+Xsg13g2_fill_2_655 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_656 r0 *1 0,0
+Xsg13g2_fill_2_656 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_657 r0 *1 0,0
+Xsg13g2_fill_2_657 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_658 r0 *1 0,0
+Xsg13g2_fill_2_658 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_659 r0 *1 0,0
+Xsg13g2_fill_2_659 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_660 r0 *1 0,0
+Xsg13g2_fill_2_660 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_661 r0 *1 0,0
+Xsg13g2_fill_2_661 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_662 r0 *1 0,0
+Xsg13g2_fill_2_662 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_663 r0 *1 0,0
+Xsg13g2_fill_2_663 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_664 r0 *1 0,0
+Xsg13g2_fill_2_664 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_665 r0 *1 0,0
+Xsg13g2_fill_2_665 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_666 r0 *1 0,0
+Xsg13g2_fill_2_666 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_667 r0 *1 0,0
+Xsg13g2_fill_2_667 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_668 r0 *1 0,0
+Xsg13g2_fill_2_668 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_669 r0 *1 0,0
+Xsg13g2_fill_2_669 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_670 r0 *1 0,0
+Xsg13g2_fill_2_670 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_671 r0 *1 0,0
+Xsg13g2_fill_2_671 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_672 r0 *1 0,0
+Xsg13g2_fill_2_672 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_673 r0 *1 0,0
+Xsg13g2_fill_2_673 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_674 r0 *1 0,0
+Xsg13g2_fill_2_674 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_675 r0 *1 0,0
+Xsg13g2_fill_2_675 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_676 r0 *1 0,0
+Xsg13g2_fill_2_676 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_677 r0 *1 0,0
+Xsg13g2_fill_2_677 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_678 r0 *1 0,0
+Xsg13g2_fill_2_678 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_679 r0 *1 0,0
+Xsg13g2_fill_2_679 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_680 r0 *1 0,0
+Xsg13g2_fill_2_680 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_681 r0 *1 0,0
+Xsg13g2_fill_2_681 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_682 r0 *1 0,0
+Xsg13g2_fill_2_682 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_683 r0 *1 0,0
+Xsg13g2_fill_2_683 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_684 r0 *1 0,0
+Xsg13g2_fill_2_684 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_685 r0 *1 0,0
+Xsg13g2_fill_2_685 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_686 r0 *1 0,0
+Xsg13g2_fill_2_686 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_687 r0 *1 0,0
+Xsg13g2_fill_2_687 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_688 r0 *1 0,0
+Xsg13g2_fill_2_688 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_689 r0 *1 0,0
+Xsg13g2_fill_2_689 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_690 r0 *1 0,0
+Xsg13g2_fill_2_690 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_691 r0 *1 0,0
+Xsg13g2_fill_2_691 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_692 r0 *1 0,0
+Xsg13g2_fill_2_692 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_693 r0 *1 0,0
+Xsg13g2_fill_2_693 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_694 r0 *1 0,0
+Xsg13g2_fill_2_694 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_695 r0 *1 0,0
+Xsg13g2_fill_2_695 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_696 r0 *1 0,0
+Xsg13g2_fill_2_696 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_697 r0 *1 0,0
+Xsg13g2_fill_2_697 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_698 r0 *1 0,0
+Xsg13g2_fill_2_698 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_699 r0 *1 0,0
+Xsg13g2_fill_2_699 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_700 r0 *1 0,0
+Xsg13g2_fill_2_700 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_701 r0 *1 0,0
+Xsg13g2_fill_2_701 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_702 r0 *1 0,0
+Xsg13g2_fill_2_702 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_703 r0 *1 0,0
+Xsg13g2_fill_2_703 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_704 r0 *1 0,0
+Xsg13g2_fill_2_704 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_705 r0 *1 0,0
+Xsg13g2_fill_2_705 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_706 r0 *1 0,0
+Xsg13g2_fill_2_706 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_707 r0 *1 0,0
+Xsg13g2_fill_2_707 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_708 r0 *1 0,0
+Xsg13g2_fill_2_708 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_709 r0 *1 0,0
+Xsg13g2_fill_2_709 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_710 r0 *1 0,0
+Xsg13g2_fill_2_710 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_711 r0 *1 0,0
+Xsg13g2_fill_2_711 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_712 r0 *1 0,0
+Xsg13g2_fill_2_712 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_713 r0 *1 0,0
+Xsg13g2_fill_2_713 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_714 r0 *1 0,0
+Xsg13g2_fill_2_714 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_715 r0 *1 0,0
+Xsg13g2_fill_2_715 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_716 r0 *1 0,0
+Xsg13g2_fill_2_716 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_717 r0 *1 0,0
+Xsg13g2_fill_2_717 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_718 r0 *1 0,0
+Xsg13g2_fill_2_718 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_719 r0 *1 0,0
+Xsg13g2_fill_2_719 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_720 r0 *1 0,0
+Xsg13g2_fill_2_720 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_721 r0 *1 0,0
+Xsg13g2_fill_2_721 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_722 r0 *1 0,0
+Xsg13g2_fill_2_722 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_723 r0 *1 0,0
+Xsg13g2_fill_2_723 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_724 r0 *1 0,0
+Xsg13g2_fill_2_724 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_725 r0 *1 0,0
+Xsg13g2_fill_2_725 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_726 r0 *1 0,0
+Xsg13g2_fill_2_726 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_727 r0 *1 0,0
+Xsg13g2_fill_2_727 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_728 r0 *1 0,0
+Xsg13g2_fill_2_728 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_729 r0 *1 0,0
+Xsg13g2_fill_2_729 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_730 r0 *1 0,0
+Xsg13g2_fill_2_730 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_731 r0 *1 0,0
+Xsg13g2_fill_2_731 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_732 r0 *1 0,0
+Xsg13g2_fill_2_732 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_733 r0 *1 0,0
+Xsg13g2_fill_2_733 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_734 r0 *1 0,0
+Xsg13g2_fill_2_734 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_735 r0 *1 0,0
+Xsg13g2_fill_2_735 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_736 r0 *1 0,0
+Xsg13g2_fill_2_736 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_737 r0 *1 0,0
+Xsg13g2_fill_2_737 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_738 r0 *1 0,0
+Xsg13g2_fill_2_738 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_739 r0 *1 0,0
+Xsg13g2_fill_2_739 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_740 r0 *1 0,0
+Xsg13g2_fill_2_740 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_741 r0 *1 0,0
+Xsg13g2_fill_2_741 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_742 r0 *1 0,0
+Xsg13g2_fill_2_742 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_743 r0 *1 0,0
+Xsg13g2_fill_2_743 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_744 r0 *1 0,0
+Xsg13g2_fill_2_744 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_745 r0 *1 0,0
+Xsg13g2_fill_2_745 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_746 r0 *1 0,0
+Xsg13g2_fill_2_746 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_747 r0 *1 0,0
+Xsg13g2_fill_2_747 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_748 r0 *1 0,0
+Xsg13g2_fill_2_748 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_749 r0 *1 0,0
+Xsg13g2_fill_2_749 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_750 r0 *1 0,0
+Xsg13g2_fill_2_750 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_751 r0 *1 0,0
+Xsg13g2_fill_2_751 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_752 r0 *1 0,0
+Xsg13g2_fill_2_752 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_753 r0 *1 0,0
+Xsg13g2_fill_2_753 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_754 r0 *1 0,0
+Xsg13g2_fill_2_754 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_755 r0 *1 0,0
+Xsg13g2_fill_2_755 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_756 r0 *1 0,0
+Xsg13g2_fill_2_756 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_757 r0 *1 0,0
+Xsg13g2_fill_2_757 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_758 r0 *1 0,0
+Xsg13g2_fill_2_758 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_759 r0 *1 0,0
+Xsg13g2_fill_2_759 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_760 r0 *1 0,0
+Xsg13g2_fill_2_760 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_761 r0 *1 0,0
+Xsg13g2_fill_2_761 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_762 r0 *1 0,0
+Xsg13g2_fill_2_762 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_763 r0 *1 0,0
+Xsg13g2_fill_2_763 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_764 r0 *1 0,0
+Xsg13g2_fill_2_764 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_765 r0 *1 0,0
+Xsg13g2_fill_2_765 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_766 r0 *1 0,0
+Xsg13g2_fill_2_766 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_767 r0 *1 0,0
+Xsg13g2_fill_2_767 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_768 r0 *1 0,0
+Xsg13g2_fill_2_768 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_769 r0 *1 0,0
+Xsg13g2_fill_2_769 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_770 r0 *1 0,0
+Xsg13g2_fill_2_770 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_771 r0 *1 0,0
+Xsg13g2_fill_2_771 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_772 r0 *1 0,0
+Xsg13g2_fill_2_772 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_773 r0 *1 0,0
+Xsg13g2_fill_2_773 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_774 r0 *1 0,0
+Xsg13g2_fill_2_774 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_775 r0 *1 0,0
+Xsg13g2_fill_2_775 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_776 r0 *1 0,0
+Xsg13g2_fill_2_776 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_777 r0 *1 0,0
+Xsg13g2_fill_2_777 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_778 r0 *1 0,0
+Xsg13g2_fill_2_778 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_779 r0 *1 0,0
+Xsg13g2_fill_2_779 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_780 r0 *1 0,0
+Xsg13g2_fill_2_780 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_781 r0 *1 0,0
+Xsg13g2_fill_2_781 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_782 r0 *1 0,0
+Xsg13g2_fill_2_782 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_783 r0 *1 0,0
+Xsg13g2_fill_2_783 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_784 r0 *1 0,0
+Xsg13g2_fill_2_784 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_785 r0 *1 0,0
+Xsg13g2_fill_2_785 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_786 r0 *1 0,0
+Xsg13g2_fill_2_786 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_787 r0 *1 0,0
+Xsg13g2_fill_2_787 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_788 r0 *1 0,0
+Xsg13g2_fill_2_788 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_789 r0 *1 0,0
+Xsg13g2_fill_2_789 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_790 r0 *1 0,0
+Xsg13g2_fill_2_790 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_791 r0 *1 0,0
+Xsg13g2_fill_2_791 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_792 r0 *1 0,0
+Xsg13g2_fill_2_792 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_793 r0 *1 0,0
+Xsg13g2_fill_2_793 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_794 r0 *1 0,0
+Xsg13g2_fill_2_794 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_795 r0 *1 0,0
+Xsg13g2_fill_2_795 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_796 r0 *1 0,0
+Xsg13g2_fill_2_796 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_797 r0 *1 0,0
+Xsg13g2_fill_2_797 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_798 r0 *1 0,0
+Xsg13g2_fill_2_798 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_799 r0 *1 0,0
+Xsg13g2_fill_2_799 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_800 r0 *1 0,0
+Xsg13g2_fill_2_800 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_801 r0 *1 0,0
+Xsg13g2_fill_2_801 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_802 r0 *1 0,0
+Xsg13g2_fill_2_802 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_803 r0 *1 0,0
+Xsg13g2_fill_2_803 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_804 r0 *1 0,0
+Xsg13g2_fill_2_804 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_805 r0 *1 0,0
+Xsg13g2_fill_2_805 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_806 r0 *1 0,0
+Xsg13g2_fill_2_806 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_807 r0 *1 0,0
+Xsg13g2_fill_2_807 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_808 r0 *1 0,0
+Xsg13g2_fill_2_808 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_809 r0 *1 0,0
+Xsg13g2_fill_2_809 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_810 r0 *1 0,0
+Xsg13g2_fill_2_810 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_811 r0 *1 0,0
+Xsg13g2_fill_2_811 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_812 r0 *1 0,0
+Xsg13g2_fill_2_812 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_813 r0 *1 0,0
+Xsg13g2_fill_2_813 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_814 r0 *1 0,0
+Xsg13g2_fill_2_814 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_815 r0 *1 0,0
+Xsg13g2_fill_2_815 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_816 r0 *1 0,0
+Xsg13g2_fill_2_816 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_817 r0 *1 0,0
+Xsg13g2_fill_2_817 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_818 r0 *1 0,0
+Xsg13g2_fill_2_818 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_819 r0 *1 0,0
+Xsg13g2_fill_2_819 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_820 r0 *1 0,0
+Xsg13g2_fill_2_820 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_821 r0 *1 0,0
+Xsg13g2_fill_2_821 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_822 r0 *1 0,0
+Xsg13g2_fill_2_822 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_823 r0 *1 0,0
+Xsg13g2_fill_2_823 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_824 r0 *1 0,0
+Xsg13g2_fill_2_824 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_825 r0 *1 0,0
+Xsg13g2_fill_2_825 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_826 r0 *1 0,0
+Xsg13g2_fill_2_826 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_827 r0 *1 0,0
+Xsg13g2_fill_2_827 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_828 r0 *1 0,0
+Xsg13g2_fill_2_828 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_829 r0 *1 0,0
+Xsg13g2_fill_2_829 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_830 r0 *1 0,0
+Xsg13g2_fill_2_830 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_831 r0 *1 0,0
+Xsg13g2_fill_2_831 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_832 r0 *1 0,0
+Xsg13g2_fill_2_832 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_833 r0 *1 0,0
+Xsg13g2_fill_2_833 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_834 r0 *1 0,0
+Xsg13g2_fill_2_834 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_835 r0 *1 0,0
+Xsg13g2_fill_2_835 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_836 r0 *1 0,0
+Xsg13g2_fill_2_836 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_837 r0 *1 0,0
+Xsg13g2_fill_2_837 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_838 r0 *1 0,0
+Xsg13g2_fill_2_838 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_839 r0 *1 0,0
+Xsg13g2_fill_2_839 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_840 r0 *1 0,0
+Xsg13g2_fill_2_840 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_841 r0 *1 0,0
+Xsg13g2_fill_2_841 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_842 r0 *1 0,0
+Xsg13g2_fill_2_842 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_843 r0 *1 0,0
+Xsg13g2_fill_2_843 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_844 r0 *1 0,0
+Xsg13g2_fill_2_844 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_845 r0 *1 0,0
+Xsg13g2_fill_2_845 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_846 r0 *1 0,0
+Xsg13g2_fill_2_846 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_847 r0 *1 0,0
+Xsg13g2_fill_2_847 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_848 r0 *1 0,0
+Xsg13g2_fill_2_848 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_849 r0 *1 0,0
+Xsg13g2_fill_2_849 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_850 r0 *1 0,0
+Xsg13g2_fill_2_850 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_851 r0 *1 0,0
+Xsg13g2_fill_2_851 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_852 r0 *1 0,0
+Xsg13g2_fill_2_852 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_853 r0 *1 0,0
+Xsg13g2_fill_2_853 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_854 r0 *1 0,0
+Xsg13g2_fill_2_854 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_855 r0 *1 0,0
+Xsg13g2_fill_2_855 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_856 r0 *1 0,0
+Xsg13g2_fill_2_856 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_857 r0 *1 0,0
+Xsg13g2_fill_2_857 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_858 r0 *1 0,0
+Xsg13g2_fill_2_858 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_859 r0 *1 0,0
+Xsg13g2_fill_2_859 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_860 r0 *1 0,0
+Xsg13g2_fill_2_860 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_861 r0 *1 0,0
+Xsg13g2_fill_2_861 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_862 r0 *1 0,0
+Xsg13g2_fill_2_862 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_863 r0 *1 0,0
+Xsg13g2_fill_2_863 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_864 r0 *1 0,0
+Xsg13g2_fill_2_864 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_865 r0 *1 0,0
+Xsg13g2_fill_2_865 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_866 r0 *1 0,0
+Xsg13g2_fill_2_866 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_867 r0 *1 0,0
+Xsg13g2_fill_2_867 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_868 r0 *1 0,0
+Xsg13g2_fill_2_868 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_869 r0 *1 0,0
+Xsg13g2_fill_2_869 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_870 r0 *1 0,0
+Xsg13g2_fill_2_870 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_871 r0 *1 0,0
+Xsg13g2_fill_2_871 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_872 r0 *1 0,0
+Xsg13g2_fill_2_872 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_873 r0 *1 0,0
+Xsg13g2_fill_2_873 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_874 r0 *1 0,0
+Xsg13g2_fill_2_874 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_875 r0 *1 0,0
+Xsg13g2_fill_2_875 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_876 r0 *1 0,0
+Xsg13g2_fill_2_876 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_877 r0 *1 0,0
+Xsg13g2_fill_2_877 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_878 r0 *1 0,0
+Xsg13g2_fill_2_878 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_879 r0 *1 0,0
+Xsg13g2_fill_2_879 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_880 r0 *1 0,0
+Xsg13g2_fill_2_880 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_881 r0 *1 0,0
+Xsg13g2_fill_2_881 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_882 r0 *1 0,0
+Xsg13g2_fill_2_882 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_883 r0 *1 0,0
+Xsg13g2_fill_2_883 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_884 r0 *1 0,0
+Xsg13g2_fill_2_884 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_885 r0 *1 0,0
+Xsg13g2_fill_2_885 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_886 r0 *1 0,0
+Xsg13g2_fill_2_886 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_887 r0 *1 0,0
+Xsg13g2_fill_2_887 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_888 r0 *1 0,0
+Xsg13g2_fill_2_888 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_889 r0 *1 0,0
+Xsg13g2_fill_2_889 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_890 r0 *1 0,0
+Xsg13g2_fill_2_890 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_891 r0 *1 0,0
+Xsg13g2_fill_2_891 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_892 r0 *1 0,0
+Xsg13g2_fill_2_892 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_893 r0 *1 0,0
+Xsg13g2_fill_2_893 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_894 r0 *1 0,0
+Xsg13g2_fill_2_894 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_895 r0 *1 0,0
+Xsg13g2_fill_2_895 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_896 r0 *1 0,0
+Xsg13g2_fill_2_896 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_897 r0 *1 0,0
+Xsg13g2_fill_2_897 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_898 r0 *1 0,0
+Xsg13g2_fill_2_898 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_899 r0 *1 0,0
+Xsg13g2_fill_2_899 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_900 r0 *1 0,0
+Xsg13g2_fill_2_900 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_901 r0 *1 0,0
+Xsg13g2_fill_2_901 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_902 r0 *1 0,0
+Xsg13g2_fill_2_902 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_903 r0 *1 0,0
+Xsg13g2_fill_2_903 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_904 r0 *1 0,0
+Xsg13g2_fill_2_904 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_905 r0 *1 0,0
+Xsg13g2_fill_2_905 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_906 r0 *1 0,0
+Xsg13g2_fill_2_906 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_907 r0 *1 0,0
+Xsg13g2_fill_2_907 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_908 r0 *1 0,0
+Xsg13g2_fill_2_908 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_909 r0 *1 0,0
+Xsg13g2_fill_2_909 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_910 r0 *1 0,0
+Xsg13g2_fill_2_910 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_911 r0 *1 0,0
+Xsg13g2_fill_2_911 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_912 r0 *1 0,0
+Xsg13g2_fill_2_912 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_913 r0 *1 0,0
+Xsg13g2_fill_2_913 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_914 r0 *1 0,0
+Xsg13g2_fill_2_914 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_915 r0 *1 0,0
+Xsg13g2_fill_2_915 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_916 r0 *1 0,0
+Xsg13g2_fill_2_916 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_917 r0 *1 0,0
+Xsg13g2_fill_2_917 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_918 r0 *1 0,0
+Xsg13g2_fill_2_918 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_919 r0 *1 0,0
+Xsg13g2_fill_2_919 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_920 r0 *1 0,0
+Xsg13g2_fill_2_920 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_921 r0 *1 0,0
+Xsg13g2_fill_2_921 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_922 r0 *1 0,0
+Xsg13g2_fill_2_922 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_923 r0 *1 0,0
+Xsg13g2_fill_2_923 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_924 r0 *1 0,0
+Xsg13g2_fill_2_924 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_925 r0 *1 0,0
+Xsg13g2_fill_2_925 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_926 r0 *1 0,0
+Xsg13g2_fill_2_926 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_927 r0 *1 0,0
+Xsg13g2_fill_2_927 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_928 r0 *1 0,0
+Xsg13g2_fill_2_928 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_929 r0 *1 0,0
+Xsg13g2_fill_2_929 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_930 r0 *1 0,0
+Xsg13g2_fill_2_930 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_931 r0 *1 0,0
+Xsg13g2_fill_2_931 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_932 r0 *1 0,0
+Xsg13g2_fill_2_932 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_933 r0 *1 0,0
+Xsg13g2_fill_2_933 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_934 r0 *1 0,0
+Xsg13g2_fill_2_934 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_935 r0 *1 0,0
+Xsg13g2_fill_2_935 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_936 r0 *1 0,0
+Xsg13g2_fill_2_936 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_937 r0 *1 0,0
+Xsg13g2_fill_2_937 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_938 r0 *1 0,0
+Xsg13g2_fill_2_938 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_939 r0 *1 0,0
+Xsg13g2_fill_2_939 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_940 r0 *1 0,0
+Xsg13g2_fill_2_940 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_941 r0 *1 0,0
+Xsg13g2_fill_2_941 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_942 r0 *1 0,0
+Xsg13g2_fill_2_942 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_943 r0 *1 0,0
+Xsg13g2_fill_2_943 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_944 r0 *1 0,0
+Xsg13g2_fill_2_944 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_945 r0 *1 0,0
+Xsg13g2_fill_2_945 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_946 r0 *1 0,0
+Xsg13g2_fill_2_946 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_947 r0 *1 0,0
+Xsg13g2_fill_2_947 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_948 r0 *1 0,0
+Xsg13g2_fill_2_948 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_949 r0 *1 0,0
+Xsg13g2_fill_2_949 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_950 r0 *1 0,0
+Xsg13g2_fill_2_950 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_951 r0 *1 0,0
+Xsg13g2_fill_2_951 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_952 r0 *1 0,0
+Xsg13g2_fill_2_952 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_953 r0 *1 0,0
+Xsg13g2_fill_2_953 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_954 r0 *1 0,0
+Xsg13g2_fill_2_954 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_955 r0 *1 0,0
+Xsg13g2_fill_2_955 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_956 r0 *1 0,0
+Xsg13g2_fill_2_956 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_957 r0 *1 0,0
+Xsg13g2_fill_2_957 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_958 r0 *1 0,0
+Xsg13g2_fill_2_958 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_959 r0 *1 0,0
+Xsg13g2_fill_2_959 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_960 r0 *1 0,0
+Xsg13g2_fill_2_960 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_961 r0 *1 0,0
+Xsg13g2_fill_2_961 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_962 r0 *1 0,0
+Xsg13g2_fill_2_962 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_963 r0 *1 0,0
+Xsg13g2_fill_2_963 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_964 r0 *1 0,0
+Xsg13g2_fill_2_964 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_965 r0 *1 0,0
+Xsg13g2_fill_2_965 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_966 r0 *1 0,0
+Xsg13g2_fill_2_966 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_967 r0 *1 0,0
+Xsg13g2_fill_2_967 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_968 r0 *1 0,0
+Xsg13g2_fill_2_968 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_969 r0 *1 0,0
+Xsg13g2_fill_2_969 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_970 r0 *1 0,0
+Xsg13g2_fill_2_970 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_971 r0 *1 0,0
+Xsg13g2_fill_2_971 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_972 r0 *1 0,0
+Xsg13g2_fill_2_972 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_973 r0 *1 0,0
+Xsg13g2_fill_2_973 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_974 r0 *1 0,0
+Xsg13g2_fill_2_974 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_975 r0 *1 0,0
+Xsg13g2_fill_2_975 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_976 r0 *1 0,0
+Xsg13g2_fill_2_976 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_977 r0 *1 0,0
+Xsg13g2_fill_2_977 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_978 r0 *1 0,0
+Xsg13g2_fill_2_978 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_979 r0 *1 0,0
+Xsg13g2_fill_2_979 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_980 r0 *1 0,0
+Xsg13g2_fill_2_980 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_981 r0 *1 0,0
+Xsg13g2_fill_2_981 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_982 r0 *1 0,0
+Xsg13g2_fill_2_982 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_983 r0 *1 0,0
+Xsg13g2_fill_2_983 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_984 r0 *1 0,0
+Xsg13g2_fill_2_984 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_985 r0 *1 0,0
+Xsg13g2_fill_2_985 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_986 r0 *1 0,0
+Xsg13g2_fill_2_986 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_987 r0 *1 0,0
+Xsg13g2_fill_2_987 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_988 r0 *1 0,0
+Xsg13g2_fill_2_988 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_989 r0 *1 0,0
+Xsg13g2_fill_2_989 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_990 r0 *1 0,0
+Xsg13g2_fill_2_990 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_991 r0 *1 0,0
+Xsg13g2_fill_2_991 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_992 r0 *1 0,0
+Xsg13g2_fill_2_992 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_993 r0 *1 0,0
+Xsg13g2_fill_2_993 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_994 r0 *1 0,0
+Xsg13g2_fill_2_994 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_995 r0 *1 0,0
+Xsg13g2_fill_2_995 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_996 r0 *1 0,0
+Xsg13g2_fill_2_996 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_997 r0 *1 0,0
+Xsg13g2_fill_2_997 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_998 r0 *1 0,0
+Xsg13g2_fill_2_998 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_999 r0 *1 0,0
+Xsg13g2_fill_2_999 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1000 r0 *1 0,0
+Xsg13g2_fill_2_1000 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1001 r0 *1 0,0
+Xsg13g2_fill_2_1001 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1002 r0 *1 0,0
+Xsg13g2_fill_2_1002 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1003 r0 *1 0,0
+Xsg13g2_fill_2_1003 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1004 r0 *1 0,0
+Xsg13g2_fill_2_1004 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1005 r0 *1 0,0
+Xsg13g2_fill_2_1005 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1006 r0 *1 0,0
+Xsg13g2_fill_2_1006 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1007 r0 *1 0,0
+Xsg13g2_fill_2_1007 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1008 r0 *1 0,0
+Xsg13g2_fill_2_1008 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1009 r0 *1 0,0
+Xsg13g2_fill_2_1009 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1010 r0 *1 0,0
+Xsg13g2_fill_2_1010 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1011 r0 *1 0,0
+Xsg13g2_fill_2_1011 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1012 r0 *1 0,0
+Xsg13g2_fill_2_1012 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1013 r0 *1 0,0
+Xsg13g2_fill_2_1013 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1014 r0 *1 0,0
+Xsg13g2_fill_2_1014 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1015 r0 *1 0,0
+Xsg13g2_fill_2_1015 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1016 r0 *1 0,0
+Xsg13g2_fill_2_1016 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1017 r0 *1 0,0
+Xsg13g2_fill_2_1017 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1018 r0 *1 0,0
+Xsg13g2_fill_2_1018 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1019 r0 *1 0,0
+Xsg13g2_fill_2_1019 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1020 r0 *1 0,0
+Xsg13g2_fill_2_1020 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1021 r0 *1 0,0
+Xsg13g2_fill_2_1021 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1022 r0 *1 0,0
+Xsg13g2_fill_2_1022 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1023 r0 *1 0,0
+Xsg13g2_fill_2_1023 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1024 r0 *1 0,0
+Xsg13g2_fill_2_1024 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1025 r0 *1 0,0
+Xsg13g2_fill_2_1025 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1026 r0 *1 0,0
+Xsg13g2_fill_2_1026 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1027 r0 *1 0,0
+Xsg13g2_fill_2_1027 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1028 r0 *1 0,0
+Xsg13g2_fill_2_1028 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1029 r0 *1 0,0
+Xsg13g2_fill_2_1029 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1030 r0 *1 0,0
+Xsg13g2_fill_2_1030 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1031 r0 *1 0,0
+Xsg13g2_fill_2_1031 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1032 r0 *1 0,0
+Xsg13g2_fill_2_1032 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1033 r0 *1 0,0
+Xsg13g2_fill_2_1033 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1034 r0 *1 0,0
+Xsg13g2_fill_2_1034 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1035 r0 *1 0,0
+Xsg13g2_fill_2_1035 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1036 r0 *1 0,0
+Xsg13g2_fill_2_1036 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1037 r0 *1 0,0
+Xsg13g2_fill_2_1037 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1038 r0 *1 0,0
+Xsg13g2_fill_2_1038 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1039 r0 *1 0,0
+Xsg13g2_fill_2_1039 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1040 r0 *1 0,0
+Xsg13g2_fill_2_1040 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1041 r0 *1 0,0
+Xsg13g2_fill_2_1041 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1042 r0 *1 0,0
+Xsg13g2_fill_2_1042 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1043 r0 *1 0,0
+Xsg13g2_fill_2_1043 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1044 r0 *1 0,0
+Xsg13g2_fill_2_1044 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1045 r0 *1 0,0
+Xsg13g2_fill_2_1045 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1046 r0 *1 0,0
+Xsg13g2_fill_2_1046 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1047 r0 *1 0,0
+Xsg13g2_fill_2_1047 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1048 r0 *1 0,0
+Xsg13g2_fill_2_1048 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1049 r0 *1 0,0
+Xsg13g2_fill_2_1049 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1050 r0 *1 0,0
+Xsg13g2_fill_2_1050 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1051 r0 *1 0,0
+Xsg13g2_fill_2_1051 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1052 r0 *1 0,0
+Xsg13g2_fill_2_1052 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1053 r0 *1 0,0
+Xsg13g2_fill_2_1053 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1054 r0 *1 0,0
+Xsg13g2_fill_2_1054 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1055 r0 *1 0,0
+Xsg13g2_fill_2_1055 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1056 r0 *1 0,0
+Xsg13g2_fill_2_1056 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1057 r0 *1 0,0
+Xsg13g2_fill_2_1057 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1058 r0 *1 0,0
+Xsg13g2_fill_2_1058 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1059 r0 *1 0,0
+Xsg13g2_fill_2_1059 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1060 r0 *1 0,0
+Xsg13g2_fill_2_1060 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1061 r0 *1 0,0
+Xsg13g2_fill_2_1061 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1062 r0 *1 0,0
+Xsg13g2_fill_2_1062 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1063 r0 *1 0,0
+Xsg13g2_fill_2_1063 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1064 r0 *1 0,0
+Xsg13g2_fill_2_1064 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1065 r0 *1 0,0
+Xsg13g2_fill_2_1065 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1066 r0 *1 0,0
+Xsg13g2_fill_2_1066 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1067 r0 *1 0,0
+Xsg13g2_fill_2_1067 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1068 r0 *1 0,0
+Xsg13g2_fill_2_1068 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1069 r0 *1 0,0
+Xsg13g2_fill_2_1069 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1070 r0 *1 0,0
+Xsg13g2_fill_2_1070 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1071 r0 *1 0,0
+Xsg13g2_fill_2_1071 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1072 r0 *1 0,0
+Xsg13g2_fill_2_1072 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1073 r0 *1 0,0
+Xsg13g2_fill_2_1073 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1074 r0 *1 0,0
+Xsg13g2_fill_2_1074 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1075 r0 *1 0,0
+Xsg13g2_fill_2_1075 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1076 r0 *1 0,0
+Xsg13g2_fill_2_1076 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1077 r0 *1 0,0
+Xsg13g2_fill_2_1077 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1078 r0 *1 0,0
+Xsg13g2_fill_2_1078 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1079 r0 *1 0,0
+Xsg13g2_fill_2_1079 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1080 r0 *1 0,0
+Xsg13g2_fill_2_1080 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1081 r0 *1 0,0
+Xsg13g2_fill_2_1081 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1082 r0 *1 0,0
+Xsg13g2_fill_2_1082 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1083 r0 *1 0,0
+Xsg13g2_fill_2_1083 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1084 r0 *1 0,0
+Xsg13g2_fill_2_1084 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1085 r0 *1 0,0
+Xsg13g2_fill_2_1085 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1086 r0 *1 0,0
+Xsg13g2_fill_2_1086 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1087 r0 *1 0,0
+Xsg13g2_fill_2_1087 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1088 r0 *1 0,0
+Xsg13g2_fill_2_1088 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1089 r0 *1 0,0
+Xsg13g2_fill_2_1089 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1090 r0 *1 0,0
+Xsg13g2_fill_2_1090 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1091 r0 *1 0,0
+Xsg13g2_fill_2_1091 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1092 r0 *1 0,0
+Xsg13g2_fill_2_1092 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1093 r0 *1 0,0
+Xsg13g2_fill_2_1093 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1094 r0 *1 0,0
+Xsg13g2_fill_2_1094 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1095 r0 *1 0,0
+Xsg13g2_fill_2_1095 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1096 r0 *1 0,0
+Xsg13g2_fill_2_1096 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1097 r0 *1 0,0
+Xsg13g2_fill_2_1097 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1098 r0 *1 0,0
+Xsg13g2_fill_2_1098 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1099 r0 *1 0,0
+Xsg13g2_fill_2_1099 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1100 r0 *1 0,0
+Xsg13g2_fill_2_1100 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1101 r0 *1 0,0
+Xsg13g2_fill_2_1101 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1102 r0 *1 0,0
+Xsg13g2_fill_2_1102 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1103 r0 *1 0,0
+Xsg13g2_fill_2_1103 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1104 r0 *1 0,0
+Xsg13g2_fill_2_1104 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1105 r0 *1 0,0
+Xsg13g2_fill_2_1105 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1106 r0 *1 0,0
+Xsg13g2_fill_2_1106 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1107 r0 *1 0,0
+Xsg13g2_fill_2_1107 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1108 r0 *1 0,0
+Xsg13g2_fill_2_1108 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1109 r0 *1 0,0
+Xsg13g2_fill_2_1109 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1110 r0 *1 0,0
+Xsg13g2_fill_2_1110 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1111 r0 *1 0,0
+Xsg13g2_fill_2_1111 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1112 r0 *1 0,0
+Xsg13g2_fill_2_1112 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1113 r0 *1 0,0
+Xsg13g2_fill_2_1113 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1114 r0 *1 0,0
+Xsg13g2_fill_2_1114 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1115 r0 *1 0,0
+Xsg13g2_fill_2_1115 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1116 r0 *1 0,0
+Xsg13g2_fill_2_1116 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1117 r0 *1 0,0
+Xsg13g2_fill_2_1117 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1118 r0 *1 0,0
+Xsg13g2_fill_2_1118 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1119 r0 *1 0,0
+Xsg13g2_fill_2_1119 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1120 r0 *1 0,0
+Xsg13g2_fill_2_1120 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1121 r0 *1 0,0
+Xsg13g2_fill_2_1121 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1122 r0 *1 0,0
+Xsg13g2_fill_2_1122 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1123 r0 *1 0,0
+Xsg13g2_fill_2_1123 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1124 r0 *1 0,0
+Xsg13g2_fill_2_1124 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1125 r0 *1 0,0
+Xsg13g2_fill_2_1125 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1126 r0 *1 0,0
+Xsg13g2_fill_2_1126 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1127 r0 *1 0,0
+Xsg13g2_fill_2_1127 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1128 r0 *1 0,0
+Xsg13g2_fill_2_1128 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1129 r0 *1 0,0
+Xsg13g2_fill_2_1129 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1130 r0 *1 0,0
+Xsg13g2_fill_2_1130 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1131 r0 *1 0,0
+Xsg13g2_fill_2_1131 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1132 r0 *1 0,0
+Xsg13g2_fill_2_1132 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1133 r0 *1 0,0
+Xsg13g2_fill_2_1133 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1134 r0 *1 0,0
+Xsg13g2_fill_2_1134 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1135 r0 *1 0,0
+Xsg13g2_fill_2_1135 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1136 r0 *1 0,0
+Xsg13g2_fill_2_1136 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1137 r0 *1 0,0
+Xsg13g2_fill_2_1137 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1138 r0 *1 0,0
+Xsg13g2_fill_2_1138 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1139 r0 *1 0,0
+Xsg13g2_fill_2_1139 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1140 r0 *1 0,0
+Xsg13g2_fill_2_1140 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1141 r0 *1 0,0
+Xsg13g2_fill_2_1141 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1142 r0 *1 0,0
+Xsg13g2_fill_2_1142 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1143 r0 *1 0,0
+Xsg13g2_fill_2_1143 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1144 r0 *1 0,0
+Xsg13g2_fill_2_1144 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1145 r0 *1 0,0
+Xsg13g2_fill_2_1145 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1146 r0 *1 0,0
+Xsg13g2_fill_2_1146 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1147 r0 *1 0,0
+Xsg13g2_fill_2_1147 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1148 r0 *1 0,0
+Xsg13g2_fill_2_1148 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1149 r0 *1 0,0
+Xsg13g2_fill_2_1149 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1150 r0 *1 0,0
+Xsg13g2_fill_2_1150 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1151 r0 *1 0,0
+Xsg13g2_fill_2_1151 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1152 r0 *1 0,0
+Xsg13g2_fill_2_1152 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1153 r0 *1 0,0
+Xsg13g2_fill_2_1153 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1154 r0 *1 0,0
+Xsg13g2_fill_2_1154 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1155 r0 *1 0,0
+Xsg13g2_fill_2_1155 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1156 r0 *1 0,0
+Xsg13g2_fill_2_1156 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1157 r0 *1 0,0
+Xsg13g2_fill_2_1157 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1158 r0 *1 0,0
+Xsg13g2_fill_2_1158 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1159 r0 *1 0,0
+Xsg13g2_fill_2_1159 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1160 r0 *1 0,0
+Xsg13g2_fill_2_1160 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1161 r0 *1 0,0
+Xsg13g2_fill_2_1161 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1162 r0 *1 0,0
+Xsg13g2_fill_2_1162 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1163 r0 *1 0,0
+Xsg13g2_fill_2_1163 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1164 r0 *1 0,0
+Xsg13g2_fill_2_1164 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1165 r0 *1 0,0
+Xsg13g2_fill_2_1165 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1166 r0 *1 0,0
+Xsg13g2_fill_2_1166 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1167 r0 *1 0,0
+Xsg13g2_fill_2_1167 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1168 r0 *1 0,0
+Xsg13g2_fill_2_1168 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1169 r0 *1 0,0
+Xsg13g2_fill_2_1169 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1170 r0 *1 0,0
+Xsg13g2_fill_2_1170 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1171 r0 *1 0,0
+Xsg13g2_fill_2_1171 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1172 r0 *1 0,0
+Xsg13g2_fill_2_1172 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1173 r0 *1 0,0
+Xsg13g2_fill_2_1173 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1174 r0 *1 0,0
+Xsg13g2_fill_2_1174 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1175 r0 *1 0,0
+Xsg13g2_fill_2_1175 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1176 r0 *1 0,0
+Xsg13g2_fill_2_1176 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1177 r0 *1 0,0
+Xsg13g2_fill_2_1177 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1178 r0 *1 0,0
+Xsg13g2_fill_2_1178 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1179 r0 *1 0,0
+Xsg13g2_fill_2_1179 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1180 r0 *1 0,0
+Xsg13g2_fill_2_1180 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1181 r0 *1 0,0
+Xsg13g2_fill_2_1181 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1182 r0 *1 0,0
+Xsg13g2_fill_2_1182 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1183 r0 *1 0,0
+Xsg13g2_fill_2_1183 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1184 r0 *1 0,0
+Xsg13g2_fill_2_1184 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1185 r0 *1 0,0
+Xsg13g2_fill_2_1185 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1186 r0 *1 0,0
+Xsg13g2_fill_2_1186 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1187 r0 *1 0,0
+Xsg13g2_fill_2_1187 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1188 r0 *1 0,0
+Xsg13g2_fill_2_1188 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1189 r0 *1 0,0
+Xsg13g2_fill_2_1189 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1190 r0 *1 0,0
+Xsg13g2_fill_2_1190 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1191 r0 *1 0,0
+Xsg13g2_fill_2_1191 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1192 r0 *1 0,0
+Xsg13g2_fill_2_1192 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1193 r0 *1 0,0
+Xsg13g2_fill_2_1193 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1194 r0 *1 0,0
+Xsg13g2_fill_2_1194 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1195 r0 *1 0,0
+Xsg13g2_fill_2_1195 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1196 r0 *1 0,0
+Xsg13g2_fill_2_1196 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1197 r0 *1 0,0
+Xsg13g2_fill_2_1197 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1198 r0 *1 0,0
+Xsg13g2_fill_2_1198 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1199 r0 *1 0,0
+Xsg13g2_fill_2_1199 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1200 r0 *1 0,0
+Xsg13g2_fill_2_1200 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1201 r0 *1 0,0
+Xsg13g2_fill_2_1201 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1202 r0 *1 0,0
+Xsg13g2_fill_2_1202 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1203 r0 *1 0,0
+Xsg13g2_fill_2_1203 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1204 r0 *1 0,0
+Xsg13g2_fill_2_1204 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1205 r0 *1 0,0
+Xsg13g2_fill_2_1205 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1206 r0 *1 0,0
+Xsg13g2_fill_2_1206 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1207 r0 *1 0,0
+Xsg13g2_fill_2_1207 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1208 r0 *1 0,0
+Xsg13g2_fill_2_1208 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1209 r0 *1 0,0
+Xsg13g2_fill_2_1209 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1210 r0 *1 0,0
+Xsg13g2_fill_2_1210 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1211 r0 *1 0,0
+Xsg13g2_fill_2_1211 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1212 r0 *1 0,0
+Xsg13g2_fill_2_1212 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1213 r0 *1 0,0
+Xsg13g2_fill_2_1213 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1214 r0 *1 0,0
+Xsg13g2_fill_2_1214 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1215 r0 *1 0,0
+Xsg13g2_fill_2_1215 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1216 r0 *1 0,0
+Xsg13g2_fill_2_1216 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1217 r0 *1 0,0
+Xsg13g2_fill_2_1217 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1218 r0 *1 0,0
+Xsg13g2_fill_2_1218 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1219 r0 *1 0,0
+Xsg13g2_fill_2_1219 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1220 r0 *1 0,0
+Xsg13g2_fill_2_1220 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1221 r0 *1 0,0
+Xsg13g2_fill_2_1221 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1222 r0 *1 0,0
+Xsg13g2_fill_2_1222 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1223 r0 *1 0,0
+Xsg13g2_fill_2_1223 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1224 r0 *1 0,0
+Xsg13g2_fill_2_1224 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1225 r0 *1 0,0
+Xsg13g2_fill_2_1225 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1226 r0 *1 0,0
+Xsg13g2_fill_2_1226 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1227 r0 *1 0,0
+Xsg13g2_fill_2_1227 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1228 r0 *1 0,0
+Xsg13g2_fill_2_1228 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1229 r0 *1 0,0
+Xsg13g2_fill_2_1229 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1230 r0 *1 0,0
+Xsg13g2_fill_2_1230 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1231 r0 *1 0,0
+Xsg13g2_fill_2_1231 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1232 r0 *1 0,0
+Xsg13g2_fill_2_1232 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1233 r0 *1 0,0
+Xsg13g2_fill_2_1233 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1234 r0 *1 0,0
+Xsg13g2_fill_2_1234 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1235 r0 *1 0,0
+Xsg13g2_fill_2_1235 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1236 r0 *1 0,0
+Xsg13g2_fill_2_1236 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1237 r0 *1 0,0
+Xsg13g2_fill_2_1237 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1238 r0 *1 0,0
+Xsg13g2_fill_2_1238 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1239 r0 *1 0,0
+Xsg13g2_fill_2_1239 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1240 r0 *1 0,0
+Xsg13g2_fill_2_1240 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1241 r0 *1 0,0
+Xsg13g2_fill_2_1241 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1242 r0 *1 0,0
+Xsg13g2_fill_2_1242 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1243 r0 *1 0,0
+Xsg13g2_fill_2_1243 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1244 r0 *1 0,0
+Xsg13g2_fill_2_1244 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1245 r0 *1 0,0
+Xsg13g2_fill_2_1245 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1246 r0 *1 0,0
+Xsg13g2_fill_2_1246 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1247 r0 *1 0,0
+Xsg13g2_fill_2_1247 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1248 r0 *1 0,0
+Xsg13g2_fill_2_1248 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1249 r0 *1 0,0
+Xsg13g2_fill_2_1249 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1250 r0 *1 0,0
+Xsg13g2_fill_2_1250 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1251 r0 *1 0,0
+Xsg13g2_fill_2_1251 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1252 r0 *1 0,0
+Xsg13g2_fill_2_1252 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1253 r0 *1 0,0
+Xsg13g2_fill_2_1253 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1254 r0 *1 0,0
+Xsg13g2_fill_2_1254 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1255 r0 *1 0,0
+Xsg13g2_fill_2_1255 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1256 r0 *1 0,0
+Xsg13g2_fill_2_1256 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1257 r0 *1 0,0
+Xsg13g2_fill_2_1257 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1258 r0 *1 0,0
+Xsg13g2_fill_2_1258 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1259 r0 *1 0,0
+Xsg13g2_fill_2_1259 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1260 r0 *1 0,0
+Xsg13g2_fill_2_1260 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1261 r0 *1 0,0
+Xsg13g2_fill_2_1261 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1262 r0 *1 0,0
+Xsg13g2_fill_2_1262 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1263 r0 *1 0,0
+Xsg13g2_fill_2_1263 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1264 r0 *1 0,0
+Xsg13g2_fill_2_1264 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1265 r0 *1 0,0
+Xsg13g2_fill_2_1265 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1266 r0 *1 0,0
+Xsg13g2_fill_2_1266 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_fill_2_1267 r0 *1 0,0
+Xsg13g2_fill_2_1267 VDD VSS sg13g2_fill_2
+* cell instance sg13g2_inv_1_0 r0 *1 0,0
+Xsg13g2_inv_1_0 cfg[68] VDD VSS u_sm/_094_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_1 r0 *1 0,0
+Xsg13g2_inv_1_1 cfg[74] VDD VSS u_sm/_000_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_2 r0 *1 0,0
+Xsg13g2_inv_1_2 cfg[72] VDD VSS u_sm/_088_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_3 r0 *1 0,0
+Xsg13g2_inv_1_3 cfg[77] VDD VSS u_sm/_010_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_4 r0 *1 0,0
+Xsg13g2_inv_1_4 cfg[107] VDD VSS u_sm/_070_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_5 r0 *1 0,0
+Xsg13g2_inv_1_5 cfg[113] VDD VSS u_sm/_082_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_6 r0 *1 0,0
+Xsg13g2_inv_1_6 cfg[110] VDD VSS u_sm/_076_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_7 r0 *1 0,0
+Xsg13g2_inv_1_7 cfg[95] VDD VSS u_sm/_046_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_8 r0 *1 0,0
+Xsg13g2_inv_1_8 cfg[104] VDD VSS u_sm/_064_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_9 r0 *1 0,0
+Xsg13g2_inv_1_9 cfg[98] VDD VSS u_sm/_052_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_10 r0 *1 0,0
+Xsg13g2_inv_1_10 cfg[101] VDD VSS u_sm/_058_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_11 r0 *1 0,0
+Xsg13g2_inv_1_11 cfg[92] VDD VSS u_sm/_040_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_12 r0 *1 0,0
+Xsg13g2_inv_1_12 cfg[83] VDD VSS u_sm/_022_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_13 r0 *1 0,0
+Xsg13g2_inv_1_13 cfg[89] VDD VSS u_sm/_034_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_14 r0 *1 0,0
+Xsg13g2_inv_1_14 cfg[80] VDD VSS u_sm/_016_ sg13g2_inv_1
+* cell instance sg13g2_inv_1_15 r0 *1 0,0
+Xsg13g2_inv_1_15 cfg[86] VDD VSS u_sm/_028_ sg13g2_inv_1
+* cell instance sg13g2_mux2_1_0 r0 *1 0,0
+Xsg13g2_mux2_1_0 s_in[1] bel_o[2] cfg[73] VDD VSS u_sm/_089_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_1 r0 *1 0,0
+Xsg13g2_mux2_1_1 w_in[2] bel_o[3] cfg[76] VDD VSS u_sm/_002_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_2 r0 *1 0,0
+Xsg13g2_mux2_1_2 w_in[0] u_sm/net14 cfg[70] VDD VSS u_sm/_095_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_3 r0 *1 0,0
+Xsg13g2_mux2_1_3 s_in[1] u_sm/net14 cfg[109] VDD VSS u_sm/_071_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_4 r0 *1 0,0
+Xsg13g2_mux2_1_4 w_in[3] u_sm/net14 cfg[79] VDD VSS u_sm/_011_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_5 r0 *1 0,0
+Xsg13g2_mux2_1_5 s_in[2] u_sm/net14 cfg[112] VDD VSS u_sm/_077_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_6 r0 *1 0,0
+Xsg13g2_mux2_1_6 g_slice[3]_u_slice/_05_ g_slice[3]_u_slice/ff_q cfg[67] VDD
++ VSS bel_o[3] sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_7 r0 *1 0,0
+Xsg13g2_mux2_1_7 s_in[3] u_sm/net14 cfg[115] VDD VSS u_sm/_083_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_8 r0 *1 0,0
+Xsg13g2_mux2_1_8 g_slice[0]_u_slice/_05_ g_slice[0]_u_slice/ff_q cfg[16] VDD
++ VSS bel_o[0] sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_9 r0 *1 0,0
+Xsg13g2_mux2_1_9 w_in[2] u_sm/net13 cfg[100] VDD VSS u_sm/_053_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_10 r0 *1 0,0
+Xsg13g2_mux2_1_10 s_in[0] u_sm/net14 cfg[106] VDD VSS u_sm/_065_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_11 r0 *1 0,0
+Xsg13g2_mux2_1_11 w_in[1] u_sm/net13 cfg[97] VDD VSS u_sm/_047_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_12 r0 *1 0,0
+Xsg13g2_mux2_1_12 w_in[0] u_sm/net13 cfg[94] VDD VSS u_sm/_041_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_13 r0 *1 0,0
+Xsg13g2_mux2_1_13 g_slice[1]_u_slice/_05_ g_slice[1]_u_slice/ff_q cfg[33] VDD
++ VSS bel_o[1] sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_14 r0 *1 0,0
+Xsg13g2_mux2_1_14 w_in[3] u_sm/net13 cfg[103] VDD VSS u_sm/_059_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_15 r0 *1 0,0
+Xsg13g2_mux2_1_15 g_slice[2]_u_slice/_05_ g_slice[2]_u_slice/ff_q cfg[50] VDD
++ VSS bel_o[2] sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_16 r0 *1 0,0
+Xsg13g2_mux2_1_16 w_in[0] u_sm/net13 cfg[82] VDD VSS u_sm/_017_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_17 r0 *1 0,0
+Xsg13g2_mux2_1_17 w_in[1] u_sm/net13 cfg[85] VDD VSS u_sm/_023_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_18 r0 *1 0,0
+Xsg13g2_mux2_1_18 w_in[3] u_sm/net13 cfg[91] VDD VSS u_sm/_035_ sg13g2_mux2_1
+* cell instance sg13g2_mux2_1_19 r0 *1 0,0
+Xsg13g2_mux2_1_19 w_in[2] u_sm/net13 cfg[88] VDD VSS u_sm/_029_ sg13g2_mux2_1
+* cell instance sg13g2_mux4_1_0 r0 *1 0,0
+Xsg13g2_mux4_1_0 e_in[0] s_in[0] bel_o[1] bel_o[2] cfg[68] cfg[70] VDD VSS
++ u_sm/_098_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_1 r0 *1 0,0
+Xsg13g2_mux4_1_1 e_in[2] bel_o[1] s_in[2] bel_o[2] cfg[76] cfg[74] VDD VSS
++ u_sm/_008_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_2 r0 *1 0,0
+Xsg13g2_mux4_1_2 e_in[1] w_in[1] bel_o[1] bel_o[3] cfg[72] cfg[73] VDD VSS
++ u_sm/_092_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_3 r0 *1 0,0
+Xsg13g2_mux4_1_3 e_in[3] s_in[3] bel_o[1] bel_o[2] cfg[77] cfg[79] VDD VSS
++ u_sm/_014_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_4 r0 *1 0,0
+Xsg13g2_mux4_1_4 cfg[42] cfg[43] cfg[44] cfg[45] lut_in[8] lut_in[9] VDD VSS
++ g_slice[2]_u_slice/_02_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_5 r0 *1 0,0
+Xsg13g2_mux4_1_5 n_in[1] e_in[1] u_sm/net17 u_sm/net15 cfg[107] cfg[109] VDD
++ VSS u_sm/_074_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_6 r0 *1 0,0
+Xsg13g2_mux4_1_6 cfg[34] cfg[35] cfg[36] cfg[37] lut_in[8] lut_in[9] VDD VSS
++ g_slice[2]_u_slice/_01_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_7 r0 *1 0,0
+Xsg13g2_mux4_1_7 cfg[0] cfg[1] cfg[2] cfg[3] lut_in[0] lut_in[1] VDD VSS
++ g_slice[0]_u_slice/_01_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_8 r0 *1 0,0
+Xsg13g2_mux4_1_8 cfg[8] cfg[9] cfg[10] cfg[11] lut_in[0] lut_in[1] VDD VSS
++ g_slice[0]_u_slice/_02_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_9 r0 *1 0,0
+Xsg13g2_mux4_1_9 n_in[3] e_in[3] u_sm/net17 u_sm/net15 cfg[113] cfg[115] VDD
++ VSS u_sm/_086_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_10 r0 *1 0,0
+Xsg13g2_mux4_1_10 n_in[2] u_sm/net17 e_in[2] u_sm/net15 cfg[112] cfg[110] VDD
++ VSS u_sm/_080_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_11 r0 *1 0,0
+Xsg13g2_mux4_1_11 cfg[4] cfg[5] cfg[6] cfg[7] lut_in[0] lut_in[1] VDD VSS
++ g_slice[0]_u_slice/_03_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_12 r0 *1 0,0
+Xsg13g2_mux4_1_12 cfg[12] cfg[13] cfg[14] cfg[15] lut_in[0] lut_in[1] VDD VSS
++ g_slice[0]_u_slice/_04_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_13 r0 *1 0,0
+Xsg13g2_mux4_1_13 g_slice[0]_u_slice/_01_ g_slice[0]_u_slice/_02_
++ g_slice[0]_u_slice/_03_ g_slice[0]_u_slice/_04_ lut_in[3] lut_in[2] VDD VSS
++ g_slice[0]_u_slice/_05_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_14 r0 *1 0,0
+Xsg13g2_mux4_1_14 cfg[55] cfg[56] cfg[57] cfg[58] lut_in[12] lut_in[13] VDD VSS
++ g_slice[3]_u_slice/_03_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_15 r0 *1 0,0
+Xsg13g2_mux4_1_15 n_in[3] e_in[3] u_sm/net17 u_sm/net15 cfg[101] cfg[103] VDD
++ VSS u_sm/_062_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_16 r0 *1 0,0
+Xsg13g2_mux4_1_16 n_in[1] e_in[1] u_sm/net17 u_sm/net15 cfg[95] cfg[97] VDD VSS
++ u_sm/_050_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_17 r0 *1 0,0
+Xsg13g2_mux4_1_17 n_in[2] u_sm/net17 e_in[2] u_sm/net15 cfg[100] cfg[98] VDD
++ VSS u_sm/_056_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_18 r0 *1 0,0
+Xsg13g2_mux4_1_18 cfg[17] cfg[18] cfg[19] cfg[20] lut_in[4] lut_in[5] VDD VSS
++ g_slice[1]_u_slice/_01_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_19 r0 *1 0,0
+Xsg13g2_mux4_1_19 cfg[21] cfg[22] cfg[23] cfg[24] lut_in[4] lut_in[5] VDD VSS
++ g_slice[1]_u_slice/_03_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_20 r0 *1 0,0
+Xsg13g2_mux4_1_20 cfg[51] cfg[52] cfg[53] cfg[54] lut_in[12] lut_in[13] VDD VSS
++ g_slice[3]_u_slice/_01_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_21 r0 *1 0,0
+Xsg13g2_mux4_1_21 cfg[25] cfg[26] cfg[27] cfg[28] lut_in[4] lut_in[5] VDD VSS
++ g_slice[1]_u_slice/_02_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_22 r0 *1 0,0
+Xsg13g2_mux4_1_22 n_in[0] e_in[0] u_sm/net18 u_sm/net15 cfg[104] cfg[106] VDD
++ VSS u_sm/_068_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_23 r0 *1 0,0
+Xsg13g2_mux4_1_23 cfg[29] cfg[30] cfg[31] cfg[32] lut_in[4] lut_in[5] VDD VSS
++ g_slice[1]_u_slice/_04_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_24 r0 *1 0,0
+Xsg13g2_mux4_1_24 cfg[38] cfg[39] cfg[40] cfg[41] lut_in[8] lut_in[9] VDD VSS
++ g_slice[2]_u_slice/_03_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_25 r0 *1 0,0
+Xsg13g2_mux4_1_25 n_in[0] e_in[0] u_sm/net17 u_sm/net15 cfg[92] cfg[94] VDD VSS
++ u_sm/_044_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_26 r0 *1 0,0
+Xsg13g2_mux4_1_26 n_in[3] e_in[3] s_in[3] w_in[3] cfg[130] cfg[131] VDD VSS
++ lut_in[7] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_27 r0 *1 0,0
+Xsg13g2_mux4_1_27 g_slice[1]_u_slice/_01_ g_slice[1]_u_slice/_02_
++ g_slice[1]_u_slice/_03_ g_slice[1]_u_slice/_04_ lut_in[7] lut_in[6] VDD VSS
++ g_slice[1]_u_slice/_05_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_28 r0 *1 0,0
+Xsg13g2_mux4_1_28 n_in[3] e_in[3] s_in[3] w_in[3] cfg[122] cfg[123] VDD VSS
++ lut_in[3] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_29 r0 *1 0,0
+Xsg13g2_mux4_1_29 n_in[3] e_in[3] s_in[3] w_in[3] cfg[156] cfg[157] VDD VSS
++ bel_en[3] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_30 r0 *1 0,0
+Xsg13g2_mux4_1_30 n_in[3] e_in[3] s_in[3] w_in[3] cfg[138] cfg[139] VDD VSS
++ lut_in[11] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_31 r0 *1 0,0
+Xsg13g2_mux4_1_31 g_slice[2]_u_slice/_01_ g_slice[2]_u_slice/_02_
++ g_slice[2]_u_slice/_03_ g_slice[2]_u_slice/_04_ lut_in[11] lut_in[10] VDD VSS
++ g_slice[2]_u_slice/_05_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_32 r0 *1 0,0
+Xsg13g2_mux4_1_32 n_in[3] e_in[3] s_in[3] w_in[3] cfg[146] cfg[147] VDD VSS
++ lut_in[15] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_33 r0 *1 0,0
+Xsg13g2_mux4_1_33 cfg[46] cfg[47] cfg[48] cfg[49] lut_in[8] lut_in[9] VDD VSS
++ g_slice[2]_u_slice/_04_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_34 r0 *1 0,0
+Xsg13g2_mux4_1_34 cfg[59] cfg[60] cfg[61] cfg[62] lut_in[12] lut_in[13] VDD VSS
++ g_slice[3]_u_slice/_02_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_35 r0 *1 0,0
+Xsg13g2_mux4_1_35 g_slice[3]_u_slice/_01_ g_slice[3]_u_slice/_02_
++ g_slice[3]_u_slice/_03_ g_slice[3]_u_slice/_04_ lut_in[15] lut_in[14] VDD VSS
++ g_slice[3]_u_slice/_05_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_36 r0 *1 0,0
+Xsg13g2_mux4_1_36 cfg[63] cfg[64] cfg[65] cfg[66] lut_in[12] lut_in[13] VDD VSS
++ g_slice[3]_u_slice/_04_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_37 r0 *1 0,0
+Xsg13g2_mux4_1_37 n_in[1] s_in[1] u_sm/net18 u_sm/net16 cfg[83] cfg[85] VDD VSS
++ u_sm/_026_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_38 r0 *1 0,0
+Xsg13g2_mux4_1_38 n_in[2] e_in[2] s_in[2] w_in[2] cfg[136] cfg[137] VDD VSS
++ lut_in[10] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_39 r0 *1 0,0
+Xsg13g2_mux4_1_39 n_in[3] s_in[3] u_sm/net18 u_sm/net16 cfg[89] cfg[91] VDD VSS
++ u_sm/_038_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_40 r0 *1 0,0
+Xsg13g2_mux4_1_40 n_in[2] e_in[2] s_in[2] w_in[2] cfg[144] cfg[145] VDD VSS
++ lut_in[14] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_41 r0 *1 0,0
+Xsg13g2_mux4_1_41 n_in[2] u_sm/net18 s_in[2] u_sm/net16 cfg[88] cfg[86] VDD VSS
++ u_sm/_032_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_42 r0 *1 0,0
+Xsg13g2_mux4_1_42 n_in[0] s_in[0] u_sm/net18 u_sm/net16 cfg[80] cfg[82] VDD VSS
++ u_sm/_020_ sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_43 r0 *1 0,0
+Xsg13g2_mux4_1_43 n_in[0] e_in[0] s_in[0] w_in[0] cfg[148] cfg[149] VDD VSS
++ bel_sr[0] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_44 r0 *1 0,0
+Xsg13g2_mux4_1_44 n_in[0] e_in[0] s_in[0] w_in[0] cfg[132] cfg[133] VDD VSS
++ lut_in[8] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_45 r0 *1 0,0
+Xsg13g2_mux4_1_45 n_in[1] e_in[1] s_in[1] w_in[1] cfg[134] cfg[135] VDD VSS
++ lut_in[9] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_46 r0 *1 0,0
+Xsg13g2_mux4_1_46 n_in[0] e_in[0] s_in[0] w_in[0] cfg[124] cfg[125] VDD VSS
++ lut_in[4] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_47 r0 *1 0,0
+Xsg13g2_mux4_1_47 n_in[1] e_in[1] s_in[1] w_in[1] cfg[152] cfg[153] VDD VSS
++ bel_en[1] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_48 r0 *1 0,0
+Xsg13g2_mux4_1_48 n_in[2] e_in[2] s_in[2] w_in[2] cfg[154] cfg[155] VDD VSS
++ bel_en[2] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_49 r0 *1 0,0
+Xsg13g2_mux4_1_49 n_in[0] e_in[0] s_in[0] w_in[0] cfg[150] cfg[151] VDD VSS
++ bel_en[0] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_50 r0 *1 0,0
+Xsg13g2_mux4_1_50 n_in[0] e_in[0] s_in[0] w_in[0] cfg[116] cfg[117] VDD VSS
++ lut_in[0] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_51 r0 *1 0,0
+Xsg13g2_mux4_1_51 n_in[1] e_in[1] s_in[1] w_in[1] cfg[126] cfg[127] VDD VSS
++ lut_in[5] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_52 r0 *1 0,0
+Xsg13g2_mux4_1_52 n_in[2] e_in[2] s_in[2] w_in[2] cfg[128] cfg[129] VDD VSS
++ lut_in[6] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_53 r0 *1 0,0
+Xsg13g2_mux4_1_53 n_in[1] e_in[1] s_in[1] w_in[1] cfg[142] cfg[143] VDD VSS
++ lut_in[13] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_54 r0 *1 0,0
+Xsg13g2_mux4_1_54 n_in[1] e_in[1] s_in[1] w_in[1] cfg[118] cfg[119] VDD VSS
++ lut_in[1] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_55 r0 *1 0,0
+Xsg13g2_mux4_1_55 n_in[2] e_in[2] s_in[2] w_in[2] cfg[120] cfg[121] VDD VSS
++ lut_in[2] sg13g2_mux4_1
+* cell instance sg13g2_mux4_1_56 r0 *1 0,0
+Xsg13g2_mux4_1_56 n_in[0] e_in[0] s_in[0] w_in[0] cfg[140] cfg[141] VDD VSS
++ lut_in[12] sg13g2_mux4_1
+* cell instance sg13g2_nor2_1_0 r0 *1 0,0
+Xsg13g2_nor2_1_0 cfg[69] u_sm/_098_ VDD VSS u_sm/_099_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_1 r0 *1 0,0
+Xsg13g2_nor2_1_1 cfg[75] u_sm/_008_ VDD VSS u_sm/_009_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_2 r0 *1 0,0
+Xsg13g2_nor2_1_2 cfg[71] u_sm/_092_ VDD VSS u_sm/_093_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_3 r0 *1 0,0
+Xsg13g2_nor2_1_3 cfg[78] u_sm/_014_ VDD VSS u_sm/_015_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_4 r0 *1 0,0
+Xsg13g2_nor2_1_4 cfg[108] u_sm/_074_ VDD VSS u_sm/_075_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_5 r0 *1 0,0
+Xsg13g2_nor2_1_5 g_slice[3]_u_slice/ff_q bel_en[3] VDD VSS
++ g_slice[3]_u_slice/_07_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_6 r0 *1 0,0
+Xsg13g2_nor2_1_6 cfg[114] u_sm/_086_ VDD VSS u_sm/_087_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_7 r0 *1 0,0
+Xsg13g2_nor2_1_7 cfg[111] u_sm/_080_ VDD VSS u_sm/_081_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_8 r0 *1 0,0
+Xsg13g2_nor2_1_8 g_slice[0]_u_slice/ff_q bel_en[0] VDD VSS
++ g_slice[0]_u_slice/_07_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_9 r0 *1 0,0
+Xsg13g2_nor2_1_9 cfg[96] u_sm/_050_ VDD VSS u_sm/_051_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_10 r0 *1 0,0
+Xsg13g2_nor2_1_10 g_slice[1]_u_slice/ff_q bel_en[1] VDD VSS
++ g_slice[1]_u_slice/_07_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_11 r0 *1 0,0
+Xsg13g2_nor2_1_11 cfg[99] u_sm/_056_ VDD VSS u_sm/_057_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_12 r0 *1 0,0
+Xsg13g2_nor2_1_12 cfg[105] u_sm/_068_ VDD VSS u_sm/_069_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_13 r0 *1 0,0
+Xsg13g2_nor2_1_13 cfg[102] u_sm/_062_ VDD VSS u_sm/_063_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_14 r0 *1 0,0
+Xsg13g2_nor2_1_14 g_slice[2]_u_slice/ff_q bel_en[2] VDD VSS
++ g_slice[2]_u_slice/_07_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_15 r0 *1 0,0
+Xsg13g2_nor2_1_15 cfg[93] u_sm/_044_ VDD VSS u_sm/_045_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_16 r0 *1 0,0
+Xsg13g2_nor2_1_16 cfg[90] u_sm/_038_ VDD VSS u_sm/_039_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_17 r0 *1 0,0
+Xsg13g2_nor2_1_17 cfg[87] u_sm/_032_ VDD VSS u_sm/_033_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_18 r0 *1 0,0
+Xsg13g2_nor2_1_18 cfg[81] u_sm/_020_ VDD VSS u_sm/_021_ sg13g2_nor2_1
+* cell instance sg13g2_nor2_1_19 r0 *1 0,0
+Xsg13g2_nor2_1_19 cfg[84] u_sm/_026_ VDD VSS u_sm/_027_ sg13g2_nor2_1
+* cell instance sg13g2_nor2b_1_0 r0 *1 0,0
+Xsg13g2_nor2b_1_0 cfg[70] cfg[68] VDD VSS u_sm/_096_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_1 r0 *1 0,0
+Xsg13g2_nor2b_1_1 cfg[76] cfg[74] VDD VSS u_sm/_003_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_2 r0 *1 0,0
+Xsg13g2_nor2b_1_2 cfg[73] cfg[72] VDD VSS u_sm/_090_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_3 r0 *1 0,0
+Xsg13g2_nor2b_1_3 cfg[79] cfg[77] VDD VSS u_sm/_012_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_4 r0 *1 0,0
+Xsg13g2_nor2b_1_4 cfg[109] cfg[107] VDD VSS u_sm/_072_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_5 r0 *1 0,0
+Xsg13g2_nor2b_1_5 cfg[115] cfg[113] VDD VSS u_sm/_084_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_6 r0 *1 0,0
+Xsg13g2_nor2b_1_6 g_slice[3]_u_slice/_05_ bel_en[3] VDD VSS
++ g_slice[3]_u_slice/_06_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_7 r0 *1 0,0
+Xsg13g2_nor2b_1_7 cfg[112] cfg[110] VDD VSS u_sm/_078_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_8 r0 *1 0,0
+Xsg13g2_nor2b_1_8 g_slice[0]_u_slice/_05_ bel_en[0] VDD VSS
++ g_slice[0]_u_slice/_06_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_9 r0 *1 0,0
+Xsg13g2_nor2b_1_9 cfg[100] cfg[98] VDD VSS u_sm/_054_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_10 r0 *1 0,0
+Xsg13g2_nor2b_1_10 cfg[97] cfg[95] VDD VSS u_sm/_048_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_11 r0 *1 0,0
+Xsg13g2_nor2b_1_11 cfg[106] cfg[104] VDD VSS u_sm/_066_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_12 r0 *1 0,0
+Xsg13g2_nor2b_1_12 g_slice[1]_u_slice/_05_ bel_en[1] VDD VSS
++ g_slice[1]_u_slice/_06_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_13 r0 *1 0,0
+Xsg13g2_nor2b_1_13 cfg[103] cfg[101] VDD VSS u_sm/_060_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_14 r0 *1 0,0
+Xsg13g2_nor2b_1_14 cfg[94] cfg[92] VDD VSS u_sm/_042_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_15 r0 *1 0,0
+Xsg13g2_nor2b_1_15 g_slice[2]_u_slice/_05_ bel_en[2] VDD VSS
++ g_slice[2]_u_slice/_06_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_16 r0 *1 0,0
+Xsg13g2_nor2b_1_16 cfg[91] cfg[89] VDD VSS u_sm/_036_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_17 r0 *1 0,0
+Xsg13g2_nor2b_1_17 cfg[82] cfg[80] VDD VSS u_sm/_018_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_18 r0 *1 0,0
+Xsg13g2_nor2b_1_18 cfg[85] cfg[83] VDD VSS u_sm/_024_ sg13g2_nor2b_1
+* cell instance sg13g2_nor2b_1_19 r0 *1 0,0
+Xsg13g2_nor2b_1_19 cfg[88] cfg[86] VDD VSS u_sm/_030_ sg13g2_nor2b_1
+* cell instance sg13g2_nor3_1_0 r0 *1 0,0
+Xsg13g2_nor3_1_0 bel_sr[0] g_slice[3]_u_slice/_06_ g_slice[3]_u_slice/_07_ VDD
++ VSS g_slice[3]_u_slice/_00_ sg13g2_nor3_1
+* cell instance sg13g2_nor3_1_1 r0 *1 0,0
+Xsg13g2_nor3_1_1 bel_sr[0] g_slice[0]_u_slice/_06_ g_slice[0]_u_slice/_07_ VDD
++ VSS g_slice[0]_u_slice/_00_ sg13g2_nor3_1
+* cell instance sg13g2_nor3_1_2 r0 *1 0,0
+Xsg13g2_nor3_1_2 bel_sr[0] g_slice[1]_u_slice/_06_ g_slice[1]_u_slice/_07_ VDD
++ VSS g_slice[1]_u_slice/_00_ sg13g2_nor3_1
+* cell instance sg13g2_nor3_1_3 r0 *1 0,0
+Xsg13g2_nor3_1_3 bel_sr[0] g_slice[2]_u_slice/_06_ g_slice[2]_u_slice/_07_ VDD
++ VSS g_slice[2]_u_slice/_00_ sg13g2_nor3_1
+* cell instance sg13g2_tiehi_0 r0 *1 0,0
+Xsg13g2_tiehi_0 g_slice[3]_u_slice/_08_ VDD VSS sg13g2_tiehi
+* cell instance sg13g2_tiehi_1 r0 *1 0,0
+Xsg13g2_tiehi_1 g_slice[0]_u_slice/_08_ VDD VSS sg13g2_tiehi
+* cell instance sg13g2_tiehi_2 r0 *1 0,0
+Xsg13g2_tiehi_2 g_slice[1]_u_slice/_08_ VDD VSS sg13g2_tiehi
+* cell instance sg13g2_tiehi_3 r0 *1 0,0
+Xsg13g2_tiehi_3 g_slice[2]_u_slice/_08_ VDD VSS sg13g2_tiehi
+.ENDS logic_tile_routed
+
+* cell sg13g2_tiehi
+* pin L_HI
+* pin VDD
+* pin VSS
+.SUBCKT sg13g2_tiehi L_HI VDD VSS
+.ENDS sg13g2_tiehi
+
+* cell sg13g2_nor3_1
+* pin A
+* pin B
+* pin C
+* pin VDD
+* pin VSS
+* pin Y
+.SUBCKT sg13g2_nor3_1 A B C VDD VSS Y
+.ENDS sg13g2_nor3_1
+
+* cell sg13g2_nor2b_1
+* pin A
+* pin B_N
+* pin VDD
+* pin VSS
+* pin Y
+.SUBCKT sg13g2_nor2b_1 A B_N VDD VSS Y
+.ENDS sg13g2_nor2b_1
+
+* cell sg13g2_nor2_1
+* pin A
+* pin B
+* pin VDD
+* pin VSS
+* pin Y
+.SUBCKT sg13g2_nor2_1 A B VDD VSS Y
+.ENDS sg13g2_nor2_1
+
+* cell sg13g2_mux4_1
+* pin A0
+* pin A1
+* pin A2
+* pin A3
+* pin S0
+* pin S1
+* pin VDD
+* pin VSS
+* pin X
+.SUBCKT sg13g2_mux4_1 A0 A1 A2 A3 S0 S1 VDD VSS X
+.ENDS sg13g2_mux4_1
+
+* cell sg13g2_mux2_1
+* pin A0
+* pin A1
+* pin S
+* pin VDD
+* pin VSS
+* pin X
+.SUBCKT sg13g2_mux2_1 A0 A1 S VDD VSS X
+.ENDS sg13g2_mux2_1
+
+* cell sg13g2_inv_1
+* pin A
+* pin VDD
+* pin VSS
+* pin Y
+.SUBCKT sg13g2_inv_1 A VDD VSS Y
+.ENDS sg13g2_inv_1
+
+* cell sg13g2_fill_2
+* pin VDD
+* pin VSS
+.SUBCKT sg13g2_fill_2 VDD VSS
+.ENDS sg13g2_fill_2
+
+* cell sg13g2_fill_1
+* pin VDD
+* pin VSS
+.SUBCKT sg13g2_fill_1 VDD VSS
+.ENDS sg13g2_fill_1
+
+* cell sg13g2_dfrbpq_1
+* pin CLK
+* pin D
+* pin Q
+* pin RESET_B
+* pin VDD
+* pin VSS
+.SUBCKT sg13g2_dfrbpq_1 CLK D Q RESET_B VDD VSS
+.ENDS sg13g2_dfrbpq_1
+
+* cell sg13g2_buf_16
+* pin A
+* pin VDD
+* pin VSS
+* pin X
+.SUBCKT sg13g2_buf_16 A VDD VSS X
+.ENDS sg13g2_buf_16
+
+* cell sg13g2_buf_1
+* pin A
+* pin VDD
+* pin VSS
+* pin X
+.SUBCKT sg13g2_buf_1 A VDD VSS X
+.ENDS sg13g2_buf_1
+
+* cell sg13g2_a22oi_1
+* pin A1
+* pin A2
+* pin B1
+* pin B2
+* pin VDD
+* pin VSS
+* pin Y
+.SUBCKT sg13g2_a22oi_1 A1 A2 B1 B2 VDD VSS Y
+.ENDS sg13g2_a22oi_1
+
+* cell sg13g2_a21oi_1
+* pin A1
+* pin A2
+* pin B1
+* pin VDD
+* pin VSS
+* pin Y
+.SUBCKT sg13g2_a21oi_1 A1 A2 B1 VDD VSS Y
+.ENDS sg13g2_a21oi_1

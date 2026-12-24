@@ -1,0 +1,5 @@
+report: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-190/layout/records/20261224-83b43eb/x2y2/lvs.json
+status: match
+  [OK] environment.layout_sha256
+  [OK] environment.reference_sha256
+  [OK] provenance.pin_order_sources[0].sha256

@@ -73,8 +73,8 @@ comparing against the 0.30.12 records. See
 The script writes a new `flow/smoke/records/<UTC date>-<short HEAD>/` (it
 refuses to overwrite one; records are append-only evidence) containing one
 envelope per step, `<step>.rc` with its exit code, and `<step>.not-run` with a
-reason for any step that could not run. Scratch output goes to the gitignored
-`flow/build/`. The runner saves the record before returning the first failed
+reason for any step that could not run. Scratch output goes to `flow/build/`
+(see below). The runner saves the record before returning the first failed
 step or consistency check's exit code. A clean connectivity ERC with antenna
 `not_checked` keeps its raw exit code 4 in the record and allows the flow to
 succeed. Single local `klt` runs only; no corner or Monte Carlo grids.
@@ -143,7 +143,17 @@ Notes per step:
 - **`--check`.** `drc.check.rc`, `lvs.check.rc` and `erc.check.rc` are cheap-mode
   `klt <cmd> --check` runs on the envelopes just written (all 0). They re-hash
   the layout under `flow/build/`, so they only pass in the tree that produced
-  the record.
+  the record. (Records since `layout/records/20261224-83b43eb` read the
+  record's own copies, so their checks pass in any checkout.)
+- **Where klt reads its inputs (klt v0.10.9).** klt names no path for an input
+  under a directory git excludes, and it gives a request under one no output
+  paths either, which left the runner unable to find its synthesized netlist
+  and its `--check` passes with nothing to re-hash. The per-design directories
+  under `flow/build/` are therefore not excluded by `.gitignore` — they anchor
+  the requests — while everything in them stays ignored; and the runner keeps
+  the routed stream and the as-built netlists in the record and runs DRC, LVS,
+  ERC and the parasitic extraction on the record's copies, so every envelope
+  names a path a clean checkout has.
 
 ## Friction filed at 2AMLogic/klayout-tools
 

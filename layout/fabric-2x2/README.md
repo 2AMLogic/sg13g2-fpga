@@ -1,24 +1,29 @@
 # `layout/fabric-2x2/` — the 2×2 `LOGIC4` fabric layout
 
 The four position-specific tiles of the routed tile on the tile pitch, laid
-out where `rtl/fabric-2x2/fabric.csv` puts its `LOGIC4` tiles, with their
-supplies stitched across the shared edges, then checked with `klt drc` / `klt
-lvs` (issue #189; the abutment interface is ADR-0006, issue #190, spec row 6's
-fabric half). No synthesis and no place-and-route: each tile is the routed GDS
-and gate-level netlist of its committed tile record, never re-made here.
+out where `rtl/fabric-2x2/fabric.csv` puts its `LOGIC4` tiles, each tile
+bringing VDD and VSS to its shared die edges so that the abutment joins them
+with no stitch, then checked with `klt drc` / `klt lvs` (issue #189; the
+abutment interface is ADR-0006, issue #190, spec row 6's fabric half). No
+synthesis and no place-and-route: each tile is the routed GDS and gate-level
+netlist of its committed tile record, never re-made here.
 
 | Path | What |
 |---|---|
-| `assemble.py` | reads the four committed tile records, places each tile at its `LOGIC4` coordinate under a new top cell `fabric_2x2`, extends the PDN straps across every shared edge, derives the fabric's LVS reference from the fabric and tile descriptions, and checks the placed stream (`--check` re-checks an existing stream, `--self-test` runs the negative cases) |
+| `assemble.py` | reads the four committed tile records, places each tile at its `LOGIC4` coordinate under a new top cell `fabric_2x2` that carries no geometry, derives the fabric's LVS reference from the fabric and tile descriptions, and checks the placed stream (`--check-tiles` verifies the four standalone tiles, `--check` re-checks an existing stream, `--self-test` runs the negative cases) |
 | `requests/` | `klt` request documents for `drc`, `extract`, `lvs` and the per-copy control (`tile-extract`, `tile-lvs`); `__PLACEHOLDERS__` are filled in by the runner |
-| `run.sh` | assemble → DRC → extract → LVS → per-copy control → `--check` passes → `summary.json` |
-| `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the assembled `fabric_2x2.gds`, the derived `fabric_2x2.lvs.v`, `assemble.json` and `summary.json`; append-only, never overwritten |
+| `run.sh` | check-tiles → assemble → DRC → extract → LVS → per-copy control → `--check` passes → `summary.json` |
+| `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the assembled `fabric_2x2.gds`, the derived `fabric_2x2.lvs.v`, the extracted netlists the LVS steps compared, `tiles.json`, `assemble.json` and `summary.json`; append-only, never overwritten |
 
 Interpretation of the records lives in
 [`measurements/20261215-fabric-2x2-layout.md`](../../measurements/20261215-fabric-2x2-layout.md)
 (the crossed tile, LVS `mismatch`) and
 [`measurements/20261216-fabric-abutment.md`](../../measurements/20261216-fabric-abutment.md)
-(the position-specific tiles, DRC `clean`, LVS `match`).
+(the position-specific tiles with the fabric-level supply stitch, DRC `clean`,
+LVS `match`) and
+[`measurements/20261224-tile-supplies-to-die-edge.md`](../../measurements/20261224-tile-supplies-to-die-edge.md)
+(the tiles' own straps reaching the die edges on klt v0.10.9, no stitch, DRC
+`clean`, LVS `match`).
 
 ## Assembly
 
@@ -58,33 +63,41 @@ no cell instances to pair with the layout's abstracted cells
 
 ## Supplies
 
-The tile PDN does not reach the tile boundary: `klt place-and-route` gives
-pdngen no `-extend_to_boundary` (klayout-tools#9946), so the TopMetal1 and
-TopMetal2 straps stop at the core edge and two abutting tiles are each their
-own supply island. The assembler stitches them: across every shared edge, a
-strap that runs up to the edge gets a same-layer, same-width extension from its
-end to the end of the facing strap of the same supply net in the neighbour. The
-stitch is fabric wiring — it lives in `fabric_2x2` itself, never in a tile
-copy — on TopMetal1 and TopMetal2 only, the layers spec row 2 reserves for
-power, and it carries no net of its own; the extraction merges the tiles'
-supply nets through it.
+Each tile brings its own supplies to the die boundary: its TopMetal1 and
+TopMetal2 straps are drawn to the die bounds by the tile flow
+(`layout/pin-plan.py`, `power.straps[].extend_to_boundary`, klt v0.10.9;
+klayout-tools#9946), and the PDN is the same in all four positions. Across a
+shared edge a strap therefore meets the facing strap of the same supply net at
+the same coordinate and on the same layer — one VDD and two VSS TopMetal2
+straps across each vertical shared edge, one VDD and two VSS TopMetal1 straps
+across each horizontal one — and the abutment alone makes each supply one
+connected net over the four tiles. Nothing is stitched: `fabric_2x2` carries
+no geometry, and any shape found in it is a finding. (Until klt could do this
+the assembler stitched the straps in `fabric_2x2`; the
+`20261216-55d0c0d` records keep that assembly.)
 
 ## The check
 
-`assemble.py` first verifies that the stream uses the committed tiles' database
-unit. It checks each copy's hierarchy, pin labels, grid origin and pitch square.
-It verifies that all 32 inter-tile links meet square to the shared edge and
-flags any additional connection or any configuration or clock port on that
-edge. Each supply must cross every shared edge on a single metal layer along
-shapes assigned to that supply. The verified
-within-tile supply nets (tile LVS) and these links form one group per supply
-across all four tiles. A unit or tile-hierarchy mismatch leaves connectivity
-unchecked. The checker detects shorts on either stitch layer and
-rejects fabric-top geometry on every other layer, including signal metal and
-vias. `--self-test` checks displaced, rotated and swapped tiles, unstitched
-supplies, a split VDD grid with and without overlays that duplicate existing
-VSS metal, a signal bridge, a VDD-to-VSS via, removal of the shared TopVia2
-cut, and a stream written with twice the tile database unit.
+`--check-tiles` reads the four standalone tile streams before anything is
+assembled: in each, VDD and VSS reach every die edge the tile shares with a
+neighbour, on a power layer; VDD and VSS do not touch; and facing tiles list
+the same straps for a shared edge, in layer and in position. `tiles.json` in
+the record lists them.
+
+`assemble.py` then verifies that the assembled stream uses the committed
+tiles' database unit. It checks each copy's hierarchy, pin labels, grid origin
+and pitch square. It verifies that all 32 inter-tile links meet square to the
+shared edge and flags any additional connection or any configuration or clock
+port on that edge. Across every shared edge, each supply's straps from the
+two sides must pair up, same layer and same span, and the verified within-tile
+supply nets (tile LVS) and these contacts must form one group per supply
+across all four tiles. VDD and VSS never touch on a power layer, and the
+fabric top carries no geometry on any layer. A unit or tile-hierarchy mismatch
+leaves connectivity unchecked. `--self-test` checks displaced, rotated and
+swapped tiles, a tile whose supply straps stop short of a shared edge, a
+VSS shape laid over a VDD strap, a signal bridge, a supply strap and a
+VDD-to-VSS via added at the fabric top, removal of the shared TopVia2 cut, and
+a stream written with twice the tile database unit.
 
 `klt array-check --translate <pitch>`, which the first record ran on identical
 copies, is no longer run: position-specific tiles are not a regular array of
@@ -98,12 +111,12 @@ other KLayout before PDK discovery or any record write):
 
 ```bash
 KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt" \
-  layout/fabric-2x2/run.sh --tile-record layout/records/20261216-55d0c0d
+  layout/fabric-2x2/run.sh
 uvx --from klayout==0.30.12 python layout/fabric-2x2/assemble.py --self-test \
-  --tile-record x1y1=layout/records/20261216-55d0c0d/x1y1 \
-  --tile-record x1y2=layout/records/20261216-55d0c0d/x1y2 \
-  --tile-record x2y1=layout/records/20261216-55d0c0d/x2y1 \
-  --tile-record x2y2=layout/records/20261216-55d0c0d/x2y2 \
+  --tile-record x1y1=layout/records/20261224-83b43eb/x1y1 \
+  --tile-record x1y2=layout/records/20261224-83b43eb/x1y2 \
+  --tile-record x2y1=layout/records/20261224-83b43eb/x2y1 \
+  --tile-record x2y2=layout/records/20261224-83b43eb/x2y2 \
   --fabric-csv rtl/fabric-2x2/fabric.csv \
   --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv
 ```
@@ -124,18 +137,21 @@ through the gate `flow/klt-flow.sh` uses (`flow/klt-engine-gate.sh`): a failing
 `KLT` probe stops the run, with the probe's own stderr, before `KLT_PY` is
 invoked; the `KLT_PY` check follows it, ahead of PDK discovery and any record
 write. Scratch output goes to the
-gitignored `flow/build/fabric-2x2/`. To re-check a committed record without
+gitignored contents of `flow/build/fabric-2x2/`; the record's copies of the
+assembled stream and of every netlist an envelope names are what `klt drc`,
+`extract` and `lvs` read and what `--check` re-hashes (klt names no path for
+an input under a directory git excludes). To re-check a committed record without
 re-running klt, use `--check`. Add `--out-dir` to save `check.json` with the
 geometric verdict and the input hashes. Generator-only metadata such as the
-stitch list and emitted reference is null in this report.
+emitted reference is null in this report.
 
 ```bash
 uvx --from klayout==0.30.12 python layout/fabric-2x2/assemble.py \
-  --tile-record x1y1=layout/records/20261216-55d0c0d/x1y1 \
-  --tile-record x1y2=layout/records/20261216-55d0c0d/x1y2 \
-  --tile-record x2y1=layout/records/20261216-55d0c0d/x2y1 \
-  --tile-record x2y2=layout/records/20261216-55d0c0d/x2y2 \
-  --check layout/fabric-2x2/records/20261216-55d0c0d/fabric_2x2.gds \
+  --tile-record x1y1=layout/records/20261224-83b43eb/x1y1 \
+  --tile-record x1y2=layout/records/20261224-83b43eb/x1y2 \
+  --tile-record x2y1=layout/records/20261224-83b43eb/x2y1 \
+  --tile-record x2y2=layout/records/20261224-83b43eb/x2y2 \
+  --check layout/fabric-2x2/records/20261224-d445c14/fabric_2x2.gds \
   --fabric-csv rtl/fabric-2x2/fabric.csv \
   --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv
 ```
