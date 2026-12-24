@@ -491,7 +491,7 @@ def edge_straps(regions, side, origin, pitch, dbu):
 
 
 def straps_um(straps, dbu):
-    return [{"layer": f"{layer[0]}/{layer[1]}", "net": net, "span_um": [span[0] * dbu, span[1] * dbu]}
+    return [{"layer": f"{layer[0]}/{layer[1]}", "net": net, "span_um": [round(v * dbu, 3) for v in span]}
             for layer, net, span in straps]
 
 

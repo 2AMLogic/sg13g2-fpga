@@ -12,7 +12,8 @@
 #   --tile-record  the layout/records/<id>/ holding one subdirectory per LOGIC4
 #                  coordinate (x1y1 x1y2 x2y1 x2y2), each with logic_tile_routed.gds
 #                  and logic_tile_routed.routed.v -- what `layout/run.sh --all`
-#                  writes (default: layout/records/20261216-55d0c0d)
+#                  writes (default: layout/records/20261224-83b43eb, the tiles
+#                  whose PDN reaches the die boundary)
 # Env: KLT=<klt command> (default: klt), KLT_PY=<python with the pinned klayout>
 #      (default: uvx --from klayout==<pin> python), RECORD_ID=<id> to override.
 # Records: layout/fabric-2x2/records/<id>/ (append-only, never overwritten).
@@ -20,7 +21,7 @@ set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
 KLT=${KLT:-klt}
-TILE_RECORD="$REPO/layout/records/20261216-55d0c0d"
+TILE_RECORD="$REPO/layout/records/20261224-83b43eb"
 if [[ "${1:-}" == "--tile-record" ]]; then
   [[ -n "${2:-}" ]] || { echo "--tile-record needs a directory" >&2; exit 2; }
   TILE_RECORD="$2"
