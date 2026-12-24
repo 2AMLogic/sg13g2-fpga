@@ -2,6 +2,19 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-24
+
+- **PR #34**: feat(layout): constrain tile track pins to facing edges for abutment
+- **Issue #28** (closed): Remove five stamped benches this repo cannot drive (permanent NOT-RUN)
+- **Issue #14** (closed): Tile pin placement for grid abutment once klt can constrain I/O pins
+
+### 2026-10-23
+
+- **PR #30**: feat: SDF-annotated gate-level re-simulation of the routed tile at slow and fast corners
+- **Issue #27** (closed): SDF-annotated gate-level re-simulation of the routed tile at the claim corners (T1 item 7)
+- **PR #29**: feat(signoff): cite committed tile envelopes in the klt signoff manifest
+- **Issue #26** (closed): Cite the committed tile envelopes in the klt signoff manifest and regenerate the verdict record
+
 ### 2026-10-21
 
 - **PR #23**: Bump Repo Skills 0.24.3 -> 0.24.7
