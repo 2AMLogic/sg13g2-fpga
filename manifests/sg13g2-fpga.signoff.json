@@ -110,19 +110,19 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:339931777dce865e60e70c49dbc431aedf92e879b353c34180b5b2c417970bfa",
+        "content_hash": "sha256:515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 2,
           "path": {
-            "path": "layout/records/20261030-09fa1bd/logic_tile_routed.gds",
+            "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.gds",
             "scope": "repo"
           },
-          "content_hash": "sha256:339931777dce865e60e70c49dbc431aedf92e879b353c34180b5b2c417970bfa",
+          "content_hash": "sha256:515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b",
           "input_verified": true,
           "summary": "T1 item 2 (Layout): 3/3 attestation checks passed (klt signoff --attest)",
-          "source": "layout/records/20261030-09fa1bd/logic_tile_routed.gds",
+          "source": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.gds",
           "attestation": {
             "producer": "klt signoff --attest",
             "inventory_schema_version": null,
@@ -143,12 +143,12 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "layout/records/20261030-09fa1bd/drc.json",
+        "file": "layout/records/20261224-83b43eb/x1y1/drc.json",
         "command": null,
         "kind": "drc",
         "check_status": "clean",
-        "content_hash": "sha256:339931777dce865e60e70c49dbc431aedf92e879b353c34180b5b2c417970bfa",
-        "input_verified": null,
+        "content_hash": "sha256:515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b",
+        "input_verified": true,
         "exit_status": 0,
         "coverage": {
           "layers_in_stream_without_rules": [
@@ -158,6 +158,8 @@
             "10/25",
             "30/2",
             "30/25",
+            "126/2",
+            "126/25",
             "134/2",
             "134/25",
             "189/4"
@@ -175,6 +177,7 @@
           "deck_scope": [
             "Act",
             "Cnt",
+            "Cont upper-landing containment (curated)",
             "Gat",
             "M1",
             "M2",
@@ -183,6 +186,7 @@
             "M5",
             "MIM",
             "NW",
+            "Offgrid",
             "TM1",
             "TM2",
             "TV1",
@@ -191,14 +195,18 @@
             "V2",
             "V3",
             "V4",
+            "Via1 upper-landing containment (curated)",
+            "Via2 upper-landing containment (curated)",
+            "Via3 upper-landing containment (curated)",
+            "Via4 upper-landing containment (curated)",
             "pSD"
           ]
         },
         "deck_drift": {
-          "state": "stale",
-          "cited_deck_content_hash": "sha256:1c95db40596afc5412e216009bcf0b775d1d74895b32738447eccbc76336dd15",
+          "state": "current",
+          "cited_deck_content_hash": "sha256:bcfa8067d9f73bdf8a5918df39d0209799a1b422e7191274f401bd5e8b01d208",
           "running_deck_content_hash": "sha256:bcfa8067d9f73bdf8a5918df39d0209799a1b422e7191274f401bd5e8b01d208",
-          "cited_klt_version": "0.8.1.dev849+gf05774458ae2"
+          "cited_klt_version": "0.10.9"
         }
       }
     },
@@ -213,24 +221,24 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "layout/records/20261030-09fa1bd/lvs.json",
+        "file": "layout/records/20261224-83b43eb/x1y1/lvs.json",
         "command": null,
         "kind": "lvs",
         "check_status": "match",
-        "content_hash": "sha256:3841284fcf7fca82b5641850a2a7c68d58c786f00d80e500f6487589409b01cb",
-        "input_verified": null,
+        "content_hash": "sha256:fedbfefff234497fa346c823d885b2e011c2758b9dc5a2a3f058ca8508d3c14e",
+        "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
           "state": "unverifiable",
           "cited_deck_content_hash": null,
           "running_deck_content_hash": null,
-          "cited_klt_version": "0.8.1.dev849+gf05774458ae2"
+          "cited_klt_version": "0.10.9"
         },
         "reference_drift": {
-          "state": "unverifiable",
-          "reference": "/home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-38/flow/build/tile/.klt/place-and-route/logic_tile_routed.v",
-          "cited_reference_sha256": "ed9cc81c9c2b468b533e013cba6fbefdabee7c5ef352393863ea9e288c5edad0",
-          "current_reference_sha256": null
+          "state": "current",
+          "reference": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.routed.v",
+          "cited_reference_sha256": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3",
+          "current_reference_sha256": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3"
         }
       }
     },
@@ -247,11 +255,11 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "layout/records/20261030-09fa1bd/sta.json",
+        "file": "layout/records/20261224-83b43eb/x1y1/sta.json",
         "command": null,
         "kind": "sta",
         "check_status": "ok",
-        "content_hash": "sha256:2fc468bddfb88dc2612e5bf12565fd4de03a143bc0c216272061a64728738a64",
+        "content_hash": "sha256:2edf776d4adc98dde92b26fcd5ea426aeac8ea5e235e69b755460e599dabfcc7",
         "input_verified": null,
         "exit_status": 0,
         "detail": {
@@ -269,34 +277,34 @@
       },
       "citations_graded": [
         {
-          "citation": "layout/records/20261030-09fa1bd/sta.json",
+          "citation": "layout/records/20261224-83b43eb/x1y1/sta.json",
           "status": "met",
           "reason": null,
-          "content_hash": "sha256:2fc468bddfb88dc2612e5bf12565fd4de03a143bc0c216272061a64728738a64",
+          "content_hash": "sha256:2edf776d4adc98dde92b26fcd5ea426aeac8ea5e235e69b755460e599dabfcc7",
           "input_verified": null
         },
         {
-          "citation": "layout/records/20261024-bf24d46/functional-verification-sdf-slow.json",
+          "citation": "layout/records/20261224-83b43eb/x1y1/functional-verification-sdf-slow.json",
           "status": "met",
           "reason": null,
-          "content_hash": null,
+          "content_hash": "sha256:c5876606f900d9397e07c1031135c1dca0feaa4955552591d868162ddd5a29c5",
           "input_verified": null
         },
         {
-          "citation": "layout/records/20261024-bf24d46/functional-verification-sdf-fast.json",
+          "citation": "layout/records/20261224-83b43eb/x1y1/functional-verification-sdf-fast.json",
           "status": "met",
           "reason": null,
-          "content_hash": null,
+          "content_hash": "sha256:c5876606f900d9397e07c1031135c1dca0feaa4955552591d868162ddd5a29c5",
           "input_verified": null
         }
       ],
       "citations": [
         {
-          "file": "layout/records/20261030-09fa1bd/sta.json",
+          "file": "layout/records/20261224-83b43eb/x1y1/sta.json",
           "command": null,
           "kind": "sta",
           "check_status": "ok",
-          "content_hash": "sha256:2fc468bddfb88dc2612e5bf12565fd4de03a143bc0c216272061a64728738a64",
+          "content_hash": "sha256:2edf776d4adc98dde92b26fcd5ea426aeac8ea5e235e69b755460e599dabfcc7",
           "input_verified": null,
           "exit_status": 0,
           "detail": {
@@ -313,20 +321,20 @@
           }
         },
         {
-          "file": "layout/records/20261024-bf24d46/functional-verification-sdf-slow.json",
+          "file": "layout/records/20261224-83b43eb/x1y1/functional-verification-sdf-slow.json",
           "command": null,
           "kind": "functional-verification",
           "check_status": "pass",
-          "content_hash": null,
+          "content_hash": "sha256:c5876606f900d9397e07c1031135c1dca0feaa4955552591d868162ddd5a29c5",
           "input_verified": null,
           "exit_status": 0
         },
         {
-          "file": "layout/records/20261024-bf24d46/functional-verification-sdf-fast.json",
+          "file": "layout/records/20261224-83b43eb/x1y1/functional-verification-sdf-fast.json",
           "command": null,
           "kind": "functional-verification",
           "check_status": "pass",
-          "content_hash": null,
+          "content_hash": "sha256:c5876606f900d9397e07c1031135c1dca0feaa4955552591d868162ddd5a29c5",
           "input_verified": null,
           "exit_status": 0
         }
@@ -420,11 +428,11 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "layout/records/20261024-bf24d46/functional-verification-sdf-slow.json",
+        "file": "layout/records/20261224-83b43eb/x1y1/functional-verification-sdf-slow.json",
         "command": null,
         "kind": "functional-verification",
         "check_status": "pass",
-        "content_hash": null,
+        "content_hash": "sha256:c5876606f900d9397e07c1031135c1dca0feaa4955552591d868162ddd5a29c5",
         "input_verified": null,
         "exit_status": 0
       }
@@ -542,58 +550,58 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "layout/records/20261030-09fa1bd/erc.json",
+        "file": "layout/records/20261224-83b43eb/x1y1/erc.json",
         "command": null,
         "kind": "erc",
-        "check_status": "not_checked",
-        "content_hash": "sha256:339931777dce865e60e70c49dbc431aedf92e879b353c34180b5b2c417970bfa",
-        "input_verified": null,
+        "check_status": "clean",
+        "content_hash": "sha256:515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b",
+        "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
-          "state": "stale",
-          "cited_deck_content_hash": "sha256:1c95db40596afc5412e216009bcf0b775d1d74895b32738447eccbc76336dd15",
+          "state": "current",
+          "cited_deck_content_hash": "sha256:bcfa8067d9f73bdf8a5918df39d0209799a1b422e7191274f401bd5e8b01d208",
           "running_deck_content_hash": "sha256:bcfa8067d9f73bdf8a5918df39d0209799a1b422e7191274f401bd5e8b01d208",
-          "cited_klt_version": "0.8.1.dev849+gf05774458ae2"
+          "cited_klt_version": "0.10.9"
         },
         "parts": [
           {
-            "file": "layout/records/20261030-09fa1bd/erc.json",
+            "file": "layout/records/20261224-83b43eb/x1y1/erc.json",
             "command": null,
             "kind": "erc",
-            "check_status": "not_checked",
-            "content_hash": "sha256:339931777dce865e60e70c49dbc431aedf92e879b353c34180b5b2c417970bfa",
-            "input_verified": null,
+            "check_status": "clean",
+            "content_hash": "sha256:515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b",
+            "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
-              "state": "stale",
-              "cited_deck_content_hash": "sha256:1c95db40596afc5412e216009bcf0b775d1d74895b32738447eccbc76336dd15",
+              "state": "current",
+              "cited_deck_content_hash": "sha256:bcfa8067d9f73bdf8a5918df39d0209799a1b422e7191274f401bd5e8b01d208",
               "running_deck_content_hash": "sha256:bcfa8067d9f73bdf8a5918df39d0209799a1b422e7191274f401bd5e8b01d208",
-              "cited_klt_version": "0.8.1.dev849+gf05774458ae2"
+              "cited_klt_version": "0.10.9"
             }
           },
           {
-            "file": "layout/records/20261030-09fa1bd/lvs.json",
+            "file": "layout/records/20261224-83b43eb/x1y1/lvs.json",
             "command": null,
             "kind": "lvs",
             "check_status": "match",
-            "content_hash": "sha256:3841284fcf7fca82b5641850a2a7c68d58c786f00d80e500f6487589409b01cb",
-            "input_verified": null,
+            "content_hash": "sha256:fedbfefff234497fa346c823d885b2e011c2758b9dc5a2a3f058ca8508d3c14e",
+            "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
               "state": "unverifiable",
               "cited_deck_content_hash": null,
               "running_deck_content_hash": null,
-              "cited_klt_version": "0.8.1.dev849+gf05774458ae2"
+              "cited_klt_version": "0.10.9"
             },
             "reference_drift": {
-              "state": "unverifiable",
-              "reference": "/home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-38/flow/build/tile/.klt/place-and-route/logic_tile_routed.v",
-              "cited_reference_sha256": "ed9cc81c9c2b468b533e013cba6fbefdabee7c5ef352393863ea9e288c5edad0",
-              "current_reference_sha256": null
+              "state": "current",
+              "reference": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.routed.v",
+              "cited_reference_sha256": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3",
+              "current_reference_sha256": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3"
             }
           },
           {
-            "file": "layout/records/20261030-09fa1bd/place-and-route.json",
+            "file": "layout/records/20261224-83b43eb/x1y1/place-and-route.json",
             "command": null,
             "kind": "place-and-route",
             "check_status": "ok",
@@ -621,6 +629,10 @@
             "erc.missing_tie:[\"psub\"]"
           ],
           "supply_unlabelled_islands": {},
+          "substrate_continuity": {
+            "checked": true,
+            "by_assertion": false
+          },
           "disclosed_undeclared_tie_classes": [
             {
               "class": "nwell",

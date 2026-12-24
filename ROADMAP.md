@@ -20,15 +20,20 @@ LVS-clean.**
 | Framework and port plan | done | `spec/porting-plan.md`, `reuse.lock.json` |
 | Tile spec ratified | done | `spec/target-spec.md`, ADR-0001 (#2) |
 | Tile RTL and fabric description pass bitstream-level tests | done for the single-tile harness | `measurements/v2-stream-benches/summary.txt`: 24 PASS, 0 FAIL, 0 NOT-RUN (#11, #68, PR #71) |
-| Tile layout DRC/LVS-clean | done | `layout/records/20261030-09fa1bd/` (`drc.json`, `lvs.json`, committed GDS), cited by the manifest; the position-specific tiles that abut are `layout/records/20261224-83b43eb/{x1y1,x2y1,x1y2,x2y2}/`, each DRC `clean`, LVS `match` and ERC `clean`, its VDD and VSS straps reaching the die boundary (#190) |
-| Tile timing characterized | done at a 20.0 ns period | `layout/records/20261030-09fa1bd/` `sta.json` (three claim corners), `sta-info.json`, SDF re-runs (#10, #27); every position of `20261224-83b43eb` and of `20261216-55d0c0d` closes at the same period |
+| Tile layout DRC/LVS-clean | done | `layout/records/20261224-83b43eb/x1y1/` (`drc.json`, `lvs.json`, `erc.json`, committed GDS), the X1Y1 position-specific tile, cited by the manifest (#215); all four position-specific tiles `layout/records/20261224-83b43eb/{x1y1,x2y1,x1y2,x2y2}/` are DRC `clean`, LVS `match` and ERC `clean`, their VDD and VSS straps reaching the die boundary (#190) |
+| Tile timing characterized | done at a 20.0 ns period | `layout/records/20261224-83b43eb/x1y1/` `sta.json` (three claim corners), `sta-info.json`, SDF re-runs on its routed netlist (#10, #27, #215); every position of `20261224-83b43eb` and of `20261216-55d0c0d` closes at the same period |
 | Demonstration fabric assembled and re-verified | **in progress** — the 2×2 `LOGIC4` description is generated, a cross-tile design places, routes and assembles a reference bitstream (#80), and the inter-tile bitstream-level *test* (#65) replays that design through the fabric's configuration port with its one-bit negative control detected, which is spec row 4's functional evidence at the 2×2 fallback size; the 2×2 *layout* is assembled from the position-specific tiles, DRC `clean` and LVS `match` — all 32 inter-tile links, no other join across a shared edge, and one net per supply made by the tiles' own straps meeting at the shared edges, with no stitch — which is spec row 6's fabric half (#189, #190). The bitstream-level test has not been run against the physical fabric | `measurements/g2-fabric-2x2-generation/`; `measurements/g3-fabric-2x2-bitstream/`; `measurements/20261215-fabric-2x2-layout.md`; `measurements/20261216-fabric-abutment.md`; `measurements/20261224-tile-supplies-to-die-edge.md` |
 | Shuttle seat, measured silicon | not started | none |
 
 Evidence grade: `manifests/sg13g2-fpga.signoff.json` (klt v0.10.9 grader,
 re-checked by CI) reads `tier: T1`: 10 of 11 items met, item 6 `not_applicable`.
-The grade did not move with the pin; the 0.10.9 grader adds a `deck_drift`
-disclosure (`stale`) to the citations of the 0.8.1 record it still names.
+The grade did not move when the manifest was re-cited on the position-specific
+tile (#215); what moved is the drift disclosure: the DRC and ERC `deck_drift`
+and the LVS `reference_drift` read `current` on the `v0.10.9` record now cited,
+where the 0.8.1 record read `stale` / `unverifiable`. The LVS `deck_drift`
+stays `unverifiable`: the LVS envelope records no deck hash to compare, and
+the grader does not follow the layout netlist to the `extract` envelope that
+records it (klayout-tools#11045).
 
 Not covered by that grade, per the records:
 
@@ -58,8 +63,11 @@ Not covered by that grade, per the records:
 - Fabric descriptions on `main` are the 3×3 single-`LOGIC4` harness in
   `rtl/common/fabulous/fabric.csv` and the generated 2×2 `LOGIC4` fabric in
   `rtl/fabric-2x2/fabric.csv`.
-- ERC antenna is `unchecked` in the cited record; metal density is
-  `unsupported`; power is a default-activity estimate; no Fmax is claimed
+- ERC antenna passes in the cited record (629/629 gates, worst ratio 69.48
+  against the 200.0 limit) since the re-citation (#215); the item-8
+  characterization report still describes its `20261027-5171c5d` record, where
+  it was `not_checked`. Metal density is `unsupported`; power is a
+  default-activity estimate; no Fmax is claimed
   (`measurements/characterization.md`, Disclosures).
 
 Drift picked up below:
@@ -67,16 +75,17 @@ Drift picked up below:
 - `measurements/characterization.md` (T1 item 8) and the item-1, item-9 and
   item-10 inventories still cite record `20261027-5171c5d`; the report also
   cites the V1 bench record (5 NOT-RUN). The rest of the manifest cites
-  `20261030-09fa1bd`, and V2 has no NOT-RUN row.
+  `layout/records/20261224-83b43eb/x1y1/` (#215), and V2 has no NOT-RUN row.
 - klt pins in the records: `flow/toolchain.json` names the `v0.10.9` release
-  tag CI grades with; the cited record was produced by `0.8.1.dev849`, the
-  position-specific tile records `20261216-55d0c0d` (#190, #193) by the
-  then-pinned `v0.9.0`, and the boundary-PDN records `20261224-83b43eb`
-  (#190) by `v0.10.9` — recorded provenance, not drift.
-- The manifest still cites the crossed-plan tile `20261030-09fa1bd` for items
-  2–5 and 11; the tiles that actually abut in the fabric are the
-  position-specific `20261224-83b43eb` records. Re-citing them is the manifest
-  re-citation item below.
+  tag CI grades with; the cited record `20261224-83b43eb/x1y1` (#190) was
+  produced by `v0.10.9`, the same build, the position-specific tile records
+  `20261216-55d0c0d` (#190, #193) by the then-pinned `v0.9.0` and the
+  crossed-plan records `20261030-09fa1bd` by `0.8.1.dev849` — recorded
+  provenance, not drift.
+- Of the position-specific tiles only `x1y1` is cited; the other three
+  positions of `20261224-83b43eb` are recorded and verified
+  (`measurements/20261224-tile-supplies-to-die-edge.md`) but not cited, and
+  the 2×2 fabric layouts are not attested.
 - Every klayout-tools issue this repo cited as an open gap before #189 is now
   closed upstream (#3571, #3784, #3785, #3786, #3900, #4083, #4194, #4199), but
   the records and READMEs still describe several as open. #9935 (`klt lvs`
@@ -146,10 +155,11 @@ stable for the cross-references in Next).
   DRC `clean` and LVS `match` (`layout/fabric-2x2/records/20261224-d445c14/`;
   `measurements/20261224-tile-supplies-to-die-edge.md`). ADR-0006 records the pin plan
   and the die-boundary straps.
-- **Re-cite the manifest on the position-specific tile records** (after Now 1).
-  Done when: `manifests/sg13g2-fpga.json` items 2–5 and 11 cite a
-  `20261224-83b43eb` position instead of the crossed-plan `20261030-09fa1bd`,
-  the SDF re-runs are made on that position's netlist, and the regenerated
+- **Re-cite the manifest on the position-specific tile records** — done
+  (#215): items 2–5, 7 and 11 cite `layout/records/20261224-83b43eb/x1y1/`
+  instead of the crossed-plan `20261030-09fa1bd`, the SDF re-runs were made on
+  that position's routed netlist under the pinned klt v0.10.9 (slow and fast
+  pass, the negative control fails as intended), and the regenerated
   `manifests/sg13g2-fpga.signoff.json` still reads T1.
 - **Drive the bitstream-level test at the physical fabric** (the seam between
   G3 and #190). Done when: a test loads a FABulous frame stream into the

@@ -113,7 +113,7 @@ jobs:
 
       - name: Re-attest T1 item 2 and diff against the committed envelope
         run: |
-          klt signoff --attest 2 --input layout/records/20261030-09fa1bd/logic_tile_routed.gds \
+          klt signoff --attest 2 --input layout/records/20261224-83b43eb/x1y1/logic_tile_routed.gds \
             --check manifests/item-2.attestation.json
 
       - name: Re-attest T1 item 1 (RTL to synthesized netlist freshness)
