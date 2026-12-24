@@ -55,6 +55,10 @@ committed report is rewritten). `layout/sdf-verify.sh` runs cleanly under the
 recorded result. Record `20261221-ae04d82/x1y1` is the first whose SDF reports
 were made under klt v0.10.0 (the pin until issue #190;
 [`measurements/20261221-tile-klt-0.10-rerun.md`](../measurements/20261221-tile-klt-0.10-rerun.md)).
+Record `20261224-83b43eb/x1y1` carries its own SDF reports, made under the
+pinned klt v0.10.9 on that position's routed netlist (issue #215), and is the
+record the signoff manifest cites for items 2–5, 7 and 11
+([`manifests/README.md`](../manifests/README.md)).
 
 Requirements and traps are those of [`flow/README.md`](../flow/README.md) (docker `openroad`
 wrapper mounts only `$PWD`; run from the repo, `PDK_ROOT` is exported by the script). Scratch
@@ -77,9 +81,13 @@ passes in the tree that produced them.
 
 `requests/erc-spec.json` declares `VDD` and `VSS` as `kind: supply` nets (labels are on
 TopMetal2 `134/25`, set as that layer's `label_layer`) and one substrate tie (`psub`: Activ ∩ pSD
-outside NWell, to Metal1, net `VSS`). Record `20261030-09fa1bd` (host `klt 0.8.1.dev849`, not the then-pinned `bf24d463`,
-which the `v0.9.0` bump has since superseded): `erc_status: clean`, `VDD` and `VSS` one island each, no
-`erc.unconnected_net`, `erc.supply_short` or `erc.missing_tie`.
+outside NWell, to Metal1, net `VSS`). The record the manifest cites, `20261224-83b43eb/x1y1`
+(klt v0.10.9, the pin; issue #215), reads `erc_status: clean`, `VDD` and `VSS` one island each, no
+`erc.unconnected_net`, `erc.supply_short` or `erc.missing_tie`, and antenna `pass` on 629/629
+gates. Its envelopes name repo-relative inputs only, so their `--check` passes in any checkout;
+the crossed-plan `20261030-09fa1bd` (host `klt 0.8.1.dev849`, not the then-pinned `bf24d463`,
+which the `v0.9.0` bump has since superseded), cited before #215, read the same on
+connectivity.
 
 The `erc` envelope records its spec path verbatim, and `klt signoff` re-reads that spec to grade
 item 11, so `flow/klt-flow.sh` passes the committed `layout/requests/erc-spec.json` by
@@ -99,8 +107,8 @@ in a clean checkout.
   workflow is the pin's only home, per `manifests/README.md` § "Rules") reads `power.tapless` —
   `true` here — instead of grading a built PDN on a tapless library as a missing grid
   (klayout-tools#4250, closing #4199). The committed grade
-  (`manifests/sg13g2-fpga.signoff.json`) is `met` on this record (`pdn: true`, `tapless: true`,
-  `power_connectivity_status: "match"`); the layout and the ERC run are unchanged.
+  (`manifests/sg13g2-fpga.signoff.json`) is `met` on the cited record (`pdn: true`, `tapless: true`,
+  `power_connectivity_status: "match"`), as it was on the crossed-plan record before #215.
 - **The PDN reaches the die boundary; the fabric adds nothing.** The tile request
   writes the documented `sg13g2` recipe as explicit straps with `extend_to_boundary` on
   the TopMetal1 and TopMetal2 straps (`layout/pin-plan.py`), which klt v0.10.9 carries for

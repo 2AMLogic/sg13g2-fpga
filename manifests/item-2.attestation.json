@@ -4,7 +4,7 @@
   "status": "pass",
   "t1_item": 2,
   "summary": "T1 item 2 (Layout): 3/3 attestation checks passed (klt signoff --attest)",
-  "source": "layout/records/20261030-09fa1bd/logic_tile_routed.gds",
+  "source": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.gds",
   "attestation": {
     "producer": "klt signoff --attest",
     "hash_algorithm": "sha256-raw-bytes",
@@ -15,7 +15,7 @@
         "check": "stream_readable",
         "role": "layout",
         "passed": true,
-        "content_hash": "sha256:339931777dce865e60e70c49dbc431aedf92e879b353c34180b5b2c417970bfa"
+        "content_hash": "sha256:515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b"
       },
       {
         "check": "top_cell_non_empty",
@@ -34,16 +34,18 @@
     ]
   },
   "provenance": {
-    "klt_version": "0.8.1.dev70+gce6583fe1e8f",
-    "klayout_version": "0.30.12",
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
       "path": {
-        "path": "layout/records/20261030-09fa1bd/logic_tile_routed.gds",
+        "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.gds",
         "scope": "repo"
       },
-      "content_hash": "sha256:339931777dce865e60e70c49dbc431aedf92e879b353c34180b5b2c417970bfa"
+      "content_hash": "sha256:515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b"
     }
   }
 }
