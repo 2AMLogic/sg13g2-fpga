@@ -143,45 +143,51 @@ if [[ -n "$NETLIST" ]]; then
 else notrun place-and-route "synthesize produced no netlist_path"; fi
 GDS=$(field place-and-route '.gds_path'); DEF=$(field place-and-route '.def_path')
 VLOG=$(field place-and-route '.verilog_path')
-# Keep the routed stream in the record: the DRC/LVS/ERC envelopes pin it by
-# content hash, and flow/build/ is untracked (T1 item 2 needs it committed).
-if [[ -n "$GDS" && -f "$(rel "$GDS")" ]]; then cp "$(rel "$GDS")" "$REC/$TOP.gds"; fi
+# Keep the routed stream and the as-built netlists in the record: the DRC, LVS
+# and ERC envelopes pin them by content hash and their `--check` re-hashes
+# them, and T1 item 2 needs the stream committed (flow/build/ is untracked).
+# Those steps read the record's copies, not flow/build/: klt names no path for
+# an input the repository excludes, so an input under flow/build/ leaves
+# `--check` nothing to re-hash.
+REC_GDS="$REC/$TOP.gds"
+if [[ -n "$GDS" && -f "$(rel "$GDS")" ]]; then cp "$(rel "$GDS")" "$REC_GDS"; fi
+if [[ -n "$VLOG" && -f "$(rel "$VLOG")" ]]; then cp "$(rel "$VLOG")" "$REC/$TOP.routed.v"; fi
 
 # 3. DRC
-if [[ -n "$GDS" ]]; then
-  step drc $KLT drc "$(rel "$GDS")" --deck sg13g2 --top "$TOP" "${PDK_ARGS[@]}" --format json
+if [[ -n "$GDS" && -f "$REC_GDS" ]]; then
+  step drc $KLT drc "$REC_GDS" --deck sg13g2 --top "$TOP" "${PDK_ARGS[@]}" --format json
 else notrun drc "place-and-route produced no gds_path"; fi
 
 # 4. LVS: extract the layout with every std cell abstracted, then compare it
 #    against the as-built (post-CTS) gate-level netlist from place-and-route.
-if [[ -n "$GDS" && -n "$VLOG" ]]; then
-  step extract $KLT extract "$(rel "$GDS")" --deck sg13g2 --top "$TOP" \
-      --abstract-cells 'sg13g2_*' --def-net-names -o "$B/$TOP.gate.spice" --format json
-  jq --arg l "$B/$TOP.gate.spice" --arg v "$(rel "$VLOG")" \
+if [[ -n "$GDS" && -f "$REC_GDS" && -n "$VLOG" ]]; then
+  step extract $KLT extract "$REC_GDS" --deck sg13g2 --top "$TOP" \
+      --abstract-cells 'sg13g2_*' --def-net-names -o "$REC/$TOP.gate.spice" --format json
+  jq --arg l "$REC/$TOP.gate.spice" --arg v "$REC/$TOP.routed.v" \
      '.layout.netlist=$l | .reference.netlist=$v' "$REQ/lvs.json" >"$B/lvs.json"
   step lvs $KLT lvs "$B/lvs.json" --format json
 else notrun lvs "place-and-route produced no gds_path/verilog_path"; fi
 
 # 5. ERC
-if [[ -n "$GDS" ]]; then
+if [[ -n "$GDS" && -f "$REC_GDS" ]]; then
   # The envelope records the spec path as given; flow/build/ is untracked, so pass
   # the committed spec (byte-identical to the build copy) by repo-relative path
   # for `klt signoff` to re-read it from a clean checkout (item 11).
   ERC_SPEC="$B/erc-spec.json"
   case "$REQ" in "$REPO"/*) ERC_SPEC="${REQ#"$REPO"/}/erc-spec.json";; esac
   # ERC uses the PDK's built-in antenna table and accepts only the selector.
-  step erc $KLT erc "$(rel "$GDS")" "$ERC_SPEC" --top "$TOP" --deck sg13g2 --pdk "$PDK" --format json
+  step erc $KLT erc "$REC_GDS" "$ERC_SPEC" --top "$TOP" --deck sg13g2 --pdk "$PDK" --format json
 else notrun erc "place-and-route produced no gds_path"; fi
 
 # 6. parasitics (FLOW_SPEF=1 only): SPEF from the routed GDS, net names and pins
 #    from the routed DEF so that OpenSTA can correlate the *D_NET blocks with
 #    the linked design.
 if [[ "$FLOW_SPEF" == 1 ]]; then
-  if [[ -n "$GDS" && -n "$DEF" ]]; then
-    step extract-parasitics $KLT extract "$(rel "$GDS")" --deck sg13g2 --top "$TOP" \
-        --abstract-cells 'sg13g2_*' --def-net-names --parasitics --spef "$B/$TOP.spef" \
-        --def-net-connections "$(rel "$DEF")" --def-pins "$(rel "$DEF")" \
-        --no-netlist --format json
+  if [[ -n "$GDS" && -f "$REC_GDS" && -n "$DEF" ]]; then
+    step extract-parasitics $KLT extract "$REC_GDS" --deck sg13g2 --top "$TOP" \
+         --abstract-cells 'sg13g2_*' --def-net-names --parasitics --spef "$B/$TOP.spef" \
+         --def-net-connections "$(rel "$DEF")" --def-pins "$(rel "$DEF")" \
+         --no-netlist --format json
   else notrun extract-parasitics "place-and-route produced no gds_path/def_path"; fi
 fi
 
@@ -205,8 +211,6 @@ if [[ "$FLOW_STA" == 1 ]]; then
     else
       [[ -f "$B/.klt/sta/sta_$TOP.tcl" ]] && cp "$B/.klt/sta/sta_$TOP.tcl" "$REC/$req.tcl"
     fi
-    # The as-built gate-level netlist the SDF was written against, kept next to it.
-    if [[ -n "$VLOG" && -f "$(rel "$VLOG")" ]]; then cp "$(rel "$VLOG")" "$REC/$TOP.routed.v"; fi
     # Post-route SDF (request .sdf=true): keep one per corner in the record, so
     # a gate-level klt functional-verification run can point options.sdf at it.
     if compgen -G "$B/.klt/sta/*.sdf" >/dev/null; then

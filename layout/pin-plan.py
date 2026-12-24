@@ -19,6 +19,11 @@ placed only on the two edges of each corner position that face out of the
 fabric, which makes the tile position-specific: four physical variants, one
 per LOGIC4 coordinate of the 2x2 grid.
 
+The PDN is the same in all four positions and is part of the plan because the
+abutment depends on it: the TopMetal1 and TopMetal2 straps of VDD and VSS run
+to the die bounds, so across a shared edge a strap meets the facing strap of
+the same net in the neighbour, at the same coordinate and on the same layer.
+
 Slot grids of OpenROAD's place_pins on this die (102.315 um square at 40 %
 utilization): Metal2 pins on the north/south edges sit on every other Metal2
 track, x = 0.48 * (2k + 1) um; Metal3 pins on the east/west edges on every
@@ -64,8 +69,24 @@ TRACK_GROUPS = [
 OPPOSITE = {"north": "south", "south": "north", "east": "west", "west": "east"}
 
 #: Everything of the request that does not depend on the position: the
-#: floorplan, the io layers, the clock, the PDN preset and the seed of the
-#: original constrained-pin run (measurements/20261024-tile-pin-placement.md).
+#: floorplan, the io layers, the clock, the PDN and the seed of the original
+#: constrained-pin run (measurements/20261024-tile-pin-placement.md).
+#: The PDN is the documented sg13g2 recipe written as explicit straps (a
+#: preset takes no straps), with `extend_to_boundary` on the two top metals:
+#: its TopMetal1 and TopMetal2 straps are drawn to the die bounds, so two
+#: abutting tiles meet strap to strap on every shared edge and each supply is
+#: one connected net with no stitch at the fabric level (klayout-tools#9946).
+POWER = {
+    "power_net": "VDD",
+    "ground_net": "VSS",
+    "straps": [
+        {"layer": "Metal1", "width_um": 0.44, "pitch_um": 7.56, "offset_um": 0, "followpins": True},
+        {"layer": "TopMetal1", "width_um": 2.2, "pitch_um": 75.6, "offset_um": 13.6, "spacing_um": 4.0,
+         "extend_to_boundary": True},
+        {"layer": "TopMetal2", "width_um": 2.2, "pitch_um": 75.6, "offset_um": 13.6, "spacing_um": 4.0,
+         "extend_to_boundary": True},
+    ],
+}
 BASE = {
     "engine": "openroad",
     "netlist": "__SYNTH_NETLIST__",
@@ -80,7 +101,7 @@ BASE = {
     },
     "io": {"layer_h": "Metal3", "layer_v": "Metal2"},
     "constraints": {"clock_port": "clk", "clock_period_ns": 20.0},
-    "power": {"preset": "sg13g2"},
+    "power": POWER,
     "seed": 1,
     "target_stage": "route",
 }

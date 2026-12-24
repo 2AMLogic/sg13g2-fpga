@@ -18,8 +18,12 @@ sim/build/
 sim/.work/
 # machine-local PDK override (sim/harness/pdk.py); never committed
 sim/pdk.local.json
-# synthesis / P&R scratch
-flow/build/
+# synthesis / P&R scratch. klt reports the path of a run's outputs only when
+# git does not exclude the directory of the request that produced them, so
+# the per-design directories under flow/build/ stay un-excluded as request
+# anchors and only their contents is scratch.
+flow/build/**
+!flow/build/**/
 # cocotb/Icarus build + result artifacts (verification/)
 sim_build/
 results.xml

@@ -17,7 +17,7 @@ Re-run against the pinned `klt` and the pinned KLayout engine
 (`flow/toolchain.json`) without touching the host install:
 
 ```bash
-KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.0 --with klayout==0.30.12 klt" layout/run.sh --all
+KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt" layout/run.sh --all
 ```
 
 The tile is position-specific (ADR-0006): each of the four corner positions of
@@ -52,7 +52,7 @@ committed report is rewritten). `layout/sdf-verify.sh` runs cleanly under the
 `uvx --from klayout-tools@git+…@v0.9.0` without the extra is enough for
 `run.sh`/`smoke` verbs); the pin bump does not retroactively re-pin any
 recorded result. Record `20261221-ae04d82/x1y1` is the first whose SDF reports
-were made under klt v0.10.0 (the current pin;
+were made under klt v0.10.0 (the pin until issue #190;
 [`measurements/20261221-tile-klt-0.10-rerun.md`](../measurements/20261221-tile-klt-0.10-rerun.md)).
 
 Requirements and traps are those of [`flow/README.md`](../flow/README.md) (docker `openroad`
@@ -87,7 +87,7 @@ in a clean checkout.
 - **`tapcell_master: null` is by klt's own design, and item 11 grades `met` on it.** klt documents
   `sg13g2_stdcell` as tapless and rejects a `power.tapcell` override
   (`docs/cli/place-and-route.md`, "Power delivery"), so the request cannot name one. The grader
-  changed, not the layout: the `klt` pinned in `.github/workflows/signoff.yml` (klt v0.10.0; that
+  changed, not the layout: the `klt` pinned in `.github/workflows/signoff.yml` (klt v0.10.9; that
   workflow is the pin's only home, per `manifests/README.md` § "Rules") reads `power.tapless` —
   `true` here — instead of grading a built PDN on a tapless library as a missing grid
   (klayout-tools#4250, closing #4199). The committed grade

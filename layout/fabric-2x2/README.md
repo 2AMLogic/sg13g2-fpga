@@ -97,7 +97,7 @@ Against the pinned toolchain, from the repo root (the engine gate refuses any
 other KLayout before PDK discovery or any record write):
 
 ```bash
-KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.0 --with klayout==0.30.12 klt" \
+KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt" \
   layout/fabric-2x2/run.sh --tile-record layout/records/20261216-55d0c0d
 uvx --from klayout==0.30.12 python layout/fabric-2x2/assemble.py --self-test \
   --tile-record x1y1=layout/records/20261216-55d0c0d/x1y1 \

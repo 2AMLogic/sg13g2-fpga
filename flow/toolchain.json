@@ -1,9 +1,9 @@
 {
   "klayout-tools": {
-    "release": "v0.10.0",
-    "reported_version": "0.10.0",
-    "source": "the same commit as .github/workflows/signoff.yml, which is the pin's only home (manifests/README.md, Rules: the pin lives only in signoff.yml, do not repeat the SHA elsewhere). The tag-agreement step in .github/workflows/signoff.yml checks on every run that this tag dereferences to that commit, failing the job on a mismatch, an absent tag or an unreachable remote. Previous pins: the v0.9.0 release tag (0.9.0, issue #99) and bf24d463fb3fc0f32b6f90d884086fc8946d74a8 (0.7.1.dev2056+gbf24d463fb3f, bumped for issue #14 / klayout-tools#3887, itself from the host uv-receipt.toml). v0.10.0 is the first release whose klt synthesize takes a per-invocation Yosys budget (--yosys-timeout-s / KLT_YOSYS_TIMEOUT_S, cap 3600 s; default 300 s), which the tile re-run recipe in measurements/20261221-tile-klt-0.10-rerun.md exports as KLT_YOSYS_TIMEOUT_S=3600.",
-    "reproduce": "uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.0 --with klayout==0.30.12 klt ..."
+    "release": "v0.10.9",
+    "reported_version": "0.10.9",
+    "source": "the same commit as .github/workflows/signoff.yml, which is the pin's only home (manifests/README.md, Rules: the pin lives only in signoff.yml, do not repeat the SHA elsewhere). The tag-agreement step in .github/workflows/signoff.yml checks on every run that this tag dereferences to that commit, failing the job on a mismatch, an absent tag or an unreachable remote. Previous pins: the v0.10.0 release tag (0.10.0, issue #79), the v0.9.0 release tag (0.9.0, issue #99) and bf24d463fb3fc0f32b6f90d884086fc8946d74a8 (0.7.1.dev2056+gbf24d463fb3f, bumped for issue #14 / klayout-tools#3887, itself from the host uv-receipt.toml). v0.10.9 carries power.straps[].extend_to_boundary (klayout-tools#9946), with which the tile PDN reaches the die boundary (issue #190), and the per-invocation Yosys budget of v0.10.0 (--yosys-timeout-s / KLT_YOSYS_TIMEOUT_S, cap 3600 s; default 300 s). It names no path for an input under a directory git excludes, so the runners keep their requests in the un-excluded flow/build/<design>/ directories (.gitignore) and read every stream an envelope names from its record (flow/klt-flow.sh).",
+    "reproduce": "uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt ..."
   },
   "yosys": {
     "version": "0.67+post",
