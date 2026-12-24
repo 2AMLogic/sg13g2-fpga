@@ -275,9 +275,14 @@ nothing was narrowed.
 
 ## Friction filed at 2AMLogic/klayout-tools
 
-- None new. #9946 (no request field to reach the die boundary) was closed by
-  #9948 and is what this record integrates. The path contract change above is
-  documented upstream behaviour, not a defect: it is what makes a committed
-  envelope name only files the checkout has.
+- #10993 (new, this run): under klt 0.10.9 a request in a git-ignored
+  directory reports no output paths, and `--check` cannot re-hash an excluded
+  input. It is documented behaviour (issues #9454, #9460, #9510) — it is what
+  makes a committed envelope name only files the checkout has — but a
+  `build/` directory is ignored as a whole in most repositories, so the
+  handles vanish without a warning. Worked around here as described under
+  "Tool integration"; no verdict depends on the workaround.
+- #9946 (no request field to reach the die boundary) was closed by #9948 and
+  is what this record integrates.
 - #9935 (`klt lvs` `flatten_reference` flattens library-cell stubs), filed
   from #189, is open and worked around as before.
