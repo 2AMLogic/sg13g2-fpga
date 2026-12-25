@@ -2,7 +2,7 @@
 # 2x2 LOGIC4 fabric layout: assemble the four position-specific tiles
 # (layout/fabric-2x2/assemble.py: one tile per LOGIC4 coordinate, each bringing
 # VDD and VSS to its shared die edges, so the abutment joins them with no
-# stitch), then klt drc / extract / lvs on the assembled stream and, per copy,
+# stitch), then klt drc / extract / lvs / erc on the assembled stream and, per copy,
 # an LVS control of that copy on its own against its committed tile netlist
 # (issue #189; abutment interface ADR-0006, #190).
 # No synthesis and no place-and-route: each tile is the committed record's
@@ -142,6 +142,18 @@ jq --arg l "$REC/fabric_2x2.gate.spice" --arg r "$REC/fabric_2x2.lvs.v" \
    '.layout.netlist=$l | .reference.netlist=$r' "$REQ/lvs.json" >"$B/lvs.json"
 step lvs $KLT lvs "$B/lvs.json" --format json
 
+# 4b. ERC on the assembled fabric: antenna on every gate (the inter-tile nets
+#     included) and one net per supply across the four tiles (issue #220). The
+#     spec declares each tile's prefixed supply label and ties them with
+#     same_net_as, so a broken join is erc.expected_short_missing. The spec is
+#     named repo-relative so `klt erc --check` re-reads it from a clean
+#     checkout. erc-links.json reduces the envelope to the per-supply and
+#     per-inter-tile-link results (erc-links.jq).
+step erc $KLT erc "$GDS" "${REQ#"$REPO"/}/erc-spec.json" --top fabric_2x2 --deck sg13g2 --pdk "$PDK" --format json
+jq --slurpfile asm "$REC/assemble.json" -f "$HERE/erc-links.jq" "$REC/erc.json" >"$REC/erc-links.json"
+ERC_LINKS_RC=$?
+[[ -s "$REC/erc-links.json" ]] || ERC_LINKS_RC=1
+
 # 5. per-copy control: each placed copy extracted on its own and compared with
 #    its own committed tile netlist, so a fabric-level finding can be told
 #    apart from a damaged copy
@@ -160,6 +172,12 @@ EXTRACTS="extract"; LVSES="lvs"
 for t in $TILES; do EXTRACTS="$EXTRACTS tile-$t-extract"; LVSES="$LVSES tile-$t-lvs"; done
 $KLT drc --check "$REC/drc.json" >"$REC/drc.check.txt" 2>&1; echo "$?" >"$REC/drc.check.rc"
 echo "== drc --check: exit $(cat "$REC/drc.check.rc")"
+if [[ -s "$REC/erc.json" ]]; then
+  $KLT erc --check "$REC/erc.json" >"$REC/erc.check.txt" 2>&1; echo "$?" >"$REC/erc.check.rc"
+else
+  echo skipped >"$REC/erc.check.rc"
+fi
+echo "== erc --check: exit $(cat "$REC/erc.check.rc")"
 for c in $EXTRACTS; do
   [[ -s "$REC/$c.json" ]] || { echo skipped >"$REC/$c.check.rc"; echo "== $c --check: skipped (no envelope)"; continue; }
   $KLT extract --check "$REC/$c.json" >"$REC/$c.check.txt" 2>&1; echo "$?" >"$REC/$c.check.rc"
@@ -183,20 +201,20 @@ for t in $TILES; do
     . + [{tile: ($t | ascii_upcase), net_count: ($e | j | .net_count),
           lvs: ($l | j | {status, mismatch_count, power_connectivity: .power_connectivity.status}), lvs_rc: ($rc | tonumber? // null)}]' <<<"$CONTROLS")
 done
-STEPS="assemble drc extract lvs $(
+STEPS="assemble drc extract lvs erc $(
   for t in $TILES; do printf 'tile-%s-extract tile-%s-lvs ' "$t" "$t"; done)"
 jq -n --arg record "$ID" --arg tile_record "$TILE_REL" --argjson controls "$CONTROLS" \
        --rawfile tiles "$(raw "$REC/tiles.json")" \
         --rawfile asm "$(raw "$REC/assemble.json")" --rawfile drc "$(raw "$REC/drc.json")" --rawfile ext "$(raw "$REC/extract.json")" \
-       --rawfile lvs "$(raw "$REC/lvs.json")" \
+       --rawfile lvs "$(raw "$REC/lvs.json")" --rawfile erc "$(raw "$REC/erc-links.json")" \
        --argjson rcs "$(for s in $STEPS; do printf '%s=%s\n' "$s" "$(rc_of "$s")"; done |
                        jq -Rn 'reduce inputs as $i ({}; ($i | split("=")) as $kv | .[$kv[0]] = ($kv[1] | tonumber? // (if . == "null" then null else . end)))')" \
-       --argjson checks "$(for s in drc $EXTRACTS $LVSES; do printf '%s=%s\n' "$s" "$(rc_of "$s.check")"; done |
+       --argjson checks "$(for s in drc erc $EXTRACTS $LVSES; do printf '%s=%s\n' "$s" "$(rc_of "$s.check")"; done |
                          jq -Rn 'reduce inputs as $i ({}; ($i | split("=")) as $kv | .[$kv[0]] = ($kv[1] | tonumber? // (if . == "null" then null else . end)))')" '
   def j: try fromjson catch null;
   ($asm | j) as $a | ($drc | j) as $d | ($ext | j) as $e | ($lvs | j) as $l |
   {
-    schema_version: 3, record: $record, issue: 190, top: "fabric_2x2",
+    schema_version: 4, record: $record, issue: 190, top: "fabric_2x2",
     inputs: $a.inputs, tile_record: $tile_record,
     tiles: ($a.tiles | to_entries | map({key: .key, value: (.value | {cell, geometry_sha256, netlist_sha256, pin_labels})}) | from_entries),
     pitch_um: $a.pitch_um,
@@ -211,6 +229,7 @@ jq -n --arg record "$ID" --arg tile_record "$TILE_REL" --argjson controls "$CONT
       drc: "klt drc (layout/fabric-2x2/requests/drc.json: deck sg13g2, top fabric_2x2, engine curated)",
       extract: "klt extract (layout/fabric-2x2/requests/extract.json: --abstract-cells sg13g2_*, --def-net-names)",
       lvs: "klt lvs (layout/fabric-2x2/requests/lvs.json: reference.form gate-level-verilog against the flat fabric reference)",
+      erc: "klt erc (layout/fabric-2x2/requests/erc-spec.json: deck sg13g2, pdk ihp-sg13g2, top fabric_2x2), reduced by layout/fabric-2x2/erc-links.jq to erc-links.json",
       tile_control: "klt extract + klt lvs (layout/fabric-2x2/requests/tile-extract.json, tile-lvs.json) per copy, reference = the committed logic_tile_routed.routed.v of that position"
     },
     exit_codes: $rcs,
@@ -223,6 +242,7 @@ jq -n --arg record "$ID" --arg tile_record "$TILE_REL" --argjson controls "$CONT
       extract: ($e | {status, net_count, pin_count}),
       lvs: ($l | {status, mismatch_count, error_count, category_counts, counts, power_connectivity: .power_connectivity.status,
                   anchored_pins: ([.mismatches[] | select(.category == "topology.top_level_pins_anchored") | .details.pin_count][0] // 0)}),
+      erc: ($erc | j | if . == null then null else del(.links) + {links: (.links | length)} end),
     },
     tile_control: $controls
   }' >"$REC/summary.json"
@@ -237,11 +257,12 @@ FAILED=0
 if [[ $SUMMARY_RC -ne 0 || ! -s "$REC/summary.json" ]]; then
   echo "summary writer failed (exit $SUMMARY_RC) or wrote nothing: $REC/summary.json" >&2; FAILED=1
 fi
+[[ $ERC_LINKS_RC -eq 0 ]] || { echo "erc-links reduction failed (exit $ERC_LINKS_RC): $REC/erc-links.json" >&2; FAILED=1; }
 [[ "$CHECK_TILES_RC" == 0 ]] || { echo "check-tiles: exit $CHECK_TILES_RC (see $REC/check-tiles.stdout)" >&2; FAILED=1; }
 for s in $STEPS; do
   [[ "$(rc_of "$s")" == 0 ]] || { echo "step $s: exit $(rc_of "$s") (see $REC/$s.stderr)" >&2; FAILED=1; }
 done
-for s in drc $EXTRACTS $LVSES; do
+for s in drc erc $EXTRACTS $LVSES; do
   [[ "$(rc_of "$s.check")" == 0 ]] || { echo "check $s: $(rc_of "$s.check")" >&2; FAILED=1; }
 done
 exit $FAILED
