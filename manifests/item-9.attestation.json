@@ -17,7 +17,7 @@
         "role": "testbench",
         "path": "flow/klt-engine-gate.sh",
         "passed": true,
-        "content_hash": "sha256:a4ef0b0adca1a635aa812d8ba5ce42d97824d2d554a61da0fe3245aef3580228"
+        "content_hash": "sha256:edfaab389191f32199d624d3b277980f5e51c19ca51b374fe54fd46be7d84182"
       },
       {
         "check": "present",
