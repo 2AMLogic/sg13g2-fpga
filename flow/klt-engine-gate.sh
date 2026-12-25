@@ -38,7 +38,7 @@ KLAYOUT_PIN_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/toolchain.json"
 replay_klt_stderr() { sed 's/^/  klt> /' "$KLT_STDERR" >&2; }
 
 klt_engine_gate() { # <wrapper invocation>
-  local probe resolved rc read_rc
+  local probe resolved rc read_rc release
   EXPECTED_KLAYOUT=$(jq -r '.klayout.version // empty' "$KLAYOUT_PIN_FILE" 2>/dev/null)
   local pin_rc=$?
   KLT_STDERR=$(mktemp)
@@ -61,8 +61,11 @@ klt_engine_gate() { # <wrapper invocation>
     exit 2
   elif [[ "$resolved" != "$EXPECTED_KLAYOUT" ]]; then
     replay_klt_stderr
+    # Only the recovery hint needs the tag, so it is read here: an unreadable
+    # tag leaves a placeholder and never changes the gate's verdict.
+    release=$(jq -r '.["klayout-tools"].release // empty' "$KLAYOUT_PIN_FILE" 2>/dev/null) || release=
     echo "klayout engine mismatch: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed $resolved. Select the pinned engine in the environment and rerun your original wrapper with it, e.g.
-  KLT=\"uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==$EXPECTED_KLAYOUT klt\" $1 (flow/README.md)" >&2
+  KLT=\"uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@${release:-<klayout-tools.release>} --with klayout==$EXPECTED_KLAYOUT klt\" $1 (flow/README.md)" >&2
     exit 2
   fi
 }

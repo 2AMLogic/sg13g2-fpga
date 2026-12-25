@@ -34,18 +34,18 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:28205e0a67ea52238fc0eda2f548835cf65d7bfd0b3044013653b788598a31de",
+        "content_hash": "sha256:616f9cbbb4c8d795eecd9b17c0da9a2caf6efeb3eb88b1d16f9568af8c62e555",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 1,
           "path": null,
-          "content_hash": "sha256:28205e0a67ea52238fc0eda2f548835cf65d7bfd0b3044013653b788598a31de",
+          "content_hash": "sha256:616f9cbbb4c8d795eecd9b17c0da9a2caf6efeb3eb88b1d16f9568af8c62e555",
           "input_verified": true,
           "members": [
             {
               "path": {
-                "path": "layout/records/20261027-5171c5d/logic_tile_routed_synth.v",
+                "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed_synth.v",
                 "scope": "repo"
               },
               "content_hash": "sha256:0ce67b670de22ff545140ccc4de7a4513731b80f015b6f5efc09071c6a29429c",
@@ -56,7 +56,7 @@
                 "path": "manifests/inventories/item-1.json",
                 "scope": "repo"
               },
-              "content_hash": "sha256:7450a89aa53d395a1b580897660ab9954c4ac3b8dd4474c7b58b238cf533b56d",
+              "content_hash": "sha256:c6302d37313fd8aeaa087f55fbfcf0fea0aeb28116a4fb692da50ad148992d38",
               "status": "verified"
             },
             {
@@ -90,7 +90,8 @@
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
             "check_count": 5,
-            "passed_count": 5
+            "passed_count": 5,
+            "description": "Design sources: the stamped tile RTL and the gate-level netlist klt synthesize derived from it, with the cheap re-hash freshness check."
           }
         }
       }
@@ -452,7 +453,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:02e219d83ee50f937f6191fe0e0f03a61049b4f474c79ecd0f9b8edd3fee3bef",
+        "content_hash": "sha256:3197eb3d5aab55411267e37858589a842cb29eb6448221f536219103d3a70d50",
         "input_verified": true,
         "exit_status": 0,
         "attestation": {
@@ -475,7 +476,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:3b3a38088a9e53b459599eca3d366d3ecf9135dfb36b1e9a763a70c8d6eb5569",
+        "content_hash": "sha256:19c9a6b285633086514ed9d35577467258da4e7f2f217d746bb5653885a721b8",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -484,7 +485,7 @@
             "path": "manifests/inventories/item-9.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:3b3a38088a9e53b459599eca3d366d3ecf9135dfb36b1e9a763a70c8d6eb5569",
+          "content_hash": "sha256:19c9a6b285633086514ed9d35577467258da4e7f2f217d746bb5653885a721b8",
           "input_verified": true,
           "summary": "T1 item 9 (Testbenches shipped): 85/85 attestation checks passed (klt signoff --attest)",
           "source": "manifests/inventories/item-9.json",
@@ -493,7 +494,7 @@
             "inventory_schema_version": 1,
             "check_count": 85,
             "passed_count": 85,
-            "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261027-5171c5d envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py), the gate-level cross-tile bench on the assembled fabric netlist (tb_fabric_gatelevel, issue #219), and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
+            "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261224-83b43eb/x1y1 envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py), the gate-level cross-tile bench on the assembled fabric netlist (tb_fabric_gatelevel, issue #219), and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
           }
         }
       }

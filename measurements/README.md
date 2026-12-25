@@ -6,7 +6,7 @@ is the product" — recorded results are append-only evidence).
 
 | Path | What |
 |---|---|
-| `characterization.md` | Tile characterization report (issue #40, T1 item 8) |
+| `characterization.md` | Tile characterization report on record `20261027-5171c5d` (issue #40); superseded, kept as written |
 | `20261018-tile-place-and-route.md` | Tile place-and-route, DRC, LVS: `logic_tile_routed` on SG13G2 (issue #9) |
 | `20261018-tile-timing.md` | Tile timing: `logic_tile_routed` at the SG13G2 core corners (issue #10) |
 | `20261023-tile-sdf.md` | Tile SDF-annotated gate-level re-simulation (issue #27, T1 item 7) |
@@ -25,5 +25,6 @@ is the product" — recorded results are append-only evidence).
 | `g3-fabric-2x2-bitstream/` | G3: bitstream-level test of the 2×2 fabric — cross-tile design replayed through the configuration port, one-bit perturbation detected (issue #65) |
 | `20261225-fabric-2x2-gatelevel/` | Cross-tile configuration on the assembled 2×2 fabric's LVS-matched netlist, with one-bit and cut-link negative controls; functional only (issue #219) |
 | `20261225-fabric-2x2-erc.md` | `klt erc` on the assembled 2×2 fabric: antenna `pass` on 2516/2516 gates with all 32 inter-tile links covered, `VDD` and `VSS` one net each, and a split-supply negative control (issue #220) |
+| `20261225-characterization.md` | Tile characterization report on the `20261224` tile and fabric records and the bench records (issue #218, T1 item 8; the cited report) |
 
 Append-only. Corrections go in a new record, not an edit to an existing one.
