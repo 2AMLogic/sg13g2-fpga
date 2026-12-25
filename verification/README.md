@@ -16,6 +16,7 @@ verification/run.sh --update-fixtures             # rewrite verification/bitstre
 verification/blinky.sh             # the one-command blinky (README § Reproduce): map verification/blinky/blinky.v, assemble its stream, simulate it; logs in flow/build/blinky-run/
 verification/fabric-2x2.sh         # G2 (issue #80): generate the 2×2 fabric, map cross_tile.v, `bit_gen` assemble, check the LOGIC4→LOGIC4 crossing; logs in flow/build/
 verification/fabric-2x2-bitstream.sh  # G3 (issue #65): the bitstream-level 2×2 test — multi-tile assembly (== `bit_gen`), fabric replay, one-bit perturbation detected; logs in flow/build/fabric-bitstream-2x2/
+verification/fabric-2x2-gatelevel.sh  # issue #219: the cross-tile configuration on the assembled 2×2 fabric netlist, with two negative controls; needs the ihp-sg13g2 PDK, klt and jq, so it is not part of the cold start
 ```
 
 Needs `iverilog`/`vvp` on `PATH` at the pinned version, `python3`, `uv`, `curl`.
@@ -34,6 +35,7 @@ Single process, no `-j`; each `vvp` run is bounded by `SIM_TIMEOUT_SECONDS`
 | `fixtures_*`, `assembler_reproduce` | `top_io.v`/`top_reg.v` map (yosys + nextpnr-generic) onto the generated fabric; the assembled stream is byte-identical to FABulous `bit_gen`; fixtures in `bitstream/` are reproducible | |
 | `tb_logic_tile_bitstream` (`comb`, `reg`) | a stream loaded through the frame interface configures the single-LOGIC4 harness so the mapped design behaves as its independent oracle; every used routing/LUT/FF bit flip is detected (`+mutate`); malformed streams are rejected (`+expect_reject`) | see below |
 | `verification/fabric-2x2-bitstream.sh` (G3) | All three mapped streams (`cross_tile`, `top_io`, `top_reg`) match FABulous `bit_gen`. The cross-tile stream passes 96 simulation checks through the configuration port. Flipping one `INIT` bit produces the expected 32 failures. Five hashes tie the generated fabric, cross-tile route and stream to G2. | routing quality, timing, area; the FF path and the wider routing space stay covered by the single-tile mutate sweep |
+| `verification/fabric-2x2-gatelevel.sh` (#219) | The LVS-matched netlist of the assembled 2×2 fabric, with the decoded `cross_tile.cfg` on its `cfg` buses, passes 96 checks; `perturbed.cfg` fails 32 and a cut `x2y1_w_out[0]` fails 48. The bench supplies three harness loopbacks and forces 19 LUT input pins (listed in `gatelevel/tb_fabric_gatelevel.v`) | frame-stream loading, timing, the FF path, unused routing and LUTs |
 
 `verification/test-fixtures-regenerate-fail.sh` is the committed regression
 test for the fixture-stage FAIL path (issue #153): driving
@@ -68,7 +70,10 @@ same-index stand-in, not a verified Wilton-class matrix; no inter-tile routing;
 no timing; no area. Sibling gaps G5 and G6 are inherited open. Nothing here
 says the fabric is verified. The 2×2 demonstration fabric's bitstream-level
 test is `verification/fabric-2x2-bitstream.sh` (G3,
-`measurements/g3-fabric-2x2-bitstream/`); its layout is not assembled.
+`measurements/g3-fabric-2x2-bitstream/`). On the assembled layout's netlist,
+`verification/fabric-2x2-gatelevel.sh` applies the same decoded configuration
+directly to the `cfg` buses (`measurements/20261225-fabric-2x2-gatelevel/`):
+functional only, no frame stream, no timing.
 
 Benches `tb_lut_basis`, `tb_route_diag`, `tb_ctrl_route` and `tb_output_route`
 run on streams from the vendored generators in `common/flow/`, and

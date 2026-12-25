@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 9,
-  "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261027-5171c5d envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py) and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke.",
+  "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261027-5171c5d envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py), the gate-level cross-tile bench on the assembled fabric netlist (tb_fabric_gatelevel, issue #219), and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke.",
   "testbenches": [
     "verification/common/sim/tb_lut4_slice.v",
     "verification/common/sim/tb_logic_tile.v",
@@ -35,6 +35,8 @@
     "verification/gatelevel/test_tile_sdf.py",
     "verification/fixtures-regenerate.sh",
     "verification/fabric-2x2-bitstream.sh",
+    "verification/gatelevel/tb_fabric_gatelevel.v",
+    "verification/fabric-2x2-gatelevel.sh",
     "rtl/fabric-2x2/io_overlay.py",
     "verification/test-fixtures-regenerate-fail.sh",
     "verification/test-toolchain-pins.sh",

@@ -22,7 +22,7 @@ LVS-clean.**
 | Tile RTL and fabric description pass bitstream-level tests | done for the single-tile harness | `measurements/v2-stream-benches/summary.txt`: 24 PASS, 0 FAIL, 0 NOT-RUN (#11, #68, PR #71) |
 | Tile layout DRC/LVS-clean | done | `layout/records/20261224-83b43eb/x1y1/` (`drc.json`, `lvs.json`, `erc.json`, committed GDS), the X1Y1 position-specific tile, cited by the manifest (#215); all four position-specific tiles `layout/records/20261224-83b43eb/{x1y1,x2y1,x1y2,x2y2}/` are DRC `clean`, LVS `match` and ERC `clean`, their VDD and VSS straps reaching the die boundary (#190) |
 | Tile timing characterized | done at a 20.0 ns period | `layout/records/20261224-83b43eb/x1y1/` `sta.json` (three claim corners), `sta-info.json`, SDF re-runs on its routed netlist (#10, #27, #215); every position of `20261224-83b43eb` and of `20261216-55d0c0d` closes at the same period |
-| Demonstration fabric assembled and re-verified | **in progress** — the 2×2 `LOGIC4` description is generated, a cross-tile design places, routes and assembles a reference bitstream (#80), and the inter-tile bitstream-level *test* (#65) replays that design through the fabric's configuration port with its one-bit negative control detected, which is spec row 4's functional evidence at the 2×2 fallback size; the 2×2 *layout* is assembled from the position-specific tiles, DRC `clean` and LVS `match` — all 32 inter-tile links, no other join across a shared edge, and one net per supply made by the tiles' own straps meeting at the shared edges, with no stitch — which is spec row 6's fabric half (#189, #190). The bitstream-level test has not been run against the physical fabric | `measurements/g2-fabric-2x2-generation/`; `measurements/g3-fabric-2x2-bitstream/`; `measurements/20261215-fabric-2x2-layout.md`; `measurements/20261216-fabric-abutment.md`; `measurements/20261224-tile-supplies-to-die-edge.md` |
+| Demonstration fabric assembled and re-verified | **in progress** — the 2×2 `LOGIC4` description is generated, a cross-tile design places, routes and assembles a reference bitstream (#80), and the inter-tile bitstream-level *test* (#65) replays that design through the fabric's configuration port with its one-bit negative control detected, which is spec row 4's functional evidence at the 2×2 fallback size; the 2×2 *layout* is assembled from the position-specific tiles, DRC `clean` and LVS `match` — all 32 inter-tile links, no other join across a shared edge, and one net per supply made by the tiles' own straps meeting at the shared edges, with no stitch — which is spec row 6's fabric half (#189, #190). The cross-tile test's decoded configuration, driven onto the `cfg` buses of the fabric's LVS-matched netlist, passes 96 checks with harness loopbacks and forced LUT inputs supplied by the bench (#219; functional only, no frame stream, no timing) | `measurements/g2-fabric-2x2-generation/`; `measurements/g3-fabric-2x2-bitstream/`; `measurements/20261215-fabric-2x2-layout.md`; `measurements/20261216-fabric-abutment.md`; `measurements/20261224-tile-supplies-to-die-edge.md`; `measurements/20261225-fabric-2x2-gatelevel/` |
 | Shuttle seat, measured silicon | not started | none |
 
 Evidence grade: `manifests/sg13g2-fpga.signoff.json` (klt v0.10.9 grader,
@@ -48,10 +48,15 @@ Not covered by that grade, per the records:
   fallback size, not physical evidence, and it carries no timing (FABulous's
   placeholder BEL delay, no SG13G2 characterized number). The 2×2 layout
   (`measurements/20261216-fabric-abutment.md`, #190) has the wiring G3 verified
-  — same-letter facing pairs, 32 of 32 links joined by the abutment — but the
-  two have not been exercised together: the physical fabric's 636 configuration
-  ports and 4 clocks have no load path other than driving those ports, and no
-  test drives them. The earlier crossed assembly
+  — same-letter facing pairs, 32 of 32 links joined by the abutment. #219
+  (`measurements/20261225-fabric-2x2-gatelevel/`) applies G3's decoded
+  configuration to the netlist that LVS matched and passes the same 96 checks,
+  with a one-bit perturbation (32 failures) and a cut inter-tile link detected.
+  That run is functional only, with no timing. The bench supplies the three
+  harness loopbacks and forces 19 LUT input pins, and drives the 632 `cfg` bits
+  directly: the physical fabric's 632 configuration bits and 4 clocks have no
+  load path other than driving those ports, and no FABulous frame stream has
+  been loaded on it. The earlier crossed assembly
   (`measurements/20261215-fabric-2x2-layout.md`) stays recorded as the
   mismatch that motivated the position-specific pin plan (ADR-0006).
 - The supplies of the 2×2 fabric are one connected net each by abutment
@@ -162,11 +167,14 @@ stable for the cross-references in Next).
   pass, the negative control fails as intended), and the regenerated
   `manifests/sg13g2-fpga.signoff.json` still reads T1.
 - **Drive the bitstream-level test at the physical fabric** (the seam between
-  G3 and #190). Done when: a test loads a FABulous frame stream into the
-  assembled fabric's configuration ports — through the 636 `cfg` ports and 4
-  `clk` as they are, or through an in-tile configuration memory with the
-  FABulous `FrameData`/`FrameStrobe` chain (the option ADR-0006 rejected for
-  now) — and the cross-tile design of G3 passes on it.
+  G3 and #190). Partly done (#219): G3's cross-tile design passes on the
+  fabric netlist with its decoded configuration driven directly onto the `cfg`
+  buses (`measurements/20261225-fabric-2x2-gatelevel/`). Still open. Done when:
+  a test loads a FABulous frame stream into the assembled fabric's
+  configuration ports — through the 632 `cfg` bits and 4 `clk` as they are, or
+  through an in-tile configuration memory with the FABulous
+  `FrameData`/`FrameStrobe` chain (the option ADR-0006 rejected for now) — and
+  the cross-tile design of G3 passes on it.
 - **Ratify a measured tile area** (spec row 3 Target; after Now 1). Done
   when: a decision record in `spec/decisions/` fixes the area and aspect
   figure from a named record.
