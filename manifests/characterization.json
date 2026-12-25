@@ -3,8 +3,8 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 8,
-  "summary": "T1 item 8 (Characterization report): one row per ratified spec row from layout/records/20261027-5171c5d; rows 4 and the fabric half of row 6 are recorded as no evidence; power is a default-activity estimate; no Fmax claimed",
-  "source": "measurements/characterization.md",
+  "summary": "T1 item 8 (Characterization report): one row per ratified spec row from layout/records/20261224-83b43eb/x1y1, the 2x2 fabric record 20261224-d445c14 and the bench records; row 4 is evidenced at 2x2 only, fabric ERC/antenna is no evidence; power is a default-activity estimate; no Fmax claimed",
+  "source": "measurements/20261225-characterization.md",
   "provenance": {
     "klt_version": "0.8.0",
     "klayout_version": null,
@@ -12,10 +12,10 @@
     "deck": null,
     "input": {
       "path": {
-        "path": "measurements/characterization.md",
+        "path": "measurements/20261225-characterization.md",
         "scope": "repo"
       },
-      "content_hash": "sha256:02e219d83ee50f937f6191fe0e0f03a61049b4f474c79ecd0f9b8edd3fee3bef"
+      "content_hash": "sha256:3197eb3d5aab55411267e37858589a842cb29eb6448221f536219103d3a70d50"
     }
   }
 }

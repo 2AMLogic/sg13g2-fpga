@@ -16,7 +16,7 @@ set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
 KLT=${KLT:-klt}
-REC=${REC:-$REPO/layout/records/20261027-5171c5d}
+REC=${REC:-$REPO/layout/records/20261224-83b43eb/x1y1}
 TOP=logic_tile_routed
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 for s in $(jq -r '.sources[]' "$HERE/requests/synthesize.json"); do

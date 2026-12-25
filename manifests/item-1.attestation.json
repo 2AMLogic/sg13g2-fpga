@@ -36,14 +36,14 @@
       {
         "check": "present",
         "role": "derived",
-        "path": "layout/records/20261027-5171c5d/logic_tile_routed_synth.v",
+        "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed_synth.v",
         "passed": true,
         "content_hash": "sha256:0ce67b670de22ff545140ccc4de7a4513731b80f015b6f5efc09071c6a29429c"
       },
       {
         "check": "command",
         "role": "freshness",
-        "target": "layout/records/20261027-5171c5d/logic_tile_routed_synth.v",
+        "target": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed_synth.v",
         "generator": "klt synthesize layout/requests/synthesize.json (layout/run.sh)",
         "argv": [
           "layout/check-synth-fresh.sh",
@@ -53,18 +53,21 @@
         "exit_status": 0,
         "passed": true
       }
-    ]
+    ],
+    "description": "Design sources: the stamped tile RTL and the gate-level netlist klt synthesize derived from it, with the cheap re-hash freshness check."
   },
   "provenance": {
-    "klt_version": "0.9.0",
-    "klayout_version": null,
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
       "paths": [
         {
           "path": {
-            "path": "layout/records/20261027-5171c5d/logic_tile_routed_synth.v",
+            "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed_synth.v",
             "scope": "repo"
           },
           "content_hash": "sha256:0ce67b670de22ff545140ccc4de7a4513731b80f015b6f5efc09071c6a29429c"
@@ -74,7 +77,7 @@
             "path": "manifests/inventories/item-1.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:7450a89aa53d395a1b580897660ab9954c4ac3b8dd4474c7b58b238cf533b56d"
+          "content_hash": "sha256:c6302d37313fd8aeaa087f55fbfcf0fea0aeb28116a4fb692da50ad148992d38"
         },
         {
           "path": {
@@ -98,7 +101,7 @@
           "content_hash": "sha256:670559dfb7e57cb8b9b636a211187406e9c9f6e09a9b5ff2c044024030a7a4aa"
         }
       ],
-      "content_hash": "sha256:28205e0a67ea52238fc0eda2f548835cf65d7bfd0b3044013653b788598a31de"
+      "content_hash": "sha256:616f9cbbb4c8d795eecd9b17c0da9a2caf6efeb3eb88b1d16f9568af8c62e555"
     }
   }
 }
