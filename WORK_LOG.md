@@ -8,6 +8,11 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ## Entries
 
+### 2026-12-25
+
+- **PR #224**: verification: run the cross-tile configuration test on the assembled 2x2 fabric netlist
+- **Issue #219** (closed): Run the cross-tile configuration test on the assembled 2x2 fabric netlist
+
 ### 2026-12-24
 
 - **PR #216**: feat(signoff): re-cite the manifest on the position-specific X1Y1 tile (#215)
