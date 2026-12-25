@@ -59,6 +59,10 @@ unset GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE GIT_INDEX_FILE
 git init -q
 mkdir -p flow/smoke layout/fabric-2x2 rtl/common tiles
 cp "$REPO/flow/klt-flow.sh" "$REPO/flow/klt-engine-gate.sh" "$REPO/flow/toolchain.json" flow/
+# The scratch copy names a klt tag no release carries, so the mismatch hint
+# can only match it by reading flow/toolchain.json.
+KLT_TAG=v0.0.0-engine-gate-check
+jq --arg tag "$KLT_TAG" '.["klayout-tools"].release = $tag' "$REPO/flow/toolchain.json" >flow/toolchain.json
 cp "$REPO/flow/smoke/"{run.sh,counter.v,*.json} flow/smoke/
 cp "$REPO/layout/run.sh" layout/
 cp "$REPO/layout/fabric-2x2/run.sh" layout/fabric-2x2/
@@ -240,7 +244,7 @@ cli_cases() {
   case_run "$build" "$recs" empty no "$skip" "${wrapper[@]}" -- "reported no .klayout_version" \
     "stub: version probe wrote nothing"
   case_run "$build" "$recs" mismatch no "$skip" "${wrapper[@]}" -- "mismatch: required 0.30.12" \
-    "observed 0.30.13" 'KLT="uvx' "rerun your original wrapper" "$hint" \
+    "observed 0.30.13" 'KLT="uvx' "klayout-tools@$KLT_TAG --with" "rerun your original wrapper" "$hint" \
     "stub: version probe reported a different engine"
 }
 
