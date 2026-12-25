@@ -4,7 +4,7 @@
 carries it up the README's maturity ladder, with every claim backed by a
 committed record.
 
-Status as of 2026-12-24, `main` @ `e3d8e70`; Now/Blocked tracker links
+Status as of 2026-12-25, `main` @ `88d2c50`; Now/Blocked tracker links
 synced 2026-12-07.
 `WORK_PLAN.md` is the generated label-state view; this file says where the
 work stands and what comes next.
@@ -69,18 +69,13 @@ Not covered by that grade, per the records:
   `rtl/common/fabulous/fabric.csv` and the generated 2×2 `LOGIC4` fabric in
   `rtl/fabric-2x2/fabric.csv`.
 - ERC antenna passes in the cited record (629/629 gates, worst ratio 69.48
-  against the 200.0 limit) since the re-citation (#215); the item-8
-  characterization report still describes its `20261027-5171c5d` record, where
-  it was `not_checked`. Metal density is `unsupported`; power is a
+  against the 200.0 limit) since the re-citation (#215). Fabric ERC and antenna
+  have not been run (#220). Metal density is `unsupported`; power is a
   default-activity estimate; no Fmax is claimed
-  (`measurements/characterization.md`, Disclosures).
+  (`measurements/20261225-characterization.md`, Disclosures).
 
 Drift picked up below:
 
-- `measurements/characterization.md` (T1 item 8) and the item-1, item-9 and
-  item-10 inventories still cite record `20261027-5171c5d`; the report also
-  cites the V1 bench record (5 NOT-RUN). The rest of the manifest cites
-  `layout/records/20261224-83b43eb/x1y1/` (#215), and V2 has no NOT-RUN row.
 - klt pins in the records: `flow/toolchain.json` names the `v0.10.9` release
   tag CI grades with; the cited record `20261224-83b43eb/x1y1` (#190) was
   produced by `v0.10.9`, the same build, the position-specific tile records
@@ -101,31 +96,16 @@ Drift picked up below:
 
 ## Now
 
-One pull request each. None startable today — item 1 is parked with its
-block named below, and items 2, 3 and 4 are done (kept annotated, numbers
-stable for the cross-references in Next).
+One pull request each. Items 1 to 4 are done (kept annotated, numbers stable
+for the cross-references in Next).
 
 1. **Re-run the tile flow on one released klt and record what the closed
-   upstream gaps now give** (#79). The pin half is already on `main` — #99
-   moved `flow/toolchain.json` to the v0.9.0 release tag CI grades with and
-   named it in the `flow/README.md` / `layout/README.md` reproduce commands;
-   what remains is the `flow/klt-flow.sh` erc-args fix, `layout/run.sh` and
-   the STA/SDF steps, and a new `layout/records/<id>/`.
-   **Parked — not startable today.** klt's `DEFAULT_YOSYS_TIMEOUT_S = 300.0` in
-   `synthesize.py` has no CLI/request/env override, and the `layout/run.sh`
-   synthesize step does not fit it on a co-tenanted worker (measured: ABC on
-   `logic_tile_switch_matrix` >25 min; the identical script fit 300 s on
-   2026-10-30) — it needs an off-peak window or a drained worker. Resume state:
-   the pin bump is on `main` (#99); the `flow/klt-flow.sh` erc-args fix is
-   still only on `feature/issue-79` @ `369906e`; the flow record is not yet
-   made. Not reproduced on 2026-12-16: the four positions of
-   `layout/records/20261216-55d0c0d` (#190) each ran the full `layout/run.sh`
-   on the pinned v0.9.0 with the synthesize step inside its 300 s timeout, so
-   the timeout depends on the host load rather than the request.
-   Done when: the record's envelopes pass `--check` and a new `measurements/`
-   note states, for antenna (klayout-tools#3784), n-well tie (#4194), SPEF
-   annotation (#3900) and NWell rules (#3571), whether the gap is closed,
-   quoting the envelope field.
+   upstream gaps now give** (#79) — done: PR #205 re-recorded the `x1y1` tile
+   on klt v0.10.0 (`layout/records/20261221-ae04d82/x1y1/`) with the ERC step
+   given the PDK argument, and
+   `measurements/20261221-tile-klt-0.10-rerun.md` states what each closed gap
+   reports: antenna checked and passed, the other gaps closed, partly closed or
+   still disclosed as that note says, quoting the envelope fields.
 2. **Generate a 2×2 `LOGIC4` fabric and map a cross-tile design** (#80; the
    part of #65 that does not need the single-tile assembler or bench) —
    done: PR #87 committed the 2×2 `rtl/fabric-2x2/fabric.csv`, the
@@ -149,11 +129,11 @@ stable for the cross-references in Next).
 
 ## Next
 
-- **New characterization record and manifest re-citation** (after Now 1).
-  Done when: a new append-only characterization report cites the new layout
-  record and the V2 bench record, `manifests/characterization.json`, the
-  item-1, item-9 and item-10 inventories cite one record, and the regenerated
-  `manifests/sg13g2-fpga.signoff.json` still reads T1.
+- **New characterization record and manifest re-citation** — done (#218):
+  `measurements/20261225-characterization.md` cites the
+  `20261224-83b43eb/x1y1` tile record, the `20261224-d445c14` fabric record and
+  the V2 bench record, and the item-8 envelope and the item-1 and item-9
+  inventories are re-cited on them.
 - **2×2 fabric layout** — done (#190): the position-specific tiles
   (`layout/records/20261224-83b43eb/`) bring VDD and VSS to their shared
   die edges on klt v0.10.9 and assemble, with no stitch, into a fabric with
@@ -204,5 +184,5 @@ stable for the cross-references in Next).
 
 - New tile types, wider routing, or a fabric above 4×4 (spec scope).
 - Any timing, area or pitch figure inherited from sky130, or benchmarking
-  against it (`measurements/characterization.md`).
+  against it (`measurements/20261225-characterization.md`).
 - TopMetal1/TopMetal2 signal routing without a decision record (spec row 2).

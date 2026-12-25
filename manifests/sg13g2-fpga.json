@@ -4,7 +4,7 @@
   "evidence": {
     "1": {
       "file": "manifests/item-1.attestation.json",
-      "content_hash": "sha256:28205e0a67ea52238fc0eda2f548835cf65d7bfd0b3044013653b788598a31de"
+      "content_hash": "sha256:616f9cbbb4c8d795eecd9b17c0da9a2caf6efeb3eb88b1d16f9568af8c62e555"
     },
     "2": {
       "file": "manifests/item-2.attestation.json",
@@ -50,11 +50,11 @@
     },
     "8": {
       "file": "manifests/characterization.json",
-      "content_hash": "sha256:02e219d83ee50f937f6191fe0e0f03a61049b4f474c79ecd0f9b8edd3fee3bef"
+      "content_hash": "sha256:3197eb3d5aab55411267e37858589a842cb29eb6448221f536219103d3a70d50"
     },
     "9": {
       "file": "manifests/item-9.attestation.json",
-      "content_hash": "sha256:3b3a38088a9e53b459599eca3d366d3ecf9135dfb36b1e9a763a70c8d6eb5569"
+      "content_hash": "sha256:19c9a6b285633086514ed9d35577467258da4e7f2f217d746bb5653885a721b8"
     },
     "10": {
       "file": "manifests/item-10.attestation.json",
