@@ -1,0 +1,415 @@
+{
+  "schema_version": 4,
+  "record": "20261225-db589e1",
+  "issue": 190,
+  "top": "fabric_2x2",
+  "inputs": {
+    "fabric_csv": {
+      "path": "rtl/fabric-2x2/fabric.csv",
+      "sha256": "209bfec3752b3955b69003ab70d674e18a28871ef8cef8ff96ad48558e75328a"
+    },
+    "tile_csv": {
+      "path": "rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv",
+      "sha256": "bcb5e1322959a1e8e1fba7748a3c32030431b6e51ffe8d9c8293f099c332de61"
+    },
+    "tile_x1y1_gds": {
+      "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.gds",
+      "sha256": "515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b"
+    },
+    "tile_x1y1_verilog": {
+      "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.routed.v",
+      "sha256": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3"
+    },
+    "tile_x1y2_gds": {
+      "path": "layout/records/20261224-83b43eb/x1y2/logic_tile_routed.gds",
+      "sha256": "1db4342db63c43f8b665df1ec99f7f3ee1f9d6a2cd85204a8241947ed9f49862"
+    },
+    "tile_x1y2_verilog": {
+      "path": "layout/records/20261224-83b43eb/x1y2/logic_tile_routed.routed.v",
+      "sha256": "aa1b4f78703e998ce12b105e3f2a515e93e60211a62bfbf6bfb479be247d7289"
+    },
+    "tile_x2y1_gds": {
+      "path": "layout/records/20261224-83b43eb/x2y1/logic_tile_routed.gds",
+      "sha256": "c6299871e414e31675a65b3ba6be0d19276c2a8165f3aa2710d2ecbbd3401154"
+    },
+    "tile_x2y1_verilog": {
+      "path": "layout/records/20261224-83b43eb/x2y1/logic_tile_routed.routed.v",
+      "sha256": "8a9fd89da434c4c8564ef90a47cd7b8d66a2646be761d1605721f3e0762cfa69"
+    },
+    "tile_x2y2_gds": {
+      "path": "layout/records/20261224-83b43eb/x2y2/logic_tile_routed.gds",
+      "sha256": "b7a1d4420677e3ceba381d0a5b3c54b8ba7531a867a61d61943b928b9bd5e37d"
+    },
+    "tile_x2y2_verilog": {
+      "path": "layout/records/20261224-83b43eb/x2y2/logic_tile_routed.routed.v",
+      "sha256": "3a2aa561cdd64c06d8deb48a1d63ed5823696f2e01c5810a2318430cecc65cc3"
+    }
+  },
+  "tile_record": "layout/records/20261224-83b43eb",
+  "tiles": {
+    "X1Y1": {
+      "cell": "logic_tile_routed",
+      "geometry_sha256": "4dd47f4d226aa9218d4de542a9342826e1a61ffbc52f2a7abc1447b35351641f",
+      "netlist_sha256": "a55d114099f4af779ac45df98dd75f56a1295506e136f8d8ef1c1f3f45213ed3",
+      "pin_labels": 193
+    },
+    "X1Y2": {
+      "cell": "logic_tile_routed",
+      "geometry_sha256": "d7937c7503b5af3f8050ecbb45ad0f12632aeac4671833e957e9940772b5824d",
+      "netlist_sha256": "aa1b4f78703e998ce12b105e3f2a515e93e60211a62bfbf6bfb479be247d7289",
+      "pin_labels": 193
+    },
+    "X2Y1": {
+      "cell": "logic_tile_routed",
+      "geometry_sha256": "d649d9a99575b0c1026f89aecd26a0839fb1ef5bcc87ed600c4478a60e7ddacc",
+      "netlist_sha256": "8a9fd89da434c4c8564ef90a47cd7b8d66a2646be761d1605721f3e0762cfa69",
+      "pin_labels": 193
+    },
+    "X2Y2": {
+      "cell": "logic_tile_routed",
+      "geometry_sha256": "a2e03f859c4a34792fbb432ea7e584f58581315e1f2f02189a916f00e62324e7",
+      "netlist_sha256": "3a2aa561cdd64c06d8deb48a1d63ed5823696f2e01c5810a2318430cecc65cc3",
+      "pin_labels": 193
+    }
+  },
+  "pitch_um": {
+    "x": 102.315,
+    "y": 102.315
+  },
+  "standalone_tiles": {
+    "status": "ok",
+    "findings": []
+  },
+  "fabric": {
+    "top": "fabric_2x2",
+    "gds_sha256": "ab999e93eb47065e5574a99e09f8b873a52848426658d0ce688fa598a8a9c781",
+    "bbox_um": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 204.63,
+      "top": 204.63
+    },
+    "logic_tiles": [
+      "X1Y1",
+      "X1Y2",
+      "X2Y1",
+      "X2Y2"
+    ]
+  },
+  "reference": {
+    "sha256": "c7f6521ea9d3a66ebabe69c83e76038953146a421f13e63c3ebb7a1558ba4c66",
+    "top": "fabric_2x2",
+    "form": "flat: each position's committed gate-level tile inlined once at its coordinate, cells and internal nets prefixed with the coordinate",
+    "cells_per_tile": {
+      "X1Y1": 188,
+      "X1Y2": 188,
+      "X2Y1": 188,
+      "X2Y2": 188
+    },
+    "cell_count": 752,
+    "port_count": 24
+  },
+  "tools": {
+    "klt": {
+      "klt_version": "0.10.9",
+      "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+      "klayout_version": "0.30.12",
+      "pdk": {
+        "name": "ihp-sg13g2",
+        "source": "PDK_ROOT environment variable",
+        "version": "fetched:0.3.0",
+        "install": {
+          "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
+          "version": "0.3.0",
+          "via": "artifact-broker",
+          "synced": "2026-12-11T08:38:39Z"
+        },
+        "store_layout": "flat"
+      }
+    },
+    "assembler": {
+      "klayout_version": "0.30.12",
+      "python_version": "3.13.17"
+    }
+  },
+  "commands": {
+    "check_tiles": "KLT_PY layout/fabric-2x2/assemble.py --tile-record <pos>=<tile-record>/<pos> (x4) --fabric-csv rtl/fabric-2x2/fabric.csv --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv --check-tiles (standalone tiles: every supply reaches each shared die edge; facing straps agree)",
+    "assemble": "KLT_PY layout/fabric-2x2/assemble.py --tile-record <pos>=<tile-record>/<pos> (x4) --fabric-csv rtl/fabric-2x2/fabric.csv --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv --out-dir flow/build/fabric-2x2 (no stitch: the tile straps reach their die bounds)",
+    "drc": "klt drc (layout/fabric-2x2/requests/drc.json: deck sg13g2, top fabric_2x2, engine curated)",
+    "extract": "klt extract (layout/fabric-2x2/requests/extract.json: --abstract-cells sg13g2_*, --def-net-names)",
+    "lvs": "klt lvs (layout/fabric-2x2/requests/lvs.json: reference.form gate-level-verilog against the flat fabric reference)",
+    "erc": "klt erc (layout/fabric-2x2/requests/erc-spec.json: deck sg13g2, pdk ihp-sg13g2, top fabric_2x2), reduced by layout/fabric-2x2/erc-links.jq to erc-links.json",
+    "tile_control": "klt extract + klt lvs (layout/fabric-2x2/requests/tile-extract.json, tile-lvs.json) per copy, reference = the committed logic_tile_routed.routed.v of that position"
+  },
+  "exit_codes": {
+    "assemble": 0,
+    "drc": 0,
+    "extract": 0,
+    "lvs": 0,
+    "erc": 0,
+    "tile-x1y1-extract": 0,
+    "tile-x1y1-lvs": 0,
+    "tile-x1y2-extract": 0,
+    "tile-x1y2-lvs": 0,
+    "tile-x2y1-extract": 0,
+    "tile-x2y1-lvs": 0,
+    "tile-x2y2-extract": 0,
+    "tile-x2y2-lvs": 0
+  },
+  "check_exit_codes": {
+    "drc": 0,
+    "erc": 0,
+    "extract": 0,
+    "tile-x1y1-extract": 0,
+    "tile-x1y2-extract": 0,
+    "tile-x2y1-extract": 0,
+    "tile-x2y2-extract": 0,
+    "lvs": 0,
+    "tile-x1y1-lvs": 0,
+    "tile-x1y2-lvs": 0,
+    "tile-x2y1-lvs": 0,
+    "tile-x2y2-lvs": 0
+  },
+  "verdicts": {
+    "assembly": {
+      "status": "ok",
+      "findings": [],
+      "fabric_links": 32,
+      "fabric_links_joined": 32,
+      "joins": {
+        "fabric_link": 32,
+        "track": 0,
+        "other": 0
+      },
+      "shared_edges": [
+        [
+          "X1Y1",
+          "X2Y1"
+        ],
+        [
+          "X1Y2",
+          "X1Y1"
+        ],
+        [
+          "X1Y2",
+          "X2Y2"
+        ],
+        [
+          "X2Y2",
+          "X2Y1"
+        ]
+      ],
+      "supply": {
+        "connectivity": {
+          "VDD": [
+            [
+              "x1y1",
+              "x1y2",
+              "x2y1",
+              "x2y2"
+            ]
+          ],
+          "VSS": [
+            [
+              "x1y1",
+              "x1y2",
+              "x2y1",
+              "x2y2"
+            ]
+          ]
+        },
+        "shorts": 0,
+        "edges": [
+          {
+            "between": [
+              "X1Y1",
+              "X2Y1"
+            ],
+            "joined": {
+              "VDD": true,
+              "VSS": true
+            },
+            "contacts": [
+              "VDD",
+              "VSS"
+            ]
+          },
+          {
+            "between": [
+              "X1Y2",
+              "X2Y2"
+            ],
+            "joined": {
+              "VDD": true,
+              "VSS": true
+            },
+            "contacts": [
+              "VDD",
+              "VSS"
+            ]
+          },
+          {
+            "between": [
+              "X1Y2",
+              "X1Y1"
+            ],
+            "joined": {
+              "VDD": true,
+              "VSS": true
+            },
+            "contacts": [
+              "VDD",
+              "VSS"
+            ]
+          },
+          {
+            "between": [
+              "X2Y2",
+              "X2Y1"
+            ],
+            "joined": {
+              "VDD": true,
+              "VSS": true
+            },
+            "contacts": [
+              "VDD",
+              "VSS"
+            ]
+          }
+        ]
+      }
+    },
+    "drc": {
+      "status": "clean",
+      "violation_count": 0,
+      "rules_checked": 60,
+      "rules_skipped": [
+        "metal5.enclosing.mim.1",
+        "mim.enclosing.topvia1.1",
+        "nwell.enclosing.nactiv.1",
+        "nwell.enclosing.nactiv.dig.1",
+        "nwell.enclosing.nactiv.hv.1",
+        "nwell.space.nactiv.1",
+        "nwell.space.nactiv.dig.1",
+        "nwell.space.nactiv.hv.1"
+      ]
+    },
+    "extract": {
+      "status": "extracted",
+      "net_count": 1422,
+      "pin_count": 1422
+    },
+    "lvs": {
+      "status": "match",
+      "mismatch_count": 2,
+      "error_count": 0,
+      "category_counts": {
+        "topology.power_only_pruned": 1,
+        "topology.top_level_pins_anchored": 1
+      },
+      "counts": {
+        "nets": {
+          "layout": 1422,
+          "reference": 1420,
+          "matched": 1487
+        },
+        "devices": {
+          "layout": 0,
+          "reference": 0,
+          "matched": 0
+        },
+        "pins": {
+          "layout": 1422,
+          "reference": 700,
+          "matched": 1487
+        }
+      },
+      "power_connectivity": "match",
+      "anchored_pins": 700
+    },
+    "erc": {
+      "status": "clean",
+      "erc_status": "clean",
+      "gate_count": 2516,
+      "erc_finding_count": 0,
+      "antenna_verdicts": {
+        "pass": 2516
+      },
+      "worst": {
+        "gate_id": "gate45",
+        "net": "A3,x2y2_cfg[49]",
+        "layer": "TopMetal2",
+        "antenna_ratio": 77.816839,
+        "antenna_ratio_max": 200.0
+      },
+      "supplies": {
+        "VDD": {
+          "labels": {
+            "x1y1_VDD": 1,
+            "x2y1_VDD": 1,
+            "x1y2_VDD": 1,
+            "x2y2_VDD": 1
+          },
+          "findings": [],
+          "one_net": true,
+          "islands": 1
+        },
+        "VSS": {
+          "labels": {
+            "x1y1_VSS": 1,
+            "x2y1_VSS": 1,
+            "x1y2_VSS": 1,
+            "x2y2_VSS": 1
+          },
+          "findings": [],
+          "one_net": true,
+          "islands": 1
+        }
+      },
+      "links_covered": 32,
+      "links": 32
+    }
+  },
+  "tile_control": [
+    {
+      "tile": "X1Y1",
+      "net_count": 365,
+      "lvs": {
+        "status": "match",
+        "mismatch_count": 1,
+        "power_connectivity": "match"
+      },
+      "lvs_rc": 0
+    },
+    {
+      "tile": "X1Y2",
+      "net_count": 365,
+      "lvs": {
+        "status": "match",
+        "mismatch_count": 1,
+        "power_connectivity": "match"
+      },
+      "lvs_rc": 0
+    },
+    {
+      "tile": "X2Y1",
+      "net_count": 365,
+      "lvs": {
+        "status": "match",
+        "mismatch_count": 1,
+        "power_connectivity": "match"
+      },
+      "lvs_rc": 0
+    },
+    {
+      "tile": "X2Y2",
+      "net_count": 365,
+      "lvs": {
+        "status": "match",
+        "mismatch_count": 1,
+        "power_connectivity": "match"
+      },
+      "lvs_rc": 0
+    }
+  ]
+}

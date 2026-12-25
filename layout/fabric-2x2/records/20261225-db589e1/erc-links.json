@@ -1,0 +1,363 @@
+{
+  "status": "clean",
+  "erc_status": "clean",
+  "gate_count": 2516,
+  "erc_finding_count": 0,
+  "antenna_verdicts": {
+    "pass": 2516
+  },
+  "worst": {
+    "gate_id": "gate45",
+    "net": "A3,x2y2_cfg[49]",
+    "layer": "TopMetal2",
+    "antenna_ratio": 77.816839,
+    "antenna_ratio_max": 200.0
+  },
+  "supplies": {
+    "VDD": {
+      "labels": {
+        "x1y1_VDD": 1,
+        "x2y1_VDD": 1,
+        "x1y2_VDD": 1,
+        "x2y2_VDD": 1
+      },
+      "findings": [],
+      "one_net": true,
+      "islands": 1
+    },
+    "VSS": {
+      "labels": {
+        "x1y1_VSS": 1,
+        "x2y1_VSS": 1,
+        "x1y2_VSS": 1,
+        "x2y2_VSS": 1
+      },
+      "findings": [],
+      "one_net": true,
+      "islands": 1
+    }
+  },
+  "links": [
+    {
+      "from": "x1y1_e_out[0]",
+      "to": "x2y1_e_in[0]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 39.205193,
+      "covered": true
+    },
+    {
+      "from": "x1y1_e_out[1]",
+      "to": "x2y1_e_in[1]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 43.669984,
+      "covered": true
+    },
+    {
+      "from": "x1y1_e_out[2]",
+      "to": "x2y1_e_in[2]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 43.126715,
+      "covered": true
+    },
+    {
+      "from": "x1y1_e_out[3]",
+      "to": "x2y1_e_in[3]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 33.301199,
+      "covered": true
+    },
+    {
+      "from": "x1y1_s_out[0]",
+      "to": "x1y2_s_in[0]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 30.599984,
+      "covered": true
+    },
+    {
+      "from": "x1y1_s_out[1]",
+      "to": "x1y2_s_in[1]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 30.090581,
+      "covered": true
+    },
+    {
+      "from": "x1y1_s_out[2]",
+      "to": "x1y2_s_in[2]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 23.612243,
+      "covered": true
+    },
+    {
+      "from": "x1y1_s_out[3]",
+      "to": "x1y2_s_in[3]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 23.181252,
+      "covered": true
+    },
+    {
+      "from": "x1y2_n_out[0]",
+      "to": "x1y1_n_in[0]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 37.327457,
+      "covered": true
+    },
+    {
+      "from": "x1y2_n_out[1]",
+      "to": "x1y1_n_in[1]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 33.82877,
+      "covered": true
+    },
+    {
+      "from": "x1y2_n_out[2]",
+      "to": "x1y1_n_in[2]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 34.221242,
+      "covered": true
+    },
+    {
+      "from": "x1y2_n_out[3]",
+      "to": "x1y1_n_in[3]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 31.443979,
+      "covered": true
+    },
+    {
+      "from": "x1y2_e_out[0]",
+      "to": "x2y2_e_in[0]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 38.688907,
+      "covered": true
+    },
+    {
+      "from": "x1y2_e_out[1]",
+      "to": "x2y2_e_in[1]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 50.493565,
+      "covered": true
+    },
+    {
+      "from": "x1y2_e_out[2]",
+      "to": "x2y2_e_in[2]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 36.592651,
+      "covered": true
+    },
+    {
+      "from": "x1y2_e_out[3]",
+      "to": "x2y2_e_in[3]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 41.187984,
+      "covered": true
+    },
+    {
+      "from": "x2y1_s_out[0]",
+      "to": "x2y2_s_in[0]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 37.561394,
+      "covered": true
+    },
+    {
+      "from": "x2y1_s_out[1]",
+      "to": "x2y2_s_in[1]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 44.811995,
+      "covered": true
+    },
+    {
+      "from": "x2y1_s_out[2]",
+      "to": "x2y2_s_in[2]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 39.237926,
+      "covered": true
+    },
+    {
+      "from": "x2y1_s_out[3]",
+      "to": "x2y2_s_in[3]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 38.674241,
+      "covered": true
+    },
+    {
+      "from": "x2y1_w_out[0]",
+      "to": "x1y1_w_in[0]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 40.062545,
+      "covered": true
+    },
+    {
+      "from": "x2y1_w_out[1]",
+      "to": "x1y1_w_in[1]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 37.869514,
+      "covered": true
+    },
+    {
+      "from": "x2y1_w_out[2]",
+      "to": "x1y1_w_in[2]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 41.296429,
+      "covered": true
+    },
+    {
+      "from": "x2y1_w_out[3]",
+      "to": "x1y1_w_in[3]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 34.445202,
+      "covered": true
+    },
+    {
+      "from": "x2y2_n_out[0]",
+      "to": "x2y1_n_in[0]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 33.440523,
+      "covered": true
+    },
+    {
+      "from": "x2y2_n_out[1]",
+      "to": "x2y1_n_in[1]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 37.035471,
+      "covered": true
+    },
+    {
+      "from": "x2y2_n_out[2]",
+      "to": "x2y1_n_in[2]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 36.708387,
+      "covered": true
+    },
+    {
+      "from": "x2y2_n_out[3]",
+      "to": "x2y1_n_in[3]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 31.248798,
+      "covered": true
+    },
+    {
+      "from": "x2y2_w_out[0]",
+      "to": "x1y2_w_in[0]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 41.347558,
+      "covered": true
+    },
+    {
+      "from": "x2y2_w_out[1]",
+      "to": "x1y2_w_in[1]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 38.707871,
+      "covered": true
+    },
+    {
+      "from": "x2y2_w_out[2]",
+      "to": "x1y2_w_in[2]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 38.667259,
+      "covered": true
+    },
+    {
+      "from": "x2y2_w_out[3]",
+      "to": "x1y2_w_in[3]",
+      "gates": 1,
+      "verdicts": [
+        "pass"
+      ],
+      "worst_ratio": 36.959303,
+      "covered": true
+    }
+  ],
+  "links_covered": 32
+}

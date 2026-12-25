@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "tool": "layout/fabric-2x2/assemble.py --check-tiles",
+  "klayout_version": "0.30.12",
+  "python_version": "3.13.17",
+  "mode": "check-tiles",
+  "inputs": {
+    "tile_x1y1_gds": {
+      "path": "layout/records/20261224-83b43eb/x1y1/logic_tile_routed.gds",
+      "sha256": "515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b"
+    },
+    "tile_x1y2_gds": {
+      "path": "layout/records/20261224-83b43eb/x1y2/logic_tile_routed.gds",
+      "sha256": "1db4342db63c43f8b665df1ec99f7f3ee1f9d6a2cd85204a8241947ed9f49862"
+    },
+    "tile_x2y1_gds": {
+      "path": "layout/records/20261224-83b43eb/x2y1/logic_tile_routed.gds",
+      "sha256": "c6299871e414e31675a65b3ba6be0d19276c2a8165f3aa2710d2ecbbd3401154"
+    },
+    "tile_x2y2_gds": {
+      "path": "layout/records/20261224-83b43eb/x2y2/logic_tile_routed.gds",
+      "sha256": "b7a1d4420677e3ceba381d0a5b3c54b8ba7531a867a61d61943b928b9bd5e37d"
+    }
+  },
+  "tolerance_um": 0.005,
+  "tiles": [
+    {
+      "tile": "X1Y1",
+      "record": "layout/records/20261224-83b43eb/x1y1",
+      "gds_sha256": "515463e48a3019b630c935b4c444280f5f9b4ea47b9ab9fac040d73c2d1a4c8b",
+      "shared_edges": {
+        "south": [
+          {
+            "layer": "126/0",
+            "net": "VDD",
+            "span_um": [
+              23.02,
+              25.22
+            ]
+          },
+          {
+            "layer": "126/0",
+            "net": "VSS",
+            "span_um": [
+              16.82,
+              19.02
+            ]
+          },
+          {
+            "layer": "126/0",
+            "net": "VSS",
+            "span_um": [
+              92.42,
+              94.62
+            ]
+          }
+        ],
+        "east": [
+          {
+            "layer": "134/0",
+            "net": "VDD",
+            "span_um": [
+              26.26,
+              28.46
+            ]
+          },
+          {
+            "layer": "134/0",
+            "net": "VSS",
+            "span_um": [
+              20.06,
+              22.26
+            ]
+          },
+          {
+            "layer": "134/0",
+            "net": "VSS",
+            "span_um": [
+              95.66,
+              97.86
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tile": "X1Y2",
+      "record": "layout/records/20261224-83b43eb/x1y2",
+      "gds_sha256": "1db4342db63c43f8b665df1ec99f7f3ee1f9d6a2cd85204a8241947ed9f49862",
+      "shared_edges": {
+        "north": [
+          {
+            "layer": "126/0",
+            "net": "VDD",
+            "span_um": [
+              23.02,
+              25.22
+            ]
+          },
+          {
+            "layer": "126/0",
+            "net": "VSS",
+            "span_um": [
+              16.82,
+              19.02
+            ]
+          },
+          {
+            "layer": "126/0",
+            "net": "VSS",
+            "span_um": [
+              92.42,
+              94.62
+            ]
+          }
+        ],
+        "east": [
+          {
+            "layer": "134/0",
+            "net": "VDD",
+            "span_um": [
+              26.26,
+              28.46
+            ]
+          },
+          {
+            "layer": "134/0",
+            "net": "VSS",
+            "span_um": [
+              20.06,
+              22.26
+            ]
+          },
+          {
+            "layer": "134/0",
+            "net": "VSS",
+            "span_um": [
+              95.66,
+              97.86
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tile": "X2Y1",
+      "record": "layout/records/20261224-83b43eb/x2y1",
+      "gds_sha256": "c6299871e414e31675a65b3ba6be0d19276c2a8165f3aa2710d2ecbbd3401154",
+      "shared_edges": {
+        "south": [
+          {
+            "layer": "126/0",
+            "net": "VDD",
+            "span_um": [
+              23.02,
+              25.22
+            ]
+          },
+          {
+            "layer": "126/0",
+            "net": "VSS",
+            "span_um": [
+              16.82,
+              19.02
+            ]
+          },
+          {
+            "layer": "126/0",
+            "net": "VSS",
+            "span_um": [
+              92.42,
+              94.62
+            ]
+          }
+        ],
+        "west": [
+          {
+            "layer": "134/0",
+            "net": "VDD",
+            "span_um": [
+              26.26,
+              28.46
+            ]
+          },
+          {
+            "layer": "134/0",
+            "net": "VSS",
+            "span_um": [
+              20.06,
+              22.26
+            ]
+          },
+          {
+            "layer": "134/0",
+            "net": "VSS",
+            "span_um": [
+              95.66,
+              97.86
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tile": "X2Y2",
+      "record": "layout/records/20261224-83b43eb/x2y2",
+      "gds_sha256": "b7a1d4420677e3ceba381d0a5b3c54b8ba7531a867a61d61943b928b9bd5e37d",
+      "shared_edges": {
+        "north": [
+          {
+            "layer": "126/0",
+            "net": "VDD",
+            "span_um": [
+              23.02,
+              25.22
+            ]
+          },
+          {
+            "layer": "126/0",
+            "net": "VSS",
+            "span_um": [
+              16.82,
+              19.02
+            ]
+          },
+          {
+            "layer": "126/0",
+            "net": "VSS",
+            "span_um": [
+              92.42,
+              94.62
+            ]
+          }
+        ],
+        "west": [
+          {
+            "layer": "134/0",
+            "net": "VDD",
+            "span_um": [
+              26.26,
+              28.46
+            ]
+          },
+          {
+            "layer": "134/0",
+            "net": "VSS",
+            "span_um": [
+              20.06,
+              22.26
+            ]
+          },
+          {
+            "layer": "134/0",
+            "net": "VSS",
+            "span_um": [
+              95.66,
+              97.86
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "check": {
+    "status": "ok",
+    "findings": []
+  }
+}
