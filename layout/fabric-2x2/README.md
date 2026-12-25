@@ -11,8 +11,10 @@ netlist of its committed tile record, never re-made here.
 | Path | What |
 |---|---|
 | `assemble.py` | reads the four committed tile records, places each tile at its `LOGIC4` coordinate under a new top cell `fabric_2x2` that carries no geometry, derives the fabric's LVS reference from the fabric and tile descriptions, and checks the placed stream (`--check-tiles` verifies the four standalone tiles, `--check` re-checks an existing stream, `--self-test` runs the negative cases) |
-| `requests/` | `klt` request documents for `drc`, `extract`, `lvs` and the per-copy control (`tile-extract`, `tile-lvs`); `__PLACEHOLDERS__` are filled in by the runner |
-| `run.sh` | check-tiles → assemble → DRC → extract → LVS → per-copy control → `--check` passes → `summary.json` |
+| `requests/` | `klt` request documents for `drc`, `extract`, `lvs` and the per-copy control (`tile-extract`, `tile-lvs`), and the `klt erc` spec (`erc-spec.json`); `__PLACEHOLDERS__` are filled in by the runner |
+| `run.sh` | check-tiles → assemble → DRC → extract → LVS → ERC → per-copy control → `--check` passes → `summary.json` |
+| `erc-links.jq` | reduces the fabric `erc.json` to the gate count, worst ratio, per-supply result and per-inter-tile-link antenna coverage (`erc-links.json` in the record) |
+| `erc-negative-control.py` | writes a scratch copy of the stream with VDD strap crossings cut, which ERC must report |
 | `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the assembled `fabric_2x2.gds`, the derived `fabric_2x2.lvs.v`, the extracted netlists the LVS steps compared, `tiles.json`, `assemble.json` and `summary.json`; append-only, never overwritten |
 
 Interpretation of the records lives in
@@ -103,6 +105,29 @@ a stream written with twice the tile database unit.
 copies, is no longer run: position-specific tiles are not a regular array of
 one cell, and the per-copy check against the committed tile and the pitch
 square is what the fabric can attest.
+
+## ERC
+
+The tile's ERC spec (`layout/requests/erc-spec.json`) does not apply unchanged:
+every supply label of a fabric copy is coordinate-prefixed. `requests/erc-spec.json`
+has the tile's stackup, vias and tie, the eight prefixed supply names (the other
+three of each supply `same_net_as` the `x1y1_` one, so a split supply is
+`erc.expected_short_missing`, while each name's `matched_islands` stays 1), the
+`psub` tie on `x1y1_VSS`, and `label_layer` on Metal1–Metal3 and TopMetal1 so
+that gate nets carry their port names. The antenna limits are the built-in
+`ihp-sg13g2` table. A link counts as covered only if a graded gate's net
+carries both of its port names. The four tiles form a ring, so one strap cut
+does not split a supply; both crossings of a seam do:
+
+```bash
+uvx --from klayout==0.30.12 python layout/fabric-2x2/erc-negative-control.py \
+  layout/fabric-2x2/records/<id>/fabric_2x2.gds /tmp/fabric-cut.gds
+$KLT_PINNED erc /tmp/fabric-cut.gds layout/fabric-2x2/requests/erc-spec.json \
+  --top fabric_2x2 --deck sg13g2 --pdk ihp-sg13g2   # exit 3
+```
+
+(`$KLT_PINNED` is the `klt` command below, with `PDK_ROOT` set.) Results:
+[`measurements/20261225-fabric-2x2-erc.md`](../../measurements/20261225-fabric-2x2-erc.md).
 
 ## Running it
 
