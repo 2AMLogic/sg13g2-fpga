@@ -10,6 +10,12 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ### 2026-12-25
 
+- **PR #227**: Run klt erc on the assembled 2x2 fabric, covering antenna on the inter-tile nets
+- **PR #226**: measurements: new characterization report on the 20261224 records; re-cite items 1, 8 and 9
+- **PR #223**: refactor(flow): derive the klt tag in the engine gate hint from toolchain.json
+- **Issue #220** (closed): Run klt erc on the assembled 2x2 fabric, covering antenna on the inter-tile nets
+- **Issue #218** (closed): Write a new characterization report on the 20261224 records and re-cite items 1, 8 and 9
+- **Issue #222** (closed): Derive the klayout-tools tag in the engine gate's recovery hint from flow/toolchain.json
 - **PR #224**: verification: run the cross-tile configuration test on the assembled 2x2 fabric netlist
 - **Issue #219** (closed): Run the cross-tile configuration test on the assembled 2x2 fabric netlist
 
