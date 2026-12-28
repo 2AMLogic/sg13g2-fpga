@@ -1,9 +1,9 @@
 # Target spec: LUT4-class logic tile + demonstration fabric on SG13G2
 
 - **Status**: Ratified by [ADR-0001](decisions/0001-ratify-target-spec.md).
-  Rows that need a measurement are ratified as *target / fallback / stretch
-  with the evidence that will back them*. This document contains no timing,
-  area or pitch figure, and none is inherited.
+  Row 3 records the die area and aspect ratio measured on SG13G2 under
+  [ADR-0007](decisions/0007-measured-tile-area.md). Rows awaiting measurements
+  specify the target, fallback, stretch and evidence required.
 - **Port plan**: [`porting-plan.md`](porting-plan.md) (sibling read at
   `42a8db00e138aa892a388b077a8ae2ea2ccab511`).
 - **Scope**: one logic tile type plus a 2×2 to 4×4 demonstration fabric.
@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|---|
 | 1 | Standard-cell library, supply, corners | `sg13g2_stdcell`, 1.2 V core, the three 1.2 V core liberty corners (below) | same, plus the three 1.5 V-class corners reported as information, outside the claim | — | Corner set re-listed from the PDK commit pinned by #5. A corner a tool cannot run is recorded as such, not dropped. | `flow/pdk.json` from #5; liberty file list at that commit; STA records (#10) |
 | 2 | Routing layers for the switch matrix | Metal1–Metal5 signal, TopMetal1/TopMetal2 reserved for power | same | TopMetal use for signal considered only by a later decision record | The inherited 4-track matrix has not been shown to route on the thin metals. A change of track count or topology is a spec change, never a quiet one. | Routed tile, route DRC count, observed pitch in `layout/` (#9) |
-| 3 | Tile area budget and aspect ratio | Tile abuts in a grid; area is whatever the inherited tile needs, reported | Area and aspect ratio measured, then recorded as a ratified figure by a later decision record | — | **No area number is ratified now.** The tile is not shrunk to make it route. Abutment in a grid is binding. | Placed-and-routed tile area and utilization (#9) |
+| 3 | Tile area budget and aspect ratio | Tile abuts in a grid; area is whatever the inherited tile needs, reported | 102.315 × 102.315 µm die, 10,468.4 µm², 1:1 | — | The tile is not shrunk to make it route. Abutment in a grid is binding. | [ADR-0007](decisions/0007-measured-tile-area.md), measured on all four position-specific tile streams |
 | 4 | Demonstration fabric size | 2×2 | 2×2 to 4×4, single logic tile type | — | Boundary `CAP_*` cells are harness-only, not logic tile types (see porting plan). No fabric above 4×4. | Bitstream-level tests on the simulated fabric (#11) |
 | 5 | Timing | Setup/hold-clean at a stated clock period at every claim corner (row 1) | Same, with the period chosen before measurement, and an Fmax figure reported only if derived from characterized data | SDF-annotated gate-level re-simulation | **No period, Fmax or slack number is ratified now.** The period is fixed before the first measurement, not tuned after. Parasitics are extracted from the routed tile. No sky130 or FABulous placeholder number. Whether an Fmax figure is ratified at all is deferred. | `klt sta` records per corner with SPEF (#10) |
 | 6 | Signoff | DRC clean; LVS gaps attributed to filed klayout-tools issues | DRC and LVS clean on the tile and on the assembled fabric | — | Every rule the deck cannot check and every device it cannot extract is filed, not waived. | DRC/LVS reports under `layout/` (#9) |
