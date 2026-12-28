@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 95/95 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 99/99 attestation checks passed (klt signoff --attest)",
   "source": "manifests/inventories/item-9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 95,
-    "passed_count": 95,
+    "check_count": 99,
+    "passed_count": 99,
     "checks": [
       {
         "check": "present",
@@ -269,14 +269,14 @@
         "role": "testbench",
         "path": "verification/fabric-2x2-gatelevel.sh",
         "passed": true,
-        "content_hash": "sha256:3cb583f56f4ddaf7849543037745b36e18a7fb865bf1042021b6c4863cae03b5"
+        "content_hash": "sha256:d93b6eb61b783bec6b81ed816abd823b78bda011623a08d07a8481b2934773d1"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "verification/fabric-2x2-loader.sh",
         "passed": true,
-        "content_hash": "sha256:70bb29deb9756c4b01d8c4198a6f5b73add2c01a4eb6b6f9337b0496a7bcffa5"
+        "content_hash": "sha256:332c07c34ffc0d9c42fc7b3040c150a09f6e7ba29e0b625b06eba8e037f7d6d4"
       },
       {
         "check": "present",
@@ -316,6 +316,13 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "verification/record-guard.sh",
+        "passed": true,
+        "content_hash": "sha256:d3196d6c01f4b02585abbb3ea7b84024d4c6c7e728d10bedd5a729529d3ccc79"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "verification/run.sh",
         "passed": true,
         "content_hash": "sha256:9ddcc5a9029d34696cd10efb319f836fd36f14bd3c81e350a98d7e6c06869e7e"
@@ -326,6 +333,13 @@
         "path": "verification/test-fixtures-regenerate-fail.sh",
         "passed": true,
         "content_hash": "sha256:267ac7d730d8f7f96f73a8605f7d71d0b1bd5f3482b8b1ee2c6b80a34d506a4d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/test-record-guard.sh",
+        "passed": true,
+        "content_hash": "sha256:b7141f582cdefde69a4d913bddb98c3c2cff1d0b0051de68740f298054ab348c"
       },
       {
         "check": "present",
@@ -649,6 +663,13 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "verification/record-guard.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "verification/run.sh",
         "declared": 0,
         "passed": true
@@ -657,6 +678,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "verification/test-fixtures-regenerate-fail.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test-record-guard.sh",
         "declared": 0,
         "passed": true
       },
@@ -692,7 +720,7 @@
         }
       }
     ],
-    "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261224-83b43eb/x1y1 envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py), the gate-level cross-tile bench on the assembled fabric netlist (tb_fabric_gatelevel, issue #219) with the harness include it shares (fabric_2x2_harness.vh), the frame-stream loader bench on that netlist (tb_fabric_loader with rtl/fabric-2x2/cfg_loader.v, issue #229), and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
+    "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261224-83b43eb/x1y1 envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py), the gate-level cross-tile bench on the assembled fabric netlist (tb_fabric_gatelevel, issue #219) with the harness include it shares (fabric_2x2_harness.vh), the scratch-lock and record-publish guard of the two netlist drivers (record-guard.sh, with its regression test), the frame-stream loader bench on that netlist (tb_fabric_loader with rtl/fabric-2x2/cfg_loader.v, issue #229), and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
   },
   "provenance": {
     "klt_version": "0.10.9",
@@ -706,7 +734,7 @@
         "path": "manifests/inventories/item-9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:f2234d0b3cc8453c5a026f8b496141aef6ccfcd2b3f789c67c2379038d01716d"
+      "content_hash": "sha256:17de35cec95a9fb26f470687b70c3f8c9b1e22a2cd2d63c9a922992551652c75"
     }
   }
 }
