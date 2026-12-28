@@ -1,0 +1,368 @@
+{
+  "slow_1p08V_125C": {
+    "register_to_register_hold": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "hold",
+        "startpoint": "_1307_/Q",
+        "endpoint": "_1307_/D",
+        "slack_ns": 0.424827
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "register_to_register_setup": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "setup",
+        "startpoint": "_1292_/Q",
+        "endpoint": "_1258_/D",
+        "slack_ns": 16.261611
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "data_input_hold": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "hold",
+        "startpoint": "word[2]",
+        "endpoint": "_1313_/D",
+        "slack_ns": 0.193358
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "data_input_setup": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "setup",
+        "startpoint": "word[5]",
+        "endpoint": "_1258_/D",
+        "slack_ns": 4.857572
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "reset_removal": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "removal",
+        "startpoint": "rst_n",
+        "endpoint": "u_x2y2/_405_/RESET_B",
+        "slack_ns": 0.357293
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "reset_recovery": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "recovery",
+        "startpoint": "rst_n",
+        "endpoint": "u_x1y1/_460_/RESET_B",
+        "slack_ns": 6.517146
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "output_hold": {
+      "endpoints_in_class": 637,
+      "endpoints_reachable": 637,
+      "endpoints_timed": 637,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "output hold",
+        "startpoint": "u_x2y1/_441_/Q",
+        "endpoint": "x2y1_cfg[87]",
+        "slack_ns": 0.720257
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "output_setup": {
+      "endpoints_in_class": 637,
+      "endpoints_reachable": 637,
+      "endpoints_timed": 637,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "output setup",
+        "startpoint": "_1316_/Q",
+        "endpoint": "loaded",
+        "slack_ns": 19.123837
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    }
+  },
+  "typ_1p20V_25C": {
+    "register_to_register_hold": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "hold",
+        "startpoint": "_1307_/Q",
+        "endpoint": "_1307_/D",
+        "slack_ns": 0.268735
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "register_to_register_setup": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "setup",
+        "startpoint": "_1292_/Q",
+        "endpoint": "_1258_/D",
+        "slack_ns": 17.641048
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "data_input_hold": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "hold",
+        "startpoint": "word[2]",
+        "endpoint": "_1313_/D",
+        "slack_ns": 0.11104
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "data_input_setup": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "setup",
+        "startpoint": "word[5]",
+        "endpoint": "_1258_/D",
+        "slack_ns": 6.787575
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "reset_removal": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "removal",
+        "startpoint": "rst_n",
+        "endpoint": "u_x2y2/_405_/RESET_B",
+        "slack_ns": 0.20758
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "reset_recovery": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "recovery",
+        "startpoint": "rst_n",
+        "endpoint": "u_x1y1/_460_/RESET_B",
+        "slack_ns": 7.75523
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "output_hold": {
+      "endpoints_in_class": 637,
+      "endpoints_reachable": 637,
+      "endpoints_timed": 637,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "output hold",
+        "startpoint": "u_x2y1/_441_/Q",
+        "endpoint": "x2y1_cfg[87]",
+        "slack_ns": 0.458731
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "output_setup": {
+      "endpoints_in_class": 637,
+      "endpoints_reachable": 637,
+      "endpoints_timed": 637,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "output setup",
+        "startpoint": "_1316_/Q",
+        "endpoint": "loaded",
+        "slack_ns": 19.435028
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    }
+  },
+  "fast_1p32V_m40C": {
+    "register_to_register_hold": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "hold",
+        "startpoint": "_1307_/Q",
+        "endpoint": "_1307_/D",
+        "slack_ns": 0.179406
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "register_to_register_setup": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "setup",
+        "startpoint": "_1292_/Q",
+        "endpoint": "_1258_/D",
+        "slack_ns": 18.462256
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "data_input_hold": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "hold",
+        "startpoint": "word[2]",
+        "endpoint": "_1313_/D",
+        "slack_ns": 0.070043
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "data_input_setup": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "setup",
+        "startpoint": "word[5]",
+        "endpoint": "_1258_/D",
+        "slack_ns": 7.890155
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "reset_removal": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "removal",
+        "startpoint": "rst_n",
+        "endpoint": "u_x2y2/_375_/RESET_B",
+        "slack_ns": 0.124245
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "reset_recovery": {
+      "endpoints_in_class": 866,
+      "endpoints_reachable": 866,
+      "endpoints_timed": 866,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "recovery",
+        "startpoint": "rst_n",
+        "endpoint": "u_x1y1/_460_/RESET_B",
+        "slack_ns": 8.527605
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "output_hold": {
+      "endpoints_in_class": 637,
+      "endpoints_reachable": 637,
+      "endpoints_timed": 637,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "output hold",
+        "startpoint": "u_x2y1/_441_/Q",
+        "endpoint": "x2y1_cfg[87]",
+        "slack_ns": 0.308158
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    },
+    "output_setup": {
+      "endpoints_in_class": 637,
+      "endpoints_reachable": 637,
+      "endpoints_timed": 637,
+      "endpoints_uncovered": 0,
+      "violations": 0,
+      "worst": {
+        "check_type": "output setup",
+        "startpoint": "_1316_/Q",
+        "endpoint": "loaded",
+        "slack_ns": 19.622034
+      },
+      "violating_paths": [],
+      "uncovered_endpoints": []
+    }
+  }
+}

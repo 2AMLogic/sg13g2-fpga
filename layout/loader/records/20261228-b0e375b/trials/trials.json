@@ -1,0 +1,61 @@
+{
+  "note": "Rejected layouts, same netlist and seed; request files beside this one. u78 DRC was not run.",
+  "trials": [
+    {
+      "trial": "u85-one-pass",
+      "utilization_pct_target": 85,
+      "max_antenna_repair_iterations": null,
+      "die_area_um2": 75878.2,
+      "utilization_pct": 99.0121,
+      "route_drc_violation_count": 0,
+      "antenna_violation_count": 0,
+      "drc": {
+        "status": "violations",
+        "violations": [
+          "metal2.space.1"
+        ]
+      },
+      "erc": {
+        "erc_status": "violations",
+        "findings": [
+          "erc.unlabelled_conductor",
+          "erc.unlabelled_conductor"
+        ],
+        "antenna_violating_gates": 12
+      }
+    },
+    {
+      "trial": "u80-one-pass",
+      "utilization_pct_target": 80,
+      "max_antenna_repair_iterations": null,
+      "die_area_um2": 80480,
+      "utilization_pct": 93.4026,
+      "route_drc_violation_count": 0,
+      "antenna_violation_count": 1,
+      "drc": {
+        "status": "clean",
+        "violations": []
+      },
+      "erc": {
+        "erc_status": "clean",
+        "findings": [],
+        "antenna_violating_gates": 2
+      }
+    },
+    {
+      "trial": "u78",
+      "utilization_pct_target": 78,
+      "max_antenna_repair_iterations": 5,
+      "die_area_um2": 82483.8,
+      "utilization_pct": 90.8276,
+      "route_drc_violation_count": 0,
+      "antenna_violation_count": 0,
+      "drc": null,
+      "erc": {
+        "erc_status": "clean",
+        "findings": [],
+        "antenna_violating_gates": 6
+      }
+    }
+  ]
+}

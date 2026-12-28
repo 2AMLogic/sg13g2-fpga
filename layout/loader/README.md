@@ -125,7 +125,7 @@ results, with endpoint coverage, to `<record>/sta-classes.json`.
 Against the pinned toolchain, from the repo root (the engine gate refuses
 any other KLayout before PDK discovery or any record write):
 
-Use the [commands for the 85 % record](../../measurements/20261228-loader-layout.md#commands)
+Use the [commands for the current record](../../measurements/20261228-loader-timing.md#commands)
 with a fresh record ID. Check the pin plan with `python3 layout/loader/pin-plan.py --check`.
 
 The supply check on a record's stream, with its controls, is shared with the tile
