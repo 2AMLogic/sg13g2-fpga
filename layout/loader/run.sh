@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Synthesize / place-and-route / DRC / LVS / ERC / STA of the configuration
+# loader cfg_loader (rtl/fabric-2x2/{logic4_cfg_regs,cfg_loader}.v) on IHP
+# SG13G2 as one macro (issue #234). Runs the shared runner flow/klt-flow.sh
+# with the tile flow's request form and power settings: the pin plan is
+# layout/loader/pin-plan.py (the source of requests/place-and-route.json),
+# the STA request is the tile's three claim corners at 20 ns over the routed
+# DEF with extracted wires (layout/timing-period.md), the ERC spec is the
+# tile's. Single local klt runs only.
+#
+# Usage: layout/loader/run.sh [--pdk-root DIR]
+# Env: KLT=<klt command> (default klt), RECORD_ID=<id> to override.
+# Records: layout/loader/records/<id>/ (see flow/klt-flow.sh): one envelope
+# per step, the routed stream cfg_loader.gds, the as-built netlist
+# cfg_loader.routed.v, the synthesized netlist, the extracted gate-level
+# netlist, the STA scripts.
+set -u
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
+cd "$REPO" || exit 2
+# One run per worktree: flow/build/loader/ is fixed, and a second run there
+# while this one is in its STA steps takes the first run's DEF and SPEF away.
+# shellcheck source=verification/record-guard.sh
+source "$REPO/verification/record-guard.sh"
+scratch_lock flow/build/loader.lock || exit 1
+python3 "$HERE/pin-plan.py" --check || exit 2
+export RECORD_ID="${RECORD_ID:-$(date -u +%Y%m%d)-$(git -C "$REPO" rev-parse --short HEAD)}"
+[[ -e "$HERE/records/$RECORD_ID" ]] && { echo "record $HERE/records/$RECORD_ID exists; records are append-only" >&2; exit 2; }
+printf -v WRAPPER '%q ' layout/loader/run.sh "$@"
+FLOW_TOP=cfg_loader FLOW_BUILD=loader \
+   FLOW_STA=1 FLOW_SPEF=1 FLOW_STA_REQS="sta" \
+   FLOW_SOURCES="logic4_cfg_regs.v cfg_loader.v" \
+   FLOW_REQ_DIR="$HERE/requests" FLOW_REC_DIR="$HERE" FLOW_SRC_DIR="$REPO/rtl/fabric-2x2" \
+   FLOW_WRAPPER="${WRAPPER% }" \
+   "$REPO/flow/klt-flow.sh" "$@"
+RC=$?
+# Keep the request beside its envelope (the envelope does not carry the
+# utilization target). flow/build/loader/ is still ours under the lock.
+REC="$HERE/records/$RECORD_ID"
+if [[ -d "$REC" && -s flow/build/loader/place-and-route.json ]]; then
+    cp flow/build/loader/place-and-route.json "$REC/place-and-route.request.json" || RC=1
+fi
+exit "$RC"

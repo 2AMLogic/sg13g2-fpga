@@ -1,0 +1,7 @@
+{
+  "engine": "yosys",
+  "sources": ["logic4_cfg_regs.v", "cfg_loader.v"],
+  "hdl_toplevel": "cfg_loader",
+  "pdk": {"cell_library": "sg13g2_stdcell", "corner": "typ_1p20V_25C"},
+  "constraints": {"clock_port": "clk", "clock_period_ns": 20.0}
+}

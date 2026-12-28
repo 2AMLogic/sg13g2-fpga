@@ -18,6 +18,7 @@ verification/fabric-2x2.sh         # G2 (issue #80): generate the 2×2 fabric, m
 verification/fabric-2x2-bitstream.sh  # G3 (issue #65): the bitstream-level 2×2 test — multi-tile assembly (== `bit_gen`), fabric replay, one-bit perturbation detected; logs in flow/build/fabric-bitstream-2x2/
 verification/fabric-2x2-gatelevel.sh  # issue #219: the cross-tile configuration on the assembled 2×2 fabric netlist, with two negative controls; needs the ihp-sg13g2 PDK, klt and jq, so it is not part of the cold start
 KLT="uvx --from klayout-tools==<pin> klt" verification/fabric-2x2-loader.sh  # issue #229: a FABulous frame stream loaded through cfg_loader (synthesized onto sg13g2_stdcell) into that netlist, with two mutants and four malformed streams, and the loader's mapped area; needs the PDK, klt at the pin and yosys
+KLT="uvx --from klayout-tools==<pin> klt" verification/fabric-2x2-loader.sh --netlist <loader record>/cfg_loader.routed.v --out DIR  # issue #234: the same nine runs on a routed loader netlist instead of a fresh synthesis
 ```
 
 Needs `iverilog`/`vvp` on `PATH` at the pinned version, `python3`, `uv`, `curl`.
@@ -37,7 +38,7 @@ Single process, no `-j`; each `vvp` run is bounded by `SIM_TIMEOUT_SECONDS`
 | `tb_logic_tile_bitstream` (`comb`, `reg`) | a stream loaded through the frame interface configures the single-LOGIC4 harness so the mapped design behaves as its independent oracle; every used routing/LUT/FF bit flip is detected (`+mutate`); malformed streams are rejected (`+expect_reject`) | see below |
 | `verification/fabric-2x2-bitstream.sh` (G3) | All three mapped streams (`cross_tile`, `top_io`, `top_reg`) match FABulous `bit_gen`. The cross-tile stream passes 96 simulation checks through the configuration port. Flipping one `INIT` bit produces the expected 32 failures. Five hashes tie the generated fabric, cross-tile route and stream to G2. | routing quality, timing, area; the FF path and the wider routing space stay covered by the single-tile mutate sweep |
 | `verification/fabric-2x2-gatelevel.sh` (#219) | The LVS-matched netlist of the assembled 2×2 fabric, with the decoded `cross_tile.cfg` on its `cfg` buses, passes 96 checks; `perturbed.cfg` fails 32 and a cut `x2y1_w_out[0]` fails 48. The bench supplies three harness loopbacks and forces 19 LUT input pins (listed in `gatelevel/fabric_2x2_harness.vh`, which `tb_fabric_gatelevel.v` and `tb_fabric_loader.v` share) | frame-stream loading, timing, the FF path, unused routing and LUTs |
-| `verification/fabric-2x2-loader.sh` (#229) | `rtl/fabric-2x2/cfg_loader.v`, mapped onto `sg13g2_stdcell` by `klt synthesize`, takes the unmodified `cross_tile.bin` one word per strobe and holds all 632 configuration bits equal to `cross_tile.cfg`; the fabric it configures passes the same 96 checks. `perturbed.bin` loads to 1 bit off and fails 32; a swap of two frame payloads loads to 10 bits off and fails 48; each mutant's held bits equal the assembler's own decode of its stream; four malformed streams are refused with the fault named. The loader's mapped cell area is recorded beside the four-tile baseline | timing, the loader's layout, the FF path, unused routing and LUTs |
+| `verification/fabric-2x2-loader.sh` (#229; `--netlist` since #234 replays the same nine runs on a routed loader netlist) | `rtl/fabric-2x2/cfg_loader.v`, mapped onto `sg13g2_stdcell` by `klt synthesize`, takes the unmodified `cross_tile.bin` one word per strobe and holds all 632 configuration bits equal to `cross_tile.cfg`; the fabric it configures passes the same 96 checks. `perturbed.bin` loads to 1 bit off and fails 32; a swap of two frame payloads loads to 10 bits off and fails 48; each mutant's held bits equal the assembler's own decode of its stream; four malformed streams are refused with the fault named. The loader's mapped cell area is recorded beside the four-tile baseline | timing, the loader's layout, the FF path, unused routing and LUTs |
 
 `verification/test-fixtures-regenerate-fail.sh` is the committed regression
 test for the fixture-stage FAIL path (issue #153): driving
@@ -83,8 +84,9 @@ test is `verification/fabric-2x2-bitstream.sh` (G3,
 directly to the `cfg` buses (`measurements/20261225-fabric-2x2-gatelevel/`),
 and `verification/fabric-2x2-loader.sh` loads the same stream through
 `cfg_loader`, a loader outside the tiles mapped onto SG13G2 cells
-(`measurements/20261228-fabric-2x2-loader/`): functional only, no timing, and
-the loader is not laid out.
+(`measurements/20261228-fabric-2x2-loader/`): functional only, no timing.
+With `--netlist` it replays the nine runs on the loader's routed netlist
+(issue #234, `measurements/20261228-loader-layout.md`).
 
 Benches `tb_lut_basis`, `tb_route_diag`, `tb_ctrl_route` and `tb_output_route`
 run on streams from the vendored generators in `common/flow/`, and

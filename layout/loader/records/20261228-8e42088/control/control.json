@@ -1,0 +1,18 @@
+{
+  "klt": "0.10.9",
+  "cut": {
+    "erc_status": "clean",
+    "exit": 0,
+    "removed": "   control: cut\n   top: cfg_loader\n   die_um: [275.46, 275.46]\n   x_um: 134.42\n   strip_width_um: 1.0\n   metal1_rails_crossing: 70\n   topmetal2_straps_crossing: 16\n   metal1_pieces_removed: 141\n   metal1_area_um2_removed: 43.1883\n   topmetal2_pieces_removed: 16\n   topmetal2_area_um2_removed: 17.6\n   west_labels_added: 0"
+  },
+  "cut_labelled_west": {
+    "erc_status": "violations",
+    "exit": 3,
+    "removed": "   control: cut\n   top: cfg_loader\n   die_um: [275.46, 275.46]\n   x_um: 134.42\n   strip_width_um: 1.0\n   metal1_rails_crossing: 70\n   topmetal2_straps_crossing: 16\n   metal1_pieces_removed: 141\n   metal1_area_um2_removed: 43.1883\n   topmetal2_pieces_removed: 16\n   topmetal2_area_um2_removed: 17.6\n   west_labels_added: 8"
+  },
+  "remove_strap": {
+    "erc_status": "clean",
+    "exit": 0,
+    "removed": "   control: remove-strap\n   net: VDD\n   index: 1\n   topmetal1_straps_of_net: 4\n   x_um: 99.72\n   topmetal1_area_um2_removed: 606.012\n   topvia2_cuts_removed: 4\n   topvia1_cuts_removed: 70"
+  }
+}

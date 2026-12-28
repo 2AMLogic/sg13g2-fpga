@@ -30,14 +30,23 @@
 #        a frame selected twice, one frame short of all 80, a word after
 #        desync): each must be refused, loaded low and error naming the fault.
 #
-# Functional only: no timing. Loader layout is out of scope.
+# Functional only: no timing.
+#
+# --netlist FILE (issue #234) replays the nine runs on a given gate-level
+# loader netlist instead of one synthesized here -- the as-built routed
+# netlist of a layout/loader record -- and skips stage 1 and the area
+# accounting: synthesis and area are that record's (the #229 envelope for
+# the mapped cells). The given netlist is identified by sha256 in the record.
 #
 # Not part of verification/run.sh or cold-start.sh: it needs the SG13G2 cell
-# models from the PDK, klt at the klayout-tools pin, and yosys.
+# models from the PDK, klt at the klayout-tools pin, and yosys (for synthesis).
 #
-# Usage: verification/fabric-2x2-loader.sh [--out DIR]
-#   --out DIR   also keep the logs, the netlist, the envelope and the hashes in
-#               DIR (must be empty or absent; results are append-only evidence)
+# Usage: verification/fabric-2x2-loader.sh [--out DIR] [--netlist FILE]
+#   --out DIR       also keep the logs, the netlist, the envelope and the
+#                   hashes in DIR (must be empty or absent; results are
+#                   append-only evidence)
+#   --netlist FILE  a gate-level cfg_loader netlist to replay instead of
+#                   synthesizing one (with it, --out keeps no envelope)
 # Env: KLT=<klt command> (default klt). It must report the klayout-tools pin of
 #   flow/toolchain.json; to run the pinned release without touching the host
 #   install: KLT="uvx --from klayout-tools==<pin> klt" verification/fabric-2x2-loader.sh
@@ -64,14 +73,33 @@ die() { echo "error: $*" >&2; exit 1; }
 source "$REPO/verification/record-guard.sh"
 
 OUT=""
+GIVEN_NETLIST=""
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --out) OUT=${2:?--out needs a directory}; shift 2 ;;
+        --netlist) GIVEN_NETLIST=${2:?--netlist needs a file}; shift 2 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
 done
+if [[ -n "$GIVEN_NETLIST" ]]; then
+    [[ -s "$GIVEN_NETLIST" ]] || die "$GIVEN_NETLIST is empty or missing"
+    # Cleanup must preserve the caller's file, including a symlink in RUN
+    # or an external symlink to a file there.
+    target="$(realpath -e -- "$GIVEN_NETLIST")"
+    GIVEN_NETLIST="$(realpath -e -- "$(dirname -- "$GIVEN_NETLIST")")/$(basename -- "$GIVEN_NETLIST")"
+    if [[ "$GIVEN_NETLIST" == "$REPO/$RUN/"* || "$target" == "$REPO/$RUN/"* ]]; then
+        die "--netlist must be outside $RUN, which is cleared before each run"
+    fi
+fi
 # One run per worktree: the scratch paths below are fixed (the records name them).
 scratch_lock flow/build/fabric-2x2-loader.lock || exit 1
+# A synthesizing run also writes flow/build/loader/, which
+# layout/loader/run.sh owns under loader.lock: hold that lock too (on its own
+# descriptor). A --netlist replay neither writes nor removes that directory.
+if [[ -z "$GIVEN_NETLIST" ]]; then
+    exec 8>>flow/build/loader.lock
+    flock -n 8 || die "another run in this worktree holds flow/build/loader.lock; not touching its scratch files"
+fi
 if [[ -n "$OUT" && -e "$OUT" && -n "$(ls -A "$OUT")" ]]; then
     die "$OUT is not empty; records are append-only"
 fi
@@ -99,8 +127,11 @@ KLT_VERSION="$(jq -er '.version' <<<"$KLT_VERSION_JSON")"
 [[ "$KLT_VERSION" == "$KLT_PIN" ]] \
     || die "$KLT reports $KLT_VERSION, not the pinned $KLT_PIN (set KLT=\"uvx --from klayout-tools==$KLT_PIN klt\")"
 KLT_COMMIT="$(jq -er '.git_commit' <<<"$KLT_VERSION_JSON")"
-command -v yosys > /dev/null 2>&1 || die "yosys is not on PATH (klt synthesize runs it)"
-YOSYS_BANNER="$(yosys -V)"
+YOSYS_BANNER=""
+if [[ -z "$GIVEN_NETLIST" ]]; then
+    command -v yosys > /dev/null 2>&1 || die "yosys is not on PATH (klt synthesize runs it)"
+    YOSYS_BANNER="$(yosys -V)"
+fi
 
 PDK_JSON="$($KLT pdk find --pdk ihp-sg13g2 --format json)" || die "ihp-sg13g2 PDK not found"
 PDK_ROOT="$(jq -r .root <<<"$PDK_JSON")"
@@ -109,8 +140,22 @@ LIB="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog"
 MODELS=("$LIB/sg13g2_stdcell.v" "$LIB/sg13g2_udp.v")
 for f in "${MODELS[@]}"; do [[ -s "$f" ]] || die "missing cell model $f"; done
 
-rm -rf "$BUILD" "$RUN"; mkdir -p "$BUILD" "$RUN/logs"
+if [[ -z "$GIVEN_NETLIST" ]]; then
+    rm -rf "$BUILD"
+    mkdir -p "$BUILD"
+fi
+rm -rf "$RUN"
+mkdir -p "$RUN/logs"
+LIBERTY="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
+[[ -s "$LIBERTY" ]] || die "missing $LIBERTY"
 
+LOADER_NET="$RUN/cfg_loader_synth.v"
+if [[ -n "$GIVEN_NETLIST" ]]; then
+    LOADER_NET="$RUN/cfg_loader_given.v"
+    cp -- "$GIVEN_NETLIST" "$LOADER_NET"
+    LOADER_SHA256="$(sha256sum < "$LOADER_NET" | cut -d' ' -f1)"
+    echo "== replaying on the given netlist $GIVEN_NETLIST (sha256 $LOADER_SHA256)"
+else
 echo "== synthesizing cfg_loader onto sg13g2_stdcell (typ 1.20 V, 25 C)"
 # The request and its sources live under flow/build/loader/, the one place klt
 # names output paths for (flow/README.md); the record keeps copies.
@@ -135,8 +180,6 @@ NET="$(jq -r '.netlist_path | if type == "object" then .path else . end' "$RUN/s
 cp "$NET" "$RUN/cfg_loader_synth.v"
 STATS="$(dirname "$NET")/$(jq -r .hdl_toplevel "$RUN/synthesize.json")_stats.json"
 [[ -s "$STATS" ]] || die "no Yosys stat beside the netlist"
-LIBERTY="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
-[[ -s "$LIBERTY" ]] || die "missing $LIBERTY"
 
 # Area: the loader, split by module, beside the four tile records' mapped cells.
 python3 - "$RUN" "$STATS" "$TILEREC" x1y1 x1y2 x2y1 x2y2 > "$RUN/area.txt" <<'PY' || die "area accounting failed"
@@ -164,6 +207,7 @@ print(f"ratio loader / four tiles: {env['area_um2'] / sum(tile_area):.3f}; "
       f"frame handling alone: {(handling['area'] - 4 * storage['area']) / sum(tile_area):.3f}")
 PY
 sed 's/^/   /' "$RUN/area.txt"
+fi
 
 echo "== building the swapped stream (payloads at 264 and 276 exchanged, select words in place) and four malformed streams"
 python3 - "$FIXDIR" "$RUN" <<'PY' || die "the mutant streams could not be built"
@@ -216,7 +260,7 @@ done
 
 echo "== compiling the bench (mapped loader, fabric netlist, SG13G2 cell models)"
 iverilog -g2012 -s tb_fabric_loader -I "$(dirname "$TB")" -o "$RUN/bench.vvp" \
-    "$RUN/cfg_loader_synth.v" "$NETLIST" "${MODELS[@]}" "$TB" \
+    "$LOADER_NET" "$NETLIST" "${MODELS[@]}" "$TB" \
     > "$RUN/logs/bench.compile.log" 2>&1 \
     || { grep -v 'sorry: ifnone' "$RUN/logs/bench.compile.log" | tail -20 >&2; die "iverilog compile failed"; }
 
@@ -265,15 +309,23 @@ if [[ -n "$OUT" ]]; then
     STAGE="$(record_stage "$OUT")"
     trap 'rm -rf "$STAGE"' EXIT
     mkdir "$STAGE/logs"
-    cp "$RUN/"{cfg_loader_synth.v,synthesize.json,area.txt,swapped.bin,swapped.cfg} "$STAGE/"
+    cp "$RUN/"{swapped.bin,swapped.cfg} "$STAGE/"
+    if [[ -n "$GIVEN_NETLIST" ]]; then
+        cp "$LOADER_NET" "$STAGE/cfg_loader_routed.v"
+    else
+        cp "$RUN/"{cfg_loader_synth.v,synthesize.json,area.txt} "$STAGE/"
+    fi
     cp "$RUN/"{bad_select,dup_frame,incomplete,trailing}.bin "$STAGE/"
     cp "$RUN/logs/"*.log "$STAGE/logs/"
     [[ -s "$RUN/logs/synthesize.stderr" ]] || rm -f "$STAGE/logs/synthesize.stderr"
     {
         echo "run: $(date -u +%Y-%m-%dT%H:%M:%SZ) at $(git rev-parse HEAD)"
         echo "klt: $KLT_VERSION ($KLT_COMMIT)"
-        echo "yosys: $YOSYS_BANNER"
+        [[ -n "$GIVEN_NETLIST" ]] || echo "yosys: $YOSYS_BANNER"
         echo "iverilog: $ICARUS_BANNER"
+        if [[ -n "$GIVEN_NETLIST" ]]; then
+            echo "loader netlist: $GIVEN_NETLIST ($LOADER_SHA256), replayed as is; not synthesized here"
+        fi
         echo "pdk: $(jq -r '"\(.variant) \(.version)"' <<<"$PDK_JSON")"
         echo "liberty: sg13g2_stdcell_typ_1p20V_25C ($(sha256sum "$LIBERTY" | cut -d' ' -f1))"
     } > "$STAGE/env.txt"
@@ -281,7 +333,7 @@ if [[ -n "$OUT" ]]; then
         sha256sum $LOADER_RTL "$TB" "$HARNESS" verification/fabric-2x2-loader.sh verification/record-guard.sh
         sha256sum "$NETLIST" "$FIXDIR/"{cross_tile,perturbed}.{bin,cfg} "$FIXDIR/fabric_spec.json" "$ASSEMBLER"
         sha256sum "${MODELS[@]}" | sed "s#$LIB/#sg13g2_stdcell/verilog/#"
-        sha256sum "$RUN/cfg_loader_synth.v" "$RUN/"{swapped,bad_select,dup_frame,incomplete,trailing}.bin "$RUN/swapped.cfg" \
+        sha256sum "$LOADER_NET" "$RUN/"{swapped,bad_select,dup_frame,incomplete,trailing}.bin "$RUN/swapped.cfg" \
             | sed "s#$RUN/#scratch/#"
     } > "$STAGE/inputs.sha256"
     record_publish "$STAGE" "$OUT"

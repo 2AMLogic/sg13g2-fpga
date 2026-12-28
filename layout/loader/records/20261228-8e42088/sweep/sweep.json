@@ -1,0 +1,115 @@
+[
+  {
+    "utilization_pct": 80,
+    "exit_code": 0,
+    "envelope": "u80/envelope.json",
+    "request": "u80/place-and-route.json",
+    "status": "ok",
+    "stage_reached": "route",
+    "die_area_um2": 80480,
+    "core_area_um2": 73815.2,
+    "utilization_pct_as_built": 90.6964,
+    "wirelength_um": 145266,
+    "route_drc_violation_count": 0,
+    "antenna_violation_count": 0,
+    "global_route_overflow": 0,
+    "error": null
+  },
+  {
+    "utilization_pct": 84,
+    "exit_code": 0,
+    "envelope": "u84/envelope.json",
+    "request": "u84/place-and-route.json",
+    "status": "ok",
+    "stage_reached": "route",
+    "die_area_um2": 76753.9,
+    "core_area_um2": 70997.5,
+    "utilization_pct_as_built": 94.2653,
+    "wirelength_um": 155953,
+    "route_drc_violation_count": 0,
+    "antenna_violation_count": 0,
+    "global_route_overflow": 0,
+    "error": null
+  },
+  {
+    "utilization_pct": 85,
+    "exit_code": 0,
+    "envelope": "u85/envelope.json",
+    "request": "u85/place-and-route.json",
+    "status": "ok",
+    "stage_reached": "route",
+    "die_area_um2": 75878.2,
+    "core_area_um2": 69607.6,
+    "utilization_pct_as_built": 96.1683,
+    "wirelength_um": 160588,
+    "route_drc_violation_count": 0,
+    "antenna_violation_count": 0,
+    "global_route_overflow": 0,
+    "error": null
+  },
+  {
+    "utilization_pct": 86,
+    "exit_code": 1,
+    "envelope": "u86/envelope.json",
+    "request": "u86/place-and-route.json",
+    "status": null,
+    "stage_reached": null,
+    "die_area_um2": null,
+    "core_area_um2": null,
+    "utilization_pct_as_built": null,
+    "wirelength_um": null,
+    "route_drc_violation_count": null,
+    "antenna_violation_count": null,
+    "global_route_overflow": null,
+    "error": {
+      "command": "place-and-route",
+      "message": "openroad 'place' stage failed: [WARNING DPL-0701] NegotiationLegalizer did not fully converge. Violations remain: 2 -- openroad invocation: {\"argv\": [\"openroad\", \"-no_init\", \"-exit\", \"-threads\", \"1\", \"-metrics\", \"flow/build/loader-sweep/u86/.klt/place-and-route/cfg_loader_place_metrics.json\", \"flow/build/loader-sweep/u86/.klt/place-and-route/pnr_cfg_loader_place.tcl\"], \"container_id\": null, \"directory\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4\", \"scope\": \"repo\"}, \"env_overrides\": {\"KLT_OPENROAD_CIDFILE\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4/container.cid\", \"KLT_OPENROAD_INVOCATION_ID\": \"4a088684fe7f4cd7b7ebac5f894d95e4\"}, \"invocation_id\": \"4a088684fe7f4cd7b7ebac5f894d95e4\", \"metadata_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4/invocation.json\", \"scope\": \"repo\"}, \"metrics_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/cfg_loader_place_metrics.json\", \"scope\": \"repo\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 0, \"script_name\": \"pnr_cfg_loader_place.tcl\", \"script_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/pnr_cfg_loader_place.tcl\", \"scope\": \"repo\"}, \"script_sha256\": \"fb4958a09d3e899a1d91cac4141210c6a6e2d51f26e9ddd142a00362d5275b09\", \"stderr_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4/stderr.log\", \"scope\": \"repo\"}, \"stdout_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4/stdout.log\", \"scope\": \"repo\"}}",
+      "stage": "place",
+      "placement": {
+        "remaining_violation_count": 2
+      }
+    }
+  },
+  {
+    "utilization_pct": 87,
+    "exit_code": 1,
+    "envelope": "u87/envelope.json",
+    "request": "u87/place-and-route.json",
+    "status": null,
+    "stage_reached": null,
+    "die_area_um2": null,
+    "core_area_um2": null,
+    "utilization_pct_as_built": null,
+    "wirelength_um": null,
+    "route_drc_violation_count": null,
+    "antenna_violation_count": null,
+    "global_route_overflow": null,
+    "error": {
+      "command": "place-and-route",
+      "message": "openroad 'cts' stage failed: [WARNING DPL-0701] NegotiationLegalizer did not fully converge. Violations remain: 14 -- openroad invocation: {\"argv\": [\"openroad\", \"-no_init\", \"-exit\", \"-threads\", \"1\", \"-metrics\", \"flow/build/loader-sweep/u87/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"flow/build/loader-sweep/u87/.klt/place-and-route/pnr_cfg_loader_cts.tcl\"], \"container_id\": null, \"directory\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479\", \"scope\": \"repo\"}, \"env_overrides\": {\"KLT_OPENROAD_CIDFILE\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/container.cid\", \"KLT_OPENROAD_INVOCATION_ID\": \"046488bd67444bb89d7618b4b0cf7479\"}, \"invocation_id\": \"046488bd67444bb89d7618b4b0cf7479\", \"metadata_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/invocation.json\", \"scope\": \"repo\"}, \"metrics_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"scope\": \"repo\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 0, \"script_name\": \"pnr_cfg_loader_cts.tcl\", \"script_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/pnr_cfg_loader_cts.tcl\", \"scope\": \"repo\"}, \"script_sha256\": \"4577496dc63ccf1b7e91e872903e3447f8c5d13362ffce533a23aff32756249b\", \"stderr_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/stderr.log\", \"scope\": \"repo\"}, \"stdout_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/stdout.log\", \"scope\": \"repo\"}}",
+      "stage": "cts",
+      "placement": {
+        "remaining_violation_count": 14
+      }
+    }
+  },
+  {
+    "utilization_pct": 90,
+    "exit_code": 1,
+    "envelope": "u90/envelope.json",
+    "request": "u90/place-and-route.json",
+    "status": null,
+    "stage_reached": null,
+    "die_area_um2": null,
+    "core_area_um2": null,
+    "utilization_pct_as_built": null,
+    "wirelength_um": null,
+    "route_drc_violation_count": null,
+    "antenna_violation_count": null,
+    "global_route_overflow": null,
+    "error": {
+      "command": "place-and-route",
+      "message": "openroad 'cts' stage failed: [ERROR DPL-0038] Utilization greater than 100%, impossible to legalize -- openroad invocation: {\"argv\": [\"openroad\", \"-no_init\", \"-exit\", \"-threads\", \"1\", \"-metrics\", \"flow/build/loader-sweep/u90/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"flow/build/loader-sweep/u90/.klt/place-and-route/pnr_cfg_loader_cts.tcl\"], \"container_id\": null, \"directory\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d\", \"scope\": \"repo\"}, \"env_overrides\": {\"KLT_OPENROAD_CIDFILE\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d/container.cid\", \"KLT_OPENROAD_INVOCATION_ID\": \"3ce93dd543b34439a9a3ba8c2eef140d\"}, \"invocation_id\": \"3ce93dd543b34439a9a3ba8c2eef140d\", \"metadata_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d/invocation.json\", \"scope\": \"repo\"}, \"metrics_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"scope\": \"repo\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 1, \"script_name\": \"pnr_cfg_loader_cts.tcl\", \"script_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/pnr_cfg_loader_cts.tcl\", \"scope\": \"repo\"}, \"script_sha256\": \"1b1561f61aa39471da639bd3d2907ac13d04eadbb079255b94528f5350362f9a\", \"stderr_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d/stderr.log\", \"scope\": \"repo\"}, \"stdout_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d/stdout.log\", \"scope\": \"repo\"}}"
+    }
+  }
+]

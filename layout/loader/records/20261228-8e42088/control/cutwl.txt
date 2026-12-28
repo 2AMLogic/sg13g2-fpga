@@ -1,0 +1,12 @@
+   control: cut
+   top: cfg_loader
+   die_um: [275.46, 275.46]
+   x_um: 134.42
+   strip_width_um: 1.0
+   metal1_rails_crossing: 70
+   topmetal2_straps_crossing: 16
+   metal1_pieces_removed: 141
+   metal1_area_um2_removed: 43.1883
+   topmetal2_pieces_removed: 16
+   topmetal2_area_um2_removed: 17.6
+   west_labels_added: 8

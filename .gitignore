@@ -14,6 +14,9 @@ sim/build/
 !flow/*/reports/**/*.log
 # measurements/ generator and nextpnr logs are committed evidence too.
 !measurements/**/*.log
+# layout/loader/ records: the bench's simulation logs and the sweep's stderr
+# are evidence the same way.
+!layout/loader/records/**/*.log
 # sim/harness scratch: generated ngspice decks, disposable (sim/harness/README.md)
 sim/.work/
 # machine-local PDK override (sim/harness/pdk.py); never committed

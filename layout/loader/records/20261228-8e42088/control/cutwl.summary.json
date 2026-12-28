@@ -1,0 +1,106 @@
+{
+  "status": "violations",
+  "erc_status": "violations",
+  "erc_finding_count": 2,
+  "erc_findings": [
+    {
+      "rule": "erc.unconnected_net",
+      "description": "declared net 'VDD' resolves to 2 disconnected electrical islands (expected exactly one)",
+      "net": "VDD",
+      "other_net": null,
+      "gate_id": null,
+      "layer": null,
+      "bbox": {
+        "left": 0,
+        "bottom": 0,
+        "right": 275460,
+        "top": 275460
+      },
+      "islands": [
+        {
+          "bbox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 133920,
+            "top": 275460
+          },
+          "layer": "Metal1",
+          "shape_count": 321
+        },
+        {
+          "bbox": {
+            "left": 134920,
+            "bottom": 0,
+            "right": 275460,
+            "top": 275460
+          },
+          "layer": "Metal1",
+          "shape_count": 321
+        }
+      ]
+    },
+    {
+      "rule": "erc.unconnected_net",
+      "description": "declared net 'VSS' resolves to 2 disconnected electrical islands (expected exactly one)",
+      "net": "VSS",
+      "other_net": null,
+      "gate_id": null,
+      "layer": null,
+      "bbox": {
+        "left": 0,
+        "bottom": 0,
+        "right": 275460,
+        "top": 275460
+      },
+      "islands": [
+        {
+          "bbox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 133920,
+            "top": 275460
+          },
+          "layer": "Metal1",
+          "shape_count": 321
+        },
+        {
+          "bbox": {
+            "left": 134920,
+            "bottom": 0,
+            "right": 275460,
+            "top": 275460
+          },
+          "layer": "Metal1",
+          "shape_count": 321
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "VDD",
+      "matched_islands": 2,
+      "expected_islands": 1,
+      "roles": [],
+      "unlabelled_islands": null,
+      "unlabelled_area_um2": null,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": null
+    },
+    {
+      "name": "VSS",
+      "matched_islands": 2,
+      "expected_islands": 1,
+      "roles": [],
+      "unlabelled_islands": null,
+      "unlabelled_area_um2": null,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": null
+    }
+  ],
+  "gate_count": 10311,
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klayout_version": "0.30.12"
+  }
+}

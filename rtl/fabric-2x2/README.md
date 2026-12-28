@@ -89,7 +89,8 @@ tile `cfg[157:0]` is `{f0, f1, f2, f3, f4[31:2]}`, the committed
 the fabric description changes. `verification/fabric-2x2-loader.sh` maps it
 onto `sg13g2_stdcell` and replays `cross_tile.bin` through it into the
 assembled fabric's LVS-matched netlist
-(`measurements/20261228-fabric-2x2-loader/`). It is not laid out.
+(`measurements/20261228-fabric-2x2-loader/`). It is laid out as one macro
+in `layout/loader/` (issue #234, `measurements/20261228-loader-layout.md`).
 
 ## Running it
 
@@ -102,9 +103,12 @@ verification/fabric-2x2-bitstream.sh   # G3: assemble with the vendored multi-ti
 KLT="uvx --from klayout-tools==<pin> klt" \
   verification/fabric-2x2-loader.sh  # issue #229: map cfg_loader, load cross_tile.bin
                                 # through it into the assembled fabric's netlist
+KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@<release> --with klayout==<engine pin> klt" \
+  layout/loader/run.sh             # issue #234: lay cfg_loader out and check it (layout/loader/)
 ```
 
 Results and the claim boundary: `measurements/g2-fabric-2x2-generation/`
 (generation and mapping), `measurements/g3-fabric-2x2-bitstream/`
-(bitstream-level test) and `measurements/20261228-fabric-2x2-loader/` (the
-loader).
+(bitstream-level test), `measurements/20261228-fabric-2x2-loader/` (the
+loader, functional) and `measurements/20261228-loader-layout.md` (the loader
+laid out and timed, issue #234).
