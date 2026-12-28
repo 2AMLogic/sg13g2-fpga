@@ -27,9 +27,13 @@ scratch_lock flow/build/loader.lock || exit 1
 python3 "$HERE/pin-plan.py" --check || exit 2
 export RECORD_ID="${RECORD_ID:-$(date -u +%Y%m%d)-$(git -C "$REPO" rev-parse --short HEAD)}"
 [[ -e "$HERE/records/$RECORD_ID" ]] && { echo "record $HERE/records/$RECORD_ID exists; records are append-only" >&2; exit 2; }
+# The post-route ECO (requests/eco.json: one buffer on each input net whose
+# wire is over the antenna limit). `--eco` is newer than the klt release the
+# other steps are recorded with, so that one step has its own pinned command.
+export KLT_ECO="${KLT_ECO:-uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@a14b44f112950352b0c3ee8b27615917e21b952c --with klayout==0.30.12 klt}"
 printf -v WRAPPER '%q ' layout/loader/run.sh "$@"
 FLOW_TOP=cfg_loader FLOW_BUILD=loader \
-   FLOW_STA=1 FLOW_SPEF=1 FLOW_STA_REQS="sta" \
+   FLOW_STA=1 FLOW_SPEF=1 FLOW_STA_REQS="sta" FLOW_ECO=eco.json \
    FLOW_SOURCES="logic4_cfg_regs.v cfg_loader.v" \
    FLOW_REQ_DIR="$HERE/requests" FLOW_REC_DIR="$HERE" FLOW_SRC_DIR="$REPO/rtl/fabric-2x2" \
    FLOW_WRAPPER="${WRAPPER% }" \

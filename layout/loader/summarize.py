@@ -54,6 +54,22 @@ def sha256(path):
         return None
 
 
+def eco_summary(eco):
+    """The post-route ECO, or None for a record without one. The `layout`
+    block above it is place-and-route's report, taken before the ECO."""
+    if not eco:
+        return None
+    block = eco.get("eco") or {}
+    routing = block.get("routing") or {}
+    return {
+        "status": eco.get("status"),
+        "klt": (eco.get("provenance") or {}).get("klt_version"),
+        "inserted_buffers": (block.get("edits") or {}).get("inserted_buffers"),
+        "route_drc_violation_count": routing.get("route_drc_violation_count"),
+        "unrouted_net_count": routing.get("unrouted_net_count"),
+    }
+
+
 def summarize(rec):
     pnr = load(os.path.join(rec, "place-and-route.json")) or {}
     sta = load(os.path.join(rec, "sta.json")) or {}
@@ -97,7 +113,7 @@ def summarize(rec):
             "pdk": ((pnr.get("provenance") or {}).get("pdk") or {}).get("version"),
             "deck": ((synth.get("provenance") or {}).get("deck") or {}).get("name"),
         },
-        "exit_codes": {s: rc(rec, s) for s in ("synthesize", "place-and-route", "drc", "extract", "lvs", "erc",
+        "exit_codes": {s: rc(rec, s) for s in ("synthesize", "place-and-route", "eco", "from-def", "drc", "extract", "lvs", "erc",
                                                  "extract-parasitics", "sta")},
         "mapped_cells": {"count": synth.get("instance_count"), "area_um2": synth.get("area_um2")},
         "layout": {
@@ -119,6 +135,7 @@ def summarize(rec):
             "gds_sha256": sha256(os.path.join(rec, "cfg_loader.gds")),
             "routed_netlist_sha256": sha256(os.path.join(rec, "cfg_loader.routed.v")),
         },
+        "eco": eco_summary(load(os.path.join(rec, "eco.json"))),
         "drc": {"status": drc.get("status"), "violations": drc.get("violation_count"),
                 "rules_skipped": drc.get("coverage", {}).get("rules_skipped")
                 if isinstance(drc.get("coverage"), dict) else drc.get("rules_skipped")},

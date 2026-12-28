@@ -25,6 +25,11 @@
 #   FLOW_WRAPPER=<how the calling wrapper was invoked>, repo-relative, which
 #   the engine-gate mismatch diagnostic names as the command to rerun
 #   (default: flow/smoke/run.sh),
+#   FLOW_ECO=<file> a `klt place-and-route --eco` document under FLOW_REQ_DIR,
+#   applied to the routed database after place-and-route (default: none). The
+#   repaired DEF is merged with `--from-def`, and every later step reads the
+#   repaired stream, DEF and netlist. KLT_ECO=<klt command> runs the ECO step
+#   only (default: $KLT), for a pinned klt that predates `--eco`,
 #   KLT=<klt command> (default: klt), RECORD_ID=<id> to override the record id.
 #
 # Before anything runs, flow/klt-engine-gate.sh checks the selected KLT's
@@ -50,10 +55,12 @@ FLOW_SPEF=${FLOW_SPEF:-0}
 FLOW_STA_REQS=${FLOW_STA_REQS:-sta}
 FLOW_PNR_REQ=${FLOW_PNR_REQ:-place-and-route.json}
 FLOW_RECORD_SUBDIR=${FLOW_RECORD_SUBDIR:-}
+FLOW_ECO=${FLOW_ECO:-}
 TOP=$FLOW_TOP
 REQ="$FLOW_REQ_DIR"
 REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 KLT=${KLT:-klt}
+KLT_ECO=${KLT_ECO:-$KLT}
 PDK=ihp-sg13g2
 PDK_ARGS=(--pdk "$PDK")
 if [[ "${1:-}" == "--pdk-root" ]]; then PDK_ARGS+=(--pdk-root "$2"); fi
@@ -143,6 +150,24 @@ if [[ -n "$NETLIST" ]]; then
 else notrun place-and-route "synthesize produced no netlist_path"; fi
 GDS=$(field place-and-route '.gds_path'); DEF=$(field place-and-route '.def_path')
 VLOG=$(field place-and-route '.verilog_path')
+
+# 2b. post-route ECO (FLOW_ECO only). A failed ECO or merge leaves no layout
+#     for the later steps: they must not grade the unrepaired one.
+if [[ -n "$FLOW_ECO" ]]; then
+  ECO_DEF= ECO_VLOG=
+  if [[ -n "$DEF" ]] && cp "$REQ/$FLOW_ECO" "$B/eco.json"; then
+    step eco $KLT_ECO place-and-route "$B/place-and-route.json" --eco "$B/eco.json" "${PDK_ARGS[@]}" --format json
+    if [[ $(cat "$REC/eco.rc") == 0 ]]; then
+      ECO_DEF=$(field eco '.def_path'); ECO_VLOG=$(field eco '.verilog_path')
+      cp "$B/eco.json" "$REC/eco.request.json" || remember_failure 1
+    fi
+  else notrun eco "place-and-route produced no def_path, or $FLOW_ECO is missing"; fi
+  GDS= DEF=$ECO_DEF VLOG=$ECO_VLOG
+  if [[ -n "$ECO_DEF" ]]; then
+    step from-def $KLT place-and-route "$B/place-and-route.json" --from-def "$(rel "$ECO_DEF")" "${PDK_ARGS[@]}" --format json
+    if [[ $(cat "$REC/from-def.rc") == 0 ]]; then GDS=$(field from-def '.gds_path'); fi
+  else notrun from-def "eco produced no def_path"; fi
+fi
 # Keep the routed stream and the as-built netlists in the record: the DRC, LVS
 # and ERC envelopes pin them by content hash and their `--check` re-hashes
 # them, and T1 item 2 needs the stream committed (flow/build/ is untracked).
