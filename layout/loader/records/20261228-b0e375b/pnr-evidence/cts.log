@@ -1,0 +1,128 @@
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 1 thread(s).
+[WARNING CTS-0128] -obstruction_aware is obsolete.
+[INFO CTS-0050] Root buffer is sg13g2_buf_16.
+[INFO CTS-0051] Sink buffer is sg13g2_buf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sg13g2_buf_16
+[INFO CTS-0049] Characterization buffer is sg13g2_buf_16.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 866 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 866.
+[INFO CTS-0060]  Register sinks will be clustered in groups of up to 8 and based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 18900  dbu (18 um).
+[INFO CTS-0204] A clustering solution was found from clustering size of 8 and max clustering diameter of 59.
+[INFO CTS-0205] Better solution may be possible if either -sink_clustering_size, -sink_clustering_max_diameter, or both options are omitted to enable automatic clustering.
+[INFO CTS-0019]  Total number of sinks after clustering: 109.
+[INFO CTS-0024]  Normalized sink region: [(0.787302, 0.8), (14.4413, 14.15)].
+[INFO CTS-0025]     Width:  13.6540.
+[INFO CTS-0026]     Height: 13.3500.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 55
+    Sub-region size: 6.8270 X 13.3500
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 2
+    Direction: Vertical
+    Sinks per sub-region: 28
+    Sub-region size: 6.8270 X 6.6750
+[INFO CTS-0034]     Segment length (rounded): 4.
+ Level 3
+    Direction: Horizontal
+    Sinks per sub-region: 14
+    Sub-region size: 3.4135 X 6.6750
+[INFO CTS-0034]     Segment length (rounded): 1.
+ Level 4
+    Direction: Vertical
+    Sinks per sub-region: 7
+    Sub-region size: 3.4135 X 3.3375
+[INFO CTS-0034]     Segment length (rounded): 1.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (3194.316 um) and max number of sinks is 8.
+[INFO CTS-0035]  Number of sinks covered: 109.
+[INFO CTS-0018]     Created 126 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
+[INFO CTS-0015]     Created 126 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:1, 6:3, 7:13, 8:108..
+[INFO CTS-0017]     Max level of the clock tree: 4.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 870
+[INFO CTS-0100]  Leaf buffers 109
+[INFO CTS-0101]  Average sink wire length 498.01 um
+[INFO CTS-0102]  Path depth 2 - 3
+[INFO CTS-0207]  Dummy loads inserted 4
+[INFO CTS-0500] Runtime: 1.12s
+[INFO RSZ-0046] Found 768 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.212 | -126.502 | _1304_/D
+    final |       0 |      36 |            0 |    +0.9% |   0.104 |   0.000 | _1313_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 36 hold buffers.
+[INFO RSZ-0506] Runtime: 0.99s
+[INFO DPL-0006] Core area: 73815.24 um^2
+[INFO DPL-0007] Movable instances area: 68798.42 um^2
+[INFO DPL-0008] Fixed instances area within core: 0.00 um^2
+[INFO DPL-0009] Utilization: 93.2%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 2489 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |       3323 |       383 |      2940
+        1 |       2860 |       284 |      2576
+        2 |       2830 |       234 |      2578
+        3 |       2536 |       192 |      2329
+        4 |       2481 |       197 |      2278
+        5 |       2416 |       168 |      2197
+        6 |       2302 |       166 |      2091
+        7 |       2258 |       164 |      2019
+        8 |       2000 |       146 |      1830
+        9 |       1910 |       134 |      1776
+       10 |       1879 |       135 |      1744
+       20 |       1118 |        90 |      1028
+       30 |        532 |        62 |       470
+       40 |        151 |        11 |       140
+       50 |         28 |         4 |        24
+       60 |         90 |         8 |        82
+       70 |         97 |         7 |        90
+       80 |         12 |         2 |        10
+       83 |         12 |         2 |        10
+[WARNING DPL-0700] Negotiation phase 1: violations stuck at 12 for 3 consecutive iterations.
+Using old diamond search for 2 remaining illegal cells.
+diamond recovery: recovered 1/2 stuck cells.
+Negotiation phase 2: isolation point active, 1000 iterations.
+      400 |          0 |         0 |         0
+Negotiation phase 2 converged at iteration 0.
+[INFO DPL-0500] Runtime: 1.47s
+Placement Analysis
+---------------------------------
+total displacement      18652.1 u
+average displacement        7.5 u
+max displacement           63.0 u
+original HPWL          108507.5 u
+legalized HPWL         126432.1 u
+delta HPWL                   17 %
+
+===KLT_SETUP_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_SETUP_VIOLATIONS_END===
+===KLT_HOLD_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_HOLD_VIOLATIONS_END===

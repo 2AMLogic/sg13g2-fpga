@@ -11,7 +11,7 @@
     "aspect_ratio": 1.0,
     "core_margin_um": 4.0,
     "site": "CoreSite",
-    "utilization_pct": 85
+    "utilization_pct": 80
   },
   "io": {
     "layer_h": "Metal3",
@@ -153,7 +153,7 @@
         "edge": "north",
         "range_um": [
           4.0,
-          128.46
+          132.33
         ],
         "ordered": true
       },
@@ -242,8 +242,8 @@
         ],
         "edge": "north",
         "range_um": [
-          130.46,
-          254.93
+          134.33,
+          262.67
         ],
         "ordered": true
       },
@@ -333,7 +333,7 @@
         "edge": "south",
         "range_um": [
           52.0,
-          159.58
+          164.37
         ],
         "ordered": true
       },
@@ -422,8 +422,8 @@
         ],
         "edge": "south",
         "range_um": [
-          161.58,
-          254.93
+          166.37,
+          262.67
         ],
         "ordered": true
       },
@@ -510,8 +510,8 @@
         ],
         "edge": "west",
         "range_um": [
-          130.46,
-          254.93
+          134.33,
+          262.67
         ],
         "ordered": true
       },
@@ -599,7 +599,7 @@
         "edge": "west",
         "range_um": [
           4.0,
-          128.46
+          132.33
         ],
         "ordered": true
       },
@@ -686,8 +686,8 @@
         ],
         "edge": "east",
         "range_um": [
-          130.46,
-          254.93
+          134.33,
+          262.67
         ],
         "ordered": true
       },
@@ -775,7 +775,7 @@
         "edge": "east",
         "range_um": [
           4.0,
-          128.46
+          132.33
         ],
         "ordered": true
       }
@@ -783,7 +783,11 @@
   },
   "constraints": {
     "clock_port": "clk",
-    "clock_period_ns": 20.0
+    "clock_period_ns": 20.0,
+    "input_delay_ns": 0.0,
+    "output_delay_ns": 0.0,
+    "hold_margin_ns": 0.1,
+    "max_fanout": 32
   },
   "power": {
     "power_net": "VDD",
@@ -815,5 +819,6 @@
     ]
   },
   "seed": 1,
+  "max_antenna_repair_iterations": 5,
   "target_stage": "route"
 }

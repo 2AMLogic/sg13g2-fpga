@@ -168,7 +168,11 @@ for the cross-references in Next).
   (`measurements/20261228-loader-layout.md`). What that leaves open is
   joining the loader to the fabric, the input hold under a stated I/O
   assumption, and the in-tile configuration memory with the FABulous
-  `FrameData`/`FrameStrobe` chain that ADR-0006 deferred.
+  `FrameData`/`FrameStrobe` chain that ADR-0006 deferred. Since #237 the
+  input and reset hold close under a stated source model (inputs 0–10 ns
+  after the clock edge, synchronous `rst_n` deassertion) on an 80,480 µm²
+  die (`measurements/20261228-loader-timing.md`); that layout has three
+  antenna violations in `klt erc`, so ERC `clean` is open again.
 - **Ratify a measured tile area** (spec row 3 Target; after Now 1). Done
   when: a decision record in `spec/decisions/` fixes the area and aspect
   figure from a named record.

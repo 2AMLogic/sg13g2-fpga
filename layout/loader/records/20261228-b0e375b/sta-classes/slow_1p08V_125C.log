@@ -1,0 +1,9 @@
+KLT237_CLASS	register_to_register_hold	866	866	866	0	0	hold	_1307_/Q	_1307_/D	4.2482684037281615e-10
+KLT237_CLASS	register_to_register_setup	866	866	866	0	0	setup	_1292_/Q	_1258_/D	1.626161072465493e-8
+KLT237_CLASS	data_input_hold	866	866	866	0	0	hold	word[2]	_1313_/D	1.9335821832555666e-10
+KLT237_CLASS	data_input_setup	866	866	866	0	0	setup	word[5]	_1258_/D	4.857572122318743e-9
+KLT237_CLASS	reset_removal	866	866	866	0	0	removal	rst_n	u_x2y2/_405_/RESET_B	3.572925011408046e-10
+KLT237_CLASS	reset_recovery	866	866	866	0	0	recovery	rst_n	u_x1y1/_460_/RESET_B	6.517145934026303e-9
+KLT237_CLASS	output_hold	637	637	637	0	0	output hold	u_x2y1/_441_/Q	x2y1_cfg[87]	7.202572982478728e-10
+KLT237_CLASS	output_setup	637	637	637	0	0	output setup	_1316_/Q	loaded	1.912383673641216e-8
+KLT237_DONE

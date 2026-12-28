@@ -70,19 +70,62 @@ variable, the straps reach the die boundary as the tile's do.
 
 ## Timing
 
-The STA request is the tile's `sta.json` with `cfg_loader` as top: the three
-claim corners `slow_1p08V_125C`, `typ_1p20V_25C`, `fast_1p32V_m40C`, 20.0 ns,
-zero input and output delay, propagated clock, SPEF from the routed stream
-([`layout/timing-period.md`](../timing-period.md)). Zero input delay with a
-propagated clock applies to `word` and `word_valid`; the input-path hold
-result is reported as measured, whatever it is.
+The STA request is the tile's three claim corners `slow_1p08V_125C`,
+`typ_1p20V_25C`, `fast_1p32V_m40C`, 20.0 ns, propagated clock, SPEF from the
+routed stream ([`layout/timing-period.md`](../timing-period.md)), with the
+loader's own input and reset timing model (issue #237) in place of the
+tile's zero input delay.
+
+### Stream-source and reset timing model
+
+All times are relative to the rising edge of `clk` **at the loader's `clk`
+pin**.
+
+| Inputs | Earliest arrival | Latest arrival |
+|---|---:|---:|
+| `word[31:0]`, `word_valid` | 0.0 ns | 10.0 ns |
+| `rst_n` deassertion | 0.0 ns | 10.0 ns |
+
+- **Earliest 0 ns.** The source is not designed, so nothing is assumed about
+  its clock insertion delay or clock-to-output minimum. The only promise is
+  that an input does not change *before* the edge it is launched by, as seen
+  at the loader's pins. The hold this leaves the loader to meet (its own
+  clock insertion delay) is met by buffers inside the loader. A source whose
+  clock reaches it earlier than the loader's `clk` pin, by more than its
+  clock-to-output delay, breaks this assumption.
+- **Latest 10 ns.** Half the period for the source's clock-to-output, the
+  wiring between it and the loader, and any skew; the other half is the
+  loader's.
+- **`rst_n`** may assert at any time (the reset is asynchronous and assertion
+  is not timed). Deassertion is assumed **synchronous to `clk`**, launched by
+  the source with the same window as the data. Removal and recovery are then
+  checked at every flop's `RESET_B` like a hold and a setup check. There is
+  no reset synchronizer in `cfg_loader`: a source that deasserts `rst_n`
+  asynchronously is outside this analysis.
+- Outputs keep zero output delay, as before. Nothing about the fabric's
+  `cfg` timing is modelled.
+
+**What each engine step is given.** `requests/sta.json` applies both bounds
+per port. `klt place-and-route` (0.10.9) takes one scalar input delay, so
+`requests/place-and-route.json` gives it the earliest arrival
+(`input_delay_ns: 0.0`, the bound hold repair works against), a 0.1 ns
+`hold_margin_ns`, and `max_fanout: 32`, without which `rst_n` is left as one
+866-sink net. The latest arrival is checked by STA only. The constants are
+in [`pin-plan.py`](pin-plan.py), whose `--check` also compares `sta.json`
+against them.
+
+`klt sta` counts hold violations as one number per corner.
+[`sta-classes.py`](sta-classes.py) reruns OpenSTA on the script `klt sta`
+generated for each corner, with [`sta-classes.tcl`](sta-classes.tcl)
+appended, and writes register-to-register, data-input, reset and output
+results, with endpoint coverage, to `<record>/sta-classes.json`.
 
 ## Running it
 
 Against the pinned toolchain, from the repo root (the engine gate refuses
 any other KLayout before PDK discovery or any record write):
 
-Use the [commands for the 85 % record](../../measurements/20261228-loader-layout.md#commands)
+Use the [commands for the current record](../../measurements/20261228-loader-timing.md#commands)
 with a fresh record ID. Check the pin plan with `python3 layout/loader/pin-plan.py --check`.
 
 The supply check on a record's stream, with its controls, is shared with the tile

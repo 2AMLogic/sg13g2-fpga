@@ -1,0 +1,533 @@
+{
+  "record": "20261228-b0e375b",
+  "top": "cfg_loader",
+  "tools": {
+    "klt": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klayout": "0.30.12",
+    "openroad": "26Q3-1510-g6cb3f2b704",
+    "yosys": "0.67+post",
+    "pdk": "fetched:0.3.0",
+    "deck": "sg13g2_stdcell__typ_1p20V_25C"
+  },
+  "exit_codes": {
+    "synthesize": 0,
+    "place-and-route": 0,
+    "drc": 0,
+    "extract": 0,
+    "lvs": 0,
+    "erc": 3,
+    "extract-parasitics": 0,
+    "sta": 0
+  },
+  "mapped_cells": {
+    "count": 2115,
+    "area_um2": 60802.5474
+  },
+  "layout": {
+    "status": "ok",
+    "stage_reached": "route",
+    "utilization_pct_target": 80,
+    "utilization_pct_floorplan": 82.3735,
+    "die_area_um2": 80480,
+    "core_area_um2": 73815.2,
+    "utilization_pct_as_built": 93.4174,
+    "ratio_to_fabric_die": 1.922,
+    "fabric_die_um2": 41873.4,
+    "wirelength_um": 162422,
+    "route_drc_violation_count": 0,
+    "antenna_violation_count": 0,
+    "global_route_overflow": 0,
+    "pins_by_edge": {
+      "east": {
+        "count": 158,
+        "from_um": 4.62,
+        "to_um": 254.16,
+        "groups_in_order": [
+          "x2y2 x78",
+          "x2y1 x78",
+          "VSS x1",
+          "VDD x1"
+        ]
+      },
+      "south": {
+        "count": 200,
+        "from_um": 4.32,
+        "to_um": 242.4,
+        "groups_in_order": [
+          "stream x40",
+          "x1y1 x80",
+          "x2y1 x80"
+        ]
+      },
+      "west": {
+        "count": 156,
+        "from_um": 67.62,
+        "to_um": 262.5,
+        "groups_in_order": [
+          "x1y2 x78",
+          "x1y1 x78"
+        ]
+      },
+      "north": {
+        "count": 160,
+        "from_um": 56.16,
+        "to_um": 262.56,
+        "groups_in_order": [
+          "x1y2 x80",
+          "x2y2 x80"
+        ]
+      }
+    },
+    "gds_sha256": "e537ba2050d1aeedf273883585acd12f71c07b04bd0a6e5979db929b9acad008",
+    "routed_netlist_sha256": "76249ce50cf7e4e7df3669f1e6d652f0b4c508bb0847350ac981ea2c9578cb20"
+  },
+  "drc": {
+    "status": "clean",
+    "violations": 0,
+    "rules_skipped": [
+      "metal5.enclosing.mim.1",
+      "mim.enclosing.topvia1.1",
+      "nwell.enclosing.nactiv.1",
+      "nwell.enclosing.nactiv.dig.1",
+      "nwell.enclosing.nactiv.hv.1",
+      "nwell.space.nactiv.1",
+      "nwell.space.nactiv.dig.1",
+      "nwell.space.nactiv.hv.1"
+    ]
+  },
+  "lvs": {
+    "status": "match",
+    "power_connectivity": "match",
+    "mismatch_count": 6
+  },
+  "erc": {
+    "status": "violations",
+    "erc_status": "clean",
+    "finding_count": 0,
+    "gates": 10805,
+    "nets": {
+      "VDD": {
+        "matched_islands": 1
+      },
+      "VSS": {
+        "matched_islands": 1
+      }
+    },
+    "findings": []
+  },
+  "sta": {
+    "period_ns": 20.0,
+    "clock_mode": "propagated",
+    "spef_annotation": true,
+    "corners": [
+      {
+        "corner": "slow_1p08V_125C",
+        "worst_slack_ns": 4.85757,
+        "worst_hold_slack_ns": 0.19336,
+        "setup_violation_count": 0,
+        "hold_violation_count": 0,
+        "timing_status": "constrained",
+        "clock_skew_ns": 0.01908,
+        "worst_setup_path": {
+          "check_type": "setup",
+          "startpoint": "word[5]",
+          "endpoint": "_1258_/D",
+          "slack_ns": 4.85757
+        },
+        "worst_hold_path": {
+          "check_type": "hold",
+          "startpoint": "word[2]",
+          "endpoint": "_1313_/D",
+          "slack_ns": 0.19336
+        },
+        "clock_propagation": {
+          "clock_sinks": 866,
+          "max_network_latency_ns": 0.489648
+        },
+        "max_transition_violations": 0,
+        "max_capacitance_violations": 0
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "worst_slack_ns": 6.78758,
+        "worst_hold_slack_ns": 0.11104,
+        "setup_violation_count": 0,
+        "hold_violation_count": 0,
+        "timing_status": "constrained",
+        "clock_skew_ns": 0.01359,
+        "worst_setup_path": {
+          "check_type": "setup",
+          "startpoint": "word[5]",
+          "endpoint": "_1258_/D",
+          "slack_ns": 6.78757
+        },
+        "worst_hold_path": {
+          "check_type": "hold",
+          "startpoint": "word[2]",
+          "endpoint": "_1313_/D",
+          "slack_ns": 0.11104
+        },
+        "clock_propagation": {
+          "clock_sinks": 866,
+          "max_network_latency_ns": 0.317361
+        },
+        "max_transition_violations": 0,
+        "max_capacitance_violations": 0
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "worst_slack_ns": 7.89016,
+        "worst_hold_slack_ns": 0.07004,
+        "setup_violation_count": 0,
+        "hold_violation_count": 0,
+        "timing_status": "constrained",
+        "clock_skew_ns": 0.00874,
+        "worst_setup_path": {
+          "check_type": "setup",
+          "startpoint": "word[5]",
+          "endpoint": "_1258_/D",
+          "slack_ns": 7.89016
+        },
+        "worst_hold_path": {
+          "check_type": "hold",
+          "startpoint": "word[2]",
+          "endpoint": "_1313_/D",
+          "slack_ns": 0.07004
+        },
+        "clock_propagation": {
+          "clock_sinks": 866,
+          "max_network_latency_ns": 0.213716
+        },
+        "max_transition_violations": 0,
+        "max_capacitance_violations": 0
+      }
+    ]
+  },
+  "sta_classes": {
+    "slow_1p08V_125C": {
+      "register_to_register_hold": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "hold",
+          "startpoint": "_1307_/Q",
+          "endpoint": "_1307_/D",
+          "slack_ns": 0.424827
+        }
+      },
+      "register_to_register_setup": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "setup",
+          "startpoint": "_1292_/Q",
+          "endpoint": "_1258_/D",
+          "slack_ns": 16.261611
+        }
+      },
+      "data_input_hold": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "hold",
+          "startpoint": "word[2]",
+          "endpoint": "_1313_/D",
+          "slack_ns": 0.193358
+        }
+      },
+      "data_input_setup": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "setup",
+          "startpoint": "word[5]",
+          "endpoint": "_1258_/D",
+          "slack_ns": 4.857572
+        }
+      },
+      "reset_removal": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "removal",
+          "startpoint": "rst_n",
+          "endpoint": "u_x2y2/_405_/RESET_B",
+          "slack_ns": 0.357293
+        }
+      },
+      "reset_recovery": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "recovery",
+          "startpoint": "rst_n",
+          "endpoint": "u_x1y1/_460_/RESET_B",
+          "slack_ns": 6.517146
+        }
+      },
+      "output_hold": {
+        "endpoints_reachable": 637,
+        "endpoints_timed": 637,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "output hold",
+          "startpoint": "u_x2y1/_441_/Q",
+          "endpoint": "x2y1_cfg[87]",
+          "slack_ns": 0.720257
+        }
+      },
+      "output_setup": {
+        "endpoints_reachable": 637,
+        "endpoints_timed": 637,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "output setup",
+          "startpoint": "_1316_/Q",
+          "endpoint": "loaded",
+          "slack_ns": 19.123837
+        }
+      }
+    },
+    "typ_1p20V_25C": {
+      "register_to_register_hold": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "hold",
+          "startpoint": "_1307_/Q",
+          "endpoint": "_1307_/D",
+          "slack_ns": 0.268735
+        }
+      },
+      "register_to_register_setup": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "setup",
+          "startpoint": "_1292_/Q",
+          "endpoint": "_1258_/D",
+          "slack_ns": 17.641048
+        }
+      },
+      "data_input_hold": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "hold",
+          "startpoint": "word[2]",
+          "endpoint": "_1313_/D",
+          "slack_ns": 0.11104
+        }
+      },
+      "data_input_setup": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "setup",
+          "startpoint": "word[5]",
+          "endpoint": "_1258_/D",
+          "slack_ns": 6.787575
+        }
+      },
+      "reset_removal": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "removal",
+          "startpoint": "rst_n",
+          "endpoint": "u_x2y2/_405_/RESET_B",
+          "slack_ns": 0.20758
+        }
+      },
+      "reset_recovery": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "recovery",
+          "startpoint": "rst_n",
+          "endpoint": "u_x1y1/_460_/RESET_B",
+          "slack_ns": 7.75523
+        }
+      },
+      "output_hold": {
+        "endpoints_reachable": 637,
+        "endpoints_timed": 637,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "output hold",
+          "startpoint": "u_x2y1/_441_/Q",
+          "endpoint": "x2y1_cfg[87]",
+          "slack_ns": 0.458731
+        }
+      },
+      "output_setup": {
+        "endpoints_reachable": 637,
+        "endpoints_timed": 637,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "output setup",
+          "startpoint": "_1316_/Q",
+          "endpoint": "loaded",
+          "slack_ns": 19.435028
+        }
+      }
+    },
+    "fast_1p32V_m40C": {
+      "register_to_register_hold": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "hold",
+          "startpoint": "_1307_/Q",
+          "endpoint": "_1307_/D",
+          "slack_ns": 0.179406
+        }
+      },
+      "register_to_register_setup": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "setup",
+          "startpoint": "_1292_/Q",
+          "endpoint": "_1258_/D",
+          "slack_ns": 18.462256
+        }
+      },
+      "data_input_hold": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "hold",
+          "startpoint": "word[2]",
+          "endpoint": "_1313_/D",
+          "slack_ns": 0.070043
+        }
+      },
+      "data_input_setup": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "setup",
+          "startpoint": "word[5]",
+          "endpoint": "_1258_/D",
+          "slack_ns": 7.890155
+        }
+      },
+      "reset_removal": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "removal",
+          "startpoint": "rst_n",
+          "endpoint": "u_x2y2/_375_/RESET_B",
+          "slack_ns": 0.124245
+        }
+      },
+      "reset_recovery": {
+        "endpoints_reachable": 866,
+        "endpoints_timed": 866,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "recovery",
+          "startpoint": "rst_n",
+          "endpoint": "u_x1y1/_460_/RESET_B",
+          "slack_ns": 8.527605
+        }
+      },
+      "output_hold": {
+        "endpoints_reachable": 637,
+        "endpoints_timed": 637,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "output hold",
+          "startpoint": "u_x2y1/_441_/Q",
+          "endpoint": "x2y1_cfg[87]",
+          "slack_ns": 0.308158
+        }
+      },
+      "output_setup": {
+        "endpoints_reachable": 637,
+        "endpoints_timed": 637,
+        "endpoints_uncovered": 0,
+        "violations": 0,
+        "worst": {
+          "check_type": "output setup",
+          "startpoint": "_1316_/Q",
+          "endpoint": "loaded",
+          "slack_ns": 19.622034
+        }
+      }
+    }
+  },
+  "sweep": null,
+  "control": null,
+  "bench": {
+    "routed_netlist_sha256": "76249ce50cf7e4e7df3669f1e6d652f0b4c508bb0847350ac981ea2c9578cb20",
+    "verdicts": [
+      "bad_select.sim.log: loader: loaded=0 error=0001",
+      "bad_select.sim.log: REJECT: tb_fabric_loader (error=0001)",
+      "cross_tile.sim.log: loader: loaded=1 error=0000",
+      "cross_tile.sim.log: config: 632 bits compared, 0 mismatches, 0 unknowns",
+      "cross_tile.sim.log: PASS: tb_fabric_loader (96 checks, 0 failures)",
+      "dup_frame.sim.log: loader: loaded=0 error=0010",
+      "dup_frame.sim.log: REJECT: tb_fabric_loader (error=0010)",
+      "incomplete.sim.log: loader: loaded=0 error=0100",
+      "incomplete.sim.log: REJECT: tb_fabric_loader (error=0100)",
+      "perturbed.sim.log: loader: loaded=1 error=0000",
+      "perturbed.sim.log: config: 632 bits compared, 1 mismatches, 0 unknowns",
+      "perturbed.sim.log: FAIL: tb_fabric_loader (96 checks, 32 failures)",
+      "perturbed_decode.sim.log: loader: loaded=1 error=0000",
+      "perturbed_decode.sim.log: config: 632 bits compared, 0 mismatches, 0 unknowns",
+      "perturbed_decode.sim.log: FAIL: tb_fabric_loader (96 checks, 32 failures)",
+      "swapped.sim.log: loader: loaded=1 error=0000",
+      "swapped.sim.log: config: 632 bits compared, 10 mismatches, 0 unknowns",
+      "swapped.sim.log: FAIL: tb_fabric_loader (96 checks, 48 failures)",
+      "swapped_decode.sim.log: loader: loaded=1 error=0000",
+      "swapped_decode.sim.log: config: 632 bits compared, 0 mismatches, 0 unknowns",
+      "swapped_decode.sim.log: FAIL: tb_fabric_loader (96 checks, 48 failures)",
+      "trailing.sim.log: loader: loaded=0 error=1000",
+      "trailing.sim.log: REJECT: tb_fabric_loader (error=1000)"
+    ]
+  }
+}
