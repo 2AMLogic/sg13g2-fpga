@@ -1,0 +1,324 @@
+{
+  "engine": "openroad",
+  "netlist": "__SYNTH_NETLIST__",
+  "hdl_toplevel": "logic_tile_cfg_latch",
+  "pdk": {
+    "cell_library": "sg13g2_stdcell",
+    "corner": "typ_1p20V_25C"
+  },
+  "floorplan": {
+    "method": "utilization",
+    "utilization_pct": 40,
+    "aspect_ratio": 1.0,
+    "core_margin_um": 4.0,
+    "site": "CoreSite"
+  },
+  "io": {
+    "layer_h": "Metal3",
+    "layer_v": "Metal2",
+    "pin_constraints": [
+      {
+        "pins": [
+          "n_out[0]",
+          "n_out[1]",
+          "n_out[2]",
+          "n_out[3]"
+        ],
+        "edge": "north",
+        "range_um": [
+          1.0,
+          5.5
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "n_in[0]",
+          "n_in[1]",
+          "n_in[2]",
+          "n_in[3]"
+        ],
+        "edge": "south",
+        "range_um": [
+          1.0,
+          5.5
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "s_out[0]",
+          "s_out[1]",
+          "s_out[2]",
+          "s_out[3]"
+        ],
+        "edge": "south",
+        "range_um": [
+          5.5,
+          9.5
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "s_in[0]",
+          "s_in[1]",
+          "s_in[2]",
+          "s_in[3]"
+        ],
+        "edge": "north",
+        "range_um": [
+          5.5,
+          9.5
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "e_out[0]",
+          "e_out[1]",
+          "e_out[2]",
+          "e_out[3]"
+        ],
+        "edge": "east",
+        "range_um": [
+          1.0,
+          5.0
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "e_in[0]",
+          "e_in[1]",
+          "e_in[2]",
+          "e_in[3]"
+        ],
+        "edge": "west",
+        "range_um": [
+          1.0,
+          5.0
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "w_out[0]",
+          "w_out[1]",
+          "w_out[2]",
+          "w_out[3]"
+        ],
+        "edge": "west",
+        "range_um": [
+          5.0,
+          8.5
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "w_in[0]",
+          "w_in[1]",
+          "w_in[2]",
+          "w_in[3]"
+        ],
+        "edge": "east",
+        "range_um": [
+          5.0,
+          8.5
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "FrameData[0]",
+          "FrameData[1]",
+          "FrameData[2]",
+          "FrameData[3]",
+          "FrameData[4]",
+          "FrameData[5]",
+          "FrameData[6]",
+          "FrameData[7]",
+          "FrameData[8]",
+          "FrameData[9]",
+          "FrameData[10]",
+          "FrameData[11]",
+          "FrameData[12]",
+          "FrameData[13]",
+          "FrameData[14]",
+          "FrameData[15]",
+          "FrameData[16]",
+          "FrameData[17]",
+          "FrameData[18]",
+          "FrameData[19]",
+          "FrameData[20]",
+          "FrameData[21]",
+          "FrameData[22]",
+          "FrameData[23]",
+          "FrameData[24]",
+          "FrameData[25]",
+          "FrameData[26]",
+          "FrameData[27]",
+          "FrameData[28]",
+          "FrameData[29]",
+          "FrameData[30]",
+          "FrameData[31]"
+        ],
+        "edge": "west",
+        "range_um": [
+          8.4,
+          35.28
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "FrameData_O[0]",
+          "FrameData_O[1]",
+          "FrameData_O[2]",
+          "FrameData_O[3]",
+          "FrameData_O[4]",
+          "FrameData_O[5]",
+          "FrameData_O[6]",
+          "FrameData_O[7]",
+          "FrameData_O[8]",
+          "FrameData_O[9]",
+          "FrameData_O[10]",
+          "FrameData_O[11]",
+          "FrameData_O[12]",
+          "FrameData_O[13]",
+          "FrameData_O[14]",
+          "FrameData_O[15]",
+          "FrameData_O[16]",
+          "FrameData_O[17]",
+          "FrameData_O[18]",
+          "FrameData_O[19]",
+          "FrameData_O[20]",
+          "FrameData_O[21]",
+          "FrameData_O[22]",
+          "FrameData_O[23]",
+          "FrameData_O[24]",
+          "FrameData_O[25]",
+          "FrameData_O[26]",
+          "FrameData_O[27]",
+          "FrameData_O[28]",
+          "FrameData_O[29]",
+          "FrameData_O[30]",
+          "FrameData_O[31]"
+        ],
+        "edge": "east",
+        "range_um": [
+          8.4,
+          35.28
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "FrameStrobe[0]",
+          "FrameStrobe[1]",
+          "FrameStrobe[2]",
+          "FrameStrobe[3]",
+          "FrameStrobe[4]",
+          "FrameStrobe[5]",
+          "FrameStrobe[6]",
+          "FrameStrobe[7]",
+          "FrameStrobe[8]",
+          "FrameStrobe[9]",
+          "FrameStrobe[10]",
+          "FrameStrobe[11]",
+          "FrameStrobe[12]",
+          "FrameStrobe[13]",
+          "FrameStrobe[14]",
+          "FrameStrobe[15]",
+          "FrameStrobe[16]",
+          "FrameStrobe[17]",
+          "FrameStrobe[18]",
+          "FrameStrobe[19]"
+        ],
+        "edge": "south",
+        "range_um": [
+          9.6,
+          28.8
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "FrameStrobe_O[0]",
+          "FrameStrobe_O[1]",
+          "FrameStrobe_O[2]",
+          "FrameStrobe_O[3]",
+          "FrameStrobe_O[4]",
+          "FrameStrobe_O[5]",
+          "FrameStrobe_O[6]",
+          "FrameStrobe_O[7]",
+          "FrameStrobe_O[8]",
+          "FrameStrobe_O[9]",
+          "FrameStrobe_O[10]",
+          "FrameStrobe_O[11]",
+          "FrameStrobe_O[12]",
+          "FrameStrobe_O[13]",
+          "FrameStrobe_O[14]",
+          "FrameStrobe_O[15]",
+          "FrameStrobe_O[16]",
+          "FrameStrobe_O[17]",
+          "FrameStrobe_O[18]",
+          "FrameStrobe_O[19]"
+        ],
+        "edge": "north",
+        "range_um": [
+          9.6,
+          28.8
+        ],
+        "ordered": true
+      },
+      {
+        "pins": [
+          "clk"
+        ],
+        "edge": "west",
+        "range_um": [
+          35.28,
+          36.12
+        ],
+        "ordered": true
+      }
+    ]
+  },
+  "constraints": {
+    "clock_port": "clk",
+    "clock_period_ns": 20.0
+  },
+  "power": {
+    "power_net": "VDD",
+    "ground_net": "VSS",
+    "straps": [
+      {
+        "layer": "Metal1",
+        "width_um": 0.44,
+        "pitch_um": 7.56,
+        "offset_um": 0,
+        "followpins": true
+      },
+      {
+        "layer": "TopMetal1",
+        "width_um": 2.2,
+        "pitch_um": 75.6,
+        "offset_um": 13.6,
+        "spacing_um": 4.0,
+        "extend_to_boundary": true
+      },
+      {
+        "layer": "TopMetal2",
+        "width_um": 2.2,
+        "pitch_um": 75.6,
+        "offset_um": 13.6,
+        "spacing_um": 4.0,
+        "extend_to_boundary": true
+      }
+    ]
+  },
+  "seed": 1,
+  "target_stage": "route"
+}

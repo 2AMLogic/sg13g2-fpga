@@ -1,0 +1,3182 @@
+{
+  "clock_roots": [
+    {
+      "port": "clk",
+      "period_ns": 20,
+      "clocked_registers": 4
+    }
+  ],
+  "generated_clocks": [],
+  "timing_coverage": {
+    "unclocked_registers": 158,
+    "corner_sweep_excludes_unclocked_registers": true
+  },
+  "schema_version": 1,
+  "engine": "openroad",
+  "engine_version": "26Q3-1510-g6cb3f2b704",
+  "engine_logs": [
+    {
+      "invocation_id": "4fd2a68a936f4cf1990485d05fa8fab3",
+      "script_name": "pnr_logic_tile_cfg_latch_floorplan.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_floorplan.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "dfda9ca1c6de7c7ab4437a687a1be72b0cf45d153b0bc40176e87809dfb9b061",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_floorplan_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_floorplan_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_floorplan.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "4fd2a68a936f4cf1990485d05fa8fab3",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/4fd2a68a936f4cf1990485d05fa8fab3/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "ce2d7cbd85e3ea6e76aec957a6d3200fcc19ad9d91e46b18a5d6a1c00b826638",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/4fd2a68a936f4cf1990485d05fa8fab3",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/4fd2a68a936f4cf1990485d05fa8fab3/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/4fd2a68a936f4cf1990485d05fa8fab3/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/4fd2a68a936f4cf1990485d05fa8fab3/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "2925551437a543f78a0449a2aa391378",
+      "script_name": "pnr_logic_tile_cfg_latch_place.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_place.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "36971b11bc8d2ce565f1a75248c4843d3edafc5cc589ec4160a7e232befa8a92",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_place_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_place_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_place.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "2925551437a543f78a0449a2aa391378",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/2925551437a543f78a0449a2aa391378/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "aa93f5f3e55ee46a4e526bcacbc119c95fe4ce93154082f036088efe9320f20d",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/2925551437a543f78a0449a2aa391378",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/2925551437a543f78a0449a2aa391378/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/2925551437a543f78a0449a2aa391378/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/2925551437a543f78a0449a2aa391378/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "c7b4aa1cf92e43eeab0404c140ef7ab8",
+      "script_name": "pnr_logic_tile_cfg_latch_cts.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_cts.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "2fcb8b4893b3e017b91f0b9eaf801c446f9a06a15fbf05eb14bb7157e5207416",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_cts_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_cts_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_cts.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "c7b4aa1cf92e43eeab0404c140ef7ab8",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c7b4aa1cf92e43eeab0404c140ef7ab8/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "392733a676e8ed6900f2106ebc411a17e6a201a1404fb02f3ddaf9a67017bf63",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c7b4aa1cf92e43eeab0404c140ef7ab8",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c7b4aa1cf92e43eeab0404c140ef7ab8/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c7b4aa1cf92e43eeab0404c140ef7ab8/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c7b4aa1cf92e43eeab0404c140ef7ab8/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "9f43ad1bb6fa4115b8b59728f2da9f4f",
+      "script_name": "pnr_logic_tile_cfg_latch_route.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "c3c28ae85f337c87a90e7ae3c34743a2b87c52310c82858869a98548ab3275c6",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "9f43ad1bb6fa4115b8b59728f2da9f4f",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/9f43ad1bb6fa4115b8b59728f2da9f4f/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "b2943db1b90d1e5493ca548b416f9b89e0c80b7f8bb71a377117925c0ccb980f",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/9f43ad1bb6fa4115b8b59728f2da9f4f",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/9f43ad1bb6fa4115b8b59728f2da9f4f/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/9f43ad1bb6fa4115b8b59728f2da9f4f/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/9f43ad1bb6fa4115b8b59728f2da9f4f/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "466a39feddf1489f8159ccb38225f0ae",
+      "script_name": "pnr_logic_tile_cfg_latch_route_corners.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corners.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "501ba3e68954bac8fde33169820ed2a881af9d8876b21e08a1746a345454b53f",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corners_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corners_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corners.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "466a39feddf1489f8159ccb38225f0ae",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/466a39feddf1489f8159ccb38225f0ae/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "1985011b384384cdf2cf26c52d460a51cf97654649dcda92aadf970ad600aa15",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/466a39feddf1489f8159ccb38225f0ae",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/466a39feddf1489f8159ccb38225f0ae/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/466a39feddf1489f8159ccb38225f0ae/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/466a39feddf1489f8159ccb38225f0ae/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "3cbd4d51039c4e408d90d55f35ce654d",
+      "script_name": "pnr_logic_tile_cfg_latch_route_corner_fast_1p32V_m40C.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_fast_1p32V_m40C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "9756e207e9b3625df6bd061abbd7da96f840e2a734d1ba958eceed3e0c2d8852",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_fast_1p32V_m40C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_fast_1p32V_m40C_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_fast_1p32V_m40C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "3cbd4d51039c4e408d90d55f35ce654d",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/3cbd4d51039c4e408d90d55f35ce654d/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "a1cb136aff5a4f4d63472f618edad6ad8c60cec2d47c738dccf318e108530311",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/3cbd4d51039c4e408d90d55f35ce654d",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/3cbd4d51039c4e408d90d55f35ce654d/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/3cbd4d51039c4e408d90d55f35ce654d/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/3cbd4d51039c4e408d90d55f35ce654d/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "d687987a0d7f4a23979af636c4ca5917",
+      "script_name": "pnr_logic_tile_cfg_latch_route_corner_fast_1p65V_m40C.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_fast_1p65V_m40C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "7ef1195ad27e76587c651e470a751c9d1b775ff885b26a89c588105731b1d630",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_fast_1p65V_m40C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_fast_1p65V_m40C_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_fast_1p65V_m40C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "d687987a0d7f4a23979af636c4ca5917",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/d687987a0d7f4a23979af636c4ca5917/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "339c8edd0b6baf6a779273a498ca744c07fa4e658d2d82dfe1cb29e59915f3df",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/d687987a0d7f4a23979af636c4ca5917",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/d687987a0d7f4a23979af636c4ca5917/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/d687987a0d7f4a23979af636c4ca5917/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/d687987a0d7f4a23979af636c4ca5917/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "ad7774883cd549dd88f4091b96a3af0d",
+      "script_name": "pnr_logic_tile_cfg_latch_route_corner_slow_1p08V_125C.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_slow_1p08V_125C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "c8201568156f1a66eb301c106c317fcdb078e98e7d4d38fb1fac6daf5114b3eb",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_slow_1p08V_125C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_slow_1p08V_125C_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_slow_1p08V_125C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "ad7774883cd549dd88f4091b96a3af0d",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/ad7774883cd549dd88f4091b96a3af0d/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "80e4482682ebe2fc71f969c070cada0eee33b971714327314d13fc0b9e14764a",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/ad7774883cd549dd88f4091b96a3af0d",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/ad7774883cd549dd88f4091b96a3af0d/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/ad7774883cd549dd88f4091b96a3af0d/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/ad7774883cd549dd88f4091b96a3af0d/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "08fc39579b2a47b6816eaedac941e86c",
+      "script_name": "pnr_logic_tile_cfg_latch_route_corner_slow_1p35V_125C.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_slow_1p35V_125C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "49a3a9ef4462c3bee23264c3e4277a9580d574a928e7df71cba5d918907ba3a6",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_slow_1p35V_125C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_slow_1p35V_125C_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_slow_1p35V_125C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "08fc39579b2a47b6816eaedac941e86c",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/08fc39579b2a47b6816eaedac941e86c/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "31cf17696ffcf915bf86852e33bd2a5ffc05081e142ab87e7596c72b4b26f14a",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/08fc39579b2a47b6816eaedac941e86c",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/08fc39579b2a47b6816eaedac941e86c/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/08fc39579b2a47b6816eaedac941e86c/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/08fc39579b2a47b6816eaedac941e86c/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "c0279ec24f3048c6995ac90036afee1d",
+      "script_name": "pnr_logic_tile_cfg_latch_route_corner_typ_1p20V_25C.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_typ_1p20V_25C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "1adfabe6caea13ee94a177851fa34b78a67cdd0196a6d66a1c351b3ec64f6b31",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_typ_1p20V_25C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_typ_1p20V_25C_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_typ_1p20V_25C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "c0279ec24f3048c6995ac90036afee1d",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c0279ec24f3048c6995ac90036afee1d/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "ae4906a9dae142230eb9d135a2e3f923028ff2ab137958c26ea9cf1a2f45b10b",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c0279ec24f3048c6995ac90036afee1d",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c0279ec24f3048c6995ac90036afee1d/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c0279ec24f3048c6995ac90036afee1d/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/c0279ec24f3048c6995ac90036afee1d/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "40685cc3b7ac4c30bad284254898b2ba",
+      "script_name": "pnr_logic_tile_cfg_latch_route_corner_typ_1p50V_25C.tcl",
+      "script_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_typ_1p50V_25C.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "327cdff62b17e024910e48ec3234b457d736e6a3bf27a64a031000587c87f9dc",
+      "metrics_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_typ_1p50V_25C_metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "1",
+        "-metrics",
+        "flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch_route_corner_typ_1p50V_25C_metrics.json",
+        "flow/build/tile-cfgmem/.klt/place-and-route/pnr_logic_tile_cfg_latch_route_corner_typ_1p50V_25C.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "40685cc3b7ac4c30bad284254898b2ba",
+        "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/40685cc3b7ac4c30bad284254898b2ba/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": "9576e9031a4824463394a5c699b60944733d3cc6e3143c7da11c35cae82619fd",
+      "directory": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/40685cc3b7ac4c30bad284254898b2ba",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/40685cc3b7ac4c30bad284254898b2ba/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/40685cc3b7ac4c30bad284254898b2ba/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "flow/build/tile-cfgmem/.klt/place-and-route/openroad-logs/40685cc3b7ac4c30bad284254898b2ba/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    }
+  ],
+  "hdl_toplevel": "logic_tile_cfg_latch",
+  "netlist": {
+    "path": null,
+    "scope": "external"
+  },
+  "status": "ok",
+  "stage_reached": "route",
+  "environment": {
+    "threads": 1
+  },
+  "seed": 1,
+  "power_basis": {
+    "activity_source": "engine_default",
+    "activity": null,
+    "duty": null,
+    "parasitics": "estimate_only"
+  },
+  "timing_repair": {
+    "setup_margin_ns": null,
+    "hold_margin_ns": null,
+    "parasitic_basis": "placement"
+  },
+  "applied": {
+    "placement_density": 0.6,
+    "route_congestion_iterations": null,
+    "route_allow_congestion": false,
+    "signal_layers": "Metal2-TopMetal2"
+  },
+  "coverage": {
+    "metal_density_fill": {
+      "status": "unsupported",
+      "inserted": false,
+      "reason": "no metal density fill is inserted at any stage; standard-cell gap fillers are not metal fill"
+    },
+    "density_compliance": {
+      "status": "unsupported",
+      "evaluated": false,
+      "reason": "metal density rules are not evaluated by place-and-route; a zero route_drc_violation_count does not imply density compliance"
+    }
+  },
+  "interconnect_corner": "nom",
+  "die_area_um2": 23465.6,
+  "core_area_um2": 20207,
+  "utilization_pct": 42.6776,
+  "wirelength_um": 26423,
+  "worst_slack_ns": 19.5678,
+  "total_negative_slack_ns": 0,
+  "fmax_mhz": 2313.79,
+  "setup_violation_count": 0,
+  "hold_violation_count": 0,
+  "nominal_hold_slack_ns": 0.29716,
+  "antenna_violation_count": 0,
+  "route_drc_violation_count": 0,
+  "estimated_power_mw": 0.0913,
+  "clock_skew_ns": 0.00237,
+  "worst_setup_slack_ns": 19.2744,
+  "worst_hold_slack_ns": 0.14427,
+  "corners": [
+    {
+      "name": "fast_1p32V_m40C",
+      "setup_slack_ns": 19.71,
+      "hold_slack_ns": 0.19754,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "constrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "fast_1p65V_m40C",
+      "setup_slack_ns": 19.7999,
+      "hold_slack_ns": 0.14427,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "constrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "slow_1p08V_125C",
+      "setup_slack_ns": 19.2744,
+      "hold_slack_ns": 0.47291,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "constrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "slow_1p35V_125C",
+      "setup_slack_ns": 19.5555,
+      "hold_slack_ns": 0.30424,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "constrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "typ_1p20V_25C",
+      "setup_slack_ns": 19.5558,
+      "hold_slack_ns": 0.29716,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "constrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    },
+    {
+      "name": "typ_1p50V_25C",
+      "setup_slack_ns": 19.7114,
+      "hold_slack_ns": 0.20309,
+      "total_negative_setup_slack_ns": 0,
+      "total_negative_hold_slack_ns": 0,
+      "timing_status": "constrained",
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "library_limit_report_path": null
+    }
+  ],
+  "congestion": {
+    "global_route": {
+      "total_overflow": 0,
+      "max_horizontal_overflow": 0,
+      "max_vertical_overflow": 0,
+      "usage_pct": 12.69,
+      "max_layer_usage_pct": 28.83,
+      "overflow_per_layer": {
+        "Metal1": {
+          "resource": 0,
+          "demand": 0,
+          "usage_pct": 0.0,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "Metal2": {
+          "resource": 6045,
+          "demand": 1743,
+          "usage_pct": 28.83,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "Metal3": {
+          "resource": 7204,
+          "demand": 1596,
+          "usage_pct": 22.15,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "Metal4": {
+          "resource": 6045,
+          "demand": 205,
+          "usage_pct": 3.39,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "Metal5": {
+          "resource": 7126,
+          "demand": 0,
+          "usage_pct": 0.0,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "TopMetal1": {
+          "resource": 820,
+          "demand": 0,
+          "usage_pct": 0.0,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        },
+        "TopMetal2": {
+          "resource": 680,
+          "demand": 0,
+          "usage_pct": 0.0,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "total_overflow": 0
+        }
+      },
+      "routed_net_count": 415,
+      "overflow_regions": null,
+      "overflow_by_region": null,
+      "blocked_gcell_segments": null,
+      "max_gcell_usage_pct": null
+    },
+    "detailed_route": {
+      "first_iteration_drc_violation_count": 267,
+      "iteration_count": 5,
+      "drc_violations_per_iteration": [
+        267,
+        114,
+        174,
+        2,
+        0
+      ],
+      "converged": true
+    },
+    "completeness": {
+      "signal_net_count": 411,
+      "unrouted_net_count": 0,
+      "partially_routed_net_count": 0,
+      "pin_connectivity": {
+        "status": "checked",
+        "checked_net_count": 415,
+        "open_nets": [],
+        "def_wired_signal_net_count": 411
+      }
+    },
+    "placement": {
+      "total_routing_overflow": 0.0,
+      "overflowed_tile_count": 0,
+      "final_weighted_congestion": 0.4353
+    },
+    "null_reasons": {
+      "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+      "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+      "global_route.blocked_gcell_segments": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+      "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell"
+    }
+  },
+  "max_transition_violation_count": 0,
+  "max_capacitance_violation_count": 0,
+  "max_transition_violation_count_vs_library": 0,
+  "max_capacitance_violation_count_vs_library": 0,
+  "library_limit_report_path": null,
+  "timing_status": "constrained",
+  "stages": [
+    {
+      "name": "floorplan",
+      "die_area_um2": 23465.6,
+      "core_area_um2": 20207,
+      "utilization_pct": 41.7258,
+      "worst_slack_ns": 19.6078,
+      "total_negative_slack_ns": 0,
+      "timing_status": "constrained",
+      "threads": 1,
+      "clock_roots": [
+        {
+          "port": "clk",
+          "period_ns": 20,
+          "clocked_registers": 4
+        }
+      ],
+      "generated_clocks": [],
+      "unclocked_registers": 158
+    },
+    {
+      "name": "place",
+      "die_area_um2": 23465.6,
+      "core_area_um2": 20207,
+      "utilization_pct": 41.8694,
+      "worst_slack_ns": 19.5955,
+      "total_negative_slack_ns": 0,
+      "wirelength_um": 20276.8,
+      "fmax_mhz": 2472.34,
+      "estimated_power_mw": 0.0652,
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "nominal_hold_slack_ns": 0.28605,
+      "timing_status": "constrained",
+      "threads": 1,
+      "clock_roots": [
+        {
+          "port": "clk",
+          "period_ns": 20,
+          "clocked_registers": 4
+        }
+      ],
+      "generated_clocks": [],
+      "unclocked_registers": 158
+    },
+    {
+      "name": "cts",
+      "die_area_um2": 23465.6,
+      "core_area_um2": 20207,
+      "utilization_pct": 42.5429,
+      "worst_slack_ns": 19.5701,
+      "total_negative_slack_ns": 0,
+      "wirelength_um": 20379.7,
+      "fmax_mhz": 2325.91,
+      "estimated_power_mw": 0.0916,
+      "clock_skew_ns": 0,
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "nominal_hold_slack_ns": 0.29501,
+      "timing_status": "constrained",
+      "threads": 1,
+      "clock_roots": [
+        {
+          "port": "clk",
+          "period_ns": 20,
+          "clocked_registers": 4
+        }
+      ],
+      "generated_clocks": [],
+      "unclocked_registers": 158
+    },
+    {
+      "name": "route",
+      "die_area_um2": 23465.6,
+      "core_area_um2": 20207,
+      "utilization_pct": 42.6776,
+      "worst_slack_ns": 19.5678,
+      "total_negative_slack_ns": 0,
+      "wirelength_um": 26423,
+      "fmax_mhz": 2313.79,
+      "estimated_power_mw": 0.0913,
+      "clock_skew_ns": 0.00237,
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "nominal_hold_slack_ns": 0.29716,
+      "antenna_violation_count": 0,
+      "route_drc_violation_count": 0,
+      "worst_setup_slack_ns": 19.2744,
+      "worst_hold_slack_ns": 0.14427,
+      "corners": [
+        {
+          "name": "fast_1p32V_m40C",
+          "setup_slack_ns": 19.71,
+          "hold_slack_ns": 0.19754,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "constrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "fast_1p65V_m40C",
+          "setup_slack_ns": 19.7999,
+          "hold_slack_ns": 0.14427,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "constrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "slow_1p08V_125C",
+          "setup_slack_ns": 19.2744,
+          "hold_slack_ns": 0.47291,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "constrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "slow_1p35V_125C",
+          "setup_slack_ns": 19.5555,
+          "hold_slack_ns": 0.30424,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "constrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "typ_1p20V_25C",
+          "setup_slack_ns": 19.5558,
+          "hold_slack_ns": 0.29716,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "constrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        },
+        {
+          "name": "typ_1p50V_25C",
+          "setup_slack_ns": 19.7114,
+          "hold_slack_ns": 0.20309,
+          "total_negative_setup_slack_ns": 0,
+          "total_negative_hold_slack_ns": 0,
+          "timing_status": "constrained",
+          "max_transition_violation_count": 0,
+          "max_capacitance_violation_count": 0,
+          "max_transition_violation_count_vs_library": 0,
+          "max_capacitance_violation_count_vs_library": 0,
+          "library_limit_report_path": null
+        }
+      ],
+      "library_limit_report_path": null,
+      "max_transition_violation_count": 0,
+      "max_capacitance_violation_count": 0,
+      "max_transition_violation_count_vs_library": 0,
+      "max_capacitance_violation_count_vs_library": 0,
+      "congestion": {
+        "global_route": {
+          "total_overflow": 0,
+          "max_horizontal_overflow": 0,
+          "max_vertical_overflow": 0,
+          "usage_pct": 12.69,
+          "max_layer_usage_pct": 28.83,
+          "overflow_per_layer": {
+            "Metal1": {
+              "resource": 0,
+              "demand": 0,
+              "usage_pct": 0.0,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "Metal2": {
+              "resource": 6045,
+              "demand": 1743,
+              "usage_pct": 28.83,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "Metal3": {
+              "resource": 7204,
+              "demand": 1596,
+              "usage_pct": 22.15,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "Metal4": {
+              "resource": 6045,
+              "demand": 205,
+              "usage_pct": 3.39,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "Metal5": {
+              "resource": 7126,
+              "demand": 0,
+              "usage_pct": 0.0,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "TopMetal1": {
+              "resource": 820,
+              "demand": 0,
+              "usage_pct": 0.0,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            },
+            "TopMetal2": {
+              "resource": 680,
+              "demand": 0,
+              "usage_pct": 0.0,
+              "max_horizontal_overflow": 0,
+              "max_vertical_overflow": 0,
+              "total_overflow": 0
+            }
+          },
+          "routed_net_count": 415,
+          "overflow_regions": null,
+          "overflow_by_region": null,
+          "blocked_gcell_segments": null,
+          "max_gcell_usage_pct": null
+        },
+        "detailed_route": {
+          "first_iteration_drc_violation_count": 267,
+          "iteration_count": 5,
+          "drc_violations_per_iteration": [
+            267,
+            114,
+            174,
+            2,
+            0
+          ],
+          "converged": true
+        },
+        "completeness": {
+          "signal_net_count": 411,
+          "unrouted_net_count": 0,
+          "partially_routed_net_count": 0,
+          "pin_connectivity": {
+            "status": "checked",
+            "checked_net_count": 415,
+            "open_nets": [],
+            "def_wired_signal_net_count": 411
+          }
+        },
+        "placement": {
+          "total_routing_overflow": 0.0,
+          "overflowed_tile_count": 0,
+          "final_weighted_congestion": 0.4353
+        },
+        "null_reasons": {
+          "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+          "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+          "global_route.blocked_gcell_segments": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+          "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell"
+        }
+      },
+      "timing_status": "constrained",
+      "threads": 1,
+      "clock_roots": [
+        {
+          "port": "clk",
+          "period_ns": 20,
+          "clocked_registers": 4
+        }
+      ],
+      "generated_clocks": [],
+      "unclocked_registers": 158
+    }
+  ],
+  "macros": [],
+  "def_path": "/home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-239/flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch.def",
+  "pins": [
+    {
+      "name": "FrameData[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 8.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[10]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 17.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[11]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 18.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[12]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 18.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[13]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 19.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[14]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 20.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[15]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 21.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[16]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 22.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[17]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 23.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[18]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 23.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[19]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 24.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 9.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[20]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 25.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[21]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 26.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[22]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 27.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[23]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 28.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[24]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 28.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[25]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 29.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[26]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 30.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[27]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 31.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[28]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 32.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[29]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 33.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 10.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[30]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 34.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[31]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 34.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 11.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[4]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 12.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[5]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 13.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[6]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 13.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[7]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 14.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[8]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 15.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData[9]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 16.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[0]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 8.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[10]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 17.22,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[11]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 18.06,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[12]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 18.9,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[13]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 19.74,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[14]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 20.58,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[15]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 21.42,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[16]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 22.26,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[17]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 23.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[18]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 23.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[19]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 24.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[1]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 9.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[20]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 25.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[21]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 26.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[22]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 27.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[23]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 28.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[24]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 28.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[25]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 29.82,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[26]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 30.66,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[27]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 31.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[28]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 32.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[29]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 33.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[2]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 10.5,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[30]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 34.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[31]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 34.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[3]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 11.34,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[4]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 12.18,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[5]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 13.02,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[6]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 13.86,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[7]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 14.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[8]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 15.54,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameData_O[9]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 16.38,
+      "layer": "Metal3"
+    },
+    {
+      "name": "FrameStrobe[0]",
+      "edge": "south",
+      "x_um": 10.08,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[10]",
+      "edge": "south",
+      "x_um": 19.68,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[11]",
+      "edge": "south",
+      "x_um": 20.64,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[12]",
+      "edge": "south",
+      "x_um": 21.6,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[13]",
+      "edge": "south",
+      "x_um": 22.56,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[14]",
+      "edge": "south",
+      "x_um": 23.52,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[15]",
+      "edge": "south",
+      "x_um": 24.48,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[16]",
+      "edge": "south",
+      "x_um": 25.44,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[17]",
+      "edge": "south",
+      "x_um": 26.4,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[18]",
+      "edge": "south",
+      "x_um": 27.36,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[19]",
+      "edge": "south",
+      "x_um": 28.32,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[1]",
+      "edge": "south",
+      "x_um": 11.04,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[2]",
+      "edge": "south",
+      "x_um": 12.0,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[3]",
+      "edge": "south",
+      "x_um": 12.96,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[4]",
+      "edge": "south",
+      "x_um": 13.92,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[5]",
+      "edge": "south",
+      "x_um": 14.88,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[6]",
+      "edge": "south",
+      "x_um": 15.84,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[7]",
+      "edge": "south",
+      "x_um": 16.8,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[8]",
+      "edge": "south",
+      "x_um": 17.76,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe[9]",
+      "edge": "south",
+      "x_um": 18.72,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[0]",
+      "edge": "north",
+      "x_um": 10.08,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[10]",
+      "edge": "north",
+      "x_um": 19.68,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[11]",
+      "edge": "north",
+      "x_um": 20.64,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[12]",
+      "edge": "north",
+      "x_um": 21.6,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[13]",
+      "edge": "north",
+      "x_um": 22.56,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[14]",
+      "edge": "north",
+      "x_um": 23.52,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[15]",
+      "edge": "north",
+      "x_um": 24.48,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[16]",
+      "edge": "north",
+      "x_um": 25.44,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[17]",
+      "edge": "north",
+      "x_um": 26.4,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[18]",
+      "edge": "north",
+      "x_um": 27.36,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[19]",
+      "edge": "north",
+      "x_um": 28.32,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[1]",
+      "edge": "north",
+      "x_um": 11.04,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[2]",
+      "edge": "north",
+      "x_um": 12.0,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[3]",
+      "edge": "north",
+      "x_um": 12.96,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[4]",
+      "edge": "north",
+      "x_um": 13.92,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[5]",
+      "edge": "north",
+      "x_um": 14.88,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[6]",
+      "edge": "north",
+      "x_um": 15.84,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[7]",
+      "edge": "north",
+      "x_um": 16.8,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[8]",
+      "edge": "north",
+      "x_um": 17.76,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "FrameStrobe_O[9]",
+      "edge": "north",
+      "x_um": 18.72,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "VDD",
+      "edge": "east",
+      "x_um": 152.185,
+      "y_um": 102.96,
+      "layer": "TopMetal2"
+    },
+    {
+      "name": "VSS",
+      "edge": "east",
+      "x_um": 152.185,
+      "y_um": 96.76,
+      "layer": "TopMetal2"
+    },
+    {
+      "name": "clk",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 35.7,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_in[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 2.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_in[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 2.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_in[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 3.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_in[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 4.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_out[0]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 2.1,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_out[1]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 2.94,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_out[2]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 3.78,
+      "layer": "Metal3"
+    },
+    {
+      "name": "e_out[3]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 4.62,
+      "layer": "Metal3"
+    },
+    {
+      "name": "n_in[0]",
+      "edge": "south",
+      "x_um": 2.4,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "n_in[1]",
+      "edge": "south",
+      "x_um": 3.36,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "n_in[2]",
+      "edge": "south",
+      "x_um": 4.32,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "n_in[3]",
+      "edge": "south",
+      "x_um": 5.28,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "n_out[0]",
+      "edge": "north",
+      "x_um": 2.4,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "n_out[1]",
+      "edge": "north",
+      "x_um": 3.36,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "n_out[2]",
+      "edge": "north",
+      "x_um": 4.32,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "n_out[3]",
+      "edge": "north",
+      "x_um": 5.28,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "s_in[0]",
+      "edge": "north",
+      "x_um": 6.24,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "s_in[1]",
+      "edge": "north",
+      "x_um": 7.2,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "s_in[2]",
+      "edge": "north",
+      "x_um": 8.16,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "s_in[3]",
+      "edge": "north",
+      "x_um": 9.12,
+      "y_um": 152.825,
+      "layer": "Metal2"
+    },
+    {
+      "name": "s_out[0]",
+      "edge": "south",
+      "x_um": 6.24,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "s_out[1]",
+      "edge": "south",
+      "x_um": 7.2,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "s_out[2]",
+      "edge": "south",
+      "x_um": 8.16,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "s_out[3]",
+      "edge": "south",
+      "x_um": 9.12,
+      "y_um": 0.36,
+      "layer": "Metal2"
+    },
+    {
+      "name": "w_in[0]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 5.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "w_in[1]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 6.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "w_in[2]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 7.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "w_in[3]",
+      "edge": "east",
+      "x_um": 152.825,
+      "y_um": 7.98,
+      "layer": "Metal3"
+    },
+    {
+      "name": "w_out[0]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 5.46,
+      "layer": "Metal3"
+    },
+    {
+      "name": "w_out[1]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 6.3,
+      "layer": "Metal3"
+    },
+    {
+      "name": "w_out[2]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 7.14,
+      "layer": "Metal3"
+    },
+    {
+      "name": "w_out[3]",
+      "edge": "west",
+      "x_um": 0.36,
+      "y_um": 7.98,
+      "layer": "Metal3"
+    }
+  ],
+  "pin_abutment": [
+    {
+      "entries": [
+        0,
+        1
+      ],
+      "shared": "x",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "n_out[3]",
+          "b": "n_in[3]",
+          "a_um": 5.28,
+          "b_um": 5.28,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "n_out[2]",
+          "b": "n_in[2]",
+          "a_um": 4.32,
+          "b_um": 4.32,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "n_out[1]",
+          "b": "n_in[1]",
+          "a_um": 3.36,
+          "b_um": 3.36,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "n_out[0]",
+          "b": "n_in[0]",
+          "a_um": 2.4,
+          "b_um": 2.4,
+          "delta_um": 0.0,
+          "aligned": true
+        }
+      ],
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "entries": [
+        0,
+        2
+      ],
+      "shared": "x",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "n_out[3]",
+          "b": "s_out[3]",
+          "a_um": 5.28,
+          "b_um": 9.12,
+          "delta_um": 3.84,
+          "aligned": false
+        },
+        {
+          "a": "n_out[2]",
+          "b": "s_out[2]",
+          "a_um": 4.32,
+          "b_um": 8.16,
+          "delta_um": 3.84,
+          "aligned": false
+        },
+        {
+          "a": "n_out[1]",
+          "b": "s_out[1]",
+          "a_um": 3.36,
+          "b_um": 7.2,
+          "delta_um": 3.84,
+          "aligned": false
+        },
+        {
+          "a": "n_out[0]",
+          "b": "s_out[0]",
+          "a_um": 2.4,
+          "b_um": 6.24,
+          "delta_um": 3.84,
+          "aligned": false
+        }
+      ],
+      "aligned": false,
+      "reason": null
+    },
+    {
+      "entries": [
+        0,
+        10
+      ],
+      "shared": "x",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 20 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        1,
+        3
+      ],
+      "shared": "x",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "n_in[3]",
+          "b": "s_in[3]",
+          "a_um": 5.28,
+          "b_um": 9.12,
+          "delta_um": 3.84,
+          "aligned": false
+        },
+        {
+          "a": "n_in[2]",
+          "b": "s_in[2]",
+          "a_um": 4.32,
+          "b_um": 8.16,
+          "delta_um": 3.84,
+          "aligned": false
+        },
+        {
+          "a": "n_in[1]",
+          "b": "s_in[1]",
+          "a_um": 3.36,
+          "b_um": 7.2,
+          "delta_um": 3.84,
+          "aligned": false
+        },
+        {
+          "a": "n_in[0]",
+          "b": "s_in[0]",
+          "a_um": 2.4,
+          "b_um": 6.24,
+          "delta_um": 3.84,
+          "aligned": false
+        }
+      ],
+      "aligned": false,
+      "reason": null
+    },
+    {
+      "entries": [
+        1,
+        11
+      ],
+      "shared": "x",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 20 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        2,
+        3
+      ],
+      "shared": "x",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "s_out[3]",
+          "b": "s_in[3]",
+          "a_um": 9.12,
+          "b_um": 9.12,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "s_out[2]",
+          "b": "s_in[2]",
+          "a_um": 8.16,
+          "b_um": 8.16,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "s_out[1]",
+          "b": "s_in[1]",
+          "a_um": 7.2,
+          "b_um": 7.2,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "s_out[0]",
+          "b": "s_in[0]",
+          "a_um": 6.24,
+          "b_um": 6.24,
+          "delta_um": 0.0,
+          "aligned": true
+        }
+      ],
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "entries": [
+        2,
+        11
+      ],
+      "shared": "x",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 20 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        3,
+        10
+      ],
+      "shared": "x",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 20 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        4,
+        5
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "e_out[3]",
+          "b": "e_in[3]",
+          "a_um": 4.62,
+          "b_um": 4.62,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "e_out[2]",
+          "b": "e_in[2]",
+          "a_um": 3.78,
+          "b_um": 3.78,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "e_out[1]",
+          "b": "e_in[1]",
+          "a_um": 2.94,
+          "b_um": 2.94,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "e_out[0]",
+          "b": "e_in[0]",
+          "a_um": 2.1,
+          "b_um": 2.1,
+          "delta_um": 0.0,
+          "aligned": true
+        }
+      ],
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "entries": [
+        4,
+        6
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "e_out[3]",
+          "b": "w_out[3]",
+          "a_um": 4.62,
+          "b_um": 7.98,
+          "delta_um": 3.36,
+          "aligned": false
+        },
+        {
+          "a": "e_out[2]",
+          "b": "w_out[2]",
+          "a_um": 3.78,
+          "b_um": 7.14,
+          "delta_um": 3.36,
+          "aligned": false
+        },
+        {
+          "a": "e_out[1]",
+          "b": "w_out[1]",
+          "a_um": 2.94,
+          "b_um": 6.3,
+          "delta_um": 3.36,
+          "aligned": false
+        },
+        {
+          "a": "e_out[0]",
+          "b": "w_out[0]",
+          "a_um": 2.1,
+          "b_um": 5.46,
+          "delta_um": 3.36,
+          "aligned": false
+        }
+      ],
+      "aligned": false,
+      "reason": null
+    },
+    {
+      "entries": [
+        4,
+        8
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 32 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        4,
+        12
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 1 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        5,
+        7
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "e_in[3]",
+          "b": "w_in[3]",
+          "a_um": 4.62,
+          "b_um": 7.98,
+          "delta_um": 3.36,
+          "aligned": false
+        },
+        {
+          "a": "e_in[2]",
+          "b": "w_in[2]",
+          "a_um": 3.78,
+          "b_um": 7.14,
+          "delta_um": 3.36,
+          "aligned": false
+        },
+        {
+          "a": "e_in[1]",
+          "b": "w_in[1]",
+          "a_um": 2.94,
+          "b_um": 6.3,
+          "delta_um": 3.36,
+          "aligned": false
+        },
+        {
+          "a": "e_in[0]",
+          "b": "w_in[0]",
+          "a_um": 2.1,
+          "b_um": 5.46,
+          "delta_um": 3.36,
+          "aligned": false
+        }
+      ],
+      "aligned": false,
+      "reason": null
+    },
+    {
+      "entries": [
+        5,
+        9
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 32 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        6,
+        7
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "w_out[3]",
+          "b": "w_in[3]",
+          "a_um": 7.98,
+          "b_um": 7.98,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "w_out[2]",
+          "b": "w_in[2]",
+          "a_um": 7.14,
+          "b_um": 7.14,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "w_out[1]",
+          "b": "w_in[1]",
+          "a_um": 6.3,
+          "b_um": 6.3,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "w_out[0]",
+          "b": "w_in[0]",
+          "a_um": 5.46,
+          "b_um": 5.46,
+          "delta_um": 0.0,
+          "aligned": true
+        }
+      ],
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "entries": [
+        6,
+        9
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 32 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        7,
+        8
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 32 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        7,
+        12
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 4 and 1 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        8,
+        9
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "FrameData[31]",
+          "b": "FrameData_O[31]",
+          "a_um": 34.86,
+          "b_um": 34.86,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[30]",
+          "b": "FrameData_O[30]",
+          "a_um": 34.02,
+          "b_um": 34.02,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[29]",
+          "b": "FrameData_O[29]",
+          "a_um": 33.18,
+          "b_um": 33.18,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[28]",
+          "b": "FrameData_O[28]",
+          "a_um": 32.34,
+          "b_um": 32.34,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[27]",
+          "b": "FrameData_O[27]",
+          "a_um": 31.5,
+          "b_um": 31.5,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[26]",
+          "b": "FrameData_O[26]",
+          "a_um": 30.66,
+          "b_um": 30.66,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[25]",
+          "b": "FrameData_O[25]",
+          "a_um": 29.82,
+          "b_um": 29.82,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[24]",
+          "b": "FrameData_O[24]",
+          "a_um": 28.98,
+          "b_um": 28.98,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[23]",
+          "b": "FrameData_O[23]",
+          "a_um": 28.14,
+          "b_um": 28.14,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[22]",
+          "b": "FrameData_O[22]",
+          "a_um": 27.3,
+          "b_um": 27.3,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[21]",
+          "b": "FrameData_O[21]",
+          "a_um": 26.46,
+          "b_um": 26.46,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[20]",
+          "b": "FrameData_O[20]",
+          "a_um": 25.62,
+          "b_um": 25.62,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[19]",
+          "b": "FrameData_O[19]",
+          "a_um": 24.78,
+          "b_um": 24.78,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[18]",
+          "b": "FrameData_O[18]",
+          "a_um": 23.94,
+          "b_um": 23.94,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[17]",
+          "b": "FrameData_O[17]",
+          "a_um": 23.1,
+          "b_um": 23.1,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[16]",
+          "b": "FrameData_O[16]",
+          "a_um": 22.26,
+          "b_um": 22.26,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[15]",
+          "b": "FrameData_O[15]",
+          "a_um": 21.42,
+          "b_um": 21.42,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[14]",
+          "b": "FrameData_O[14]",
+          "a_um": 20.58,
+          "b_um": 20.58,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[13]",
+          "b": "FrameData_O[13]",
+          "a_um": 19.74,
+          "b_um": 19.74,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[12]",
+          "b": "FrameData_O[12]",
+          "a_um": 18.9,
+          "b_um": 18.9,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[11]",
+          "b": "FrameData_O[11]",
+          "a_um": 18.06,
+          "b_um": 18.06,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[10]",
+          "b": "FrameData_O[10]",
+          "a_um": 17.22,
+          "b_um": 17.22,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[9]",
+          "b": "FrameData_O[9]",
+          "a_um": 16.38,
+          "b_um": 16.38,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[8]",
+          "b": "FrameData_O[8]",
+          "a_um": 15.54,
+          "b_um": 15.54,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[7]",
+          "b": "FrameData_O[7]",
+          "a_um": 14.7,
+          "b_um": 14.7,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[6]",
+          "b": "FrameData_O[6]",
+          "a_um": 13.86,
+          "b_um": 13.86,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[5]",
+          "b": "FrameData_O[5]",
+          "a_um": 13.02,
+          "b_um": 13.02,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[4]",
+          "b": "FrameData_O[4]",
+          "a_um": 12.18,
+          "b_um": 12.18,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[3]",
+          "b": "FrameData_O[3]",
+          "a_um": 11.34,
+          "b_um": 11.34,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[2]",
+          "b": "FrameData_O[2]",
+          "a_um": 10.5,
+          "b_um": 10.5,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[1]",
+          "b": "FrameData_O[1]",
+          "a_um": 9.66,
+          "b_um": 9.66,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameData[0]",
+          "b": "FrameData_O[0]",
+          "a_um": 8.82,
+          "b_um": 8.82,
+          "delta_um": 0.0,
+          "aligned": true
+        }
+      ],
+      "aligned": true,
+      "reason": null
+    },
+    {
+      "entries": [
+        9,
+        12
+      ],
+      "shared": "y",
+      "tolerance_um": 0.01,
+      "pairs": [],
+      "aligned": null,
+      "reason": "entries match 32 and 1 ports; cannot pair them"
+    },
+    {
+      "entries": [
+        10,
+        11
+      ],
+      "shared": "x",
+      "tolerance_um": 0.01,
+      "pairs": [
+        {
+          "a": "FrameStrobe[19]",
+          "b": "FrameStrobe_O[19]",
+          "a_um": 28.32,
+          "b_um": 28.32,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[18]",
+          "b": "FrameStrobe_O[18]",
+          "a_um": 27.36,
+          "b_um": 27.36,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[17]",
+          "b": "FrameStrobe_O[17]",
+          "a_um": 26.4,
+          "b_um": 26.4,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[16]",
+          "b": "FrameStrobe_O[16]",
+          "a_um": 25.44,
+          "b_um": 25.44,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[15]",
+          "b": "FrameStrobe_O[15]",
+          "a_um": 24.48,
+          "b_um": 24.48,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[14]",
+          "b": "FrameStrobe_O[14]",
+          "a_um": 23.52,
+          "b_um": 23.52,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[13]",
+          "b": "FrameStrobe_O[13]",
+          "a_um": 22.56,
+          "b_um": 22.56,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[12]",
+          "b": "FrameStrobe_O[12]",
+          "a_um": 21.6,
+          "b_um": 21.6,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[11]",
+          "b": "FrameStrobe_O[11]",
+          "a_um": 20.64,
+          "b_um": 20.64,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[10]",
+          "b": "FrameStrobe_O[10]",
+          "a_um": 19.68,
+          "b_um": 19.68,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[9]",
+          "b": "FrameStrobe_O[9]",
+          "a_um": 18.72,
+          "b_um": 18.72,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[8]",
+          "b": "FrameStrobe_O[8]",
+          "a_um": 17.76,
+          "b_um": 17.76,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[7]",
+          "b": "FrameStrobe_O[7]",
+          "a_um": 16.8,
+          "b_um": 16.8,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[6]",
+          "b": "FrameStrobe_O[6]",
+          "a_um": 15.84,
+          "b_um": 15.84,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[5]",
+          "b": "FrameStrobe_O[5]",
+          "a_um": 14.88,
+          "b_um": 14.88,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[4]",
+          "b": "FrameStrobe_O[4]",
+          "a_um": 13.92,
+          "b_um": 13.92,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[3]",
+          "b": "FrameStrobe_O[3]",
+          "a_um": 12.96,
+          "b_um": 12.96,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[2]",
+          "b": "FrameStrobe_O[2]",
+          "a_um": 12.0,
+          "b_um": 12.0,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[1]",
+          "b": "FrameStrobe_O[1]",
+          "a_um": 11.04,
+          "b_um": 11.04,
+          "delta_um": 0.0,
+          "aligned": true
+        },
+        {
+          "a": "FrameStrobe[0]",
+          "b": "FrameStrobe_O[0]",
+          "a_um": 10.08,
+          "b_um": 10.08,
+          "delta_um": 0.0,
+          "aligned": true
+        }
+      ],
+      "aligned": true,
+      "reason": null
+    }
+  ],
+  "instance_groups": [],
+  "unrouted_def_path": null,
+  "gds_path": "/home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-239/flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch.gds",
+  "layer_map": {
+    "path": "/home/ubuntu/share/pdk/ihp-sg13g2/libs.tech/klayout/tech/sg13g2.map",
+    "resolution": "family"
+  },
+  "def_net_names": {
+    "single_pin_markers": 0,
+    "unresolved_single_pin_nets": []
+  },
+  "min_area_repair": {
+    "status": "skipped",
+    "reason": "the curated deck for PDK variant 'ihp-sg13g2' carries no plain minimum-area rule on any routed-net layer",
+    "patches": 0,
+    "repaired": 0,
+    "remaining": 0,
+    "rules": [],
+    "unrepaired": []
+  },
+  "via_pad_trim": {
+    "status": "skipped",
+    "reason": "PDK family of 'ihp-sg13g2' is not ASAP7; no-op",
+    "cells_touched": 0,
+    "pads_trimmed": 0,
+    "pads_shrunk": 0,
+    "pads_left": 0,
+    "layers": [],
+    "tip_check": {
+      "status": "skipped",
+      "reason": "PDK family of 'ihp-sg13g2' is not ASAP7; no-op",
+      "violations": 0,
+      "via_pad_violations": 0,
+      "router_fill_violations": 0,
+      "rules": [],
+      "router_fill_scan": null
+    }
+  },
+  "power_stack_repair": {
+    "status": "skipped",
+    "reason": "PDK family of 'ihp-sg13g2' is not ASAP7; no-op",
+    "patches": 0,
+    "v4_m4_enclosure": {
+      "targets": 0,
+      "repaired": 0,
+      "left": 0
+    },
+    "v4_m5_enclosure": {
+      "targets": 0,
+      "repaired": 0,
+      "left": 0
+    },
+    "m3_stub_spacing": {
+      "targets": 0,
+      "repaired": 0,
+      "left": 0
+    }
+  },
+  "m4_grid_repair": {
+    "status": "skipped",
+    "reason": "PDK family of 'ihp-sg13g2' is not ASAP7; no-op",
+    "patches": 0,
+    "targets": 0,
+    "repaired": 0,
+    "left": 0
+  },
+  "pin_conductor": {
+    "status": "unchanged",
+    "layers": []
+  },
+  "gds_dbu_um": 0.001,
+  "verilog_path": "/home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-239/flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch.v",
+  "spef_sta": null,
+  "power": {
+    "preset": null,
+    "connects_overridden": false,
+    "pdn": true,
+    "global_connect": true,
+    "power_net": "VDD",
+    "ground_net": "VSS",
+    "tapcell_master": null,
+    "tapless": true,
+    "endcap_master": null,
+    "tapcell_distance_um": null,
+    "filler_masters": [
+      "sg13g2_fill_1",
+      "sg13g2_fill_2"
+    ],
+    "straps": [
+      {
+        "layer": "Metal1",
+        "spacing_um": null
+      },
+      {
+        "layer": "TopMetal1",
+        "spacing_um": 4.0
+      },
+      {
+        "layer": "TopMetal2",
+        "spacing_um": 4.0
+      }
+    ],
+    "connects": [
+      {
+        "layers": [
+          "Metal1",
+          "TopMetal1"
+        ],
+        "max_columns": null,
+        "ongrid": null,
+        "split_cuts": null
+      },
+      {
+        "layers": [
+          "TopMetal1",
+          "TopMetal2"
+        ],
+        "max_columns": null,
+        "ongrid": null,
+        "split_cuts": null
+      }
+    ],
+    "row_rail": {
+      "emitted": false,
+      "layer": null,
+      "power_net": null,
+      "ground_net": null,
+      "filler_masters": []
+    },
+    "placed": {
+      "evidence": "def",
+      "def_path": "/home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-239/flow/build/tile-cfgmem/.klt/place-and-route/logic_tile_cfg_latch.def",
+      "unavailable_reason": null,
+      "status": "complete",
+      "missing": [],
+      "components": 3626,
+      "tapcells": 0,
+      "endcaps": 0,
+      "fillers": 3275,
+      "special_nets": [
+        {
+          "name": "VDD",
+          "use": "POWER",
+          "followpin_segments": 19,
+          "stripe_segments": 198,
+          "other_segments": 38,
+          "stripe_layers": [
+            "TopMetal2",
+            "TopMetal1",
+            "Metal5",
+            "Metal4",
+            "Metal3",
+            "Metal2",
+            "Metal1"
+          ],
+          "vias": 194
+        },
+        {
+          "name": "VSS",
+          "use": "GROUND",
+          "followpin_segments": 19,
+          "stripe_segments": 198,
+          "other_segments": 38,
+          "stripe_layers": [
+            "TopMetal2",
+            "TopMetal1",
+            "Metal5",
+            "Metal4",
+            "Metal3",
+            "Metal2",
+            "Metal1"
+          ],
+          "vias": 194
+        }
+      ]
+    },
+    "split_cuts_drc": null
+  },
+  "warnings": [
+    "158 registers reached the 'route' stage with no clock reaching them in the in-flow constraints. The post-route corner sweep and spef_sta exclude these registers (timing_coverage.corner_sweep_excludes_unclocked_registers is true). Declare the root clock and use constraints.generated_clocks for a register-driven clock."
+  ],
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.12",
+    "pdk": {
+      "name": "ihp-sg13g2",
+      "source": "PDK_ROOT environment variable",
+      "version": "fetched:0.3.0",
+      "install": {
+        "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
+        "version": "0.3.0",
+        "via": "artifact-broker",
+        "synced": "2026-12-26T06:20:24Z"
+      },
+      "store_layout": "flat"
+    },
+    "deck": {
+      "name": "sg13g2_stdcell__typ_1p20V_25C",
+      "content_hash": "sha256:7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+      "released": false,
+      "path": {
+        "path": null,
+        "scope": "external"
+      }
+    },
+    "input": {
+      "content_hash": "sha256:ea3dc3459e442cd5f5327fbf5c51669cd7112dae41ef9ac982f72aa08a618ab0",
+      "role": "netlist"
+    }
+  }
+}

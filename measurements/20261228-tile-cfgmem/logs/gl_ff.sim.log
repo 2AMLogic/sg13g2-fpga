@@ -1,0 +1,6 @@
+map: 632 rows, tile X1Y1 bits 0..157 (cfg[0] at frame 4 bit 2, cfg[157] at frame 0 bit 31)
+stream top_io.bin: 20 frame records, held bits       equal the recorded cfg
+stream top_reg.bin: 20 frame records, held bits       equal the recorded cfg
+tile-logic checks: 256 track vectors against the stamped tile, counted in the failures
+PASS: tb_logic_tile_cfgmem (logic_tile_cfg_ff, 3377 checks, 0 failures)
+verification/tile-cfgmem/tb_logic_tile_cfgmem.v:346: $finish called at 71301000 (1ps)

@@ -14,3 +14,11 @@ It also holds the fabric's configuration loader, `cfg_loader.v` with
 `logic4_cfg_regs.v` (issue #229): new here, not stamped material, outside the
 tiles, and the only configuration hardware in this repository
 ([`measurements/20261228-fabric-2x2-loader/`](../measurements/20261228-fabric-2x2-loader/)).
+
+`rtl/experimental/` holds the experimental tiles of the in-tile
+configuration storage study (issue #239): the stamped `logic_tile_routed`
+wrapped with its 158 configuration bits held inside the tile, as a latch per
+bit and as a flip-flop per bit, behind the FABulous frame interface. New
+here, not stamped, and not the tile; see
+[`rtl/experimental/README.md`](experimental/README.md) and
+[`measurements/20261228-tile-cfgmem-storage.md`](../measurements/20261228-tile-cfgmem-storage.md).
