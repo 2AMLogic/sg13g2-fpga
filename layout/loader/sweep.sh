@@ -91,6 +91,12 @@ PY
         mkdir -p "$STAGE_DIR/u$u"
         cp "$BUILD/u$u/"{envelope.json,place-and-route.json,rc} "$STAGE_DIR/u$u/"
         if [[ -s "$BUILD/u$u/stderr.log" ]]; then cp "$BUILD/u$u/stderr.log" "$STAGE_DIR/u$u/"; fi
+        # OpenROAD's own per-stage metrics (a few KB each): the utilization
+        # before legalization, which is where the failing targets stop.
+        if compgen -G "$BUILD/u$u/.klt/place-and-route/*_metrics.json" > /dev/null; then
+            mkdir -p "$STAGE_DIR/u$u/openroad-metrics"
+            cp "$BUILD/u$u/.klt/place-and-route/"*_metrics.json "$STAGE_DIR/u$u/openroad-metrics/"
+        fi
     done
     cp "$BUILD/sweep.json" "$STAGE_DIR/"
     mkdir -p "$STAGE_DIR/synth"

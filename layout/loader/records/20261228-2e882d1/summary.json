@@ -1,0 +1,367 @@
+{
+  "record": "20261228-2e882d1",
+  "top": "cfg_loader",
+  "tools": {
+    "klt": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klayout": "0.30.12",
+    "openroad": "26Q3-1510-g6cb3f2b704",
+    "yosys": "0.67+post",
+    "pdk": "fetched:0.3.0",
+    "deck": "sg13g2_stdcell__typ_1p20V_25C"
+  },
+  "exit_codes": {
+    "synthesize": 0,
+    "place-and-route": 0,
+    "drc": 0,
+    "extract": 0,
+    "lvs": 0,
+    "erc": 0,
+    "extract-parasitics": 0,
+    "sta": 0
+  },
+  "mapped_cells": {
+    "count": 2115,
+    "area_um2": 60802.5474
+  },
+  "layout": {
+    "status": "ok",
+    "stage_reached": "route",
+    "utilization_pct_target": 87.3527,
+    "die_area_um2": 75878.2,
+    "core_area_um2": 69607.6,
+    "utilization_pct_as_built": 96.1683,
+    "ratio_to_fabric_die": 1.812,
+    "fabric_die_um2": 41873.4,
+    "wirelength_um": 160588,
+    "route_drc_violation_count": 0,
+    "antenna_violation_count": 0,
+    "global_route_overflow": 0,
+    "pins_by_edge": {
+      "east": {
+        "count": 158,
+        "from_um": 4.62,
+        "to_um": 254.16,
+        "groups_in_order": [
+          "x2y2 x78",
+          "x2y1 x78",
+          "VSS x1",
+          "VDD x1"
+        ]
+      },
+      "south": {
+        "count": 200,
+        "from_um": 4.32,
+        "to_um": 237.6,
+        "groups_in_order": [
+          "stream x40",
+          "x1y1 x80",
+          "x2y1 x80"
+        ]
+      },
+      "west": {
+        "count": 156,
+        "from_um": 63.42,
+        "to_um": 254.1,
+        "groups_in_order": [
+          "x1y2 x78",
+          "x1y1 x78"
+        ]
+      },
+      "north": {
+        "count": 160,
+        "from_um": 52.32,
+        "to_um": 254.88,
+        "groups_in_order": [
+          "x1y2 x80",
+          "x2y2 x80"
+        ]
+      }
+    },
+    "gds_sha256": "78a20858ff979e6652dd255dc26807a11bdfb3656523020bb722e9fc41c78bf7",
+    "routed_netlist_sha256": "c388ac404ce9501cc4457b27dff7a1cadd79086a82d9059553db388a53af41d4"
+  },
+  "drc": {
+    "status": "clean",
+    "violations": 0,
+    "rules_skipped": [
+      "metal5.enclosing.mim.1",
+      "mim.enclosing.topvia1.1",
+      "nwell.enclosing.nactiv.1",
+      "nwell.enclosing.nactiv.dig.1",
+      "nwell.enclosing.nactiv.hv.1",
+      "nwell.space.nactiv.1",
+      "nwell.space.nactiv.dig.1",
+      "nwell.space.nactiv.hv.1"
+    ]
+  },
+  "lvs": {
+    "status": "match",
+    "power_connectivity": "match",
+    "mismatch_count": 6
+  },
+  "erc": {
+    "status": "clean",
+    "erc_status": "clean",
+    "finding_count": 0,
+    "gates": 10311,
+    "nets": {
+      "VDD": {
+        "matched_islands": 1
+      },
+      "VSS": {
+        "matched_islands": 1
+      }
+    },
+    "findings": []
+  },
+  "sta": {
+    "period_ns": 20.0,
+    "clock_mode": "propagated",
+    "spef_annotation": true,
+    "corners": [
+      {
+        "corner": "slow_1p08V_125C",
+        "worst_slack_ns": 16.2804,
+        "worst_hold_slack_ns": -0.33373,
+        "setup_violation_count": 0,
+        "hold_violation_count": 1570,
+        "timing_status": "constrained",
+        "clock_skew_ns": 0.01916,
+        "worst_setup_path": {
+          "check_type": "setup",
+          "startpoint": "word[1]",
+          "endpoint": "_1238_/D",
+          "slack_ns": 16.28035
+        },
+        "worst_hold_path": {
+          "check_type": "removal",
+          "startpoint": "rst_n",
+          "endpoint": "u_x1y1/_511_/RESET_B",
+          "slack_ns": -0.33373
+        },
+        "clock_propagation": {
+          "clock_sinks": 866,
+          "max_network_latency_ns": 0.489741
+        },
+        "max_transition_violations": 0,
+        "max_capacitance_violations": 0
+      },
+      {
+        "corner": "typ_1p20V_25C",
+        "worst_slack_ns": 17.6702,
+        "worst_hold_slack_ns": -0.22332,
+        "setup_violation_count": 0,
+        "hold_violation_count": 1571,
+        "timing_status": "constrained",
+        "clock_skew_ns": 0.01358,
+        "worst_setup_path": {
+          "check_type": "setup",
+          "startpoint": "word[1]",
+          "endpoint": "_1238_/D",
+          "slack_ns": 17.67019
+        },
+        "worst_hold_path": {
+          "check_type": "removal",
+          "startpoint": "rst_n",
+          "endpoint": "u_x1y1/_511_/RESET_B",
+          "slack_ns": -0.22332
+        },
+        "clock_propagation": {
+          "clock_sinks": 866,
+          "max_network_latency_ns": 0.317268
+        },
+        "max_transition_violations": 0,
+        "max_capacitance_violations": 0
+      },
+      {
+        "corner": "fast_1p32V_m40C",
+        "worst_slack_ns": 18.4697,
+        "worst_hold_slack_ns": -0.15167,
+        "setup_violation_count": 0,
+        "hold_violation_count": 1571,
+        "timing_status": "constrained",
+        "clock_skew_ns": 0.00879,
+        "worst_setup_path": {
+          "check_type": "setup",
+          "startpoint": "word[1]",
+          "endpoint": "_1238_/D",
+          "slack_ns": 18.46972
+        },
+        "worst_hold_path": {
+          "check_type": "removal",
+          "startpoint": "rst_n",
+          "endpoint": "u_x1y1/_511_/RESET_B",
+          "slack_ns": -0.15167
+        },
+        "clock_propagation": {
+          "clock_sinks": 866,
+          "max_network_latency_ns": 0.213593
+        },
+        "max_transition_violations": 0,
+        "max_capacitance_violations": 0
+      }
+    ]
+  },
+  "sweep": [
+    {
+      "utilization_pct": 80,
+      "exit_code": 0,
+      "envelope": "u80/envelope.json",
+      "request": "u80/place-and-route.json",
+      "status": "ok",
+      "stage_reached": "route",
+      "die_area_um2": 80480,
+      "core_area_um2": 73815.2,
+      "utilization_pct_as_built": 90.6964,
+      "wirelength_um": 145266,
+      "route_drc_violation_count": 0,
+      "antenna_violation_count": 0,
+      "global_route_overflow": 0,
+      "error": null
+    },
+    {
+      "utilization_pct": 84,
+      "exit_code": 0,
+      "envelope": "u84/envelope.json",
+      "request": "u84/place-and-route.json",
+      "status": "ok",
+      "stage_reached": "route",
+      "die_area_um2": 76753.9,
+      "core_area_um2": 70997.5,
+      "utilization_pct_as_built": 94.2653,
+      "wirelength_um": 155953,
+      "route_drc_violation_count": 0,
+      "antenna_violation_count": 0,
+      "global_route_overflow": 0,
+      "error": null
+    },
+    {
+      "utilization_pct": 85,
+      "exit_code": 0,
+      "envelope": "u85/envelope.json",
+      "request": "u85/place-and-route.json",
+      "status": "ok",
+      "stage_reached": "route",
+      "die_area_um2": 75878.2,
+      "core_area_um2": 69607.6,
+      "utilization_pct_as_built": 96.1683,
+      "wirelength_um": 160588,
+      "route_drc_violation_count": 0,
+      "antenna_violation_count": 0,
+      "global_route_overflow": 0,
+      "error": null
+    },
+    {
+      "utilization_pct": 86,
+      "exit_code": 1,
+      "envelope": "u86/envelope.json",
+      "request": "u86/place-and-route.json",
+      "status": null,
+      "stage_reached": null,
+      "die_area_um2": null,
+      "core_area_um2": null,
+      "utilization_pct_as_built": null,
+      "wirelength_um": null,
+      "route_drc_violation_count": null,
+      "antenna_violation_count": null,
+      "global_route_overflow": null,
+      "error": {
+        "command": "place-and-route",
+        "message": "openroad 'place' stage failed: [WARNING DPL-0701] NegotiationLegalizer did not fully converge. Violations remain: 2 -- openroad invocation: {\"argv\": [\"openroad\", \"-no_init\", \"-exit\", \"-threads\", \"1\", \"-metrics\", \"flow/build/loader-sweep/u86/.klt/place-and-route/cfg_loader_place_metrics.json\", \"flow/build/loader-sweep/u86/.klt/place-and-route/pnr_cfg_loader_place.tcl\"], \"container_id\": null, \"directory\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4\", \"scope\": \"repo\"}, \"env_overrides\": {\"KLT_OPENROAD_CIDFILE\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4/container.cid\", \"KLT_OPENROAD_INVOCATION_ID\": \"4a088684fe7f4cd7b7ebac5f894d95e4\"}, \"invocation_id\": \"4a088684fe7f4cd7b7ebac5f894d95e4\", \"metadata_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4/invocation.json\", \"scope\": \"repo\"}, \"metrics_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/cfg_loader_place_metrics.json\", \"scope\": \"repo\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 0, \"script_name\": \"pnr_cfg_loader_place.tcl\", \"script_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/pnr_cfg_loader_place.tcl\", \"scope\": \"repo\"}, \"script_sha256\": \"fb4958a09d3e899a1d91cac4141210c6a6e2d51f26e9ddd142a00362d5275b09\", \"stderr_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4/stderr.log\", \"scope\": \"repo\"}, \"stdout_path\": {\"path\": \"flow/build/loader-sweep/u86/.klt/place-and-route/openroad-logs/4a088684fe7f4cd7b7ebac5f894d95e4/stdout.log\", \"scope\": \"repo\"}}",
+        "stage": "place",
+        "placement": {
+          "remaining_violation_count": 2
+        }
+      }
+    },
+    {
+      "utilization_pct": 87,
+      "exit_code": 1,
+      "envelope": "u87/envelope.json",
+      "request": "u87/place-and-route.json",
+      "status": null,
+      "stage_reached": null,
+      "die_area_um2": null,
+      "core_area_um2": null,
+      "utilization_pct_as_built": null,
+      "wirelength_um": null,
+      "route_drc_violation_count": null,
+      "antenna_violation_count": null,
+      "global_route_overflow": null,
+      "error": {
+        "command": "place-and-route",
+        "message": "openroad 'cts' stage failed: [WARNING DPL-0701] NegotiationLegalizer did not fully converge. Violations remain: 14 -- openroad invocation: {\"argv\": [\"openroad\", \"-no_init\", \"-exit\", \"-threads\", \"1\", \"-metrics\", \"flow/build/loader-sweep/u87/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"flow/build/loader-sweep/u87/.klt/place-and-route/pnr_cfg_loader_cts.tcl\"], \"container_id\": null, \"directory\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479\", \"scope\": \"repo\"}, \"env_overrides\": {\"KLT_OPENROAD_CIDFILE\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/container.cid\", \"KLT_OPENROAD_INVOCATION_ID\": \"046488bd67444bb89d7618b4b0cf7479\"}, \"invocation_id\": \"046488bd67444bb89d7618b4b0cf7479\", \"metadata_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/invocation.json\", \"scope\": \"repo\"}, \"metrics_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"scope\": \"repo\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 0, \"script_name\": \"pnr_cfg_loader_cts.tcl\", \"script_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/pnr_cfg_loader_cts.tcl\", \"scope\": \"repo\"}, \"script_sha256\": \"4577496dc63ccf1b7e91e872903e3447f8c5d13362ffce533a23aff32756249b\", \"stderr_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/stderr.log\", \"scope\": \"repo\"}, \"stdout_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/stdout.log\", \"scope\": \"repo\"}}",
+        "stage": "cts",
+        "placement": {
+          "remaining_violation_count": 14
+        }
+      }
+    },
+    {
+      "utilization_pct": 90,
+      "exit_code": 1,
+      "envelope": "u90/envelope.json",
+      "request": "u90/place-and-route.json",
+      "status": null,
+      "stage_reached": null,
+      "die_area_um2": null,
+      "core_area_um2": null,
+      "utilization_pct_as_built": null,
+      "wirelength_um": null,
+      "route_drc_violation_count": null,
+      "antenna_violation_count": null,
+      "global_route_overflow": null,
+      "error": {
+        "command": "place-and-route",
+        "message": "openroad 'cts' stage failed: [ERROR DPL-0038] Utilization greater than 100%, impossible to legalize -- openroad invocation: {\"argv\": [\"openroad\", \"-no_init\", \"-exit\", \"-threads\", \"1\", \"-metrics\", \"flow/build/loader-sweep/u90/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"flow/build/loader-sweep/u90/.klt/place-and-route/pnr_cfg_loader_cts.tcl\"], \"container_id\": null, \"directory\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d\", \"scope\": \"repo\"}, \"env_overrides\": {\"KLT_OPENROAD_CIDFILE\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d/container.cid\", \"KLT_OPENROAD_INVOCATION_ID\": \"3ce93dd543b34439a9a3ba8c2eef140d\"}, \"invocation_id\": \"3ce93dd543b34439a9a3ba8c2eef140d\", \"metadata_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d/invocation.json\", \"scope\": \"repo\"}, \"metrics_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"scope\": \"repo\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 1, \"script_name\": \"pnr_cfg_loader_cts.tcl\", \"script_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/pnr_cfg_loader_cts.tcl\", \"scope\": \"repo\"}, \"script_sha256\": \"1b1561f61aa39471da639bd3d2907ac13d04eadbb079255b94528f5350362f9a\", \"stderr_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d/stderr.log\", \"scope\": \"repo\"}, \"stdout_path\": {\"path\": \"flow/build/loader-sweep/u90/.klt/place-and-route/openroad-logs/3ce93dd543b34439a9a3ba8c2eef140d/stdout.log\", \"scope\": \"repo\"}}"
+      }
+    }
+  ],
+  "control": {
+    "klt": "0.10.9",
+    "cut": {
+      "erc_status": "clean",
+      "exit": 0,
+      "removed": "cut\ntop: cfg_loader\ndie_um: [275.46, 275.46]\nx_um: 134.42\nstrip_width_um: 1.0\nmetal1_rails_crossing: 70\ntopmetal2_straps_crossing: 16\nmetal1_pieces_removed: 141\nmetal1_area_um2_removed: 43.1883\ntopmetal2_pieces_removed: 16\ntopmetal2_area_um2_removed: 17.6\nwest_labels_added: 0"
+    },
+    "cut_labelled_west": {
+      "erc_status": "violations",
+      "exit": 3,
+      "removed": "cut\ntop: cfg_loader\ndie_um: [275.46, 275.46]\nx_um: 134.42\nstrip_width_um: 1.0\nmetal1_rails_crossing: 70\ntopmetal2_straps_crossing: 16\nmetal1_pieces_removed: 141\nmetal1_area_um2_removed: 43.1883\ntopmetal2_pieces_removed: 16\ntopmetal2_area_um2_removed: 17.6\nwest_labels_added: 8"
+    },
+    "remove_strap": {
+      "erc_status": "clean",
+      "exit": 0,
+      "removed": "remove-strap\nnet: VDD\nindex: 1\ntopmetal1_straps_of_net: 4\nx_um: 99.72\ntopmetal1_area_um2_removed: 606.012\ntopvia2_cuts_removed: 1\ntopvia1_cuts_removed: 70"
+    }
+  },
+  "bench": {
+    "routed_netlist_sha256": "c388ac404ce9501cc4457b27dff7a1cadd79086a82d9059553db388a53af41d4",
+    "verdicts": [
+      "bad_select.sim.log: loader: loaded=0 error=0001",
+      "bad_select.sim.log: REJECT: tb_fabric_loader (error=0001)",
+      "cross_tile.sim.log: loader: loaded=1 error=0000",
+      "cross_tile.sim.log: config: 632 bits compared, 0 mismatches, 0 unknowns",
+      "cross_tile.sim.log: PASS: tb_fabric_loader (96 checks, 0 failures)",
+      "dup_frame.sim.log: loader: loaded=0 error=0010",
+      "dup_frame.sim.log: REJECT: tb_fabric_loader (error=0010)",
+      "incomplete.sim.log: loader: loaded=0 error=0100",
+      "incomplete.sim.log: REJECT: tb_fabric_loader (error=0100)",
+      "perturbed.sim.log: loader: loaded=1 error=0000",
+      "perturbed.sim.log: config: 632 bits compared, 1 mismatches, 0 unknowns",
+      "perturbed.sim.log: FAIL: tb_fabric_loader (96 checks, 32 failures)",
+      "perturbed_decode.sim.log: loader: loaded=1 error=0000",
+      "perturbed_decode.sim.log: config: 632 bits compared, 0 mismatches, 0 unknowns",
+      "perturbed_decode.sim.log: FAIL: tb_fabric_loader (96 checks, 32 failures)",
+      "swapped.sim.log: loader: loaded=1 error=0000",
+      "swapped.sim.log: config: 632 bits compared, 10 mismatches, 0 unknowns",
+      "swapped.sim.log: FAIL: tb_fabric_loader (96 checks, 48 failures)",
+      "swapped_decode.sim.log: loader: loaded=1 error=0000",
+      "swapped_decode.sim.log: config: 632 bits compared, 0 mismatches, 0 unknowns",
+      "swapped_decode.sim.log: FAIL: tb_fabric_loader (96 checks, 48 failures)",
+      "trailing.sim.log: loader: loaded=0 error=1000",
+      "trailing.sim.log: REJECT: tb_fabric_loader (error=1000)"
+    ]
+  }
+}

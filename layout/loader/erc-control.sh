@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # layout/loader/erc-control.sh -- the supply-check controls on a committed
-# loader record (issue #234): `klt erc` with requests/erc-spec.json on two
-# scratch copies of the record's stream (erc-negative-control.py), one whose
-# supplies must be reported split and one whose missing strap the mesh hides.
-# Writes <record>/control/: the two envelopes with their exit codes, what each
-# copy had removed and the sha256 of each copy. The copies themselves are
-# scratch and are not committed.
+# loader record (issue #234): `klt erc` with requests/erc-spec.json on three
+# scratch copies of the record's stream (erc-negative-control.py): the line
+# cut with the stream's own single label per supply, the same cut with each
+# supply also labelled at its west end, and one missing strap the mesh hides.
+# Writes <record>/control/: each erc's verdict, findings and per-net islands
+# (<name>.summary.json) with its exit code, what each copy had removed or
+# added and the sha256 of each copy. The copies and the full envelopes (the
+# per-gate antenna tables) are scratch and are not committed.
 #
 # Usage: layout/loader/erc-control.sh <record dir> [--x X_UM]
 #   --x X_UM   where to cut (default: the midpoint between the two middle
@@ -28,33 +30,46 @@ export PDK_ROOT="${PDK_ROOT:-$(jq -r .root <<<"$($KLT pdk find --pdk ihp-sg13g2 
 SCRATCH="$(mktemp -d flow/build/loader-control.XXXXXX)"
 trap 'rm -rf "$SCRATCH"' EXIT
 
-run() { # <name> <erc args...>
+run() { # <name> <erc args...>: a failing erc is the point of the controls
     local name=$1 rc; shift
+    set +e
     $KLT erc "$@" > "$SCRATCH/$name.json" 2> "$SCRATCH/$name.stderr"; rc=$?
     echo "$rc" > "$SCRATCH/$name.rc"
-    printf '   %s: exit %s, erc_status %s\n' "$name" "$rc" "$(jq -r '.erc_status // "none"' "$SCRATCH/$name.json")"
+    # The full envelope is the per-gate antenna table (about 40 MB here, and
+    # `--omit-antenna-tables` is refused on a graded run); the record keeps
+    # its verdict, findings and per-net islands, not the table.
+    jq '{status, erc_status, erc_finding_count, erc_findings, nets, gate_count,
+         provenance: {klt_version: .provenance.klt_version, klayout_version: .provenance.klayout_version}}' \
+        "$SCRATCH/$name.json" > "$SCRATCH/$name.summary.json"
+    rm -f "$SCRATCH/$name.json"
+    printf '   %s: exit %s, erc_status %s\n' "$name" "$rc" "$(jq -r '.erc_status // "none"' "$SCRATCH/$name.summary.json")"
 }
-echo "== cutting every supply conductor crossing one line (--cut ${X:-auto})"
+echo "== cutting every supply conductor crossing one line (--cut ${X:-auto}), the stream's own labels"
 $KLT_PY "$HERE/erc-negative-control.py" "$REC/cfg_loader.gds" "$SCRATCH/cut.gds" --cut ${X:--1} \
     | sed 's/^/   /' | tee "$SCRATCH/cut.txt"
 run cut "$SCRATCH/cut.gds" "$HERE/requests/erc-spec.json" --top cfg_loader --deck sg13g2 --pdk ihp-sg13g2 --format json
+echo "== the same cut with each supply labelled at the west end as well (--label-west)"
+$KLT_PY "$HERE/erc-negative-control.py" "$REC/cfg_loader.gds" "$SCRATCH/cutwl.gds" --cut ${X:--1} --label-west \
+    | sed 's/^/   /' | tee "$SCRATCH/cutwl.txt"
+run cutwl "$SCRATCH/cutwl.gds" "$HERE/requests/erc-spec.json" --top cfg_loader --deck sg13g2 --pdk ihp-sg13g2 --format json
 echo "== removing one TopMetal1 VDD strap (--remove-strap VDD --index 1)"
 $KLT_PY "$HERE/erc-negative-control.py" "$REC/cfg_loader.gds" "$SCRATCH/strap.gds" --remove-strap VDD --index 1 \
     | sed 's/^/   /' | tee "$SCRATCH/strap.txt"
 run strap "$SCRATCH/strap.gds" "$HERE/requests/erc-spec.json" --top cfg_loader --deck sg13g2 --pdk ihp-sg13g2 --format json
 
 STAGE="$(mktemp -d "$(dirname "$OUT")/.$(basename "$OUT").staging.XXXXXX")"
-mkdir "$STAGE"
-for n in cut strap; do
-    cp "$SCRATCH/$n."{json,rc,txt} "$STAGE/"
+for n in cut cutwl strap; do
+    cp "$SCRATCH/$n."{summary.json,rc,txt} "$STAGE/"
     [[ -s "$SCRATCH/$n.stderr" ]] && cp "$SCRATCH/$n.stderr" "$STAGE/" || true
 done
-sha256sum "$REC/cfg_loader.gds" "$SCRATCH/cut.gds" "$SCRATCH/strap.gds" | sed "s#$SCRATCH/#scratch/#" > "$STAGE/streams.sha256"
-jq -n --arg cut "$(cat "$SCRATCH/cut.txt")" --arg strap "$(cat "$SCRATCH/strap.txt")" \
-    --arg cut_rc "$(cat "$SCRATCH/cut.rc")" --arg strap_rc "$(cat "$SCRATCH/strap.rc")" \
-    --arg cut_status "$(jq -r .erc_status "$SCRATCH/cut.json")" --arg strap_status "$(jq -r .erc_status "$SCRATCH/strap.json")" \
+sha256sum "$REC/cfg_loader.gds" "$SCRATCH/"{cut,cutwl,strap}.gds | sed "s#$SCRATCH/#scratch/#" > "$STAGE/streams.sha256"
+jq -n --arg cut "$(cat "$SCRATCH/cut.txt")" --arg cutwl "$(cat "$SCRATCH/cutwl.txt")" --arg strap "$(cat "$SCRATCH/strap.txt")" \
+    --arg cut_rc "$(cat "$SCRATCH/cut.rc")" --arg cutwl_rc "$(cat "$SCRATCH/cutwl.rc")" --arg strap_rc "$(cat "$SCRATCH/strap.rc")" \
+    --arg cut_status "$(jq -r .erc_status "$SCRATCH/cut.summary.json")" --arg cutwl_status "$(jq -r .erc_status "$SCRATCH/cutwl.summary.json")" \
+    --arg strap_status "$(jq -r .erc_status "$SCRATCH/strap.summary.json")" \
     --arg klt "$($KLT version --format json | jq -r .version)" \
     '{klt: $klt, cut: {erc_status: $cut_status, exit: ($cut_rc | tonumber), removed: $cut},
+      cut_labelled_west: {erc_status: $cutwl_status, exit: ($cutwl_rc | tonumber), removed: $cutwl},
       remove_strap: {erc_status: $strap_status, exit: ($strap_rc | tonumber), removed: $strap}}' > "$STAGE/control.json"
 mv -T "$STAGE" "$OUT"
 echo "== control written to $OUT"

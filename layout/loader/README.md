@@ -11,11 +11,14 @@ laid out alone: nothing here joins it to the fabric.
 | `pin-plan.py` | the loader's pin plan in one place: the fabric's per-tile two-edge `cfg` shape, seen from beside the fabric (below). `--emit <util %>` writes `requests/place-and-route.json`, `--check` exits 3 when it drifts from the plan |
 | `run.sh` | wrapper over the shared `flow/klt-flow.sh`: synthesize → place-and-route → DRC → extract/LVS → ERC → SPEF → STA (the tile's three claim corners); single local flow |
 | `sweep.sh` | `klt place-and-route` at each named utilization target on the pin plan's request, two at a time, one envelope per target kept: the utilizations tried behind "the smallest area that routed" |
-| `erc-negative-control.py` | scratch copies of the stream with supply straps removed, which the supply check must (`--cut`) or need not (`--remove-strap`) report |
+| `erc-negative-control.py`, `erc-control.sh` | scratch copies of the stream with supply straps removed, and `klt erc` on each: a line cut that the supply check reports only once both halves carry the supply's name (`--cut --label-west`), the same cut with the stream's single label (not reported: `erc.unconnected_net` counts labelled islands), and one strap whose removal the mesh hides (`--remove-strap`) |
 | `requests/` | `synthesize`, `lvs`, `erc-spec`, `sta`: the tile flow's request forms with `cfg_loader` as top (`erc-spec.json` is the tile's, byte for byte); `place-and-route.json` is `pin-plan.py`'s output |
-| `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the routed stream `cfg_loader.gds`, the as-built netlist `cfg_loader.routed.v`, the synthesized and the extracted netlists, the STA scripts; `sweep/` the utilization sweep's envelopes, `bench/` the loader bench on the routed netlist, `control/` the supply-check controls; append-only, never overwritten |
+| `summarize.py` | reduces a record to `summary.json`: verdicts and figures, each named by its envelope |
+| `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the routed stream `cfg_loader.gds`, the as-built netlist `cfg_loader.routed.v`, the synthesized and the extracted netlists, the STA scripts; `sweep/` the utilization sweep's envelopes, `bench/` the loader bench on the routed netlist, `control/` the supply-check controls' verdicts; append-only, never overwritten |
 
-Results and their reading: [`measurements/20261228-loader-layout.md`](../../measurements/20261228-loader-layout.md).
+Results and their reading:
+[`measurements/20261228-loader-layout.md`](../../measurements/20261228-loader-layout.md)
+(record `20261228-8e42088`).
 
 ## Pin plan
 
@@ -79,13 +82,18 @@ any other KLayout before PDK discovery or any record write):
 KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt"
 python3 layout/loader/pin-plan.py --emit <util %>; python3 layout/loader/pin-plan.py --check
 KLT="$KLT" layout/loader/run.sh                        # the record
-KLT="$KLT" layout/loader/sweep.sh --out <record>/sweep 40 80 90   # the sweep
+KLT="$KLT" layout/loader/sweep.sh --out <scratch> 80 84 85 86 87 90   # the sweep, then --collect --out <record>/sweep
 KLT="$KLT" verification/fabric-2x2-loader.sh --netlist <record>/cfg_loader.routed.v --out <record>/bench
-uvx --from klayout==0.30.12 python layout/loader/erc-negative-control.py \
-  <record>/cfg_loader.gds /tmp/loader-cut.gds --cut <x between two TopMetal1 straps>
-$KLT erc /tmp/loader-cut.gds layout/loader/requests/erc-spec.json \
-  --top cfg_loader --deck sg13g2 --pdk ihp-sg13g2          # the control, with PDK_ROOT set
+KLT="$KLT" KLT_PY="uvx --from klayout==<pin> python" layout/loader/erc-control.sh <record>   # the controls
+python3 layout/loader/summarize.py <record>
 ```
+
+Only one of `run.sh`, `sweep.sh` and the bench runs at a time in a worktree:
+they share `flow/build/loader/`, and `run.sh` holds a scratch lock on it.
+The sweep's `--out` must be a scratch directory while the record does not
+exist yet (`run.sh` refuses an existing record directory); `--collect`
+publishes every target still under `flow/build/loader-sweep/` into
+`<record>/sweep` afterwards.
 
 Requirements and traps are those of [`flow/README.md`](../flow/README.md)
 (docker `openroad` wrapper mounts only `$PWD`; `PDK_ROOT` is exported by the

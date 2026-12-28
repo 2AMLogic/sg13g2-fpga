@@ -33,9 +33,14 @@ def rc(rec, step):
 
 
 def grep(path, pattern):
+    """The lines matching pattern in the file, or in every *.sim.log under the directory; None if absent."""
     try:
-        with open(path, errors="replace") as fh:
-            return [line.rstrip("\n") for line in fh if re.search(pattern, line)]
+        files = sorted(f for f in os.listdir(path) if f.endswith(".sim.log")) if os.path.isdir(path) else [""]
+        out = []
+        for f in files:
+            with open(os.path.join(path, f), errors="replace") as fh:
+                out += [f"{f}: {line.rstrip()}" for line in fh if re.search(pattern, line)]
+        return out
     except OSError:
         return None
 
@@ -156,7 +161,7 @@ def summarize(rec):
 
 
 def main(argv):
-    if len(argv) not in (2, 3) or argv[0] == "--print" and len(argv) != 2:
+    if len(argv) != (2 if argv[:1] == ["--print"] else 1):
         print(__doc__)
         return 2
     rec = argv[-1]

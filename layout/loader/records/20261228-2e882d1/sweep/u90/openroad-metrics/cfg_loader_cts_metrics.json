@@ -1,0 +1,8 @@
+{
+	"design__instance__count__hold_buffer": 0,
+	"utilization__before__dpl": 101.962,
+	"flow__warnings__count": 1,
+	"flow__errors__count": 1,
+	"flow__warnings__count:CTS-0128": 1,
+	"flow__warnings__type_count": 1
+}

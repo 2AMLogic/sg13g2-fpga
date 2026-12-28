@@ -128,6 +128,8 @@ MODELS=("$LIB/sg13g2_stdcell.v" "$LIB/sg13g2_udp.v")
 for f in "${MODELS[@]}"; do [[ -s "$f" ]] || die "missing cell model $f"; done
 
 rm -rf "$BUILD" "$RUN"; mkdir -p "$BUILD" "$RUN/logs"
+LIBERTY="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
+[[ -s "$LIBERTY" ]] || die "missing $LIBERTY"
 
 if [[ -n "$GIVEN_NETLIST" ]]; then
     echo "== replaying on the given netlist $GIVEN_NETLIST (sha256 $(sha256sum "$GIVEN_NETLIST" | cut -d' ' -f1))"
@@ -157,8 +159,6 @@ NET="$(jq -r '.netlist_path | if type == "object" then .path else . end' "$RUN/s
 cp "$NET" "$RUN/cfg_loader_synth.v"
 STATS="$(dirname "$NET")/$(jq -r .hdl_toplevel "$RUN/synthesize.json")_stats.json"
 [[ -s "$STATS" ]] || die "no Yosys stat beside the netlist"
-LIBERTY="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
-[[ -s "$LIBERTY" ]] || die "missing $LIBERTY"
 
 # Area: the loader, split by module, beside the four tile records' mapped cells.
 python3 - "$RUN" "$STATS" "$TILEREC" x1y1 x1y2 x2y1 x2y2 > "$RUN/area.txt" <<'PY' || die "area accounting failed"

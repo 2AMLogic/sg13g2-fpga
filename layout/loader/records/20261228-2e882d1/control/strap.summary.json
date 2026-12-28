@@ -1,0 +1,33 @@
+{
+  "status": "clean",
+  "erc_status": "clean",
+  "erc_finding_count": 0,
+  "erc_findings": [],
+  "nets": [
+    {
+      "name": "VDD",
+      "matched_islands": 1,
+      "expected_islands": 1,
+      "roles": [],
+      "unlabelled_islands": null,
+      "unlabelled_area_um2": null,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": null
+    },
+    {
+      "name": "VSS",
+      "matched_islands": 1,
+      "expected_islands": 1,
+      "roles": [],
+      "unlabelled_islands": null,
+      "unlabelled_area_um2": null,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": null
+    }
+  ],
+  "gate_count": 10311,
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klayout_version": "0.30.12"
+  }
+}

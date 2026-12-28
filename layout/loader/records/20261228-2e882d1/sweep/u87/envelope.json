@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "error": {
+    "command": "place-and-route",
+    "message": "openroad 'cts' stage failed: [WARNING DPL-0701] NegotiationLegalizer did not fully converge. Violations remain: 14 -- openroad invocation: {\"argv\": [\"openroad\", \"-no_init\", \"-exit\", \"-threads\", \"1\", \"-metrics\", \"flow/build/loader-sweep/u87/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"flow/build/loader-sweep/u87/.klt/place-and-route/pnr_cfg_loader_cts.tcl\"], \"container_id\": null, \"directory\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479\", \"scope\": \"repo\"}, \"env_overrides\": {\"KLT_OPENROAD_CIDFILE\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/container.cid\", \"KLT_OPENROAD_INVOCATION_ID\": \"046488bd67444bb89d7618b4b0cf7479\"}, \"invocation_id\": \"046488bd67444bb89d7618b4b0cf7479\", \"metadata_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/invocation.json\", \"scope\": \"repo\"}, \"metrics_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/cfg_loader_cts_metrics.json\", \"scope\": \"repo\"}, \"outcome\": \"exited\", \"retention_errors\": [], \"returncode\": 0, \"script_name\": \"pnr_cfg_loader_cts.tcl\", \"script_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/pnr_cfg_loader_cts.tcl\", \"scope\": \"repo\"}, \"script_sha256\": \"4577496dc63ccf1b7e91e872903e3447f8c5d13362ffce533a23aff32756249b\", \"stderr_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/stderr.log\", \"scope\": \"repo\"}, \"stdout_path\": {\"path\": \"flow/build/loader-sweep/u87/.klt/place-and-route/openroad-logs/046488bd67444bb89d7618b4b0cf7479/stdout.log\", \"scope\": \"repo\"}}",
+    "stage": "cts",
+    "placement": {
+      "remaining_violation_count": 14
+    }
+  }
+}

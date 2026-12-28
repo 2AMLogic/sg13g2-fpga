@@ -32,7 +32,7 @@ import argparse
 
 import klayout.db as kdb
 
-M1, TV1, TM1, TV2, TM2 = (8, 0), (125, 0), (126, 0), (133, 0), (134, 0)
+M1, TV1, TM1, TV2, TM2, LABEL = (8, 0), (125, 0), (126, 0), (133, 0), (134, 0), (134, 25)
 STRIP_UM = 1.0
 RAIL_UM, STRAP_UM, TOL_UM = 0.44, 2.2, 0.01
 
@@ -42,6 +42,9 @@ ap.add_argument("gds_out")
 ap.add_argument("--cut", type=float, nargs="?", const=-1.0, default=None, dest="cut_x_um",
                 help="x of the strip in um; bare --cut takes the midpoint between the two middle TopMetal1 straps")
 ap.add_argument("--remove-strap", choices=("VDD", "VSS"), dest="strap_net")
+ap.add_argument("--label-west", action="store_true",
+                help="with --cut: first put a VDD and a VSS label on each supply's straps at the west end "
+                     "(134/25), so both halves of a cut supply carry the net's name")
 ap.add_argument("--index", type=int, default=0, help="which strap of NET, from the west (0-based)")
 a = ap.parse_args()
 if (a.cut_x_um is None) == (a.strap_net is None):
@@ -119,6 +122,29 @@ if a.cut_x_um is not None:
             cut_m1.insert(p)
     cut_m1 &= strip
     cut_tm2 = straps & strip
+    labelled = 0
+    if a.label_west:
+        # The spec names each supply once (its pin at the die edge). Which
+        # TopMetal2 straps are which supply follows from the two labels: a
+        # supply's straps repeat at the PDN pitch from its label's strap.
+        pitch = 75.6
+        by_net = {}
+        for s_ in texts_on((134, 25)):
+            if s_.text.string in ("VDD", "VSS"):
+                by_net[s_.text.string] = s_.text.trans.disp.to_dtype(ly.dbu).y
+        if set(by_net) != {"VDD", "VSS"}:
+            raise SystemExit(f"need a VDD and a VSS label on 134/25 to label the west straps; found {sorted(by_net)}")
+        li = ly.find_layer(*LABEL)
+        west = set()
+        for p_ in tm2.each():
+            d_ = dbox(p_)
+            if p_.is_box() and abs(d_.height() - STRAP_UM) < TOL_UM and d_.width() > 20.0:
+                for net, y0 in by_net.items():
+                    if abs(((d_.center().y - y0 + pitch / 2) % pitch) - pitch / 2) < 0.05:
+                        west.add((net, round(d_.center().y, 2)))
+        for net, y in sorted(west, key=lambda t: t[1]):
+            top.shapes(li).insert(kdb.Text(net, kdb.Trans(kdb.Vector(0, 0), int(1.0 / dbu), int(y / dbu))))
+            labelled += 1
     replace(M1, m1 - cut_m1)
     replace(TM2, tm2 - cut_tm2)
     report = {
@@ -133,6 +159,7 @@ if a.cut_x_um is not None:
         "metal1_area_um2_removed": round(um2(cut_m1), 4),
         "topmetal2_pieces_removed": cut_tm2.count(),
         "topmetal2_area_um2_removed": round(um2(cut_tm2), 4),
+        "west_labels_added": labelled,
     }
 else:
     tm2, tv2, tm1, tv1 = region(TM2), region(TV2), region(TM1), region(TV1)
