@@ -27,5 +27,6 @@ is the product" — recorded results are append-only evidence).
 | `20261228-fabric-2x2-loader/` | A FABulous frame stream loaded into the assembled 2×2 fabric's LVS-matched netlist through `cfg_loader`, a loader outside the tiles mapped onto `sg13g2_stdcell`: the unmodified `cross_tile.bin` holds all 632 configuration bits and the fabric passes 96 checks, two stream mutants load and fail functionally, four malformed streams are refused, and the loader's mapped cell area (60,802.5 µm², 4.273× the four tiles' 14,229.7 µm²) is recorded; functional only, the loader not laid out (issue #229) |
 | `20261225-fabric-2x2-erc.md` | `klt erc` on the assembled 2×2 fabric: antenna `pass` on 2516/2516 gates with all 32 inter-tile links covered, `VDD` and `VSS` one net each, and a split-supply negative control (issue #220) |
 | `20261225-characterization.md` | Tile characterization report on the `20261224` tile and fabric records and the bench records (issue #218, T1 item 8; the cited report) |
+| [20261228-fabric-2x2-timing.md](20261228-fabric-2x2-timing.md) | Configured 2×2 fabric setup and hold at 20 ns across three corners, with per-boundary paths, isolated tile replays and a capacitance control (issue #233) |
 
 Append-only. Corrections go in a new record, not an edit to an existing one.
