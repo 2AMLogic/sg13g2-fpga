@@ -10,7 +10,7 @@ once per abutment position of the 2×2 fabric (issue #190, ADR-0006).
 | `run.sh` | wrapper over the shared `flow/klt-flow.sh`: synthesize → place-and-route → DRC → extract/LVS → ERC → SPEF → STA for the tile of one position (`--position x1y1\|x1y2\|x2y1\|x2y2`; `--all` runs the four under one record id); single local flow |
 | `check-synth-fresh.sh` | cheap freshness check (no Yosys): re-hashes `rtl/common/rtl/*` and the record's committed `logic_tile_routed_synth.v` against its `synthesize.json` (T1 item 1; exit 3 = RTL edited without re-synthesis). `run.sh` copies the netlist into each record and runs the same check |
 | `check-pin-abutment.py` | checks a `place-and-route.json` `pins[]` against the same-letter facing pairs and, with `--position`, against `pin-plan.py` (`--self-test` for the negative cases); see `measurements/20261216-fabric-abutment.md` |
-| `erc-control.sh` | the supply check on one committed stream and its controls, for the tile or the loader: `klt erc` with the design's committed spec on the stream (uncut: must be clean, no unlabelled conductor on the supplies' owned roles) and on three scratch copies (`loader/erc-negative-control.py`): a full-line cut with the stream's own labels (must be reported on every supply), the same cut west-labelled (must be `erc.unconnected_net`) and one removed strap (must stay clean). Writes `erc.json` with its `--check` pass, `control/` and `supply-check.json` into a new record directory (issue #238) |
+| `erc-control.sh` | the supply check on one committed stream and its controls, for the tile or the loader: `klt erc` with the design's committed spec on the stream (uncut: must be clean, no unlabelled conductor on the supplies' owned roles) and on three scratch copies (`loader/erc-negative-control.py`): a full-line cut with the stream's own labels (must be reported on every supply), the same cut west-labelled (must be `erc.unconnected_net`) and one removed strap (must stay clean, and is read on the rails by re-running it with `Metal1` named by the cell supply pin labels: `bridged` or `disconnects`, as `--strap-expect` declares). Publishes `erc.json` with its `--check` pass, `control/` and `supply-check.json` into a new record directory, whole or not at all; `check-erc-control.sh` tests that with a stub KLT (issue #238) |
 | `records/<UTC date>-<short HEAD>/<pos>/` | one envelope per step plus `<step>.rc`, the routed stream and the netlists for that position's tile; append-only, never overwritten |
 | `fabric-2x2/` | The 2×2 `LOGIC4` fabric layout: `assemble.py` places the four position-specific tiles on the tile pitch, each bringing its supplies to its shared die edges, and derives the LVS reference, `run.sh` adds `klt drc` / `lvs` and a per-copy control (issues #189, #190); see [`fabric-2x2/README.md`](fabric-2x2/README.md) |
 | `loader/` | The configuration loader `cfg_loader` laid out as one macro (issue #234): its own pin plan (`loader/pin-plan.py`, the fabric's per-tile `cfg` shape seen from beside the fabric), `run.sh` the same flow as the tile's through STA at the three claim corners, `sweep.sh` the utilization sweep, ; its supply check runs through `erc-control.sh`; see [`loader/README.md`](loader/README.md) |
@@ -61,7 +61,7 @@ Record `20261224-83b43eb/x1y1` carries its own SDF reports, made under the
 pinned klt v0.10.9 on that position's routed netlist (issue #215), and is the
 record the signoff manifest cites for items 2–5, 7 and the LVS and
 place-and-route parts of 11; item 11's ERC part is cited from
-`records/20261228-fb0eefa/x1y1/`, the same stream under the revised supply check
+`records/20261228-d74a772/x1y1/`, the same stream under the revised supply check
 (issue #238) ([`manifests/README.md`](../manifests/README.md)).
 
 Requirements and traps are those of [`flow/README.md`](../flow/README.md) (docker `openroad`
@@ -87,7 +87,7 @@ passes in the tree that produced them.
 TopMetal2 `134/25`, set as that layer's `label_layer`), each owning the two strap
 layers outright (`roles: ["TopMetal1", "TopMetal2"]`, issue #238), and one substrate tie
 (`psub`: Activ ∩ pSD outside NWell, to Metal1, net `VSS`). The record the manifest cites
-for ERC, `20261228-fb0eefa/x1y1` (klt v0.10.9, the pin), was made by
+for ERC, `20261228-d74a772/x1y1` (klt v0.10.9, the pin), was made by
 `layout/erc-control.sh` on the committed X1Y1 stream of `20261224-83b43eb` (sha256
 `515463e4…`, the stream items 2–5 and 7 cite) and reads `erc_status: clean`, `VDD` and
 `VSS` one labelled island each with **0 unlabelled islands** on their owned roles, no
@@ -109,16 +109,17 @@ in a clean checkout. The committed grade's item 11 carries `supply_unlabelled_is
   owned roles that *no label reaches*: every TopMetal1 and TopMetal2 strap of either
   supply, since both draw on both layers. Together they cover the straps and, through
   the straps, the Metal1 followpin rails and cell supply pins that reach them.
-- **A severed grid is reported; a bridged missing strap is not.** A full-line cut
+- **A severed grid is reported; a removed strap is not.** A full-line cut
   through the PDN — every crossing Metal1 rail and TopMetal2 strap removed between two
   intact TopMetal1 straps, no label touched — leaves two halves of each supply, one of
   them with no label: `erc.unlabelled_conductor` on `VDD` and on `VSS`, exit 3, on every
   tile position and on the loader (`layout/erc-control.sh`, the committed controls).
-  With both halves labelled the same cut is two `erc.unconnected_net`. One strap
-  removed whole is still `clean`: every remaining piece is reachable from a label
-  through the mesh, so there is no stranded conductor to report. That is the
-  redundancy case, and a connectivity check has no verdict on it — see the limits
-  below.
+  With both halves labelled the same cut is two `erc.unconnected_net`. One `VDD`
+  TopMetal1 strap removed whole is still `clean`. On the loader the mesh bridges it. **On
+  the tile it is a connectivity blind spot**: the strap is the only one `VDD` has, and
+  its removal cuts the Metal1 rails from each other and from the pin (13 islands once
+  `Metal1` is named by the cells' supply pin labels, a control the graded spec does not
+  include). A `clean` supply check does not show that every rail is connected.
 - **What it does not cover.** A connected grid is not a delivered supply: IR drop,
   electromigration and current density on any strap, rail or via stack are not
   evaluated (`klt power` is not run), and the grid's physical signoff is the DRC deck's

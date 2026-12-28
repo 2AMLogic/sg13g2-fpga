@@ -12,7 +12,9 @@ tool pin changed; only the ERC spec and the control runner did.
 
 **With `VDD` and `VSS` owning the two strap layers, `klt erc` reports the
 severed grid on every tile position and on the loader, with no label added,
-and stays clean on every uncut stream.**
+and stays clean on every uncut stream. It does not report the removal of
+the tile's only `VDD` TopMetal1 strap, which disconnects the `VDD` rails: a
+connectivity blind spot.**
 
 | Item | X1Y1 tile | Configuration loader |
 |---|---|---|
@@ -20,14 +22,16 @@ and stays clean on every uncut stream.**
 | `klt erc --check` on the uncut envelope | exit 0 (layout, spec and deck hashes match) | the same |
 | Line cut, the stream's own labels (x = 21.02 µm) | **exit 3, `violations`**: `erc.unlabelled_conductor` on `VDD` and on `VSS`, 2 unlabelled islands each (360.525 µm²), west of the cut | **exit 3, `violations`**: the same rule on both supplies, 2 islands each (4781.04 µm²), west of the cut (x = 134.42 µm) |
 | The same cut, each supply also labelled at the west end | exit 3, `violations`: `erc.unconnected_net` on `VDD` and on `VSS`, 2 labelled islands each; unlabelled islands 0 | the same |
-| One TopMetal1 `VDD` strap removed | exit 0, `clean` | exit 0, `clean` |
+| One TopMetal1 `VDD` strap removed | exit 0, `clean` -- **blind spot**: the rails are disconnected (next row) | exit 0, `clean` |
+| The same copy, `Metal1` named by the cells' supply pin labels (8/25) | **exit 3**, `erc.unconnected_net` on `VDD`, **13 islands** (uncut stream under the same spec: 1) | exit 0, `clean`, 1 island: bridged |
 | Antenna (unchanged from the cited records) | `pass` on 629/629 gates, worst 69.48 (`gate547`) | `pass` on 10,311/10,311 gates, worst 199.36 (`gate2588`) |
 
 The other three tile positions of `20261224-83b43eb` (`x2y1`, `x1y2`, `x2y2`)
 read the same on every row: uncut clean with 0 unlabelled islands, the cut at
 x = 21.02 µm reported as `erc.unlabelled_conductor` on both supplies (2
 islands each, 360.525 µm²), the west-labelled cut as `erc.unconnected_net`,
-the removed strap clean (`layout/records/20261228-fb0eefa/<pos>/`).
+the removed strap clean under the spec and 13 `VDD` islands under the
+rail-labelled one (`layout/records/20261228-d74a772/<pos>/`).
 
 ## What changed
 
@@ -68,18 +72,31 @@ stream, the top, the spec and a new output directory, writes the uncut
 envelope with its `--check` pass, then the three controls, and binds them in
 `supply-check.json` (stream and spec hashes, tool versions, each exit code,
 finding and per-net island count, what each copy had removed). It exits
-non-zero and writes `verdict: fail` when the uncut stream is not clean, when
-either cut copy is not reported, or when the removed strap is not bridged. On
-the pre-#238 spec, with no `roles`, the same script fails on the tile: the
-cut copy reads `clean` with `unlabelled_islands: null` (not measured).
+non-zero and writes `verdict: fail` when the uncut stream is not clean (under
+the spec, or under the rail-labelled one), when either cut copy is not
+reported, when the spec is not clean on the strap copy, or when the rails on
+that copy do not read as `--strap-expect` declares (`bridged`, the default,
+or `disconnects`). The record is staged in a private sibling directory and
+renamed into place, so a run stopped by a tool error leaves no record and two
+runs cannot write into one (`layout/check-erc-control.sh`, stub KLT, in CI).
+On the pre-#238 spec, with no `roles`, the cut copy of the tile reads `clean`
+with `unlabelled_islands: null` (not measured).
+
+**The rail-labelled spec.** A scratch copy of the spec with `label_layer:
+"8/25"` on `Metal1` (`jq` filter recorded in `supply-check.json`). The stream
+already carries a `VDD` or `VSS` text there on every standard cell's supply
+pin, so every piece of conductor under one is counted as an island of that
+supply: one island means they are all joined. It adds no label and owns no
+role. It is used only to read the strap control; the committed spec, which the
+signoff manifest rests on, leaves `8/25` undeclared.
 
 ## Inputs
 
 | Item | Value |
 |---|---|
-| Tile record | `layout/records/20261228-fb0eefa/{x1y1,x2y1,x1y2,x2y2}/`, written by `layout/erc-control.sh` at revision `fb0eefa`: `erc.json`, `erc.rc`, `erc.check.{txt,rc}`, `supply-check.json`, `control/` |
+| Tile record | `layout/records/20261228-d74a772/{x1y1,x2y1,x1y2,x2y2}/`, written by `layout/erc-control.sh` at revision `d74a772`: `erc.json`, `erc.rc`, `erc.check.{txt,rc}`, `supply-check.json`, `control/` |
 | Tile streams | `layout/records/20261224-83b43eb/<pos>/logic_tile_routed.gds`, the committed streams the tile's DRC, LVS and STA envelopes were made on: x1y1 `515463e48a30…`, x2y1 `c6299871e414…`, x1y2 `1db4342db63c…`, x2y2 `b7a1d4420677…` |
-| Loader record | `layout/loader/records/20261228-fb0eefa/`, the same files |
+| Loader record | `layout/loader/records/20261228-d74a772/`, the same files |
 | Loader stream | `layout/loader/records/20261228-8e42088/cfg_loader.gds`, sha256 `78a20858ff97…`, the stream of the #234 record |
 | Spec | `layout/requests/erc-spec.json` and `layout/loader/requests/erc-spec.json`, both sha256 `7ba8a21a92a8…`, the streams' own flows' spec (`flow/klt-flow.sh` passes it by repo-relative path) |
 | Tool | klt `0.10.9` (`af4268097dde…`, the `signoff.yml` pin), KLayout `0.30.12`, deck `sg13g2` (`bcfa8067d9f7…`), built-in `ihp-sg13g2` antenna table (`Ant_b`, 200.0) |
@@ -92,14 +109,15 @@ coverage. The signoff manifest cites it for item 11 (below).
 ## The controls (`control/`)
 
 `layout/loader/erc-negative-control.py` writes each copy (scratch; the
-sha256 of every copy is in `control/streams.sha256`), and the same `klt erc`
+sha256 of every copy is in `control/streams.sha256`; the copies carry no GDS
+timestamps, so writing one again reproduces the hash), and the same `klt erc`
 command runs on it.
 
 | Control | What was removed | X1Y1 tile | Loader |
 |---|---|---|---|
-| cut, x = 21.02 / 134.42 µm | within a 1 µm strip between two TopMetal1 straps: the strip's part of every Metal1 rail (and of the cell supply pins and PDN pads on them) and of every TopMetal2 strap crossing. No label added | 50 Metal1 pieces (15.05 µm²), 6 TopMetal2 pieces (6.6 µm²) over 25 rails and 6 straps; copy `421ea534be8b…` | 141 Metal1 pieces (43.19 µm²), 16 TopMetal2 pieces (17.6 µm²) over 70 rails and 16 straps; copy `f80e974a84a0…` |
-| cut, west-labelled | as above, and first a `VDD` and a `VSS` label on each supply's straps at the west end | 3 labels on `134/25`; copy `87f9b0786057…` | 8 labels; copy `f498bf0995fe…` |
-| one strap, `VDD` | the K-th `VDD` TopMetal1 strap from the west with its via cuts | K = 0 (the tile's only `VDD` strap), x = 24.12 µm, 225.09 µm², 1 TopVia2 and 24 TopVia1 cuts; copy `0da1956a9624…` | K = 1, x = 99.72 µm, 606.01 µm², 4 TopVia2 and 70 TopVia1 cuts; copy `5923c33d15b3…` |
+| cut, x = 21.02 / 134.42 µm | within a 1 µm strip between two TopMetal1 straps: the strip's part of every Metal1 rail (and of the cell supply pins and PDN pads on them) and of every TopMetal2 strap crossing. No label added | 50 Metal1 pieces (15.05 µm²), 6 TopMetal2 pieces (6.6 µm²) over 25 rails and 6 straps; copy `8390bd220e70…` | 141 Metal1 pieces (43.19 µm²), 16 TopMetal2 pieces (17.6 µm²) over 70 rails and 16 straps; copy `d85499d85eec…` |
+| cut, west-labelled | as above, and first a `VDD` and a `VSS` label on each supply's straps at the west end | 3 labels on `134/25`; copy `42f1795eaf23…` | 8 labels; copy `878909034131…` |
+| one strap, `VDD` | the K-th `VDD` TopMetal1 strap from the west with its via cuts | K = 0 (the tile's only `VDD` strap), x = 24.12 µm, 225.09 µm², 1 TopVia2 and 24 TopVia1 cuts; copy `803039e7b4a3…` | K = 1, x = 99.72 µm, 606.01 µm², 4 TopVia2 and 70 TopVia1 cuts; copy `5c06ddd58fcd…` |
 
 - **The cut with the stream's own labels is reported** on both designs:
   `erc.unlabelled_conductor` on `VDD` and on `VSS`, exit 3. The labels sit
@@ -119,14 +137,21 @@ command runs on it.
   the unlabelled remainder is 0. The two rules cover the two cases — a
   severed grid whose orphan carries no name, and one whose halves both do —
   and the controls show each rule firing on its own case.
-- **One removed strap is still hidden** by the mesh on both designs: the
-  rails and the remaining straps keep every piece reachable. That is the
-  redundancy case, not a severed grid, and a connectivity check has nothing
-  to report on it (below).
+- **On the tile, one removed strap is a blind spot, not redundancy.** The
+  tile has one `VDD` TopMetal1 strap, and it carries the only TopVia2 onto the
+  labelled TopMetal2 `VDD` strap. Without it the Metal1 rails reach neither
+  each other nor the pin: under the rail-labelled spec `VDD` is 13 islands on
+  every tile position (`control/rails_strap.summary.json`), against 1 uncut
+  (`control/rails_intact.summary.json`). The committed spec still reads
+  `clean`, because the TopMetal1 geometry is gone rather than stranded and the
+  rails are on no owned role.
+- **On the loader it is redundancy.** With one of four `VDD` TopMetal1 straps
+  removed, `VDD` stays one island under the rail-labelled spec: every labelled
+  rail still reaches the pin through the other straps.
 
 ## Signoff
 
-`manifests/sg13g2-fpga.json` cites `layout/records/20261228-fb0eefa/x1y1/erc.json`
+`manifests/sg13g2-fpga.json` cites `layout/records/20261228-d74a772/x1y1/erc.json`
 for item 11 (with the record's own `lvs.json` and `place-and-route.json`, as
 before). Its `provenance.input.content_hash` is `sha256:515463e4…`, the hash
 of the same routed X1Y1 stream that items 2, 3, 4, 5, 7 and the other two
@@ -144,15 +169,18 @@ declared, measured, none); nothing else in the report changed.
   strap, rail or via stack (`klt power` was not run), nor about the
   physical signoff of the grid, which is the DRC deck's business and is
   graded by item 3 within its disclosed coverage.
-- **A bridged missing strap is invisible, by construction.** Removing one
-  strap leaves every piece reachable from a label, so neither rule fires.
-  Whether a grid missing a strap still carries its current is an IR/EM
-  question, not a connectivity one.
-- **The owned roles are the two strap layers.** A Metal1 rail piece orphaned
-  from every strap with no TopMetal1 or TopMetal2 geometry of its own is
-  not on an owned role and is not reported. The cut control removes the
-  rails together with the TopMetal2 straps, which is what strands the
-  TopMetal1 straps and the strap pieces the finding names.
+- **A removed strap is not reported.** Where the mesh bridges it (the
+  loader), there is nothing disconnected to report, and whether the thinner
+  grid still carries its current is an IR/EM question. Where it does not (the
+  tile's sole `VDD` strap), the supply is disconnected and the committed check
+  does not see it. The check therefore does not show that every `VDD` or `VSS`
+  rail is connected; the rail-labelled control does so for the streams and
+  copies it was run on, and is not part of the graded signoff.
+- **The owned roles are the two strap layers.** A Metal1 rail orphaned from
+  every strap, with no TopMetal1 or TopMetal2 geometry of its own, is not on an
+  owned role and is not reported. The cut control removes the rails together
+  with the TopMetal2 straps, which is what strands the TopMetal1 straps and the
+  strap pieces the finding names.
 - **Unchanged disclosures.** The n-well tap remains disclosed as
   unexpressible (`ties_disclosed`), the label layers `8/25`, `10/25`,
   `30/25` and `126/25` remain drawn but undeclared, and the antenna margin
@@ -164,7 +192,7 @@ declared, measured, none); nothing else in the report changed.
 
 ## Commands
 
-Against the pinned toolchain, from the repo root, at revision `fb0eefa`
+Against the pinned toolchain, from the repo root, at revision `d74a772`
 with a fresh record directory per run:
 
 ```sh
@@ -173,7 +201,8 @@ export KLT
 REC="layout/records/$(date -u +%Y%m%d)-$(git rev-parse --short HEAD)"
 for pos in x1y1 x2y1 x1y2 x2y2; do
   layout/erc-control.sh "layout/records/20261224-83b43eb/$pos/logic_tile_routed.gds" \
-    logic_tile_routed layout/requests/erc-spec.json "$REC/$pos" --strap-index 0
+    logic_tile_routed layout/requests/erc-spec.json "$REC/$pos" \
+    --strap-index 0 --strap-expect disconnects
 done
 layout/erc-control.sh layout/loader/records/20261228-8e42088/cfg_loader.gds \
   cfg_loader layout/loader/requests/erc-spec.json "layout/loader/records/${REC#layout/records/}"
