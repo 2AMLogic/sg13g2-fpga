@@ -61,6 +61,25 @@ def summarize(rec):
     bench_dir = os.path.join(rec, "bench")
 
     die = pnr.get("die_area_um2")
+    # The pins as placed, per die edge, in order along the edge, each group
+    # run-compressed to its tile (or `stream`): the pin plan's check.
+    edges = {}
+    for pin in pnr.get("pins") or []:
+        edges.setdefault(pin.get("edge"), []).append(pin)
+    pins = {}
+    for edge, ps in edges.items():
+        key = (lambda q: q["x_um"]) if edge in ("north", "south") else (lambda q: q["y_um"])
+        runs = []
+        for q in sorted(ps, key=key):
+            g = q["name"].split("_cfg")[0] if "_cfg" in q["name"] else q["name"]
+            g = "stream" if g in ("clk", "rst_n", "word_valid", "loaded") or g.startswith(("word[", "error[")) else g
+            if runs and runs[-1][0] == g:
+                runs[-1][1] += 1
+            else:
+                runs.append([g, 1])
+        coords = [key(q) for q in ps]
+        pins[edge] = {"count": len(ps), "from_um": min(coords), "to_um": max(coords),
+                      "groups_in_order": [f"{g} x{n}" for g, n in runs]}
     out = {
         "record": os.path.basename(os.path.normpath(rec)),
         "top": pnr.get("hdl_toplevel"),
@@ -89,6 +108,7 @@ def summarize(rec):
             "route_drc_violation_count": pnr.get("route_drc_violation_count"),
             "antenna_violation_count": pnr.get("antenna_violation_count"),
             "global_route_overflow": ((pnr.get("congestion") or {}).get("global_route") or {}).get("total_overflow"),
+            "pins_by_edge": pins,
             "gds_sha256": sha256(os.path.join(rec, "cfg_loader.gds")),
             "routed_netlist_sha256": sha256(os.path.join(rec, "cfg_loader.routed.v")),
         },

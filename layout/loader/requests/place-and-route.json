@@ -11,7 +11,7 @@
     "aspect_ratio": 1.0,
     "core_margin_um": 4.0,
     "site": "CoreSite",
-    "utilization_pct": 84
+    "utilization_pct": 85
   },
   "io": {
     "layer_h": "Metal3",
@@ -153,7 +153,7 @@
         "edge": "north",
         "range_um": [
           4.0,
-          129.21
+          128.46
         ],
         "ordered": true
       },
@@ -242,8 +242,8 @@
         ],
         "edge": "north",
         "range_um": [
-          131.21,
-          256.42
+          130.46,
+          254.93
         ],
         "ordered": true
       },
@@ -333,7 +333,7 @@
         "edge": "south",
         "range_um": [
           52.0,
-          160.5
+          159.58
         ],
         "ordered": true
       },
@@ -422,8 +422,8 @@
         ],
         "edge": "south",
         "range_um": [
-          162.5,
-          256.42
+          161.58,
+          254.93
         ],
         "ordered": true
       },
@@ -510,8 +510,8 @@
         ],
         "edge": "west",
         "range_um": [
-          131.21,
-          256.42
+          130.46,
+          254.93
         ],
         "ordered": true
       },
@@ -599,7 +599,7 @@
         "edge": "west",
         "range_um": [
           4.0,
-          129.21
+          128.46
         ],
         "ordered": true
       },
@@ -686,8 +686,8 @@
         ],
         "edge": "east",
         "range_um": [
-          131.21,
-          256.42
+          130.46,
+          254.93
         ],
         "ordered": true
       },
@@ -775,7 +775,7 @@
         "edge": "east",
         "range_um": [
           4.0,
-          129.21
+          128.46
         ],
         "ordered": true
       }

@@ -74,11 +74,16 @@ def replace(layer, reg):
         top.shapes(li).insert(s)
 
 
+def dbox(p):
+    """The micron bbox of a shape (Region.each() yields integer-unit shapes)."""
+    return p.bbox().to_dtype(ly.dbu)
+
+
 def boxes(reg, pred):
     """The whole box shapes of reg whose micron bbox satisfies pred."""
     out = kdb.Region()
     for p in reg.each():
-        if p.is_box() and pred(p.bbox().to_d()):
+        if p.is_box() and pred(dbox(p)):
             out.insert(p)
     return out
 
@@ -90,11 +95,11 @@ def um2(reg):
 report = {}
 if a.cut_x_um is not None:
     if a.cut_x_um < 0:
-        xs = sorted({p.bbox().to_d().center().x for p in boxes(region(TM1), lambda d: d.height() > 100.0).each()})
+        xs = sorted({dbox(p).center().x for p in boxes(region(TM1), lambda d: d.height() > 100.0).each()})
         if len(xs) < 2:
             raise SystemExit(f"{len(xs)} TopMetal1 straps found; no line between two")
         a.cut_x_um = (xs[len(xs) // 2 - 1] + xs[len(xs) // 2]) / 2
-    x, bb = a.cut_x_um, top.bbox().to_d()
+    x, bb = a.cut_x_um, top.bbox().to_dtype(ly.dbu)
     strip = kdb.Region(kdb.DBox(x - STRIP_UM / 2, bb.bottom - 1.0, x + STRIP_UM / 2, bb.top + 1.0).to_itype(dbu))
     m1, tm1, tm2 = region(M1), region(TM1), region(TM2)
     if not (tm1 & strip).is_empty():
@@ -110,7 +115,7 @@ if a.cut_x_um is not None:
     on_rail = m1.interacting(rails)
     cut_m1 = kdb.Region()
     for p in on_rail.each():
-        if p.bbox().to_d().right > x - STRIP_UM / 2 and p.bbox().to_d().left < x + STRIP_UM / 2:
+        if dbox(p).right > x - STRIP_UM / 2 and dbox(p).left < x + STRIP_UM / 2:
             cut_m1.insert(p)
     cut_m1 &= strip
     cut_tm2 = straps & strip
@@ -134,14 +139,14 @@ else:
     label = kdb.Region()
     for s in texts_on((134, 25)):
         if s.text.string == a.strap_net:
-            p = s.text.trans.disp.to_d()
+            p = s.text.trans.disp.to_dtype(ly.dbu).to_p()
             label += kdb.Region(kdb.DBox(p.x - TOL_UM, p.y - TOL_UM, p.x + TOL_UM, p.y + TOL_UM).to_itype(dbu))
     if label.is_empty():
         raise SystemExit(f"no {a.strap_net} label on 134/25")
     strap2 = tm2.interacting(label)
     cuts2 = tv2.interacting(strap2)
     straps1 = tm1.interacting(cuts2)
-    xs = sorted({p.bbox().to_d().center().x for p in straps1.each()})
+    xs = sorted({dbox(p).center().x for p in straps1.each()})
     if a.index >= len(xs):
         raise SystemExit(f"{a.strap_net} has {len(xs)} TopMetal1 straps here; index {a.index} is out of range")
     pick = xs[a.index]
