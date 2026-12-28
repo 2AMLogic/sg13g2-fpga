@@ -24,7 +24,7 @@
         "role": "hygiene",
         "path": ".github/workflows/verification.yml",
         "passed": true,
-        "content_hash": "sha256:0fe379eb23fcc709abf979dfcced3e2935c196f2a5ae599544151d13e2123d2c"
+        "content_hash": "sha256:88c1119f8d3bd3e37aae9a77357b8798352002816228455e4768faea2cc92fa0"
       },
       {
         "check": "present",
