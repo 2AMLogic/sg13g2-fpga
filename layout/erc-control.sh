@@ -26,6 +26,10 @@
 #             disconnects  erc.unconnected_net on VDD: rails are cut off and
 #                          the spec does not see it (a connectivity blind
 #                          spot, not redundancy)
+#           "bridged" also needs the probe to see the rails: every followpin
+#           rail named by one supply's 8/25 label, VDD among them (counted in
+#           control/strap.txt). Without that a clean probe is "inconclusive"
+#           and the run fails.
 #
 # Writes <out>/: erc.json (the uncut envelope), erc.rc, erc.check.{txt,rc}
 # (the cheap `klt erc --check` re-hash pass), control/ (each copy's verdict,
@@ -34,7 +38,8 @@
 # copies and the control envelopes (per-gate antenna tables) are scratch.
 # <out>/ is assembled in a private sibling directory and renamed into place
 # when the run completes (pass or fail): a run that stops on a tool error
-# leaves no <out>/, and of two runs given one <out>/ only one publishes.
+# leaves no <out>/ (so does one whose stream or spec changes while it runs:
+# the controls read one snapshot of each), and of two runs given one <out>/ only one publishes.
 #
 # Usage: layout/erc-control.sh <stream.gds> <top> <erc-spec.json> <out dir> [--x X_UM] [--strap-index K] [--strap-expect bridged|disconnects]
 #   <stream.gds>, <erc-spec.json>   committed and repo-relative: the envelope
@@ -47,7 +52,8 @@
 #   --strap-expect   what removing it does to the rails (default bridged; the
 #                    tile's only VDD strap: disconnects)
 # Env: KLT=<klt command>, KLT_PY=<python with the pinned KLayout engine>
-#      (default uvx --from klayout==<pin> python), PDK_ROOT.
+#      (default uvx --from klayout==<pin> python; refused off the pin),
+#      PDK_ROOT.
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
@@ -87,6 +93,13 @@ NEG="$REPO/layout/loader/erc-negative-control.py"
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
 klt_engine_gate "layout/erc-control.sh $INV"
+# The controls are written by KLT_PY, not by klt: hold it to the same pin.
+PY_KLAYOUT=$($KLT_PY -c 'import klayout; print(klayout.__version__)' 2>"$KLT_STDERR") &&
+  [[ "$PY_KLAYOUT" == "$EXPECTED_KLAYOUT" ]] || {
+  replay_klt_stderr
+  echo "klayout engine mismatch in KLT_PY: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed '${PY_KLAYOUT:-none}'" >&2
+  exit 2
+}
 PDK_FIND=$($KLT pdk find --pdk ihp-sg13g2 --format json 2>"$KLT_STDERR") || { replay_klt_stderr; exit 2; }
 PDK_ROOT=${PDK_ROOT:-$(jq -r '.root // empty' <<<"$PDK_FIND")}
 [[ -n "$PDK_ROOT" ]] || { echo "'$KLT pdk find' reported no readable .root" >&2; exit 2; }
@@ -101,15 +114,22 @@ SCRATCH=$(mktemp -d flow/build/supply-check.XXXXXX) || exit 2
 STAGE=$(mktemp -d "$(dirname "$OUT")/.$(basename "$OUT").staging.XXXXXX") || exit 2
 REC="$STAGE/record"
 mkdir -p "$REC/control" || exit 2
+# One snapshot of each input. The controls read the snapshots and the record
+# keeps their hashes; the uncut ERC, which names the committed paths, must have
+# measured the same bytes before anything is published.
+STREAM_COPY="$SCRATCH/input.gds"; SPEC_COPY="$SCRATCH/input-spec.json"
+cp "$STREAM" "$STREAM_COPY" && cp "$SPEC" "$SPEC_COPY" || exit 2
+sha() { sha256sum "$1" | cut -d' ' -f1; }
+STREAM_SHA=$(sha "$STREAM_COPY"); SPEC_SHA=$(sha "$SPEC_COPY")
 RAIL_FILTER='(.stackup[] | select(.name == "Metal1")).label_layer = "8/25"'
 RAIL_SPEC="$SCRATCH/rail-labelled-spec.json"
-jq "$RAIL_FILTER" "$SPEC" > "$RAIL_SPEC" || exit 2
+jq "$RAIL_FILTER" "$SPEC_COPY" > "$RAIL_SPEC" || exit 2
 ERC_ARGS=(--top "$TOP" --deck sg13g2 --pdk ihp-sg13g2 --format json)
 RC=0
 fail() { RC=1; echo "error: $*" >&2; }
 
 run_erc() { # <name> <gds> <rc out> <json out> [spec]: one klt erc
-  local name=$1 gds=$2 rcf=$3 json=$4 spec=${5:-$SPEC} rc=0
+  local name=$1 gds=$2 rcf=$3 json=$4 spec=${5:-$SPEC_COPY} rc=0
   $KLT erc "$gds" "$spec" "${ERC_ARGS[@]}" > "$json" 2> "$SCRATCH/$name.stderr" || rc=$?
   echo "$rc" > "$rcf"
   [[ -s "$SCRATCH/$name.stderr" ]] || rm -f "$SCRATCH/$name.stderr"
@@ -148,7 +168,7 @@ split() {
 generate() {
   local name=$1; shift
   set -o pipefail
-  $KLT_PY "$NEG" "$STREAM" "$SCRATCH/$name.gds" "$@" | sed 's/^/   /' | tee "$REC/control/$name.txt" || {
+  $KLT_PY "$NEG" "$STREAM_COPY" "$SCRATCH/$name.gds" "$@" | sed 's/^/   /' | tee "$REC/control/$name.txt" || {
     set +o pipefail; echo "error: erc-negative-control.py failed on the '$name' copy" >&2; exit 1; }
   set +o pipefail
 }
@@ -158,7 +178,7 @@ verdict_of() {
 }
 
 echo "== erc: the stream, uncut ($STREAM, $SPEC)"
-run_erc erc "$STREAM" "$REC/erc.rc" "$REC/erc.json"
+run_erc erc "$STREAM" "$REC/erc.rc" "$REC/erc.json" "$SPEC"
 $KLT erc --check "$REC/erc.json" > "$REC/erc.check.txt" 2>&1; echo $? > "$REC/erc.check.rc"
 echo "   --check: exit $(cat "$REC/erc.check.rc")"
 summarize "$REC/erc.json" > "$SCRATCH/erc.summary.json"
@@ -187,14 +207,25 @@ clean "$REC/control/strap.summary.json" || fail "the spec is not clean with one 
 
 echo "== the uncut stream and that copy with Metal1 named by the cells' supply pin labels (8/25)"
 for n in rails_intact rails_strap; do
-  gds=$STREAM; [[ $n == rails_strap ]] && gds="$SCRATCH/strap.gds"
+  gds=$STREAM_COPY; [[ $n == rails_strap ]] && gds="$SCRATCH/strap.gds"
   run_erc "$n" "$gds" "$REC/control/$n.rc" "$SCRATCH/$n.json" "$RAIL_SPEC"
   summarize "$SCRATCH/$n.json" > "$REC/control/$n.summary.json"; rm -f "$SCRATCH/$n.json"
 done
 clean "$REC/control/rails_intact.summary.json" ||
   fail "the uncut stream is not clean with its Metal1 supply pins labelled, so the strap probe means nothing"
+# A clean probe means "bridged" only if it can see the rails: every followpin
+# rail named by one supply's pin label, and VDD among them. Otherwise a cut-off
+# VDD rail is just unlabelled Metal1, and the probe stays clean.
+rails_count() { sed -n "s/^ *metal1_rails_$1: //p" "$REC/control/strap.txt"; }
+RAILS_VDD=$(rails_count labelled_vdd); RAILS_VSS=$(rails_count labelled_vss); RAILS_UNNAMED=$(rails_count unnamed)
+[[ -n "$RAILS_VDD" && -n "$RAILS_VSS" && -n "$RAILS_UNNAMED" ]] ||
+  { echo "error: erc-negative-control.py reported no rail label coverage" >&2; exit 1; }
 if clean "$REC/control/rails_strap.summary.json"; then
-  STRAP_READING=bridged
+  if [[ $RAILS_VDD -gt 0 && $RAILS_UNNAMED -eq 0 ]]; then
+    STRAP_READING=bridged
+  else
+    STRAP_READING=inconclusive
+  fi
 elif jq -e 'any(.erc_findings[]; .rule == "erc.unconnected_net" and .net == "VDD")' \
        "$REC/control/rails_strap.summary.json" > /dev/null; then
   STRAP_READING=disconnects
@@ -208,13 +239,15 @@ echo "   removed strap: $STRAP_READING (expected $STRAP_EXPECT)"
 for n in cut cutwl strap rails_intact rails_strap; do
   if [[ -s "$SCRATCH/$n.stderr" ]]; then cp "$SCRATCH/$n.stderr" "$REC/control/"; fi
 done
-sha256sum "$STREAM" "$SCRATCH/"{cut,cutwl,strap}.gds | sed "s#$SCRATCH/#scratch/#" > "$REC/control/streams.sha256"
+{ echo "$STREAM_SHA  $STREAM"
+  sha256sum "$SCRATCH/"{cut,cutwl,strap}.gds | sed "s#$SCRATCH/#scratch/#"
+} > "$REC/control/streams.sha256"
 
 KLT_INFO=$($KLT version --format json) || exit 2
 jq -n \
   --arg top "$TOP" --arg stream "$STREAM" --arg spec "$SPEC" \
-  --arg stream_sha256 "sha256:$(sha256sum "$STREAM" | cut -d' ' -f1)" \
-  --arg spec_sha256 "sha256:$(sha256sum "$SPEC" | cut -d' ' -f1)" \
+  --arg stream_sha256 "sha256:$STREAM_SHA" \
+  --arg spec_sha256 "sha256:$SPEC_SHA" \
   --arg klt "$(jq -r .version <<<"$KLT_INFO")" --arg klt_commit "$(jq -r .git_commit <<<"$KLT_INFO")" \
   --arg klayout "$EXPECTED_KLAYOUT" \
   --argjson supplies "$SUPPLY_JSON" \
@@ -230,6 +263,7 @@ jq -n \
   --arg strap_x "$(sed -n 's/^ *x_um: //p' "$REC/control/strap.txt")" \
   --arg cut_removed "$(sed 's/^   //' "$REC/control/cut.txt")" --arg cutwl_removed "$(sed 's/^   //' "$REC/control/cutwl.txt")" \
   --arg strap_removed "$(sed 's/^   //' "$REC/control/strap.txt")" --argjson rc "$RC" \
+  --argjson rails_vdd "$RAILS_VDD" --argjson rails_vss "$RAILS_VSS" --argjson rails_unnamed "$RAILS_UNNAMED" \
   '{top: $top, stream: $stream, stream_sha256: $stream_sha256, spec: $spec, spec_sha256: $spec_sha256,
     klt_version: $klt, klt_git_commit: $klt_commit,
     klayout_version: $klayout, pdk: "ihp-sg13g2", deck: "sg13g2", supplies: $supplies,
@@ -238,9 +272,15 @@ jq -n \
     cut_labelled_west: ($cutwl + {x_um: ($cut_x | tonumber), removed: $cutwl_removed}),
     remove_strap: ($strap + {net: "VDD", x_um: ($strap_x | tonumber), removed: $strap_removed,
       expected: $expect, reading: $reading,
+      rail_labels: {vdd: $rails_vdd, vss: $rails_vss, unnamed: $rails_unnamed},
       rails_labelled: {spec_jq_filter: $rail_filter, uncut: $rails_intact, strap_removed: $rails_strap}}),
     verdict: (if $rc == 0 then "pass" else "fail" end)}' \
     --arg deck "$(jq -r '.provenance.deck.content_hash' "$REC/erc.json")" > "$REC/supply-check.json" || exit 2
+# The envelope, the snapshots and the committed files must still be one input.
+[[ $(jq -r .provenance.input.content_hash "$REC/erc.json") == "sha256:$STREAM_SHA" &&
+   $(jq -r .provenance.spec.content_hash "$REC/erc.json") == "sha256:$SPEC_SHA" &&
+   $(sha "$STREAM") == "$STREAM_SHA" && $(sha "$SPEC") == "$SPEC_SHA" ]] ||
+  { echo "error: $STREAM or $SPEC changed during the run; nothing published" >&2; exit 1; }
 # `--check` names the envelope it read: give it the published path.
 sed -i "s#$REC/#$OUT/#g" "$REC/erc.check.txt" || exit 2
 # -T: rename onto $OUT itself, never into it; rename(2) refuses a non-empty

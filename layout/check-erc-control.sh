@@ -9,6 +9,10 @@
 #                other exits 2 and the published record is one run's alone
 #   expectation  a removed strap that disconnects the labelled rails fails
 #                unless --strap-expect disconnects says so
+#   coverage     a clean rail probe with VSS rails labelled and VDD rails not
+#                is inconclusive, not bridged
+#   replaced     a stream or spec replaced mid-run publishes nothing
+#   engine       a KLT_PY off the pinned KLayout is refused
 #
 # Usage: layout/check-erc-control.sh
 set -eu
@@ -38,7 +42,10 @@ set -u
 case "$1 $2" in
   "version "*) echo "{\"version\":\"stub\",\"git_commit\":\"stub\",\"klayout_version\":\"$(jq -r .klayout.version flow/toolchain.json)\"}"; exit 0 ;;
   "pdk find") echo '{"root":"/nonexistent"}'; exit 0 ;;
-  "erc --check") echo "report: $3"; exit 0 ;;
+  "erc --check")
+    # STUB_SWAP=<file>: replace it once the uncut stream has been measured
+    [[ -z "${STUB_SWAP:-}" ]] || echo '{"nets":[],"replaced":true}' >"$STUB_SWAP"
+    echo "report: $3"; exit 0 ;;
 esac
 rules='[]'
 case "$(basename "$2")" in
@@ -47,19 +54,29 @@ case "$(basename "$2")" in
   strap.gds)
     [[ "$3" == *rail-labelled* && "${STUB_STRAP:-bridged}" == disconnects ]] && rules='["erc.unconnected_net"]' ;;
 esac
-jq -n --argjson r "$rules" --arg top "${STUB_TOP:-}" '{status: "x", top: $top,
+jq -n --argjson r "$rules" --arg top "${STUB_TOP:-}" \
+  --arg in "sha256:$(sha256sum "$2" | cut -d' ' -f1)" --arg spec "sha256:$(sha256sum "$3" | cut -d' ' -f1)" '{status: "x", top: $top,
   erc_status: (if ($r | length) > 0 then "violations" else "clean" end),
   erc_findings: [$r[] as $x | ("VDD", "VSS") | {rule: $x, net: .}],
-  nets: [], provenance: {deck: {content_hash: "stub"}}}'
+  nets: [], provenance: {deck: {content_hash: "stub"},
+    input: {content_hash: $in}, spec: {content_hash: $spec}}}'
 [[ $rules == '[]' ]] || exit 3
 EOS
 # Stub negative control: <neg.py> <in> <out> <args>
 cat >"$TMP/bin/klt-py" <<'EOS'
 #!/usr/bin/env bash
+if [[ $1 == -c ]]; then
+  echo "${STUB_PY_KLAYOUT:-$(jq -r .klayout.version flow/toolchain.json)}"; exit 0
+fi
 if [[ -n "${STUB_FAIL_CUT:-}" && $3 == */cut.gds ]]; then echo "stub: cut failed" >&2; exit 1; fi
 sleep "${STUB_SLEEP:-0}"
 cp "$2" "$3"
 echo "x_um: 1.0"
+if [[ " $* " == *" --remove-strap "* ]]; then
+  echo "metal1_rails_labelled_vdd: ${STUB_RAILS_VDD:-2}"
+  echo "metal1_rails_labelled_vss: 2"
+  echo "metal1_rails_unnamed: $((2 - ${STUB_RAILS_VDD:-2}))"
+fi
 EOS
 chmod +x "$TMP/bin/klt" "$TMP/bin/klt-py"
 export KLT="$TMP/bin/klt" KLT_PY="$TMP/bin/klt-py"
@@ -106,6 +123,24 @@ check "a failing measurement is preserved" test "$(jq -r .verdict records/unexpe
 STUB_STRAP=disconnects run a.gds records/declared --strap-expect disconnects
 check "a declared disconnect exits 0 (got $RC)" test "$RC" -eq 0
 check "it is recorded as a disconnect" test "$(jq -r .remove_strap.reading records/declared/supply-check.json)" = disconnects
+
+STUB_RAILS_VDD=0 run a.gds records/blind
+check "unlabelled VDD rails exit 1 (got $RC)" test "$RC" -eq 1
+check "unlabelled VDD rails read inconclusive" test "$(jq -r .remove_strap.reading records/blind/supply-check.json)" = inconclusive
+check "the rail coverage is recorded" test "$(jq -c .remove_strap.rail_labels records/blind/supply-check.json)" = '{"vdd":0,"vss":2,"unnamed":2}'
+
+for f in a.gds spec.json; do
+  cp "$f" "$TMP/keep"
+  STUB_SWAP="$f" run a.gds records/swapped
+  check "$f replaced mid-run exits 1 (got $RC)" test "$RC" -eq 1
+  check "$f replaced mid-run publishes nothing" test ! -e records/swapped
+  check "$f replaced mid-run leaves no staging" no_staging
+  cp "$TMP/keep" "$f"
+done
+
+STUB_PY_KLAYOUT=0.0.0 run a.gds records/engine
+check "an unpinned KLT_PY exits 2 (got $RC)" test "$RC" -eq 2
+check "an unpinned KLT_PY publishes nothing" test ! -e records/engine
 
 echo "erc-control checks: $PASS passed, $FAIL failed"
 [[ $FAIL -eq 0 ]]
