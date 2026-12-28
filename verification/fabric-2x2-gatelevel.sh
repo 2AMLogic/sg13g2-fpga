@@ -4,8 +4,9 @@
 #
 # Applies the decoded configurations of verification/bitstream-2x2/ to the four
 # cfg buses of the committed, LVS-matched fabric_2x2.lvs.v and runs
-# verification/gatelevel/tb_fabric_gatelevel.v (which lists the harness
-# loopbacks and forced LUT input pins) three times:
+# verification/gatelevel/tb_fabric_gatelevel.v (which includes
+# verification/gatelevel/fabric_2x2_harness.vh: the harness loopbacks, the
+# forced LUT input pins and the parity test) three times:
 #   * cross_tile.cfg must pass all 96 checks;
 #   * perturbed.cfg must fail exactly 32 of them;
 #   * cross_tile.cfg on a scratch copy of the netlist with x2y1_w_out[0] cut
@@ -34,6 +35,8 @@ FIXDIR="verification/bitstream-2x2"
 TB="verification/gatelevel/tb_fabric_gatelevel.v"
 SIM_TIMEOUT_SECONDS="${SIM_TIMEOUT_SECONDS:-600}"
 die() { echo "error: $*" >&2; exit 1; }
+# shellcheck source=verification/record-guard.sh
+source "$REPO/verification/record-guard.sh"
 
 OUT=""
 while [[ $# -gt 0 ]]; do
@@ -42,6 +45,8 @@ while [[ $# -gt 0 ]]; do
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
 done
+# One run per worktree: the scratch paths below are fixed (the records name them).
+scratch_lock flow/build/fabric-2x2-gatelevel.lock || exit 1
 if [[ -n "$OUT" && -e "$OUT" && -n "$(ls -A "$OUT")" ]]; then
     die "$OUT is not empty; records are append-only"
 fi
@@ -74,7 +79,7 @@ sed -E -e 's/(\.A[0-3]\()x2y1_w_out\[0\]\)/\1cut_x2y1_w_out_0)/' \
 [[ "$(grep -c '(cut_x2y1_w_out_0)' "$RUN/cut.v")" -eq 9 ]] || die "the cut did not move exactly 9 loads"
 
 compile() {  # compile <name> <netlist>
-    iverilog -g2012 -s tb_fabric_gatelevel -o "$RUN/$1.vvp" "$2" "${MODELS[@]}" "$TB" \
+    iverilog -g2012 -s tb_fabric_gatelevel -I "$(dirname "$TB")" -o "$RUN/$1.vvp" "$2" "${MODELS[@]}" "$TB" \
         > "$RUN/$1.compile.log" 2>&1 \
         || { tail -20 "$RUN/$1.compile.log" >&2; die "iverilog compile failed ($RUN/$1.compile.log)"; }
 }
@@ -93,18 +98,21 @@ run perturbed  fabric perturbed  'FAIL: tb_fabric_gatelevel (96 checks, 32 failu
 run cut        cut    cross_tile 'FAIL: tb_fabric_gatelevel (96 checks, 48 failures)' 48
 
 if [[ -n "$OUT" ]]; then
-    mkdir -p "$OUT"
-    cp "$RUN/"{cross_tile,perturbed,cut}.sim.log "$OUT/"
+    STAGE="$(record_stage "$OUT")"
+    trap 'rm -rf "$STAGE"' EXIT
+    cp "$RUN/"{cross_tile,perturbed,cut}.sim.log "$STAGE/"
     {
         echo "run: $(date -u +%Y-%m-%dT%H:%M:%SZ) at $(git rev-parse HEAD)"
         echo "iverilog: $ICARUS_BANNER"
         echo "pdk: $(jq -r '"\(.variant) \(.version)"' <<<"$PDK_JSON")"
-    } > "$OUT/env.txt"
+    } > "$STAGE/env.txt"
     {
-        sha256sum "$NETLIST" "$TB" verification/fabric-2x2-gatelevel.sh "$FIXDIR/"{cross_tile,perturbed}.cfg
+        sha256sum "$NETLIST" "$TB" "$(dirname "$TB")/fabric_2x2_harness.vh" \
+            verification/fabric-2x2-gatelevel.sh verification/record-guard.sh "$FIXDIR/"{cross_tile,perturbed}.cfg
         sha256sum "${MODELS[@]}" | sed "s#$LIB/#sg13g2_stdcell/verilog/#"
         sha256sum "$RUN/cut.v" | sed "s#$RUN/#scratch/#"
-    } > "$OUT/inputs.sha256"
+    } > "$STAGE/inputs.sha256"
+    record_publish "$STAGE" "$OUT"
     echo "== logs written to $OUT"
 fi
 echo "== PASS: cross_tile passes on the fabric netlist; both negative controls fail as expected"

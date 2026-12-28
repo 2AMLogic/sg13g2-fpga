@@ -10,3 +10,7 @@ master only with a decision record (CLAUDE.md, § "Scope discipline").
 `rtl/fabric-2x2/` holds the generated 2×2 demonstration fabric and its
 cross-tile mapping (issue #80); see
 [`measurements/g2-fabric-2x2-generation/`](../measurements/g2-fabric-2x2-generation/).
+It also holds the fabric's configuration loader, `cfg_loader.v` with
+`logic4_cfg_regs.v` (issue #229): new here, not stamped material, outside the
+tiles, and the only configuration hardware in this repository
+([`measurements/20261228-fabric-2x2-loader/`](../measurements/20261228-fabric-2x2-loader/)).

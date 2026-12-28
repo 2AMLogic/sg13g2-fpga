@@ -476,7 +476,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:19c9a6b285633086514ed9d35577467258da4e7f2f217d746bb5653885a721b8",
+        "content_hash": "sha256:17de35cec95a9fb26f470687b70c3f8c9b1e22a2cd2d63c9a922992551652c75",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -485,16 +485,16 @@
             "path": "manifests/inventories/item-9.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:19c9a6b285633086514ed9d35577467258da4e7f2f217d746bb5653885a721b8",
+          "content_hash": "sha256:17de35cec95a9fb26f470687b70c3f8c9b1e22a2cd2d63c9a922992551652c75",
           "input_verified": true,
-          "summary": "T1 item 9 (Testbenches shipped): 85/85 attestation checks passed (klt signoff --attest)",
+          "summary": "T1 item 9 (Testbenches shipped): 99/99 attestation checks passed (klt signoff --attest)",
           "source": "manifests/inventories/item-9.json",
           "attestation": {
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
-            "check_count": 85,
-            "passed_count": 85,
-            "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261224-83b43eb/x1y1 envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py), the gate-level cross-tile bench on the assembled fabric netlist (tb_fabric_gatelevel, issue #219), and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
+            "check_count": 99,
+            "passed_count": 99,
+            "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261224-83b43eb/x1y1 envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py), the gate-level cross-tile bench on the assembled fabric netlist (tb_fabric_gatelevel, issue #219) with the harness include it shares (fabric_2x2_harness.vh), the scratch-lock and record-publish guard of the two netlist drivers (record-guard.sh, with its regression test), the frame-stream loader bench on that netlist (tb_fabric_loader with rtl/fabric-2x2/cfg_loader.v, issue #229), and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
           }
         }
       }

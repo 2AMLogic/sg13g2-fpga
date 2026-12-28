@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 85/85 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 99/99 attestation checks passed (klt signoff --attest)",
   "source": "manifests/inventories/item-9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 85,
-    "passed_count": 85,
+    "check_count": 99,
+    "passed_count": 99,
     "checks": [
       {
         "check": "present",
@@ -43,9 +43,23 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "rtl/fabric-2x2/cfg_loader.v",
+        "passed": true,
+        "content_hash": "sha256:8d006c834e1d482ce78dab6972640b4e9c218e4ad863af1466634c6ff98623b7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "rtl/fabric-2x2/io_overlay.py",
         "passed": true,
         "content_hash": "sha256:f2da48664c42e05144f385e1d4b15167432ef08c88aa3fcbe19d3e59fd1642d0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "rtl/fabric-2x2/logic4_cfg_regs.v",
+        "passed": true,
+        "content_hash": "sha256:01d1e7647c0ec32387c53cc6776f1dd16489056a93edb28b44f5b30e836e1a33"
       },
       {
         "check": "present",
@@ -136,7 +150,7 @@
         "role": "testbench",
         "path": "verification/common/flow/toolchain-pins.sh",
         "passed": true,
-        "content_hash": "sha256:98ff761021450ec98e499889b31ea8d47d32bf3ee9ba62621e6da674049c78c6"
+        "content_hash": "sha256:8a270ff36e55c603f4947f45a64a306773d5d358dc8ebbc470c4002187aad5ab"
       },
       {
         "check": "present",
@@ -255,7 +269,14 @@
         "role": "testbench",
         "path": "verification/fabric-2x2-gatelevel.sh",
         "passed": true,
-        "content_hash": "sha256:9b2372ecffc11a9ba3fb34c4b23a5e577b51cef913c16daf483bbef54ef9a319"
+        "content_hash": "sha256:d93b6eb61b783bec6b81ed816abd823b78bda011623a08d07a8481b2934773d1"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/fabric-2x2-loader.sh",
+        "passed": true,
+        "content_hash": "sha256:332c07c34ffc0d9c42fc7b3040c150a09f6e7ba29e0b625b06eba8e037f7d6d4"
       },
       {
         "check": "present",
@@ -267,9 +288,23 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "verification/gatelevel/fabric_2x2_harness.vh",
+        "passed": true,
+        "content_hash": "sha256:8b9e999f624a336e47e3358ff7820fff2f82da0cd3116491017eb37b12bcddb6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "verification/gatelevel/tb_fabric_gatelevel.v",
         "passed": true,
-        "content_hash": "sha256:18b48aa14101d81d5a0d64706df7b3339bdc4b69cfded8394398cae4d2ef8f68"
+        "content_hash": "sha256:c202c8cfb0f9f1262160b6435f6df50918285b0e20397c4860875a1c9389f8a1"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/gatelevel/tb_fabric_loader.v",
+        "passed": true,
+        "content_hash": "sha256:fedce63712fb843c9f6c8f77fb4bbd86e3433c51e73a424016d4dea3592db651"
       },
       {
         "check": "present",
@@ -277,6 +312,13 @@
         "path": "verification/gatelevel/test_tile_sdf.py",
         "passed": true,
         "content_hash": "sha256:9feebeae252c2ffc8762e17e7285035b825a20357a41d8a1e17d87d655d58126"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/record-guard.sh",
+        "passed": true,
+        "content_hash": "sha256:d3196d6c01f4b02585abbb3ea7b84024d4c6c7e728d10bedd5a729529d3ccc79"
       },
       {
         "check": "present",
@@ -291,6 +333,13 @@
         "path": "verification/test-fixtures-regenerate-fail.sh",
         "passed": true,
         "content_hash": "sha256:267ac7d730d8f7f96f73a8605f7d71d0b1bd5f3482b8b1ee2c6b80a34d506a4d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/test-record-guard.sh",
+        "passed": true,
+        "content_hash": "sha256:b7141f582cdefde69a4d913bddb98c3c2cff1d0b0051de68740f298054ab348c"
       },
       {
         "check": "present",
@@ -341,7 +390,21 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "rtl/fabric-2x2/cfg_loader.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "rtl/fabric-2x2/io_overlay.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "rtl/fabric-2x2/logic4_cfg_regs.v",
         "declared": 0,
         "passed": true
       },
@@ -558,7 +621,21 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "verification/fabric-2x2-loader.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "verification/fixtures-regenerate.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/gatelevel/fabric_2x2_harness.vh",
         "declared": 0,
         "passed": true
       },
@@ -572,7 +649,21 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "verification/gatelevel/tb_fabric_loader.v",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "verification/gatelevel/test_tile_sdf.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/record-guard.sh",
         "declared": 0,
         "passed": true
       },
@@ -587,6 +678,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "verification/test-fixtures-regenerate-fail.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test-record-guard.sh",
         "declared": 0,
         "passed": true
       },
@@ -622,7 +720,7 @@
         }
       }
     ],
-    "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261224-83b43eb/x1y1 envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py), the gate-level cross-tile bench on the assembled fabric netlist (tb_fabric_gatelevel, issue #219), and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
+    "description": "Testbenches behind the claims in verification/README.md and the layout/records/20261224-83b43eb/x1y1 envelopes. Includes the five stream/vector benches (tb_lut_basis, tb_route_diag, tb_ctrl_route, tb_output_route, tb_configmem_equiv) and their vendored generators, which run and record PASS/FAIL since ADR-0004; the 2x2 fabric bitstream bench (tb_fabric_bitstream, G3/issue #65) with the multi-tile assembler (fasm_to_bitstream.py), the gate-level cross-tile bench on the assembled fabric netlist (tb_fabric_gatelevel, issue #219) with the harness include it shares (fabric_2x2_harness.vh), the scratch-lock and record-publish guard of the two netlist drivers (record-guard.sh, with its regression test), the frame-stream loader bench on that netlist (tb_fabric_loader with rtl/fabric-2x2/cfg_loader.v, issue #229), and the shared loader/scaffolding includes its bench and generators depend on. Pins copy flow/pdk.json and flow/toolchain.json; librelane is FABulous's bounded dependency (flow/toolchain.json, fabulous.dependency_bounds; issue #210), not a tool the benches invoke."
   },
   "provenance": {
     "klt_version": "0.10.9",
@@ -636,7 +734,7 @@
         "path": "manifests/inventories/item-9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:19c9a6b285633086514ed9d35577467258da4e7f2f217d746bb5653885a721b8"
+      "content_hash": "sha256:17de35cec95a9fb26f470687b70c3f8c9b1e22a2cd2d63c9a922992551652c75"
     }
   }
 }
