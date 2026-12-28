@@ -12,6 +12,7 @@ once per abutment position of the 2×2 fabric (issue #190, ADR-0006).
 | `check-pin-abutment.py` | checks a `place-and-route.json` `pins[]` against the same-letter facing pairs and, with `--position`, against `pin-plan.py` (`--self-test` for the negative cases); see `measurements/20261216-fabric-abutment.md` |
 | `records/<UTC date>-<short HEAD>/<pos>/` | one envelope per step plus `<step>.rc`, the routed stream and the netlists for that position's tile; append-only, never overwritten |
 | `fabric-2x2/` | The 2×2 `LOGIC4` fabric layout: `assemble.py` places the four position-specific tiles on the tile pitch, each bringing its supplies to its shared die edges, and derives the LVS reference, `run.sh` adds `klt drc` / `lvs` and a per-copy control (issues #189, #190); see [`fabric-2x2/README.md`](fabric-2x2/README.md) |
+| `loader/` | The configuration loader `cfg_loader` laid out as one macro (issue #234): its own pin plan (`loader/pin-plan.py`, the fabric's per-tile `cfg` shape seen from beside the fabric), `run.sh` the same flow as the tile's through STA at the three claim corners, `sweep.sh` the utilization sweep, and the supply-check controls; see [`loader/README.md`](loader/README.md) |
 
 Re-run against the pinned `klt` and the pinned KLayout engine
 (`flow/toolchain.json`) without touching the host install:

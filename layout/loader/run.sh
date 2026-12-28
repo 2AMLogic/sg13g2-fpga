@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Synthesize / place-and-route / DRC / LVS / ERC / STA of the configuration
+# loader cfg_loader (rtl/fabric-2x2/{logic4_cfg_regs,cfg_loader}.v) on IHP
+# SG13G2 as one macro (issue #234). Runs the shared runner flow/klt-flow.sh
+# with the tile flow's request form and power settings: the pin plan is
+# layout/loader/pin-plan.py (the source of requests/place-and-route.json),
+# the STA request is the tile's three claim corners at 20 ns over the routed
+# DEF with extracted wires (layout/timing-period.md), the ERC spec is the
+# tile's. Single local klt runs only.
+#
+# Usage: layout/loader/run.sh [--pdk-root DIR]
+# Env: KLT=<klt command> (default klt), RECORD_ID=<id> to override.
+# Records: layout/loader/records/<id>/ (see flow/klt-flow.sh): one envelope
+# per step, the routed stream cfg_loader.gds, the as-built netlist
+# cfg_loader.routed.v, the synthesized netlist, the extracted gate-level
+# netlist, the STA scripts.
+set -u
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
+python3 "$HERE/pin-plan.py" --check || exit 2
+printf -v WRAPPER '%q ' layout/loader/run.sh "$@"
+FLOW_TOP=cfg_loader FLOW_BUILD=loader \
+   FLOW_STA=1 FLOW_SPEF=1 FLOW_STA_REQS="sta" \
+   FLOW_SOURCES="logic4_cfg_regs.v cfg_loader.v" \
+   FLOW_REQ_DIR="$HERE/requests" FLOW_REC_DIR="$HERE" FLOW_SRC_DIR="$REPO/rtl/fabric-2x2" \
+   FLOW_WRAPPER="${WRAPPER% }" \
+   "$REPO/flow/klt-flow.sh" "$@"

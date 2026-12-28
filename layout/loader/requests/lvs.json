@@ -1,0 +1,10 @@
+{
+  "layout": {"netlist": "__LAYOUT_NETLIST__", "top": "cfg_loader"},
+  "reference": {
+    "netlist": "__PNR_VERILOG__",
+    "top": "cfg_loader",
+    "form": "gate-level-verilog",
+    "library": "sg13g2_stdcell",
+    "pdk": "ihp-sg13g2"
+  }
+}
