@@ -1,0 +1,44 @@
+{
+  "note": "klt erc at klayout-tools PR #11778 head 2835c9c (unmerged) on the 20261228-b0e375b stream; information only, not used for any verdict",
+  "klt_version": "0.10.15.dev618+g2835c9c44336",
+  "status": "violations",
+  "erc_status": "clean",
+  "gates": [
+    {
+      "gate_id": "gate1",
+      "antenna_verdict": "pass",
+      "antenna_diode": {
+        "status": "assessed",
+        "unavailable_reason": null,
+        "connected_diffusion_area_um2": 4.0308,
+        "connected_marked_diode_area_um2": 4.0308,
+        "credit_eligible": true,
+        "credit_withheld_levels": []
+      }
+    },
+    {
+      "gate_id": "gate4",
+      "antenna_verdict": "pass",
+      "antenna_diode": {
+        "status": "assessed",
+        "unavailable_reason": null,
+        "connected_diffusion_area_um2": 4.0308,
+        "connected_marked_diode_area_um2": 4.0308,
+        "credit_eligible": true,
+        "credit_withheld_levels": []
+      }
+    },
+    {
+      "gate_id": "gate7",
+      "antenna_verdict": "violate",
+      "antenna_diode": {
+        "status": "assessed",
+        "unavailable_reason": null,
+        "connected_diffusion_area_um2": 0.0,
+        "connected_marked_diode_area_um2": 0.0,
+        "credit_eligible": false,
+        "credit_withheld_levels": []
+      }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ Usage: sta-classes.py <record dir>
 Exit: 0 every class covered with no violation; 3 violations or uncovered
 endpoints (both listed in the JSON); 1 the engine or its output failed.
 """
+import glob
 import json
 import os
 import subprocess
@@ -70,7 +71,9 @@ def main(argv):
     os.makedirs(out_dir, exist_ok=True)
     result, clean = {}, True
     for corner in (c["corner"] for c in sta["corners"]):
-        with open(os.path.join(record, "sta.tcl", f"sta_cfg_loader__{corner}.tcl")) as fh:
+        # klt names the script after the DEF's stem: cfg_loader_eco after an ECO.
+        [script_in] = glob.glob(os.path.join(record, "sta.tcl", f"sta_cfg_loader*__{corner}.tcl"))
+        with open(script_in) as fh:
             base = fh.read()
         script = os.path.join(out_dir, f"{corner}.tcl.in")
         with open(script, "w") as fh:

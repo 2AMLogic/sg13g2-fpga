@@ -1,0 +1,151 @@
+{
+  "odb": ".klt/place-and-route/cfg_loader_route.odb",
+  "edits": [
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "rst_n",
+      "load_pins": [
+        "fanout115/A"
+      ],
+      "location": [
+        49.7,
+        126.6
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[3]",
+      "load_pins": [
+        "_0665_/D",
+        "_0583_/B",
+        "ANTENNA_29/A",
+        "ANTENNA_28/A"
+      ],
+      "location": [
+        72.7,
+        68.0
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[6]",
+      "load_pins": [
+        "_0744_/B2",
+        "ANTENNA_31/A"
+      ],
+      "location": [
+        43.9,
+        100.2
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[7]",
+      "load_pins": [
+        "_0744_/A1",
+        "ANTENNA_33/A"
+      ],
+      "location": [
+        49.9,
+        96.4
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[9]",
+      "load_pins": [
+        "_0706_/B2",
+        "_0698_/B2",
+        "ANTENNA_38/A",
+        "ANTENNA_37/A",
+        "ANTENNA_35/A"
+      ],
+      "location": [
+        55.9,
+        85.0
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[10]",
+      "load_pins": [
+        "_0707_/B2",
+        "ANTENNA_5/A"
+      ],
+      "location": [
+        53.8,
+        94.5
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[13]",
+      "load_pins": [
+        "_0743_/B2",
+        "ANTENNA_7/A"
+      ],
+      "location": [
+        51.4,
+        134.2
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[14]",
+      "load_pins": [
+        "_0741_/B2",
+        "ANTENNA_11/A"
+      ],
+      "location": [
+        82.3,
+        111.5
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[15]",
+      "load_pins": [
+        "_0741_/A1",
+        "ANTENNA_15/A"
+      ],
+      "location": [
+        71.3,
+        117.2
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[16]",
+      "load_pins": [
+        "_0743_/A1",
+        "ANTENNA_18/A"
+      ],
+      "location": [
+        63.4,
+        122.8
+      ]
+    },
+    {
+      "op": "insert_buffer",
+      "cell": "sg13g2_buf_2",
+      "net": "word[25]",
+      "load_pins": [
+        "hold504/A"
+      ],
+      "location": [
+        20.9,
+        38.0
+      ]
+    }
+  ]
+}
