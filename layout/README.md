@@ -10,9 +10,10 @@ once per abutment position of the 2×2 fabric (issue #190, ADR-0006).
 | `run.sh` | wrapper over the shared `flow/klt-flow.sh`: synthesize → place-and-route → DRC → extract/LVS → ERC → SPEF → STA for the tile of one position (`--position x1y1\|x1y2\|x2y1\|x2y2`; `--all` runs the four under one record id); single local flow |
 | `check-synth-fresh.sh` | cheap freshness check (no Yosys): re-hashes `rtl/common/rtl/*` and the record's committed `logic_tile_routed_synth.v` against its `synthesize.json` (T1 item 1; exit 3 = RTL edited without re-synthesis). `run.sh` copies the netlist into each record and runs the same check |
 | `check-pin-abutment.py` | checks a `place-and-route.json` `pins[]` against the same-letter facing pairs and, with `--position`, against `pin-plan.py` (`--self-test` for the negative cases); see `measurements/20261216-fabric-abutment.md` |
+| `erc-control.sh` | the supply check on one committed stream and its controls, for the tile or the loader: `klt erc` with the design's committed spec on the stream (uncut: must be clean, no unlabelled conductor on the supplies' owned roles) and on three scratch copies (`loader/erc-negative-control.py`): a full-line cut with the stream's own labels (must be reported on every supply), the same cut west-labelled (must be `erc.unconnected_net`) and one removed strap (must stay clean). Writes `erc.json` with its `--check` pass, `control/` and `supply-check.json` into a new record directory (issue #238) |
 | `records/<UTC date>-<short HEAD>/<pos>/` | one envelope per step plus `<step>.rc`, the routed stream and the netlists for that position's tile; append-only, never overwritten |
 | `fabric-2x2/` | The 2×2 `LOGIC4` fabric layout: `assemble.py` places the four position-specific tiles on the tile pitch, each bringing its supplies to its shared die edges, and derives the LVS reference, `run.sh` adds `klt drc` / `lvs` and a per-copy control (issues #189, #190); see [`fabric-2x2/README.md`](fabric-2x2/README.md) |
-| `loader/` | The configuration loader `cfg_loader` laid out as one macro (issue #234): its own pin plan (`loader/pin-plan.py`, the fabric's per-tile `cfg` shape seen from beside the fabric), `run.sh` the same flow as the tile's through STA at the three claim corners, `sweep.sh` the utilization sweep, and the supply-check controls; see [`loader/README.md`](loader/README.md) |
+| `loader/` | The configuration loader `cfg_loader` laid out as one macro (issue #234): its own pin plan (`loader/pin-plan.py`, the fabric's per-tile `cfg` shape seen from beside the fabric), `run.sh` the same flow as the tile's through STA at the three claim corners, `sweep.sh` the utilization sweep, ; its supply check runs through `erc-control.sh`; see [`loader/README.md`](loader/README.md) |
 
 Re-run against the pinned `klt` and the pinned KLayout engine
 (`flow/toolchain.json`) without touching the host install:
@@ -58,8 +59,10 @@ were made under klt v0.10.0 (the pin until issue #190;
 [`measurements/20261221-tile-klt-0.10-rerun.md`](../measurements/20261221-tile-klt-0.10-rerun.md)).
 Record `20261224-83b43eb/x1y1` carries its own SDF reports, made under the
 pinned klt v0.10.9 on that position's routed netlist (issue #215), and is the
-record the signoff manifest cites for items 2–5, 7 and 11
-([`manifests/README.md`](../manifests/README.md)).
+record the signoff manifest cites for items 2–5, 7 and the LVS and
+place-and-route parts of 11; item 11's ERC part is cited from
+`records/20261228-fb0eefa/x1y1/`, the same stream under the revised supply check
+(issue #238) ([`manifests/README.md`](../manifests/README.md)).
 
 Requirements and traps are those of [`flow/README.md`](../flow/README.md) (docker `openroad`
 wrapper mounts only `$PWD`; run from the repo, `PDK_ROOT` is exported by the script). Scratch
@@ -81,20 +84,48 @@ passes in the tree that produced them.
 ## Power delivery (T1 item 11)
 
 `requests/erc-spec.json` declares `VDD` and `VSS` as `kind: supply` nets (labels are on
-TopMetal2 `134/25`, set as that layer's `label_layer`) and one substrate tie (`psub`: Activ ∩ pSD
-outside NWell, to Metal1, net `VSS`). The record the manifest cites, `20261224-83b43eb/x1y1`
-(klt v0.10.9, the pin; issue #215), reads `erc_status: clean`, `VDD` and `VSS` one island each, no
-`erc.unconnected_net`, `erc.supply_short` or `erc.missing_tie`, and antenna `pass` on 629/629
-gates. Its envelopes name repo-relative inputs only, so their `--check` passes in any checkout;
-the crossed-plan `20261030-09fa1bd` (host `klt 0.8.1.dev849`, not the then-pinned `bf24d463`,
-which the `v0.9.0` bump has since superseded), cited before #215, read the same on
-connectivity.
+TopMetal2 `134/25`, set as that layer's `label_layer`), each owning the two strap
+layers outright (`roles: ["TopMetal1", "TopMetal2"]`, issue #238), and one substrate tie
+(`psub`: Activ ∩ pSD outside NWell, to Metal1, net `VSS`). The record the manifest cites
+for ERC, `20261228-fb0eefa/x1y1` (klt v0.10.9, the pin), was made by
+`layout/erc-control.sh` on the committed X1Y1 stream of `20261224-83b43eb` (sha256
+`515463e4…`, the stream items 2–5 and 7 cite) and reads `erc_status: clean`, `VDD` and
+`VSS` one labelled island each with **0 unlabelled islands** on their owned roles, no
+finding, and antenna `pass` on 629/629 gates; its `nets[]`, coverage and antenna tables
+are those of the earlier envelope on the same stream, and only `roles`, the
+`unlabelled_*` values and the spec hash differ. The other three positions of that
+record read the same. Interpretation and the controls:
+[`measurements/20261228-supply-check-severed-grid.md`](../measurements/20261228-supply-check-severed-grid.md).
 
 The `erc` envelope records its spec path verbatim, and `klt signoff` re-reads that spec to grade
 item 11, so `flow/klt-flow.sh` passes the committed `layout/requests/erc-spec.json` by
 repo-relative path; an absolute `flow/build/` path (untracked) grades `supply_spec_incomplete`
-in a clean checkout.
+in a clean checkout. The committed grade's item 11 carries `supply_unlabelled_islands:
+{"VDD": 0, "VSS": 0}`.
 
+- **What the supply check covers.** Two questions, both graded by `klt signoff` item 11.
+  `erc.unconnected_net` counts the islands that *carry a supply's label*; each supply
+  has one, at its pin. `erc.unlabelled_conductor` counts the conductor on a supply's
+  owned roles that *no label reaches*: every TopMetal1 and TopMetal2 strap of either
+  supply, since both draw on both layers. Together they cover the straps and, through
+  the straps, the Metal1 followpin rails and cell supply pins that reach them.
+- **A severed grid is reported; a bridged missing strap is not.** A full-line cut
+  through the PDN — every crossing Metal1 rail and TopMetal2 strap removed between two
+  intact TopMetal1 straps, no label touched — leaves two halves of each supply, one of
+  them with no label: `erc.unlabelled_conductor` on `VDD` and on `VSS`, exit 3, on every
+  tile position and on the loader (`layout/erc-control.sh`, the committed controls).
+  With both halves labelled the same cut is two `erc.unconnected_net`. One strap
+  removed whole is still `clean`: every remaining piece is reachable from a label
+  through the mesh, so there is no stranded conductor to report. That is the
+  redundancy case, and a connectivity check has no verdict on it — see the limits
+  below.
+- **What it does not cover.** A connected grid is not a delivered supply: IR drop,
+  electromigration and current density on any strap, rail or via stack are not
+  evaluated (`klt power` is not run), and the grid's physical signoff is the DRC deck's
+  business, graded by item 3 within its disclosed coverage. `Metal1` is not an owned
+  role — it carries every signal net of the placed cells, and owning it reports each
+  unlabelled signal island as a stranded conductor — so a rail piece orphaned from
+  every strap with no strap geometry of its own is not reported.
 - **n-well tap is disclosed, not declared.** SG13G2 draws no nSD (`7/0`) shape; the n-well tap is
   Activ inside NWell with no pSD over it, which `ties[].tap_requires` (intersect only) cannot
   express. It is listed in `ties_disclosure.undeclared_classes` (`ties_disclosed_unexpressible`).

@@ -1,0 +1,12 @@
+   control: cut
+   top: logic_tile_routed
+   die_um: [102.315, 102.315]
+   x_um: 21.02
+   strip_width_um: 1.0
+   metal1_rails_crossing: 25
+   topmetal2_straps_crossing: 6
+   metal1_pieces_removed: 50
+   metal1_area_um2_removed: 12.2905
+   topmetal2_pieces_removed: 6
+   topmetal2_area_um2_removed: 6.6
+   west_labels_added: 3

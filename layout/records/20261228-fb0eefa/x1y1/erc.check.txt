@@ -1,0 +1,5 @@
+report: layout/records/20261228-fb0eefa/x1y1/erc.json
+status: match
+  [OK] provenance.input.content_hash
+  [OK] provenance.spec.content_hash
+  [OK] provenance.deck.content_hash

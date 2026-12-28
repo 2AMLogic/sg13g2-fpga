@@ -551,7 +551,7 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "layout/records/20261224-83b43eb/x1y1/erc.json",
+        "file": "layout/records/20261228-fb0eefa/x1y1/erc.json",
         "command": null,
         "kind": "erc",
         "check_status": "clean",
@@ -566,7 +566,7 @@
         },
         "parts": [
           {
-            "file": "layout/records/20261224-83b43eb/x1y1/erc.json",
+            "file": "layout/records/20261228-fb0eefa/x1y1/erc.json",
             "command": null,
             "kind": "erc",
             "check_status": "clean",
@@ -629,7 +629,10 @@
           "ties_checked_by_well_assertion": [
             "erc.missing_tie:[\"psub\"]"
           ],
-          "supply_unlabelled_islands": {},
+          "supply_unlabelled_islands": {
+            "VDD": 0,
+            "VSS": 0
+          },
           "substrate_continuity": {
             "checked": true,
             "by_assertion": false

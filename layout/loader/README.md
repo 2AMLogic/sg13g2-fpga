@@ -12,14 +12,17 @@ laid out alone: nothing here joins it to the fabric.
 | `run.sh` | wrapper over the shared `flow/klt-flow.sh`: synthesize → place-and-route → DRC → extract/LVS → ERC → SPEF → STA (the tile's three claim corners); single local flow |
 | `sweep.sh` | `klt place-and-route` at each named utilization target on the pin plan's request, two at a time, one envelope per target kept: the utilizations tried behind "the smallest area that routed" |
 | `test-sweep.sh` | exercises synthesis reuse and collection after changes to the inputs, with a stub klt in a temporary checkout |
-| `erc-negative-control.py`, `erc-control.sh` | scratch copies of the stream with supply straps removed, and `klt erc` on each: a line cut that the supply check reports only once both halves carry the supply's name (`--cut --label-west`), the same cut with the stream's single label (not reported: `erc.unconnected_net` counts labelled islands), and one strap whose removal the mesh hides (`--remove-strap`) |
+| `erc-negative-control.py` | scratch copies of a routed stream (the loader's or the tile's) with supply conductors removed, for the controls of `layout/erc-control.sh`: a full-line cut that strands the west half of each supply (`--cut`), the same cut with each supply also labelled at the west end (`--label-west`), and one strap whose removal the mesh hides (`--remove-strap`) |
 | `requests/` | `synthesize`, `lvs`, `erc-spec`, `sta`: the tile flow's request forms with `cfg_loader` as top (`erc-spec.json` is the tile's, byte for byte); `place-and-route.json` is `pin-plan.py`'s output |
 | `summarize.py` | reduces a record to `summary.json`: verdicts and figures, each named by its envelope |
-| `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the routed stream `cfg_loader.gds`, the as-built netlist `cfg_loader.routed.v`, the synthesized and the extracted netlists, the STA scripts, `place-and-route.request.json` (the request as run, with its utilization target); `sweep/` the utilization sweep's envelopes, `bench/` the loader bench on the routed netlist, `control/` the supply-check controls' verdicts; append-only, never overwritten |
+| `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the routed stream `cfg_loader.gds`, the as-built netlist `cfg_loader.routed.v`, the synthesized and the extracted netlists, the STA scripts, `place-and-route.request.json` (the request as run, with its utilization target); `sweep/` the utilization sweep's envelopes, `bench/` the loader bench on the routed netlist, `control/` the supply-check controls' verdicts (of #234 in `20261228-8e42088`, under the revised check in `20261228-fb0eefa`, which also holds that check's `erc.json` and `supply-check.json`); append-only, never overwritten |
 
 Results and their reading:
 [`measurements/20261228-loader-layout.md`](../../measurements/20261228-loader-layout.md)
-(record `20261228-8e42088`).
+(record `20261228-8e42088`); the supply check on that record's stream under the
+revised spec, and its controls, in
+[`measurements/20261228-supply-check-severed-grid.md`](../../measurements/20261228-supply-check-severed-grid.md)
+(record `20261228-fb0eefa`).
 
 ## Pin plan
 
@@ -81,6 +84,19 @@ any other KLayout before PDK discovery or any record write):
 
 Use the [commands for the 85 % record](../../measurements/20261228-loader-layout.md#commands)
 with a fresh record ID. Check the pin plan with `python3 layout/loader/pin-plan.py --check`.
+
+The supply check on a record's stream, with its controls, is shared with the tile
+(issue #238; the #234 runner `layout/loader/erc-control.sh` became this script):
+
+```sh
+layout/erc-control.sh <record>/cfg_loader.gds cfg_loader \
+  layout/loader/requests/erc-spec.json <new record dir>
+```
+
+It runs the stream's own single label per supply (`--x` places the cut, `--strap-index`
+picks the removed `VDD` strap, default 1), refuses an existing output directory, and exits
+non-zero unless the uncut stream is clean, the cut is reported on both supplies and the
+removed strap stays clean.
 
 `run.sh` and a synthesizing bench run share `flow/build/loader/` and both
 take `flow/build/loader.lock`; a `--netlist` replay leaves that directory
