@@ -60,6 +60,8 @@ HARNESS="verification/gatelevel/fabric_2x2_harness.vh"
 ASSEMBLER="verification/common/flow/fasm_to_bitstream.py"
 SIM_TIMEOUT_SECONDS="${SIM_TIMEOUT_SECONDS:-600}"
 die() { echo "error: $*" >&2; exit 1; }
+# shellcheck source=verification/record-guard.sh
+source "$REPO/verification/record-guard.sh"
 
 OUT=""
 while [[ $# -gt 0 ]]; do
@@ -68,6 +70,8 @@ while [[ $# -gt 0 ]]; do
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
 done
+# One run per worktree: the scratch paths below are fixed (the records name them).
+scratch_lock flow/build/fabric-2x2-loader.lock || exit 1
 if [[ -n "$OUT" && -e "$OUT" && -n "$(ls -A "$OUT")" ]]; then
     die "$OUT is not empty; records are append-only"
 fi
@@ -258,11 +262,13 @@ reject incomplete 0100   # desync before all 80 frames
 reject trailing   1000   # a word after desync
 
 if [[ -n "$OUT" ]]; then
-    mkdir -p "$OUT/logs"
-    cp "$RUN/"{cfg_loader_synth.v,synthesize.json,area.txt,swapped.bin,swapped.cfg} "$OUT/"
-    cp "$RUN/"{bad_select,dup_frame,incomplete,trailing}.bin "$OUT/"
-    cp "$RUN/logs/"*.log "$OUT/logs/"
-    [[ -s "$RUN/logs/synthesize.stderr" ]] || rm -f "$OUT/logs/synthesize.stderr"
+    STAGE="$(record_stage "$OUT")"
+    trap 'rm -rf "$STAGE"' EXIT
+    mkdir "$STAGE/logs"
+    cp "$RUN/"{cfg_loader_synth.v,synthesize.json,area.txt,swapped.bin,swapped.cfg} "$STAGE/"
+    cp "$RUN/"{bad_select,dup_frame,incomplete,trailing}.bin "$STAGE/"
+    cp "$RUN/logs/"*.log "$STAGE/logs/"
+    [[ -s "$RUN/logs/synthesize.stderr" ]] || rm -f "$STAGE/logs/synthesize.stderr"
     {
         echo "run: $(date -u +%Y-%m-%dT%H:%M:%SZ) at $(git rev-parse HEAD)"
         echo "klt: $KLT_VERSION ($KLT_COMMIT)"
@@ -270,14 +276,15 @@ if [[ -n "$OUT" ]]; then
         echo "iverilog: $ICARUS_BANNER"
         echo "pdk: $(jq -r '"\(.variant) \(.version)"' <<<"$PDK_JSON")"
         echo "liberty: sg13g2_stdcell_typ_1p20V_25C ($(sha256sum "$LIBERTY" | cut -d' ' -f1))"
-    } > "$OUT/env.txt"
+    } > "$STAGE/env.txt"
     {
-        sha256sum $LOADER_RTL "$TB" "$HARNESS" verification/fabric-2x2-loader.sh
+        sha256sum $LOADER_RTL "$TB" "$HARNESS" verification/fabric-2x2-loader.sh verification/record-guard.sh
         sha256sum "$NETLIST" "$FIXDIR/"{cross_tile,perturbed}.{bin,cfg} "$FIXDIR/fabric_spec.json" "$ASSEMBLER"
         sha256sum "${MODELS[@]}" | sed "s#$LIB/#sg13g2_stdcell/verilog/#"
         sha256sum "$RUN/cfg_loader_synth.v" "$RUN/"{swapped,bad_select,dup_frame,incomplete,trailing}.bin "$RUN/swapped.cfg" \
             | sed "s#$RUN/#scratch/#"
-    } > "$OUT/inputs.sha256"
+    } > "$STAGE/inputs.sha256"
+    record_publish "$STAGE" "$OUT"
     echo "== logs, netlist, envelope and hashes written to $OUT"
 fi
 echo "== PASS: cross_tile.bin loads through cfg_loader into the assembled fabric (632 bits, 96 checks); both mutants load and fail functionally; four malformed streams are refused"

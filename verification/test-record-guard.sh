@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# verification/test-record-guard.sh -- committed regression test for
+# verification/record-guard.sh and its use by the two fabric netlist drivers:
+# a run that finds the scratch lock held declines before touching scratch
+# files, and of two runs publishing to one destination only one succeeds and
+# its record stays intact.
+#
+# Needs only bash, coreutils and flock: the drivers run in a temp tree and stop
+# at the lock, before any tool, PDK or fixture is read.
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+T="$(mktemp -d)"
+trap 'rm -rf "$T"' EXIT
+fail() { echo "test-record-guard: FAIL: $*" >&2; exit 1; }
+# shellcheck source=verification/record-guard.sh
+source "$SCRIPT_DIR/record-guard.sh"
+
+mkdir -p "$T/verification" "$T/flow/build"
+cp "$SCRIPT_DIR/record-guard.sh" "$T/verification/"
+for name in gatelevel loader; do
+    cp "$SCRIPT_DIR/fabric-2x2-$name.sh" "$T/verification/"
+    mkdir -p "$T/flow/build/loader" "$T/flow/build/fabric-2x2-$name"
+    echo active > "$T/flow/build/loader/active"
+    echo active > "$T/flow/build/fabric-2x2-$name/active"
+    (
+        scratch_lock "$T/flow/build/fabric-2x2-$name.lock" || exit 1
+        rc=0
+        bash "$T/verification/fabric-2x2-$name.sh" --out "$T/record-$name" > "$T/$name.log" 2>&1 || rc=$?
+        [[ $rc -eq 1 ]] && grep -q 'another run in this worktree holds' "$T/$name.log"
+    ) || { cat "$T/$name.log" >&2; fail "$name did not decline while the lock was held"; }
+    [[ -f "$T/flow/build/loader/active" && -f "$T/flow/build/fabric-2x2-$name/active" && ! -e "$T/record-$name" ]] \
+        || fail "$name touched files while the lock was held"
+done
+
+# Both stages exist before either publishes: the overlap the up-front
+# emptiness check cannot see. Once for an absent destination, once for an
+# empty one.
+mkdir "$T/empty"
+for out in "$T/absent/record" "$T/empty"; do
+    a="$(record_stage "$out")"
+    b="$(record_stage "$out/")"
+    [[ "$a" != "$b" ]] || fail "two runs got one staging directory"
+    mkdir "$a/logs" "$b/logs"
+    echo first > "$a/env.txt"
+    echo second > "$b/env.txt"
+    record_publish "$a" "$out" || fail "the first publish to $out failed"
+    if record_publish "$b" "$out/" 2> "$T/publish.log"; then fail "a second publish to $out succeeded"; fi
+    grep -q 'append-only' "$T/publish.log" || fail "the refusal did not say why"
+    [[ "$(cat "$out/env.txt")" == first && "$(ls -A "$out" | sort | tr '\n' ' ')" == "env.txt logs " && -z "$(ls -A "$out/logs")" ]] \
+        || fail "the published record at $out was altered"
+    [[ ! -e "$a" && ! -e "$b" ]] || fail "a staging directory was left behind"
+done
+echo "test-record-guard: PASS"

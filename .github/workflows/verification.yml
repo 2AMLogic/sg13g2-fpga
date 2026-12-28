@@ -263,6 +263,11 @@ jobs:
       - name: Run the toolchain pin-gate regression test
         run: verification/test-toolchain-pins.sh
 
+      # Overlapping runs of the two fabric netlist drivers must neither touch
+      # each other's scratch files nor overwrite a published record (PR #231).
+      - name: Run the record-guard regression test
+        run: verification/test-record-guard.sh
+
       # The generator-log normalization behind the G1 and G2 records
       # (issue #183): verification/manifest-mask.sh's
       # normalize_generator_log is the one pipeline both generation drivers

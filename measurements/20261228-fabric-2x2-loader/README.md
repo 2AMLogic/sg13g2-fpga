@@ -78,10 +78,12 @@ Every run reported `loader: loaded=1 error=0000`. Verdicts, verbatim:
   work), so the failure is the configuration's, not the load path's.
 - **Loader fidelity.** The clean stream sets only 64 of the 632 bits, so a
   loader that could not set a bit the clean design leaves clear would still
-  pass the clean comparison. The two fidelity rows close that: the
-  perturbed bit is a 0 → 1 change and the swap moves five 1s into positions
-  the clean design leaves at 0, and in both the held bits equal the
-  assembler's own decode of the mutant stream exactly. The parity failures
+  pass the clean comparison. The two fidelity rows widen that by six
+  positions: the perturbed bit is a 0 → 1 change and the swap moves five 1s
+  into positions the clean design leaves at 0, and in both the held bits
+  equal the assembler's own decode of the mutant stream exactly. Together the
+  three oracles set 70 distinct bits; the other 562 are expected 0 in all
+  three, so these runs do not show that the loader can set them. The parity failures
   are unchanged from the rows above, as they must be: same bits, same
   fabric.
 - **Protocol checks** (`+expect_reject`, stream cut short after the fault,

@@ -57,6 +57,12 @@ and a banner carrying the pin without its version field; with the iverilog pin
 deleted every entry point stops on the helper's missing-pin line; `env.txt`
 must record the banners the bench runner checked.
 
+`verification/test-record-guard.sh` is the committed regression test for
+`record-guard.sh`, which `fabric-2x2-gatelevel.sh` and `fabric-2x2-loader.sh`
+share: one run per worktree holds the fixed scratch directories (a second one
+declines before touching them), and a record is staged beside its destination
+and renamed into place, so of two runs naming one `--out` only one publishes.
+
 `verification/test-generator-log-normalize.sh` is the committed regression
 test for the FABulous generator-log normalization that
 `fabulous-generation.sh` (G1) and `fabric-2x2.sh` (G2) share through
