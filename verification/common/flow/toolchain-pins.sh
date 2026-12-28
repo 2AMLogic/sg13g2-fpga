@@ -1,6 +1,7 @@
 # verification/common/flow/toolchain-pins.sh -- the Icarus Verilog / FABulous /
-# nextpnr-generic pin gate that verification/run.sh, verification/blinky.sh
-# and verification/fabric-2x2-bitstream.sh share (issues #169, #180). Each
+# nextpnr-generic pin gate that verification/run.sh, verification/blinky.sh,
+# verification/fabric-2x2-bitstream.sh, verification/fabric-2x2-gatelevel.sh
+# and verification/fabric-2x2-loader.sh share (issues #169, #180). Each
 # driver carried a private copy of the pin reader and of the comparisons, so
 # the correction that landed for the demo in #146 had to be made again for
 # the bench runner in #151, and the iverilog banner extraction alone was

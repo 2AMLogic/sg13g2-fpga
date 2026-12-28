@@ -4,8 +4,9 @@
 #
 # Applies the decoded configurations of verification/bitstream-2x2/ to the four
 # cfg buses of the committed, LVS-matched fabric_2x2.lvs.v and runs
-# verification/gatelevel/tb_fabric_gatelevel.v (which lists the harness
-# loopbacks and forced LUT input pins) three times:
+# verification/gatelevel/tb_fabric_gatelevel.v (which includes
+# verification/gatelevel/fabric_2x2_harness.vh: the harness loopbacks, the
+# forced LUT input pins and the parity test) three times:
 #   * cross_tile.cfg must pass all 96 checks;
 #   * perturbed.cfg must fail exactly 32 of them;
 #   * cross_tile.cfg on a scratch copy of the netlist with x2y1_w_out[0] cut
@@ -74,7 +75,7 @@ sed -E -e 's/(\.A[0-3]\()x2y1_w_out\[0\]\)/\1cut_x2y1_w_out_0)/' \
 [[ "$(grep -c '(cut_x2y1_w_out_0)' "$RUN/cut.v")" -eq 9 ]] || die "the cut did not move exactly 9 loads"
 
 compile() {  # compile <name> <netlist>
-    iverilog -g2012 -s tb_fabric_gatelevel -o "$RUN/$1.vvp" "$2" "${MODELS[@]}" "$TB" \
+    iverilog -g2012 -s tb_fabric_gatelevel -I "$(dirname "$TB")" -o "$RUN/$1.vvp" "$2" "${MODELS[@]}" "$TB" \
         > "$RUN/$1.compile.log" 2>&1 \
         || { tail -20 "$RUN/$1.compile.log" >&2; die "iverilog compile failed ($RUN/$1.compile.log)"; }
 }

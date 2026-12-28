@@ -18,6 +18,7 @@ destinations hash to their recorded sha256 after this work.
 | `fabric.csv` | **New here.** The 4×4 grid with a 2×2 `LOGIC4` core inside a `CAP_*` ring. |
 | `cross_tile.v` | **New here.** A six-`lut4_ff_bel` chain that cannot fit in one tile. |
 | `io_overlay.py` | Places the vendored harness pad model on the north (`X1Y0`) and south (`X1Y3`) caps for `top_io` and `top_reg`. |
+| `cfg_loader.v`, `logic4_cfg_regs.v` | **New here** (issue #229). The configuration loader for the assembled fabric: a FABulous frame stream in, the 632 `cfg` bits of the four tiles held outside them. Not stamped; the tiles and the fabric description are unchanged by it. |
 | `Tile/`, `Fabric/`, `FABulous.tcl`, `nextpnr/` | **Not here.** Stamped, in `rtl/common/fabulous/`. |
 
 `fabric.csv` differs from the stamped `rtl/common/fabulous/fabric.csv` in the
@@ -75,6 +76,21 @@ Portless and constant-free, following `rtl/common/fabulous/nextpnr/top.v`: the
 generated fabric has no IO BEL and no constant driver (both are recorded G1
 findings; the generated `.FABulous/template.pcf` is empty, so no pads exist).
 
+## `cfg_loader`
+
+The routed tile takes its 158 configuration bits as a raw port and stores
+nothing (ADR-0006), so the assembled fabric has no path from a bitstream to
+those ports other than driving them. `cfg_loader` is that path as hardware:
+it takes the FABulous frame stream one 32-bit word per transfer strobe, finds
+the sync header, decodes each frame's column and one-hot frame, takes the two
+data words as Y2 then Y1, and holds each in the tile's `logic4_cfg_regs` —
+tile `cfg[157:0]` is `{f0, f1, f2, f3, f4[31:2]}`, the committed
+`logic4_configmem.map`. It sits outside the tiles; nothing in a tile or in
+the fabric description changes. `verification/fabric-2x2-loader.sh` maps it
+onto `sg13g2_stdcell` and replays `cross_tile.bin` through it into the
+assembled fabric's LVS-matched netlist
+(`measurements/20261228-fabric-2x2-loader/`). It is not laid out.
+
 ## Running it
 
 ```sh
@@ -83,8 +99,12 @@ verification/fabric-2x2.sh      # generate, map, route, assemble, check the cros
 verification/fabric-2x2-bitstream.sh   # G3: assemble with the vendored multi-tile
                                 # assembler (== bit_gen), replay through the fabric's
                                 # configuration port, detect the one-bit perturbation
+KLT="uvx --from klayout-tools==<pin> klt" \
+  verification/fabric-2x2-loader.sh  # issue #229: map cfg_loader, load cross_tile.bin
+                                # through it into the assembled fabric's netlist
 ```
 
 Results and the claim boundary: `measurements/g2-fabric-2x2-generation/`
-(generation and mapping) and `measurements/g3-fabric-2x2-bitstream/`
-(bitstream-level test).
+(generation and mapping), `measurements/g3-fabric-2x2-bitstream/`
+(bitstream-level test) and `measurements/20261228-fabric-2x2-loader/` (the
+loader).
