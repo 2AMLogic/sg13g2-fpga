@@ -1,0 +1,2 @@
+mode	launch	capture	through_load	baseline_ns	loaded_ns	delta_ns	pin_edge_sha256
+core	u2	u3	True	18.277699	16.856802	-1.420897	efc061c32f172016fac18cfc37f89066f1b02320fa391a5fc04b4c41398ec06f

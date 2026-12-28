@@ -1,0 +1,6 @@
+Base commit 7e092becb373e01ed6304afc7174de20959e6067
+OpenSTA 3.1.0
+STA executable sha256 4ca91c4fab0a2484c2b2c3be7a3777a857459d50981e6582e912673291c95b35
+python3 layout/fabric-2x2/timing/run.py --sta "$STA" --lib-dir "$LIB_DIR" --out "$RECORD"
+For each corner and topology, sta -no_init -exit layout/fabric-2x2/timing/sta.tcl runs twice.
+PHASE=inspect reads original Liberty and linked netlist terminals. PHASE=measure reads SPEF.
