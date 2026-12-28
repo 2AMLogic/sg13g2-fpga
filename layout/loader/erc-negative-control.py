@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Negative controls for the loader's supply check (issue #234): scratch copies
-of a routed cfg_loader stream with supply straps removed, on which `klt erc`
-with layout/loader/requests/erc-spec.json must (or, for one strap, need not)
-report a split supply.
+"""Negative controls for the supply check on a routed stream (issues #234,
+#238; first written for the loader, run on the tile by layout/erc-control.sh):
+scratch copies of a routed stream with supply straps removed, on which `klt
+erc` with the design's requests/erc-spec.json must (or, for one strap, need
+not) report a split supply.
 
 The loader PDN is the tile's recipe: a Metal1 followpin rail on every row
 boundary, TopMetal1 straps across the height, TopMetal2 straps across the
@@ -21,7 +22,8 @@ supply conductor that crosses one line through the die:
   --remove-strap NET --index K
                    removes the K-th (from the west, 0-based) TopMetal1 strap
                    of supply NET with the via cuts that touched it: the
-                   redundancy case, expected to stay clean.
+                   redundancy case only where NET has another strap to
+                   carry its rails (layout/erc-control.sh measures which).
 
 Run under the pinned KLayout engine:
   uvx --from klayout==0.30.12 python layout/loader/erc-negative-control.py \
@@ -95,6 +97,22 @@ def um2(reg):
     return reg.area() * dbu * dbu
 
 
+def rail_labels():
+    """How many Metal1 followpin rails the cells' own supply pin labels (8/25)
+    name, per supply. A rail with no supply label, or with both, is unnamed: a
+    probe that reads names from 8/25 cannot say which supply it lost."""
+    li = ly.find_layer(8, 25)
+    texts = [] if li is None else [(s.text.string, s.text.trans.disp.to_dtype(dbu))
+                                   for s in top.shapes(li).each() if s.is_text()]
+    rails = boxes(region(M1), lambda d: abs(d.height() - RAIL_UM) < TOL_UM and d.width() > 20.0)
+    count = {"VDD": 0, "VSS": 0, "unnamed": 0}
+    for p in rails.each():
+        d = dbox(p)
+        names = {t for t, pt in texts if t in ("VDD", "VSS") and d.contains(pt)}
+        count[names.pop() if len(names) == 1 else "unnamed"] += 1
+    return count
+
+
 report = {}
 if a.cut_x_um is not None:
     if a.cut_x_um < 0:
@@ -162,6 +180,7 @@ if a.cut_x_um is not None:
         "west_labels_added": labelled,
     }
 else:
+    rails = rail_labels()
     tm2, tv2, tm1, tv1 = region(TM2), region(TV2), region(TM1), region(TV1)
     label = kdb.Region()
     for s in texts_on((134, 25)):
@@ -192,8 +211,15 @@ else:
         "topmetal1_area_um2_removed": round(um2(victim), 4),
         "topvia2_cuts_removed": cut2.count(),
         "topvia1_cuts_removed": cut1.count(),
+        "metal1_rails_labelled_vdd": rails["VDD"],
+        "metal1_rails_labelled_vss": rails["VSS"],
+        "metal1_rails_unnamed": rails["unnamed"],
     }
 
-ly.write(a.gds_out)
+# No write timestamps: the same control of the same stream is the same bytes,
+# so the sha256 a record keeps can be checked by writing the copy again.
+opts = kdb.SaveLayoutOptions()
+opts.gds2_write_timestamps = False
+ly.write(a.gds_out, opts)
 for k, v in report.items():
     print(f"{k}: {v}")

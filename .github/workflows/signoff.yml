@@ -123,7 +123,8 @@ jobs:
 
   # Run the committed self-checks on every push and PR (issue #134):
   # the engine-gate wrapper checks (flow/check-engine-gate.sh, stub KLT), the
-  # pin-plan freshness check and the pin-abutment self-test on the committed
+  # supply-check record-writing checks (layout/check-erc-control.sh, stub KLT),
+  # the pin-plan freshness check and the pin-abutment self-test on the committed
   # position envelope (issue #190), since issue #149 the cost-per-LUT estimator
   # self-test and, since issue #189, the fabric assembly self-test. All but the
   # last need only bash/jq/python3/git — no PDK, klt, yosys or openroad; the
@@ -140,6 +141,9 @@ jobs:
 
       - name: Run the engine-gate wrapper checks (stub KLT, no PDK)
         run: bash flow/check-engine-gate.sh
+
+      - name: Run the supply-check record-writing checks (stub KLT, no PDK)
+        run: bash layout/check-erc-control.sh
 
       - name: Check the committed pin-plan requests match layout/pin-plan.py
         run: python3 layout/pin-plan.py --check

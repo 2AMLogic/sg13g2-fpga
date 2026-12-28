@@ -1,0 +1,188 @@
+{
+  "status": "violations",
+  "erc_status": "violations",
+  "erc_finding_count": 1,
+  "erc_findings": [
+    {
+      "rule": "erc.unconnected_net",
+      "description": "declared net 'VDD' resolves to 13 disconnected electrical islands (expected exactly one)",
+      "net": "VDD",
+      "other_net": null,
+      "gate_id": null,
+      "layer": null,
+      "bbox": {
+        "left": 0,
+        "bottom": 9680,
+        "right": 102315,
+        "top": 96160
+      },
+      "islands": [
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 9680,
+            "right": 97920,
+            "top": 13000
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 17240,
+            "right": 97920,
+            "top": 20580
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 24760,
+            "right": 97920,
+            "top": 28160
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 0,
+            "bottom": 26260,
+            "right": 102315,
+            "top": 28460
+          },
+          "layer": "TopMetal2",
+          "shape_count": 1
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 32320,
+            "right": 97920,
+            "top": 35720
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 39880,
+            "right": 97920,
+            "top": 43240
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 47440,
+            "right": 97920,
+            "top": 50840
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 55040,
+            "right": 97920,
+            "top": 58400
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 62560,
+            "right": 97920,
+            "top": 65960
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 70160,
+            "right": 97920,
+            "top": 73480
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 77680,
+            "right": 97920,
+            "top": 81080
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 85240,
+            "right": 97920,
+            "top": 88640
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        },
+        {
+          "bbox": {
+            "left": 4320,
+            "bottom": 92840,
+            "right": 97920,
+            "top": 96160
+          },
+          "layer": "Metal1",
+          "shape_count": 5
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "VDD",
+      "matched_islands": 13,
+      "expected_islands": 1,
+      "roles": [
+        "TopMetal1",
+        "TopMetal2"
+      ],
+      "unlabelled_islands": 0,
+      "unlabelled_area_um2": 0.0,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": 0
+    },
+    {
+      "name": "VSS",
+      "matched_islands": 1,
+      "expected_islands": 1,
+      "roles": [
+        "TopMetal1",
+        "TopMetal2"
+      ],
+      "unlabelled_islands": 0,
+      "unlabelled_area_um2": 0.0,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": 0
+    }
+  ],
+  "gate_count": 629,
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klayout_version": "0.30.12",
+    "input": "sha256:65fec590bddb5baa71e540b4aea41e8f8a145480379dbacd2b196d9c87113841",
+    "spec": "sha256:89e422ccbf02c79aa5af97d9929789e31ec6dda1696714356d358b101b22de2a"
+  }
+}

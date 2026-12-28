@@ -97,11 +97,19 @@
   "nets": [
     {
       "name": "VDD",
-      "kind": "supply"
+      "kind": "supply",
+      "roles": [
+        "TopMetal1",
+        "TopMetal2"
+      ]
     },
     {
       "name": "VSS",
-      "kind": "supply"
+      "kind": "supply",
+      "roles": [
+        "TopMetal1",
+        "TopMetal2"
+      ]
     }
   ],
   "ties": [
