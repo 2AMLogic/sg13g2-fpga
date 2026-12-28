@@ -1,4 +1,4 @@
-report: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-234/layout/loader/records/20261228-8e42088/erc.json
+report: layout/loader/records/20261228-8e42088/erc.json
 status: match
   [OK] provenance.input.content_hash
   [OK] provenance.spec.content_hash
