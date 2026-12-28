@@ -130,6 +130,8 @@ BASE = {
                     "hold_margin_ns": HOLD_MARGIN_NS, "max_fanout": MAX_FANOUT},
     "power": POWER,
     "seed": 1,
+    # One pass (the default) leaves a net over its antenna limit at this density.
+    "max_antenna_repair_iterations": 5,
     "target_stage": "route",
 }
 
