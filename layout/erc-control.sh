@@ -14,16 +14,29 @@
 #           (erc.unlabelled_conductor where the spec declares roles).
 #   cutwl   the same cut with each supply also labelled at its west end.
 #           Must report erc.unconnected_net on every declared supply.
-#   strap   one TopMetal1 VDD strap removed with its vias: the redundancy
-#           case the mesh bridges. Must stay clean.
+#   strap   one TopMetal1 VDD strap removed with its vias. The spec must
+#           stay clean on it -- which on its own proves nothing about the
+#           rails, since the spec owns only the two top metals. So the uncut
+#           stream and this copy are both re-run under a scratch spec that
+#           also names Metal1 conductor from the cells' own supply pin labels
+#           (8/25). The uncut stream must be clean under it; the strap copy
+#           must read as --strap-expect declares:
+#             bridged      clean: the mesh still joins every labelled rail
+#                          to the pin (a redundant strap)
+#             disconnects  erc.unconnected_net on VDD: rails are cut off and
+#                          the spec does not see it (a connectivity blind
+#                          spot, not redundancy)
 #
 # Writes <out>/: erc.json (the uncut envelope), erc.rc, erc.check.{txt,rc}
 # (the cheap `klt erc --check` re-hash pass), control/ (each copy's verdict,
 # findings and per-net islands with its exit code and what was removed, and
 # the sha256 of every stream) and supply-check.json, which binds them. The
 # copies and the control envelopes (per-gate antenna tables) are scratch.
+# <out>/ is assembled in a private sibling directory and renamed into place
+# when the run completes (pass or fail): a run that stops on a tool error
+# leaves no <out>/, and of two runs given one <out>/ only one publishes.
 #
-# Usage: layout/erc-control.sh <stream.gds> <top> <erc-spec.json> <out dir> [--x X_UM] [--strap-index K]
+# Usage: layout/erc-control.sh <stream.gds> <top> <erc-spec.json> <out dir> [--x X_UM] [--strap-index K] [--strap-expect bridged|disconnects]
 #   <stream.gds>, <erc-spec.json>   committed and repo-relative: the envelope
 #                                   records them as given, and `--check`
 #                                   re-hashes them in any checkout
@@ -31,6 +44,8 @@
 #                    middle TopMetal1 straps, chosen by erc-negative-control.py)
 #   --strap-index K  which TopMetal1 VDD strap to remove, from the west
 #                    (default 1; the tile has one VDD strap, so 0 there)
+#   --strap-expect   what removing it does to the rails (default bridged; the
+#                    tile's only VDD strap: disconnects)
 # Env: KLT=<klt command>, KLT_PY=<python with the pinned KLayout engine>
 #      (default uvx --from klayout==<pin> python), PDK_ROOT.
 set -u
@@ -45,14 +60,17 @@ INV="$*"
 # Envelope paths are a repo-relative string or an absolute string (klt-flow.sh).
 rel() { case "$1" in "$REPO"/*) echo "${1#"$REPO"/}";; *) echo "$1";; esac; }
 STREAM=$(rel "$1"); TOP=$2; SPEC=$(rel "$3"); OUT=$(rel "$4"); shift 4
-CUT_X=""; STRAP_INDEX=1
+CUT_X=""; STRAP_INDEX=1; STRAP_EXPECT=bridged
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --x) CUT_X=$2; shift 2 ;;
     --strap-index) STRAP_INDEX=$2; shift 2 ;;
+    --strap-expect) STRAP_EXPECT=$2; shift 2 ;;
     *) echo "unknown argument '$1'" >&2; exit 2 ;;
   esac
 done
+[[ "$STRAP_EXPECT" == bridged || "$STRAP_EXPECT" == disconnects ]] ||
+  { echo "--strap-expect is bridged or disconnects, not '$STRAP_EXPECT'" >&2; exit 2; }
 [[ -s "$STREAM" ]] || { echo "no stream at $STREAM" >&2; exit 2; }
 [[ -s "$SPEC" ]] || { echo "no ERC spec at $SPEC" >&2; exit 2; }
 [[ -e "$OUT" ]] && { echo "$OUT exists; records are append-only" >&2; exit 2; }
@@ -74,16 +92,25 @@ PDK_ROOT=${PDK_ROOT:-$(jq -r '.root // empty' <<<"$PDK_FIND")}
 [[ -n "$PDK_ROOT" ]] || { echo "'$KLT pdk find' reported no readable .root" >&2; exit 2; }
 export PDK_ROOT
 
+mkdir -p flow/build "$(dirname "$OUT")" || exit 2
+SCRATCH=""; STAGE=""
+trap 'rm -rf "$SCRATCH" "$STAGE"; rm -f "$KLT_STDERR"' EXIT
 SCRATCH=$(mktemp -d flow/build/supply-check.XXXXXX) || exit 2
-trap 'rm -rf "$SCRATCH"; rm -f "$KLT_STDERR"' EXIT
-mkdir -p "$OUT/control" || exit 2
+# The record is written here and renamed to $OUT at the end; a sibling, so
+# the rename stays on one filesystem.
+STAGE=$(mktemp -d "$(dirname "$OUT")/.$(basename "$OUT").staging.XXXXXX") || exit 2
+REC="$STAGE/record"
+mkdir -p "$REC/control" || exit 2
+RAIL_FILTER='(.stackup[] | select(.name == "Metal1")).label_layer = "8/25"'
+RAIL_SPEC="$SCRATCH/rail-labelled-spec.json"
+jq "$RAIL_FILTER" "$SPEC" > "$RAIL_SPEC" || exit 2
 ERC_ARGS=(--top "$TOP" --deck sg13g2 --pdk ihp-sg13g2 --format json)
 RC=0
 fail() { RC=1; echo "error: $*" >&2; }
 
-run_erc() { # <name> <gds> <rc out> <json out>: one klt erc on the pinned spec
-  local name=$1 gds=$2 rcf=$3 json=$4 rc=0
-  $KLT erc "$gds" "$SPEC" "${ERC_ARGS[@]}" > "$json" 2> "$SCRATCH/$name.stderr" || rc=$?
+run_erc() { # <name> <gds> <rc out> <json out> [spec]: one klt erc
+  local name=$1 gds=$2 rcf=$3 json=$4 spec=${5:-$SPEC} rc=0
+  $KLT erc "$gds" "$spec" "${ERC_ARGS[@]}" > "$json" 2> "$SCRATCH/$name.stderr" || rc=$?
   echo "$rc" > "$rcf"
   [[ -s "$SCRATCH/$name.stderr" ]] || rm -f "$SCRATCH/$name.stderr"
   echo "   $name: exit $rc, $(jq -r '.erc_status // "no report"' "$json" 2>/dev/null)"
@@ -121,7 +148,7 @@ split() {
 generate() {
   local name=$1; shift
   set -o pipefail
-  $KLT_PY "$NEG" "$STREAM" "$SCRATCH/$name.gds" "$@" | sed 's/^/   /' | tee "$OUT/control/$name.txt" || {
+  $KLT_PY "$NEG" "$STREAM" "$SCRATCH/$name.gds" "$@" | sed 's/^/   /' | tee "$REC/control/$name.txt" || {
     set +o pipefail; echo "error: erc-negative-control.py failed on the '$name' copy" >&2; exit 1; }
   set +o pipefail
 }
@@ -131,37 +158,57 @@ verdict_of() {
 }
 
 echo "== erc: the stream, uncut ($STREAM, $SPEC)"
-run_erc erc "$STREAM" "$OUT/erc.rc" "$OUT/erc.json"
-$KLT erc --check "$OUT/erc.json" > "$OUT/erc.check.txt" 2>&1; echo $? > "$OUT/erc.check.rc"
-echo "   --check: exit $(cat "$OUT/erc.check.rc")"
-summarize "$OUT/erc.json" > "$SCRATCH/erc.summary.json"
+run_erc erc "$STREAM" "$REC/erc.rc" "$REC/erc.json"
+$KLT erc --check "$REC/erc.json" > "$REC/erc.check.txt" 2>&1; echo $? > "$REC/erc.check.rc"
+echo "   --check: exit $(cat "$REC/erc.check.rc")"
+summarize "$REC/erc.json" > "$SCRATCH/erc.summary.json"
 clean "$SCRATCH/erc.summary.json" || fail "the uncut stream is not clean under $SPEC: $(jq -c '{rules: [.erc_findings[].rule], unlabelled: [.nets[] | select((.unlabelled_islands // 0) != 0) | {name, unlabelled_islands}]}' "$SCRATCH/erc.summary.json")"
-[[ $(cat "$OUT/erc.check.rc") -eq 0 ]] || fail "klt erc --check did not reproduce $OUT/erc.json"
+[[ $(cat "$REC/erc.check.rc") -eq 0 ]] || fail "klt erc --check did not reproduce $OUT/erc.json"
 
 echo "== cut: every supply conductor crossing one line (--cut ${CUT_X:-auto}), the stream's own labels"
 generate cut --cut "${CUT_X:--1}"
-run_erc cut "$SCRATCH/cut.gds" "$OUT/control/cut.rc" "$SCRATCH/cut.json"
-summarize "$SCRATCH/cut.json" > "$OUT/control/cut.summary.json"; rm -f "$SCRATCH/cut.json"
-split "$OUT/control/cut.summary.json" '["erc.unlabelled_conductor", "erc.unconnected_net"]' ||
+run_erc cut "$SCRATCH/cut.gds" "$REC/control/cut.rc" "$SCRATCH/cut.json"
+summarize "$SCRATCH/cut.json" > "$REC/control/cut.summary.json"; rm -f "$SCRATCH/cut.json"
+split "$REC/control/cut.summary.json" '["erc.unlabelled_conductor", "erc.unconnected_net"]' ||
   fail "the cut did not report erc.unlabelled_conductor or erc.unconnected_net on every supply"
 
 echo "== the same cut with each supply labelled at the west end as well (--label-west)"
 generate cutwl --cut "${CUT_X:--1}" --label-west
-run_erc cutwl "$SCRATCH/cutwl.gds" "$OUT/control/cutwl.rc" "$SCRATCH/cutwl.json"
-summarize "$SCRATCH/cutwl.json" > "$OUT/control/cutwl.summary.json"; rm -f "$SCRATCH/cutwl.json"
-split "$OUT/control/cutwl.summary.json" '["erc.unconnected_net"]' ||
+run_erc cutwl "$SCRATCH/cutwl.gds" "$REC/control/cutwl.rc" "$SCRATCH/cutwl.json"
+summarize "$SCRATCH/cutwl.json" > "$REC/control/cutwl.summary.json"; rm -f "$SCRATCH/cutwl.json"
+split "$REC/control/cutwl.summary.json" '["erc.unconnected_net"]' ||
   fail "the west-labelled cut did not report erc.unconnected_net on every supply"
 
 echo "== removing one TopMetal1 VDD strap (--remove-strap VDD --index $STRAP_INDEX)"
 generate strap --remove-strap VDD --index "$STRAP_INDEX"
-run_erc strap "$SCRATCH/strap.gds" "$OUT/control/strap.rc" "$SCRATCH/strap.json"
-summarize "$SCRATCH/strap.json" > "$OUT/control/strap.summary.json"; rm -f "$SCRATCH/strap.json"
-clean "$OUT/control/strap.summary.json" || fail "one removed strap is not bridged by the mesh: $(jq -c '[.erc_findings[].rule]' "$OUT/control/strap.summary.json")"
+run_erc strap "$SCRATCH/strap.gds" "$REC/control/strap.rc" "$SCRATCH/strap.json"
+summarize "$SCRATCH/strap.json" > "$REC/control/strap.summary.json"; rm -f "$SCRATCH/strap.json"
+clean "$REC/control/strap.summary.json" || fail "the spec is not clean with one strap removed: $(jq -c '[.erc_findings[].rule]' "$REC/control/strap.summary.json")"
 
-for n in cut cutwl strap; do
-  [[ -s "$SCRATCH/$n.stderr" ]] && cp "$SCRATCH/$n.stderr" "$OUT/control/" || true
+echo "== the uncut stream and that copy with Metal1 named by the cells' supply pin labels (8/25)"
+for n in rails_intact rails_strap; do
+  gds=$STREAM; [[ $n == rails_strap ]] && gds="$SCRATCH/strap.gds"
+  run_erc "$n" "$gds" "$REC/control/$n.rc" "$SCRATCH/$n.json" "$RAIL_SPEC"
+  summarize "$SCRATCH/$n.json" > "$REC/control/$n.summary.json"; rm -f "$SCRATCH/$n.json"
 done
-sha256sum "$STREAM" "$SCRATCH/"{cut,cutwl,strap}.gds | sed "s#$SCRATCH/#scratch/#" > "$OUT/control/streams.sha256"
+clean "$REC/control/rails_intact.summary.json" ||
+  fail "the uncut stream is not clean with its Metal1 supply pins labelled, so the strap probe means nothing"
+if clean "$REC/control/rails_strap.summary.json"; then
+  STRAP_READING=bridged
+elif jq -e 'any(.erc_findings[]; .rule == "erc.unconnected_net" and .net == "VDD")' \
+       "$REC/control/rails_strap.summary.json" > /dev/null; then
+  STRAP_READING=disconnects
+else
+  STRAP_READING=unreadable
+fi
+echo "   removed strap: $STRAP_READING (expected $STRAP_EXPECT)"
+[[ $STRAP_READING == "$STRAP_EXPECT" ]] ||
+  fail "removing the strap reads '$STRAP_READING' on the labelled rails, expected '$STRAP_EXPECT'"
+
+for n in cut cutwl strap rails_intact rails_strap; do
+  if [[ -s "$SCRATCH/$n.stderr" ]]; then cp "$SCRATCH/$n.stderr" "$REC/control/"; fi
+done
+sha256sum "$STREAM" "$SCRATCH/"{cut,cutwl,strap}.gds | sed "s#$SCRATCH/#scratch/#" > "$REC/control/streams.sha256"
 
 KLT_INFO=$($KLT version --format json) || exit 2
 jq -n \
@@ -171,23 +218,34 @@ jq -n \
   --arg klt "$(jq -r .version <<<"$KLT_INFO")" --arg klt_commit "$(jq -r .git_commit <<<"$KLT_INFO")" \
   --arg klayout "$EXPECTED_KLAYOUT" \
   --argjson supplies "$SUPPLY_JSON" \
-  --argjson erc "$(verdict_of "$SCRATCH/erc.summary.json" "$OUT/erc.rc")" \
-  --argjson check_rc "$(cat "$OUT/erc.check.rc")" \
-  --argjson cut "$(verdict_of "$OUT/control/cut.summary.json" "$OUT/control/cut.rc")" \
-  --argjson cutwl "$(verdict_of "$OUT/control/cutwl.summary.json" "$OUT/control/cutwl.rc")" \
-  --argjson strap "$(verdict_of "$OUT/control/strap.summary.json" "$OUT/control/strap.rc")" \
-  --arg cut_x "$(sed -n 's/^ *x_um: //p' "$OUT/control/cut.txt")" \
-  --arg strap_x "$(sed -n 's/^ *x_um: //p' "$OUT/control/strap.txt")" \
-  --arg cut_removed "$(sed 's/^   //' "$OUT/control/cut.txt")" --arg cutwl_removed "$(sed 's/^   //' "$OUT/control/cutwl.txt")" \
-  --arg strap_removed "$(sed 's/^   //' "$OUT/control/strap.txt")" --argjson rc "$RC" \
+  --argjson erc "$(verdict_of "$SCRATCH/erc.summary.json" "$REC/erc.rc")" \
+  --argjson check_rc "$(cat "$REC/erc.check.rc")" \
+  --argjson cut "$(verdict_of "$REC/control/cut.summary.json" "$REC/control/cut.rc")" \
+  --argjson cutwl "$(verdict_of "$REC/control/cutwl.summary.json" "$REC/control/cutwl.rc")" \
+  --argjson strap "$(verdict_of "$REC/control/strap.summary.json" "$REC/control/strap.rc")" \
+  --argjson rails_intact "$(verdict_of "$REC/control/rails_intact.summary.json" "$REC/control/rails_intact.rc")" \
+  --argjson rails_strap "$(verdict_of "$REC/control/rails_strap.summary.json" "$REC/control/rails_strap.rc")" \
+  --arg rail_filter "$RAIL_FILTER" --arg reading "$STRAP_READING" --arg expect "$STRAP_EXPECT" \
+  --arg cut_x "$(sed -n 's/^ *x_um: //p' "$REC/control/cut.txt")" \
+  --arg strap_x "$(sed -n 's/^ *x_um: //p' "$REC/control/strap.txt")" \
+  --arg cut_removed "$(sed 's/^   //' "$REC/control/cut.txt")" --arg cutwl_removed "$(sed 's/^   //' "$REC/control/cutwl.txt")" \
+  --arg strap_removed "$(sed 's/^   //' "$REC/control/strap.txt")" --argjson rc "$RC" \
   '{top: $top, stream: $stream, stream_sha256: $stream_sha256, spec: $spec, spec_sha256: $spec_sha256,
     klt_version: $klt, klt_git_commit: $klt_commit,
     klayout_version: $klayout, pdk: "ihp-sg13g2", deck: "sg13g2", supplies: $supplies,
     erc: ($erc + {check_exit: $check_rc, deck_content_hash: $deck}),
     cut: ($cut + {x_um: ($cut_x | tonumber), removed: $cut_removed}),
     cut_labelled_west: ($cutwl + {x_um: ($cut_x | tonumber), removed: $cutwl_removed}),
-    remove_strap: ($strap + {net: "VDD", x_um: ($strap_x | tonumber), removed: $strap_removed}),
+    remove_strap: ($strap + {net: "VDD", x_um: ($strap_x | tonumber), removed: $strap_removed,
+      expected: $expect, reading: $reading,
+      rails_labelled: {spec_jq_filter: $rail_filter, uncut: $rails_intact, strap_removed: $rails_strap}}),
     verdict: (if $rc == 0 then "pass" else "fail" end)}' \
-    --arg deck "$(jq -r '.provenance.deck.content_hash' "$OUT/erc.json")" > "$OUT/supply-check.json" || exit 2
+    --arg deck "$(jq -r '.provenance.deck.content_hash' "$REC/erc.json")" > "$REC/supply-check.json" || exit 2
+# `--check` names the envelope it read: give it the published path.
+sed -i "s#$REC/#$OUT/#g" "$REC/erc.check.txt" || exit 2
+# -T: rename onto $OUT itself, never into it; rename(2) refuses a non-empty
+# directory, so a record another run published meanwhile is not replaced.
+mv -T "$REC" "$OUT" 2>/dev/null ||
+  { echo "$OUT was written by another run; records are append-only, this run is discarded" >&2; exit 2; }
 echo "== supply check written to $OUT: $(jq -r .verdict "$OUT/supply-check.json")"
 exit "$RC"

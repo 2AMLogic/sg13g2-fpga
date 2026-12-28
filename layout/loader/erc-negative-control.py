@@ -22,7 +22,8 @@ supply conductor that crosses one line through the die:
   --remove-strap NET --index K
                    removes the K-th (from the west, 0-based) TopMetal1 strap
                    of supply NET with the via cuts that touched it: the
-                   redundancy case, expected to stay clean.
+                   redundancy case only where NET has another strap to
+                   carry its rails (layout/erc-control.sh measures which).
 
 Run under the pinned KLayout engine:
   uvx --from klayout==0.30.12 python layout/loader/erc-negative-control.py \
@@ -195,6 +196,10 @@ else:
         "topvia1_cuts_removed": cut1.count(),
     }
 
-ly.write(a.gds_out)
+# No write timestamps: the same control of the same stream is the same bytes,
+# so the sha256 a record keeps can be checked by writing the copy again.
+opts = kdb.SaveLayoutOptions()
+opts.gds2_write_timestamps = False
+ly.write(a.gds_out, opts)
 for k, v in report.items():
     print(f"{k}: {v}")
