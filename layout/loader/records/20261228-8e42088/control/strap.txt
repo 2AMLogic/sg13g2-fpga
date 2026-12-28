@@ -4,5 +4,5 @@
    topmetal1_straps_of_net: 4
    x_um: 99.72
    topmetal1_area_um2_removed: 606.012
-   topvia2_cuts_removed: 1
+   topvia2_cuts_removed: 4
    topvia1_cuts_removed: 70

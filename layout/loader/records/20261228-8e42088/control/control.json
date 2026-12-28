@@ -13,6 +13,6 @@
   "remove_strap": {
     "erc_status": "clean",
     "exit": 0,
-    "removed": "   control: remove-strap\n   net: VDD\n   index: 1\n   topmetal1_straps_of_net: 4\n   x_um: 99.72\n   topmetal1_area_um2_removed: 606.012\n   topvia2_cuts_removed: 1\n   topvia1_cuts_removed: 70"
+    "removed": "   control: remove-strap\n   net: VDD\n   index: 1\n   topmetal1_straps_of_net: 4\n   x_um: 99.72\n   topmetal1_area_um2_removed: 606.012\n   topvia2_cuts_removed: 4\n   topvia1_cuts_removed: 70"
   }
 }

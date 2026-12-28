@@ -171,14 +171,15 @@ else:
     if label.is_empty():
         raise SystemExit(f"no {a.strap_net} label on 134/25")
     strap2 = tm2.interacting(label)
-    cuts2 = tv2.interacting(strap2)
-    straps1 = tm1.interacting(cuts2)
+    # The labelled horizontal strap identifies the net. Its contacts alone
+    # cover only one crossing of each vertical strap.
+    straps1 = tm1.interacting(tv2.interacting(strap2))
     xs = sorted({dbox(p).center().x for p in straps1.each()})
     if a.index >= len(xs):
         raise SystemExit(f"{a.strap_net} has {len(xs)} TopMetal1 straps here; index {a.index} is out of range")
     pick = xs[a.index]
     victim = boxes(straps1, lambda d: abs(d.center().x - pick) < TOL_UM)
-    cut2, cut1 = cuts2.interacting(victim), tv1.interacting(victim)
+    cut2, cut1 = tv2.interacting(victim), tv1.interacting(victim)
     replace(TM1, tm1 - victim)
     replace(TV2, tv2 - cut2)
     replace(TV1, tv1 - cut1)

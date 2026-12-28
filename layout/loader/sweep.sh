@@ -27,6 +27,9 @@ cd "$REPO"
 KLT=${KLT:-klt}
 JOBS=${JOBS:-2}
 BUILD="flow/build/loader-sweep"
+SYNTH="$BUILD/synth"
+NET="$REPO/$SYNTH/cfg_loader_synth.v"
+INPUTS=(rtl/fabric-2x2/logic4_cfg_regs.v rtl/fabric-2x2/cfg_loader.v "$HERE/requests/synthesize.json")
 die() { echo "error: $*" >&2; exit 1; }
 # shellcheck source=verification/record-guard.sh
 source "$REPO/verification/record-guard.sh"
@@ -106,33 +109,39 @@ PY
     echo "== envelopes written to $OUT"
 }
 
-# Identity of what a synthesis was made from: the klt build, the sources and
-# the synthesis request.
-synth_identity() {
-    $KLT version --format json | jq -r '"klt \(.version) \(.git_commit)"'
-    sha256sum rtl/fabric-2x2/logic4_cfg_regs.v rtl/fabric-2x2/cfg_loader.v layout/loader/requests/synthesize.json
+# Compare the live inputs with the hashes taken from the staged files before
+# synthesis. Use basenames so the two directories give comparable identities.
+hash_files() {
+    sha256sum "$@" | sed 's|  .*/|  |'
 }
 synth_is_current() {
-    [[ -s "$BUILD/synth/envelope.json" && -s "$BUILD/synth/cfg_loader_synth.v" && -s "$BUILD/synth/identity" ]] &&
-        [[ "$(cat "$BUILD/synth/identity")" == "$(synth_identity; cd "$BUILD/synth" && sha256sum cfg_loader_synth.v)" ]]
+    [[ -s "$SYNTH/envelope.json" && -s "$NET" && -s "$SYNTH/identity" ]] &&
+        { echo "$KLT_BUILD"; hash_files "${INPUTS[@]}" "$NET"; } | cmp -s - "$SYNTH/identity"
 }
-# A target is current when it was run on this netlist with the request the pin
-# plan emits today (the netlist path aside).
+# Use the same resolved request for dispatch and validation, including the
+# absolute netlist path since klt resolves relative paths from the request.
+target_request() {
+    python3 "$HERE/pin-plan.py" --print "$1" | jq --arg n "$NET" '.netlist=$n'
+}
 target_is_current() { # <utilization>
     local dir="$BUILD/u$1"
-    [[ -s "$dir/netlist.sha256" && -s "$dir/place-and-route.json" ]] &&
-        [[ "$(cat "$dir/netlist.sha256")" == "$(sha256sum < "$BUILD/synth/cfg_loader_synth.v")" ]] &&
-        [[ "$(jq -S 'del(.netlist)' "$dir/place-and-route.json")" == "$(python3 "$HERE/pin-plan.py" --print "$1" | jq -S 'del(.netlist)')" ]]
+    [[ -s "$dir/rc" && -s "$dir/envelope.json" && -s "$dir/place-and-route.json" ]] &&
+        sha256sum < "$NET" | cmp -s - "$dir/netlist.sha256" &&
+        target_request "$1" | cmp -s - "$dir/place-and-route.json"
 }
 
 # Collecting reads the same scratch a sweep writes, so it takes the same lock.
 scratch_lock flow/build/loader-sweep.lock || exit 1
-if [[ $COLLECT -eq 1 ]]; then
+KLT_BUILD="$($KLT version --format json | jq -er '"klt \(.version) \(.git_commit)"')"
+collect() {
     synth_is_current || die "nothing to collect under $BUILD made from the current sources, request and klt"
     for u in "${UTILS[@]}"; do
         target_is_current "$u" || die "u$u is absent or was run on another netlist or request; sweep it again"
     done
     publish
+}
+if [[ $COLLECT -eq 1 ]]; then
+    collect
     exit 0
 fi
 for u in "${UTILS[@]}"; do
@@ -151,33 +160,32 @@ export PDK_ROOT
 # An earlier sweep's targets stay under $BUILD for a later --collect; only
 # the targets of this run start from nothing.
 for u in "${UTILS[@]}"; do rm -rf "$BUILD/u$u"; done
-mkdir -p "$BUILD/synth"
 if ! synth_is_current; then
-rm -rf "$BUILD/synth"; mkdir -p "$BUILD/synth"
-cp rtl/fabric-2x2/logic4_cfg_regs.v rtl/fabric-2x2/cfg_loader.v "$HERE/requests/synthesize.json" "$BUILD/synth/"
-echo "== synthesizing cfg_loader (typ 1.20 V, 25 C, 20 ns)"
-$KLT synthesize "$BUILD/synth/synthesize.json" --pdk ihp-sg13g2 --format json \
-    > "$BUILD/synth/envelope.json" 2> "$BUILD/synth/stderr.log" \
-    || { cat "$BUILD/synth/stderr.log" >&2; die "klt synthesize failed"; }
-[[ "$(jq -r .status "$BUILD/synth/envelope.json")" == ok ]] || die "klt synthesize did not report ok"
+    rm -rf "$SYNTH"
+    mkdir -p "$SYNTH"
+    cp "${INPUTS[@]}" "$SYNTH/"
+    echo "$KLT_BUILD" > "$SYNTH/identity"
+    (cd "$SYNTH" && sha256sum "${INPUTS[@]##*/}") >> "$SYNTH/identity"
+    echo "== synthesizing cfg_loader (typ 1.20 V, 25 C, 20 ns)"
+    $KLT synthesize "$SYNTH/synthesize.json" --pdk ihp-sg13g2 --format json \
+        > "$SYNTH/envelope.json" 2> "$SYNTH/stderr.log" \
+        || { cat "$SYNTH/stderr.log" >&2; die "klt synthesize failed"; }
+    [[ "$(jq -r .status "$SYNTH/envelope.json")" == ok ]] || die "klt synthesize did not report ok"
+    mapped="$(jq -er '.netlist_path | if type == "object" then .path else . end' "$SYNTH/envelope.json")"
+    [[ "$mapped" == /* ]] || mapped="$REPO/$mapped"
+    [[ -s "$mapped" ]] || die "klt synthesize named no netlist"
+    [[ "$mapped" -ef "$NET" ]] || cp "$mapped" "$NET"
+    hash_files "$NET" >> "$SYNTH/identity"
+    synth_is_current || die "synthesis inputs changed during the run; sweep again"
 fi
-# The request's `netlist` resolves against the request file's own directory,
-# so the sweep's requests name the netlist absolutely (flow/klt-flow.sh rel()).
-NET="$REPO/$(jq -r '.netlist_path | if type == "object" then .path else . end' "$BUILD/synth/envelope.json")"
-[[ -s "$NET" ]] || die "klt synthesize named no netlist"
-[[ "$NET" -ef "$BUILD/synth/cfg_loader_synth.v" ]] || cp "$NET" "$BUILD/synth/cfg_loader_synth.v"
-{ synth_identity; (cd "$BUILD/synth" && sha256sum cfg_loader_synth.v); } > "$BUILD/synth/identity"
 
 one() { # <utilization>: one place-and-route; its envelope and exit code are kept
-    local u=$1 dir="$BUILD/u$1" rc
-    set +e
+    local u=$1 dir="$BUILD/u$1" rc=0
     mkdir -p "$dir"
-    sha256sum < "$BUILD/synth/cfg_loader_synth.v" > "$dir/netlist.sha256"
-    python3 "$HERE/pin-plan.py" --print "$u" | jq --arg n "$NET" '.netlist=$n' > "$dir/place-and-route.json"
-    [[ -s "$dir/place-and-route.json" ]] || { echo "$u: no request" > "$dir/rc"; exit 1; }
+    sha256sum < "$NET" > "$dir/netlist.sha256"
+    target_request "$u" > "$dir/place-and-route.json"
     $KLT place-and-route "$dir/place-and-route.json" --pdk ihp-sg13g2 --format json \
-        > "$dir/envelope.json" 2> "$dir/stderr.log"
-    rc=$?
+        > "$dir/envelope.json" 2> "$dir/stderr.log" || rc=$?
     echo "$rc" > "$dir/rc"
     if [[ ! -s "$dir/envelope.json" ]]; then cp "$dir/stderr.log" "$dir/envelope.json"; fi
     printf '   u%s: exit %s, status %s, stage %s, die %s um^2, route DRC %s, antenna %s\n' "$u" "$rc" \
@@ -196,5 +204,5 @@ for u in "${UTILS[@]}"; do
 done
 wait
 
-publish
+collect
 echo "== sweep: $(jq -r '[.[] | "u\(.utilization_pct) \(.status)/\(.stage_reached)/\(.die_area_um2)/DRC \(.route_drc_violation_count)"] | join(", ")' "$BUILD/sweep.json")"

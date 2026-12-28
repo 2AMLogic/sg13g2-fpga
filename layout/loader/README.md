@@ -11,6 +11,7 @@ laid out alone: nothing here joins it to the fabric.
 | `pin-plan.py` | the loader's pin plan in one place: the fabric's per-tile two-edge `cfg` shape, seen from beside the fabric (below). `--emit <util %>` writes `requests/place-and-route.json`, `--check` exits 3 when it drifts from the plan |
 | `run.sh` | wrapper over the shared `flow/klt-flow.sh`: synthesize → place-and-route → DRC → extract/LVS → ERC → SPEF → STA (the tile's three claim corners); single local flow |
 | `sweep.sh` | `klt place-and-route` at each named utilization target on the pin plan's request, two at a time, one envelope per target kept: the utilizations tried behind "the smallest area that routed" |
+| `test-sweep.sh` | exercises synthesis reuse and collection after changes to the inputs, with a stub klt in a temporary checkout |
 | `erc-negative-control.py`, `erc-control.sh` | scratch copies of the stream with supply straps removed, and `klt erc` on each: a line cut that the supply check reports only once both halves carry the supply's name (`--cut --label-west`), the same cut with the stream's single label (not reported: `erc.unconnected_net` counts labelled islands), and one strap whose removal the mesh hides (`--remove-strap`) |
 | `requests/` | `synthesize`, `lvs`, `erc-spec`, `sta`: the tile flow's request forms with `cfg_loader` as top (`erc-spec.json` is the tile's, byte for byte); `place-and-route.json` is `pin-plan.py`'s output |
 | `summarize.py` | reduces a record to `summary.json`: verdicts and figures, each named by its envelope |
@@ -78,23 +79,18 @@ result is reported as measured, whatever it is.
 Against the pinned toolchain, from the repo root (the engine gate refuses
 any other KLayout before PDK discovery or any record write):
 
-```bash
-KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt"
-python3 layout/loader/pin-plan.py --emit <util %>; python3 layout/loader/pin-plan.py --check
-KLT="$KLT" layout/loader/run.sh                        # the record
-KLT="$KLT" layout/loader/sweep.sh --out <scratch> 80 84 85 86 87 90   # the sweep, then --collect --out <record>/sweep
-KLT="$KLT" verification/fabric-2x2-loader.sh --netlist <record>/cfg_loader.routed.v --out <record>/bench
-KLT="$KLT" KLT_PY="uvx --from klayout==<pin> python" layout/loader/erc-control.sh <record>   # the controls
-python3 layout/loader/summarize.py <record>
-```
+Use the [commands for the 85 % record](../../measurements/20261228-loader-layout.md#commands)
+with a fresh record ID. Check the pin plan with `python3 layout/loader/pin-plan.py --check`.
 
 `run.sh` and a synthesizing bench run share `flow/build/loader/` and both
 take `flow/build/loader.lock`; a `--netlist` replay leaves that directory
-alone. `sweep.sh` (including `--collect`) holds its own lock, and reuses or
-publishes a result only if the sources, request and netlist still match.
+alone. Keep the replay input outside `flow/build/fabric-2x2-loader/`, which
+the bench clears before each run. `sweep.sh` (including `--collect`) holds
+its own lock. It hashes the staged sources and synthesis request before
+synthesis and checks them against the live inputs before reuse or publication.
 The sweep's `--out` must be a scratch directory while the record does not
 exist yet (`run.sh` refuses an existing record directory); `--collect`
-publishes every target still under `flow/build/loader-sweep/` into
+publishes the named targets from `flow/build/loader-sweep/` into
 `<record>/sweep` afterwards.
 
 Requirements and traps are those of [`flow/README.md`](../flow/README.md)

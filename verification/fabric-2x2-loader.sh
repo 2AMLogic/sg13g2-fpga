@@ -83,7 +83,13 @@ while [[ $# -gt 0 ]]; do
 done
 if [[ -n "$GIVEN_NETLIST" ]]; then
     [[ -s "$GIVEN_NETLIST" ]] || die "$GIVEN_NETLIST is empty or missing"
-    GIVEN_NETLIST="$(cd "$(dirname "$GIVEN_NETLIST")" && pwd)/$(basename "$GIVEN_NETLIST")"
+    # Cleanup must preserve the caller's file, including a symlink in RUN
+    # or an external symlink to a file there.
+    target="$(realpath -e -- "$GIVEN_NETLIST")"
+    GIVEN_NETLIST="$(realpath -e -- "$(dirname -- "$GIVEN_NETLIST")")/$(basename -- "$GIVEN_NETLIST")"
+    if [[ "$GIVEN_NETLIST" == "$REPO/$RUN/"* || "$target" == "$REPO/$RUN/"* ]]; then
+        die "--netlist must be outside $RUN, which is cleared before each run"
+    fi
 fi
 # One run per worktree: the scratch paths below are fixed (the records name them).
 scratch_lock flow/build/fabric-2x2-loader.lock || exit 1
@@ -134,20 +140,21 @@ LIB="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog"
 MODELS=("$LIB/sg13g2_stdcell.v" "$LIB/sg13g2_udp.v")
 for f in "${MODELS[@]}"; do [[ -s "$f" ]] || die "missing cell model $f"; done
 
-# The given netlist may live in a scratch directory (even this driver's own):
-# keep a private copy before anything is removed.
-if [[ -n "$GIVEN_NETLIST" ]]; then
-    GIVEN_COPY="$(mktemp)"
-    cp "$GIVEN_NETLIST" "$GIVEN_COPY"
+if [[ -z "$GIVEN_NETLIST" ]]; then
+    rm -rf "$BUILD"
+    mkdir -p "$BUILD"
 fi
-[[ -n "$GIVEN_NETLIST" ]] || rm -rf "$BUILD"
-rm -rf "$RUN"; mkdir -p "$BUILD" "$RUN/logs"
+rm -rf "$RUN"
+mkdir -p "$RUN/logs"
 LIBERTY="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
 [[ -s "$LIBERTY" ]] || die "missing $LIBERTY"
 
+LOADER_NET="$RUN/cfg_loader_synth.v"
 if [[ -n "$GIVEN_NETLIST" ]]; then
-    echo "== replaying on the given netlist $GIVEN_NETLIST (sha256 $(sha256sum "$GIVEN_NETLIST" | cut -d' ' -f1))"
-    mv "$GIVEN_COPY" "$RUN/cfg_loader_given.v"
+    LOADER_NET="$RUN/cfg_loader_given.v"
+    cp -- "$GIVEN_NETLIST" "$LOADER_NET"
+    LOADER_SHA256="$(sha256sum < "$LOADER_NET" | cut -d' ' -f1)"
+    echo "== replaying on the given netlist $GIVEN_NETLIST (sha256 $LOADER_SHA256)"
 else
 echo "== synthesizing cfg_loader onto sg13g2_stdcell (typ 1.20 V, 25 C)"
 # The request and its sources live under flow/build/loader/, the one place klt
@@ -201,8 +208,6 @@ print(f"ratio loader / four tiles: {env['area_um2'] / sum(tile_area):.3f}; "
 PY
 sed 's/^/   /' "$RUN/area.txt"
 fi
-LOADER_NET="$RUN/cfg_loader_synth.v"
-[[ -z "$GIVEN_NETLIST" ]] || LOADER_NET="$RUN/cfg_loader_given.v"
 
 echo "== building the swapped stream (payloads at 264 and 276 exchanged, select words in place) and four malformed streams"
 python3 - "$FIXDIR" "$RUN" <<'PY' || die "the mutant streams could not be built"
@@ -319,7 +324,7 @@ if [[ -n "$OUT" ]]; then
         [[ -n "$GIVEN_NETLIST" ]] || echo "yosys: $YOSYS_BANNER"
         echo "iverilog: $ICARUS_BANNER"
         if [[ -n "$GIVEN_NETLIST" ]]; then
-            echo "loader netlist: $GIVEN_NETLIST ($(sha256sum "$GIVEN_NETLIST" | cut -d' ' -f1)), replayed as is; not synthesized here"
+            echo "loader netlist: $GIVEN_NETLIST ($LOADER_SHA256), replayed as is; not synthesized here"
         fi
         echo "pdk: $(jq -r '"\(.variant) \(.version)"' <<<"$PDK_JSON")"
         echo "liberty: sg13g2_stdcell_typ_1p20V_25C ($(sha256sum "$LIBERTY" | cut -d' ' -f1))"

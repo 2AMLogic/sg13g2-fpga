@@ -17,13 +17,13 @@
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
-python3 "$HERE/pin-plan.py" --check || exit 2
+cd "$REPO" || exit 2
 # One run per worktree: flow/build/loader/ is fixed, and a second run there
 # while this one is in its STA steps takes the first run's DEF and SPEF away.
 # shellcheck source=verification/record-guard.sh
 source "$REPO/verification/record-guard.sh"
 scratch_lock flow/build/loader.lock || exit 1
-cd "$REPO" || exit 2
+python3 "$HERE/pin-plan.py" --check || exit 2
 export RECORD_ID="${RECORD_ID:-$(date -u +%Y%m%d)-$(git -C "$REPO" rev-parse --short HEAD)}"
 [[ -e "$HERE/records/$RECORD_ID" ]] && { echo "record $HERE/records/$RECORD_ID exists; records are append-only" >&2; exit 2; }
 printf -v WRAPPER '%q ' layout/loader/run.sh "$@"
@@ -38,6 +38,6 @@ RC=$?
 # utilization target). flow/build/loader/ is still ours under the lock.
 REC="$HERE/records/$RECORD_ID"
 if [[ -d "$REC" && -s flow/build/loader/place-and-route.json ]]; then
-    cp "$HERE/requests/place-and-route.json" "$REC/place-and-route.request.json" || RC=1
+    cp flow/build/loader/place-and-route.json "$REC/place-and-route.request.json" || RC=1
 fi
 exit "$RC"

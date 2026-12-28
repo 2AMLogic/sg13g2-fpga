@@ -20,7 +20,7 @@ below with the envelope it came from). Pin plan and commands:
 
 ## Result
 
-**The smallest utilization target that routed is 85 %: a 75,878.2 µm² die
+**The smallest die that routed in the sweep used the 85 % target: 75,878.2 µm²
 (275.5 µm square), 96.17 % full as built, 1.812× the 204.63 µm square
 fabric (41,873.4 µm²). On that stream DRC is clean, LVS matches, the supply
 check is clean, setup is met at 20 ns at the three claim corners on every
@@ -31,11 +31,11 @@ malformed streams exactly as the #229 netlist did.**
 
 | Item | Value | Envelope |
 |---|---|---|
-| Utilization target / as built | 85 % / **96.17 %** | `place-and-route.json` `utilization_pct` |
+| Utilization target / as built | 85 % / **96.17 %** | `place-and-route.request.json` `floorplan.utilization_pct` / `place-and-route.json` `utilization_pct` |
 | Die / core | **75,878.2 µm²** / 69,607.6 µm², 275.5 µm square | `place-and-route.json` |
 | Ratio to the fabric's 41,873.4 µm² | **1.812** | `summary.json` `layout.ratio_to_fabric_die` |
 | Routed wire | 160,588 µm; route DRC 0, antenna 0, global-route overflow 0 | `place-and-route.json` |
-| `klt drc` | **clean**, 0 violations (the deck's 8 `nwell.*` rules skipped, as on every tile record) | `drc.json` |
+| `klt drc` | **clean**, 0 violations (six NWell rules and two MiM-related rules skipped) | `drc.json` |
 | `klt lvs` | **match**, power connectivity `match`; 6 `warning` disclosures (fill cells pruned, the four `error[*]` ports declared through an `assign`, 668 pins anchored by name) | `lvs.json` |
 | `klt erc` | **clean**; `VDD` and `VSS` one island each; antenna `pass` on 10,311 of 10,311 gates, worst ratio 199.36 against 200.0 | `erc.json` |
 | STA, 20 ns, SPEF, propagated clock | **setup met at the three corners on every path**; **hold fails on the input and reset paths** (1,570–1,571 violations, worst −0.334 ns), as measured below | `sta.json` |
@@ -67,7 +67,7 @@ one row per target with its envelope beside it (`u<pct>/`), and
   as-built utilization is the figure to read: 85 % is 96.17 % full, and
   86 % did not legalize.
 - **The margin is one point.** 85 % routed with zero violations and 86 %
-  failed; 85 % is the smallest of the targets tried, not a proved boundary.
+  failed. The 80 % and 84 % targets also routed on larger dies.
   A 40 % probe (158,312 µm², 44.6 % as built, route DRC 0) timed the flow
   before the sweep; its envelope was not kept and it is not cited. The
   record's own place-and-route reproduces the sweep's 85 % run: die
@@ -75,7 +75,7 @@ one row per target with its envelope beside it (`u<pct>/`), and
 - **Signal routing stays on Metal2–Metal5** (global-route usage 61 % on
   Metal2, 35 % on Metal3, 4 % on Metal4, 0 on the top metals); only 904
   fillers fit at this density.
-- **Only the smallest target was taken through DRC, LVS, ERC, STA and the
+- **Only the smallest routed die was taken through DRC, LVS, ERC, STA and the
   bench** (`run.sh` on 85 %). The flow's own place-and-route reproduces the
   sweep's: same request, same seed, same die.
 
@@ -173,6 +173,10 @@ zero-delay cell models, wired to the same LVS-matched `fabric_2x2.lvs.v`
 `c388ac404ce9501cc4457b27dff7a1cadd79086a82d9059553db388a53af41d4`
 (`bench/env.txt`, `bench/inputs.sha256`; the netlist itself is the record's
 `cfg_loader.routed.v`, `summary.json` `layout.routed_netlist_sha256`).
+The replay used the IHP-Open-PDK v0.3.0 source archive at the commit in
+`flow/pdk.json`. The archive has no installation stamp, so `bench/env.txt`
+reports a null PDK version. The cell model and Liberty hashes match the
+original replay.
 
 | Run | Stream | Held bits vs oracle | Parity test |
 |---|---|---|---|
@@ -196,7 +200,8 @@ n-well disclosure) on the routed stream is `erc_status: clean`, `VDD` and
 `VSS` one matched island each, no finding; antenna `pass` on 10,311 of
 10,311 gates against the built-in `ihp-sg13g2` `Ant_b` table (limit 200.0),
 worst ratio **199.36** on `gate2588` (an unlabelled gate net; 7 gates above
-150, 123 above 100). That is within 0.32 of the limit: the 632 `cfg`
+150, 123 above 100). The margin is 0.6353 ratio units, about 0.32 % of the
+limit. The 632 `cfg`
 outputs run from their flops to the die edges on Metal2–Metal5, and
 OpenROAD's own antenna check (`antenna_violation_count: 0`, the tech LEF's
 model) did not insert a diode. The fabric's worst was 77.8.
@@ -212,7 +217,7 @@ names them; the copies and their full envelopes are scratch):
 |---|---|---|
 | the line cut (`--cut`, x = 134.42 µm, between the two middle TopMetal1 straps) | within a 1 µm strip: removed the strip's part of all 70 Metal1 rails (and of the cell supply pins and PDN pads on them: 141 pieces, 43.19 µm²) and of the 8 TopMetal2 straps crossing (17.6 µm²); no TopMetal1 strap touched | `erc_status: clean`, exit 0: **the severed halves are not reported** |
 | the same cut, west-labelled (`--label-west`) | as above, and first a `VDD` and a `VSS` label on each supply's straps at the west end (8 labels on 134/25), so both halves carry the net's name | **`erc_status: violations`, exit 3**: `erc.unconnected_net` on `VDD` and on `VSS`, each "resolves to 2 disconnected electrical islands", a west island (x 0–133.9 µm) and an east one (134.9–275.5 µm) |
-| one strap (`--remove-strap VDD --index 1`) | removed the second VDD TopMetal1 strap from the west (x = 99.72 µm, 606.0 µm²) with its 1 TopVia2 and 70 TopVia1 cuts | `erc_status: clean`, exit 0: the mesh hides it |
+| one strap (`--remove-strap VDD --index 1`) | removed the second VDD TopMetal1 strap from the west (x = 99.72 µm, 606.0 µm²) with all 4 TopVia2 and 70 TopVia1 cuts | `erc_status: clean`, exit 0: the mesh hides it |
 
 - **The control that must fail fails on the supply check**: with both halves
   named, the cut is two `erc.unconnected_net` findings on the two supplies
@@ -234,19 +239,20 @@ names them; the copies and their full envelopes are scratch):
 
 ## What this record does NOT establish
 
-- **85 % is the smallest target tried that routed, not a boundary.** 86 %
+- **85 % gave the smallest routed die among the trials.** 86 %
   failed to legalize; nothing between 85 and 86 was tried, and the sweep is
   one seed (`seed: 1`) per target.
-- **No sign-off.** `klt drc` skips the deck's NWell rules (`nwell.*` on
-  `nactiv`, listed in `drc.json` `coverage.rules_skipped`, as on every tile
-  record) and has no rule for pSD; `klt erc` grades the `Ant_b` antenna
+- **No sign-off.** `klt drc` skips six NWell rules on `nactiv` and two
+  MiM-related rules (`metal5.enclosing.mim.1` and `mim.enclosing.topvia1.1`,
+  listed in `drc.json` `coverage.rules_skipped`) and has no rule for pSD;
+  `klt erc` grades the `Ant_b` antenna
   ratio only; density, IR drop and electromigration are not evaluated.
 - **Input-path and reset hold at zero input delay fails** (above). The
   stream source's own timing is not modelled, and the P&R request carries
   no I/O constraints (the tile's does not either), so hold repair did not
   see those paths. The register paths' hold under the SPEF is not separately
   reported. The word-rate statement is conditional on it.
-- **Antenna is within 0.32 of the `Ant_b` limit** on one gate (199.36 of
+- **Antenna is within 0.32 % of the `Ant_b` limit** on one gate (199.36 of
   200.0), by klt erc's model; a different model or a longer wire would fail
   it.
 - **The supply check is single-label** (`erc.unconnected_net` counts
@@ -275,10 +281,16 @@ names them; the copies and their full envelopes are scratch):
 ## Commands
 
 ```sh
+set -e
 KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt"
-KLT="$KLT" layout/loader/sweep.sh --out <record>/sweep 80 84 85 86 87 90   # one --out per run here, then --collect
-KLT="$KLT" layout/loader/run.sh                                              # the record
-KLT="$KLT" verification/fabric-2x2-loader.sh --netlist <record>/cfg_loader.routed.v --out <record>/bench
-KLT="$KLT" layout/loader/erc-control.sh <record>                             # the controls
-python3 layout/loader/summarize.py <record>                                  # summary.json
+export KLT
+export RECORD_ID="$(date -u +%Y%m%d)-$(git rev-parse --short HEAD)"
+record="layout/loader/records/$RECORD_ID"
+scratch="$(mktemp -d)"
+layout/loader/sweep.sh --out "$scratch/sweep" 80 84 85 86 87 90
+layout/loader/run.sh
+layout/loader/sweep.sh --collect --out "$record/sweep" 80 84 85 86 87 90
+verification/fabric-2x2-loader.sh --netlist "$record/cfg_loader.routed.v" --out "$record/bench"
+layout/loader/erc-control.sh "$record"
+python3 layout/loader/summarize.py "$record"
 ```

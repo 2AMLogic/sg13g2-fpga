@@ -324,17 +324,17 @@
     "cut": {
       "erc_status": "clean",
       "exit": 0,
-      "removed": "cut\ntop: cfg_loader\ndie_um: [275.46, 275.46]\nx_um: 134.42\nstrip_width_um: 1.0\nmetal1_rails_crossing: 70\ntopmetal2_straps_crossing: 16\nmetal1_pieces_removed: 141\nmetal1_area_um2_removed: 43.1883\ntopmetal2_pieces_removed: 16\ntopmetal2_area_um2_removed: 17.6\nwest_labels_added: 0"
+      "removed": "   control: cut\n   top: cfg_loader\n   die_um: [275.46, 275.46]\n   x_um: 134.42\n   strip_width_um: 1.0\n   metal1_rails_crossing: 70\n   topmetal2_straps_crossing: 16\n   metal1_pieces_removed: 141\n   metal1_area_um2_removed: 43.1883\n   topmetal2_pieces_removed: 16\n   topmetal2_area_um2_removed: 17.6\n   west_labels_added: 0"
     },
     "cut_labelled_west": {
       "erc_status": "violations",
       "exit": 3,
-      "removed": "cut\ntop: cfg_loader\ndie_um: [275.46, 275.46]\nx_um: 134.42\nstrip_width_um: 1.0\nmetal1_rails_crossing: 70\ntopmetal2_straps_crossing: 16\nmetal1_pieces_removed: 141\nmetal1_area_um2_removed: 43.1883\ntopmetal2_pieces_removed: 16\ntopmetal2_area_um2_removed: 17.6\nwest_labels_added: 8"
+      "removed": "   control: cut\n   top: cfg_loader\n   die_um: [275.46, 275.46]\n   x_um: 134.42\n   strip_width_um: 1.0\n   metal1_rails_crossing: 70\n   topmetal2_straps_crossing: 16\n   metal1_pieces_removed: 141\n   metal1_area_um2_removed: 43.1883\n   topmetal2_pieces_removed: 16\n   topmetal2_area_um2_removed: 17.6\n   west_labels_added: 8"
     },
     "remove_strap": {
       "erc_status": "clean",
       "exit": 0,
-      "removed": "remove-strap\nnet: VDD\nindex: 1\ntopmetal1_straps_of_net: 4\nx_um: 99.72\ntopmetal1_area_um2_removed: 606.012\ntopvia2_cuts_removed: 1\ntopvia1_cuts_removed: 70"
+      "removed": "   control: remove-strap\n   net: VDD\n   index: 1\n   topmetal1_straps_of_net: 4\n   x_um: 99.72\n   topmetal1_area_um2_removed: 606.012\n   topvia2_cuts_removed: 4\n   topvia1_cuts_removed: 70"
     }
   },
   "bench": {

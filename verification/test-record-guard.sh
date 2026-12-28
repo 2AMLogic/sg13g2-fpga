@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # verification/test-record-guard.sh -- committed regression test for
-# verification/record-guard.sh and its use by the two fabric netlist drivers:
+# verification/record-guard.sh and its use by the fabric and layout drivers:
 # a run that finds the scratch lock held declines before touching scratch
 # files, and of two runs publishing to one destination only one succeeds and
 # its record stays intact.
 #
-# Needs only bash, coreutils and flock: the drivers run in a temp tree and stop
-# at the lock, before any tool, PDK or fixture is read.
+# Needs bash, coreutils, flock and git: the drivers run in a temp tree
+# and stop before any EDA tool, PDK or fixture is read.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -31,6 +31,32 @@ for name in gatelevel loader; do
     ) || { cat "$T/$name.log" >&2; fail "$name did not decline while the lock was held"; }
     [[ -f "$T/flow/build/loader/active" && -f "$T/flow/build/fabric-2x2-$name/active" && ! -e "$T/record-$name" ]] \
         || fail "$name touched files while the lock was held"
+done
+
+# A layout launched from its own directory must contend with the bench for
+# the worktree's lock, before it can clear the shared build.
+git init -q "$T"
+mkdir -p "$T/layout/loader"
+cp "$SCRIPT_DIR/../layout/loader/run.sh" "$T/layout/loader/"
+(
+    scratch_lock "$T/flow/build/loader.lock" || exit 1
+    cd "$T/layout/loader" || exit 1
+    if bash run.sh > "$T/layout.log" 2>&1; then exit 1; fi
+    grep -q 'another run in this worktree holds flow/build/loader.lock' "$T/layout.log"
+) || { cat "$T/layout.log" >&2; fail "layout did not take the worktree lock"; }
+[[ -f "$T/flow/build/loader/active" ]] || fail "layout cleared the shared build"
+
+# Replay must reject an input that would be removed during cleanup, even
+# when named through a symlink outside the run directory.
+input="$T/flow/build/fabric-2x2-loader/from-route.v"
+echo routed > "$input"
+ln -s "$input" "$T/alias.v"
+for netlist in "$input" "$T/alias.v"; do
+    if bash "$T/verification/fabric-2x2-loader.sh" --netlist "$netlist" > "$T/replay.log" 2>&1; then
+        fail "replay accepted an overlapping input"
+    fi
+    grep -q 'must be outside flow/build/fabric-2x2-loader' "$T/replay.log" || fail "replay refused for the wrong reason"
+    [[ "$(cat "$input")" == routed ]] || fail "replay changed the input"
 done
 
 # Both stages exist before either publishes: the overlap the up-front
