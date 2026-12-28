@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Negative controls for the loader's supply check (issue #234): scratch copies
-of a routed cfg_loader stream with supply straps removed, on which `klt erc`
-with layout/loader/requests/erc-spec.json must (or, for one strap, need not)
-report a split supply.
+"""Negative controls for the supply check on a routed stream (issues #234,
+#238; first written for the loader, run on the tile by layout/erc-control.sh):
+scratch copies of a routed stream with supply straps removed, on which `klt
+erc` with the design's requests/erc-spec.json must (or, for one strap, need
+not) report a split supply.
 
 The loader PDN is the tile's recipe: a Metal1 followpin rail on every row
 boundary, TopMetal1 straps across the height, TopMetal2 straps across the
