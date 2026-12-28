@@ -1,0 +1,144 @@
+{
+   "creator": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)",
+   "invocation": "stat -liberty /home/ubuntu/share/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib -json -top logic_tile_cfg_ff ",
+   "modules": {
+      "\\logic_tile_cfg_ff": {
+         "num_wires":         15,
+         "num_wire_bits":     296,
+         "num_pub_wires":     15,
+         "num_pub_wire_bits": 296,
+         "num_ports":         14,
+         "num_port_bits":     138,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         0,
+         "num_submodules":       2,
+         "area":              14302.310400,
+         "sequential_area":    7936.185600,
+         "num_cells_by_type": {
+            "logic4_cfg_ff_store": 1,
+            "logic_tile_routed": 1
+         }
+      },
+      "\\logic4_cfg_ff_store": {
+         "num_wires":         340,
+         "num_wire_bits":     547,
+         "num_pub_wires":     163,
+         "num_pub_wire_bits": 370,
+         "num_ports":         5,
+         "num_port_bits":     212,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         335,
+         "num_submodules":       0,
+         "area":              10744.876800,
+         "sequential_area":    7740.230400,
+         "num_cells_by_type": {
+            "sg13g2_buf_1": 19,
+            "sg13g2_dfrbpq_1": 158,
+            "sg13g2_mux2_1": 158
+         }
+      },
+      "\\logic_tile_routed": {
+         "num_wires":         14,
+         "num_wire_bits":     219,
+         "num_pub_wires":     14,
+         "num_pub_wire_bits": 219,
+         "num_ports":         10,
+         "num_port_bits":     191,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         0,
+         "num_submodules":       5,
+         "area":              3557.433600,
+         "sequential_area":    195.955200,
+         "num_cells_by_type": {
+            "logic_tile_switch_matrix": 1,
+            "lut4_slice": 4
+         }
+      },
+      "\\logic_tile_switch_matrix": {
+         "num_wires":         208,
+         "num_wire_bits":     297,
+         "num_pub_wires":     108,
+         "num_pub_wire_bits": 197,
+         "num_ports":         61,
+         "num_port_bits":     150,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         137,
+         "num_submodules":       0,
+         "area":              2396.217600,
+         "sequential_area":    0.000000,
+         "num_cells_by_type": {
+            "sg13g2_a21oi_1": 16,
+            "sg13g2_a22oi_1": 16,
+            "sg13g2_buf_1": 4,
+            "sg13g2_inv_1": 16,
+            "sg13g2_mux2_1": 16,
+            "sg13g2_mux4_1": 37,
+            "sg13g2_nor2_1": 16,
+            "sg13g2_nor2b_1": 16
+         }
+      },
+      "\\lut4_slice": {
+         "num_wires":         17,
+         "num_wire_bits":     35,
+         "num_pub_wires":     8,
+         "num_pub_wire_bits": 26,
+         "num_ports":         7,
+         "num_port_bits":     25,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         11,
+         "num_submodules":       0,
+         "area":              290.304000,
+         "sequential_area":    48.988800,
+         "num_cells_by_type": {
+            "sg13g2_dfrbpq_1": 1,
+            "sg13g2_mux2_1": 1,
+            "sg13g2_mux4_1": 5,
+            "sg13g2_nor2_1": 1,
+            "sg13g2_nor2b_1": 1,
+            "sg13g2_nor3_1": 1,
+            "sg13g2_tiehi": 1
+         }
+      }
+   },
+      "design": {
+         "num_wires":         645,
+         "num_wire_bits":     1499,
+         "num_pub_wires":     332,
+         "num_pub_wire_bits": 1186,
+         "num_ports":         118,
+         "num_port_bits":     791,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         516,
+         "num_submodules":       2,
+         "area":              14302.310400,
+         "sequential_area":    7936.185600,
+         "num_cells_by_type": {
+            "sg13g2_a21oi_1": 16,
+            "sg13g2_a22oi_1": 16,
+            "sg13g2_buf_1": 23,
+            "sg13g2_dfrbpq_1": 162,
+            "sg13g2_inv_1": 16,
+            "sg13g2_mux2_1": 178,
+            "sg13g2_mux4_1": 57,
+            "sg13g2_nor2_1": 20,
+            "sg13g2_nor2b_1": 20,
+            "sg13g2_nor3_1": 4,
+            "sg13g2_tiehi": 4,
+            "logic4_cfg_ff_store": 1,
+            "logic_tile_routed": 1
+         }
+      }
+}
+

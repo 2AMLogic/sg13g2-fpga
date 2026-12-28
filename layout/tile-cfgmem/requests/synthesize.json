@@ -1,0 +1,8 @@
+{
+  "engine": "yosys",
+  "sources": ["lut4_slice.v", "logic_tile_switch_matrix.v", "logic_tile_routed.v", "logic_tile_cfg_latch.v"],
+  "hdl_toplevel": "logic_tile_cfg_latch",
+  "pdk": {"cell_library": "sg13g2_stdcell", "corner": "typ_1p20V_25C"},
+  "constraints": {"clock_port": "clk", "clock_period_ns": 20.0},
+  "latch_map": {"positive": {"cell": "sg13g2_dlhq_1", "enable": "GATE", "data": "D", "q": "Q"}}
+}

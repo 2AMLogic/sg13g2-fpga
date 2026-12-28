@@ -1,0 +1,10 @@
+library sg13g2_stdcell__typ_1p20V_25C, yosys 0.67+post, clock target 20 ns; areas in um^2 of mapped cells
+base tile control, mapped in this run: 3557.4336, 181 cells = the record's (layout/records/20261224-83b43eb/x1y1)
+latch tile: 8430.9120, 339 cells: storage 4873.4784 (sg13g2_dlhq_1 x 158) + tile logic 3557.4336; increase over the base tile 4873.4784 (137.0 %)
+ff tile: 14302.3104, 516 cells: storage 10744.8768 (sg13g2_buf_1 x 19, sg13g2_dfrbpq_1 x 158, sg13g2_mux2_1 x 158) + tile logic 3557.4336; increase over the base tile 10744.8768 (302.0 %)
+latch_qn tile: 14164.4160, 655 cells: storage 10606.9824 (config_latch x 158) + tile logic 3557.4336; increase over the base tile 10606.9824 (298.2 %)
+external loader (#229): 60802.5474 for four tiles = 15200.6369 per tile (storage 10744.8768 + frame handling 4455.7601); the flip-flop tile's storage is that storage block, cell for cell
+ratio latch tile / base tile: 2.370; latch tile / loader per tile: 0.555
+ratio ff tile / base tile: 4.020; ff tile / loader per tile: 0.941
+ratio latch_qn tile / base tile: 3.982; latch_qn tile / loader per tile: 0.932
+ratio latch storage / flip-flop storage: 0.4536

@@ -1,0 +1,2 @@
+map: 632 rows, 4 tiles x 158 identical rows; frames {0: 32, 1: 32, 2: 32, 3: 32, 4: 30} (frame 4 bits 31..2; its bits 0 and 1 and frames 5..19 hold no bit)
+rtl: the frame and FrameData bit logic_tile_cfg_{latch,ff}.v name for each of the 158 held bits equal the map's

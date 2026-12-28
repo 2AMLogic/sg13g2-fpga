@@ -1,0 +1,15 @@
+map: 632 rows, tile X1Y1 bits 0..157 (cfg[0] at frame 4 bit 2, cfg[157] at frame 0 bit 31)
+FAIL ones: held 3fffffffffffffffffffffffffffffffffffffff expected 3fffffffc0000000000000000000000000000000 (pass-through data 1 strobe 1)
+FAIL walk1: held 0000000040000000400000004000000040000000 expected 0000000040000000000000000000000000000000 (pass-through data 1 strobe 1)
+FAIL walk0: held 3fffffffbfffffffbfffffffbfffffffbfffffff expected 3fffffff80000000000000000000000000000000 (pass-through data 1 strobe 1)
+FAIL walk1: held 0000000080000000800000008000000080000000 expected 0000000080000000000000000000000000000000 (pass-through data 1 strobe 1)
+FAIL walk0: held 3fffffff7fffffff7fffffff7fffffff7fffffff expected 3fffffff40000000000000000000000000000000 (pass-through data 1 strobe 1)
+FAIL walk1: held 0000000100000001000000010000000100000001 expected 0000000100000000000000000000000000000000 (pass-through data 1 strobe 1)
+FAIL walk0: held 3ffffffefffffffefffffffefffffffefffffffe expected 3ffffffec0000000000000000000000000000000 (pass-through data 1 strobe 1)
+FAIL walk1: held 0000000200000002000000020000000200000002 expected 0000000200000000000000000000000000000000 (pass-through data 1 strobe 1)
+FAIL walk0: held 3ffffffdfffffffdfffffffdfffffffdfffffffd expected 3ffffffdc0000000000000000000000000000000 (pass-through data 1 strobe 1)
+stream top_io.bin: 20 frame records, held bits DIFFER from the recorded cfg
+stream top_reg.bin: 20 frame records, held bits DIFFER from the recorded cfg
+tile-logic checks: 256 track vectors against the stamped tile, counted in the failures
+FAIL: tb_logic_tile_cfgmem (logic_tile_cfg_ff_mut_ungated, 3377 checks, 3611 failures)
+verification/tile-cfgmem/tb_logic_tile_cfgmem.v:346: $finish called at 71301000 (1ps)
