@@ -29,7 +29,8 @@
 #   applied to the routed database after place-and-route (default: none). The
 #   repaired DEF is merged with `--from-def`, and every later step reads the
 #   repaired stream, DEF and netlist. KLT_ECO=<klt command> runs the ECO step
-#   only (default: $KLT), for a pinned klt that predates `--eco`,
+#   only (default: $KLT), for a pinned klt that predates `--eco`.
+#   FLOW_ECO_JQ=<jq filter> edits the request the ECO step reads (default: .),
 #   KLT=<klt command> (default: klt), RECORD_ID=<id> to override the record id.
 #
 # Before anything runs, flow/klt-engine-gate.sh checks the selected KLT's
@@ -56,6 +57,7 @@ FLOW_STA_REQS=${FLOW_STA_REQS:-sta}
 FLOW_PNR_REQ=${FLOW_PNR_REQ:-place-and-route.json}
 FLOW_RECORD_SUBDIR=${FLOW_RECORD_SUBDIR:-}
 FLOW_ECO=${FLOW_ECO:-}
+FLOW_ECO_JQ=${FLOW_ECO_JQ:-.}
 TOP=$FLOW_TOP
 REQ="$FLOW_REQ_DIR"
 REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
@@ -155,11 +157,12 @@ VLOG=$(field place-and-route '.verilog_path')
 #     for the later steps: they must not grade the unrepaired one.
 if [[ -n "$FLOW_ECO" ]]; then
   ECO_DEF= ECO_VLOG=
-  if [[ -n "$DEF" ]] && cp "$REQ/$FLOW_ECO" "$B/eco.json"; then
-    step eco $KLT_ECO place-and-route "$B/place-and-route.json" --eco "$B/eco.json" "${PDK_ARGS[@]}" --format json
+  if [[ -n "$DEF" ]] && cp "$REQ/$FLOW_ECO" "$B/eco.json" &&
+     jq "$FLOW_ECO_JQ" "$B/place-and-route.json" >"$B/eco-pnr.json"; then
+    step eco $KLT_ECO place-and-route "$B/eco-pnr.json" --eco "$B/eco.json" "${PDK_ARGS[@]}" --format json
     if [[ $(cat "$REC/eco.rc") == 0 ]]; then
       ECO_DEF=$(field eco '.def_path'); ECO_VLOG=$(field eco '.verilog_path')
-      cp "$B/eco.json" "$REC/eco.request.json" || remember_failure 1
+      cp "$B/eco.json" "$REC/eco.request.json" && cp "$B/eco-pnr.json" "$REC/eco.pnr-request.json" || remember_failure 1
     fi
   else notrun eco "place-and-route produced no def_path, or $FLOW_ECO is missing"; fi
   GDS= DEF=$ECO_DEF VLOG=$ECO_VLOG

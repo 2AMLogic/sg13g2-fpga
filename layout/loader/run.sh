@@ -31,6 +31,9 @@ export RECORD_ID="${RECORD_ID:-$(date -u +%Y%m%d)-$(git -C "$REPO" rev-parse --s
 # wire is over the antenna limit). `--eco` is newer than the klt release the
 # other steps are recorded with, so that one step has its own pinned command.
 export KLT_ECO="${KLT_ECO:-uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@a14b44f112950352b0c3ee8b27615917e21b952c --with klayout==0.30.12 klt}"
+# The ECO's incremental reroute may otherwise put a signal on TopMetal1, which
+# the ERC spec reads as supply-only: keep its signal routing at Metal5 and below.
+export FLOW_ECO_JQ='.library.route_layers={"low":"Metal2","high":"Metal5"}'
 printf -v WRAPPER '%q ' layout/loader/run.sh "$@"
 FLOW_TOP=cfg_loader FLOW_BUILD=loader \
    FLOW_STA=1 FLOW_SPEF=1 FLOW_STA_REQS="sta" FLOW_ECO=eco.json \
