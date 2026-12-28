@@ -276,7 +276,7 @@
         "role": "testbench",
         "path": "verification/fabric-2x2-loader.sh",
         "passed": true,
-        "content_hash": "sha256:332c07c34ffc0d9c42fc7b3040c150a09f6e7ba29e0b625b06eba8e037f7d6d4"
+        "content_hash": "sha256:55df70046bce43f5711034c638d7ebde8a55d012fcd5acd5872cc9bc48f76867"
       },
       {
         "check": "present",
@@ -726,7 +726,7 @@
     "klt_version": "0.10.9",
     "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
     "klt_reinstall_spec": "klayout-tools==0.10.9",
-    "klayout_version": "0.30.14",
+    "klayout_version": "0.30.12",
     "pdk": null,
     "deck": null,
     "input": {
