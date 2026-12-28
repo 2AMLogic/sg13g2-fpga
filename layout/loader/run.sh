@@ -18,6 +18,11 @@ set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
 python3 "$HERE/pin-plan.py" --check || exit 2
+# One run per worktree: flow/build/loader/ is fixed, and a second run there
+# while this one is in its STA steps takes the first run's DEF and SPEF away.
+# shellcheck source=verification/record-guard.sh
+source "$REPO/verification/record-guard.sh"
+scratch_lock flow/build/loader.lock || exit 1
 printf -v WRAPPER '%q ' layout/loader/run.sh "$@"
 FLOW_TOP=cfg_loader FLOW_BUILD=loader \
    FLOW_STA=1 FLOW_SPEF=1 FLOW_STA_REQS="sta" \
