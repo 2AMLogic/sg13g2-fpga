@@ -67,8 +67,10 @@ library, the metal stack and the rule deck change.
 
 ## Target specification (ratified — see [`spec/target-spec.md`](spec/target-spec.md), [ADR-0001](spec/decisions/0001-ratify-target-spec.md), issue #2)
 
-Rows needing a measurement are ratified as target/fallback/stretch with the evidence that will back them, not as numbers. Port parity: the architectural rows are `sky130-fpga`'s ratified tile spec,
-unchanged. The physical and timing rows are re-derived here.
+The architectural rows come from the ratified `sky130-fpga` tile spec. The
+physical and timing rows use SG13G2 evidence. The tile area and aspect ratio
+come from four routed tile streams. Rows awaiting measurement specify the
+targets and the evidence needed to ratify a figure.
 
 | Parameter | Fallback | Target | Stretch |
 |---|---|---|---|
@@ -77,7 +79,7 @@ unchanged. The physical and timing rows are re-derived here.
 | Bitstream | open, documented, FABulous-generated (inherited) | same | — |
 | Library, supply, corners | `sg13g2_stdcell`, 1.2 V core, the three 1.2 V core liberty corners | same, plus the 1.5 V-class corners reported as information | — |
 | Routing layers | Metal1–Metal5 signal, TopMetal1/TopMetal2 reserved for power | same | TopMetal signal use only by a later decision record |
-| Tile area / aspect | abuts in a grid; area reported, no figure ratified | measured figure ratified by a later decision record | — |
+| Tile area / aspect | abuts in a grid | 102.315 × 102.315 µm die, 10,468.4 µm², 1:1 ([ADR-0007](spec/decisions/0007-measured-tile-area.md)) | — |
 | Demonstration fabric | 2×2 tiles | 2×2 to 4×4, single logic tile type | — |
 | Timing | setup/hold-clean at a stated period at every claim corner | same, period fixed before measurement; Fmax only if derived from characterized data | SDF-annotated gate-level re-simulation |
 | Signoff | DRC clean, LVS gaps attributed to filed deck issues | DRC/LVS clean on the tile and the assembled fabric | — |
