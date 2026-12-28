@@ -23,6 +23,9 @@ python3 "$HERE/pin-plan.py" --check || exit 2
 # shellcheck source=verification/record-guard.sh
 source "$REPO/verification/record-guard.sh"
 scratch_lock flow/build/loader.lock || exit 1
+cd "$REPO" || exit 2
+export RECORD_ID="${RECORD_ID:-$(date -u +%Y%m%d)-$(git -C "$REPO" rev-parse --short HEAD)}"
+[[ -e "$HERE/records/$RECORD_ID" ]] && { echo "record $HERE/records/$RECORD_ID exists; records are append-only" >&2; exit 2; }
 printf -v WRAPPER '%q ' layout/loader/run.sh "$@"
 FLOW_TOP=cfg_loader FLOW_BUILD=loader \
    FLOW_STA=1 FLOW_SPEF=1 FLOW_STA_REQS="sta" \
@@ -30,3 +33,11 @@ FLOW_TOP=cfg_loader FLOW_BUILD=loader \
    FLOW_REQ_DIR="$HERE/requests" FLOW_REC_DIR="$HERE" FLOW_SRC_DIR="$REPO/rtl/fabric-2x2" \
    FLOW_WRAPPER="${WRAPPER% }" \
    "$REPO/flow/klt-flow.sh" "$@"
+RC=$?
+# Keep the request beside its envelope (the envelope does not carry the
+# utilization target). flow/build/loader/ is still ours under the lock.
+REC="$HERE/records/$RECORD_ID"
+if [[ -d "$REC" && -s flow/build/loader/place-and-route.json ]]; then
+    cp "$HERE/requests/place-and-route.json" "$REC/place-and-route.request.json" || RC=1
+fi
+exit "$RC"

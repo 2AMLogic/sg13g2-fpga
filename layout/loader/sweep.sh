@@ -67,7 +67,7 @@ for u in utils:
     except ValueError:
         env = {}
     rows.append({
-        "utilization_pct": int(u),
+        "utilization_pct": int(float(u)) if float(u).is_integer() else float(u),
         "exit_code": int(rc) if rc is not None else None,
         "envelope": f"u{u}/envelope.json",
         "request": f"u{u}/place-and-route.json",
@@ -106,12 +106,35 @@ PY
     echo "== envelopes written to $OUT"
 }
 
+# Identity of what a synthesis was made from: the klt build, the sources and
+# the synthesis request.
+synth_identity() {
+    $KLT version --format json | jq -r '"klt \(.version) \(.git_commit)"'
+    sha256sum rtl/fabric-2x2/logic4_cfg_regs.v rtl/fabric-2x2/cfg_loader.v layout/loader/requests/synthesize.json
+}
+synth_is_current() {
+    [[ -s "$BUILD/synth/envelope.json" && -s "$BUILD/synth/cfg_loader_synth.v" && -s "$BUILD/synth/identity" ]] &&
+        [[ "$(cat "$BUILD/synth/identity")" == "$(synth_identity; cd "$BUILD/synth" && sha256sum cfg_loader_synth.v)" ]]
+}
+# A target is current when it was run on this netlist with the request the pin
+# plan emits today (the netlist path aside).
+target_is_current() { # <utilization>
+    local dir="$BUILD/u$1"
+    [[ -s "$dir/netlist.sha256" && -s "$dir/place-and-route.json" ]] &&
+        [[ "$(cat "$dir/netlist.sha256")" == "$(sha256sum < "$BUILD/synth/cfg_loader_synth.v")" ]] &&
+        [[ "$(jq -S 'del(.netlist)' "$dir/place-and-route.json")" == "$(python3 "$HERE/pin-plan.py" --print "$1" | jq -S 'del(.netlist)')" ]]
+}
+
+# Collecting reads the same scratch a sweep writes, so it takes the same lock.
+scratch_lock flow/build/loader-sweep.lock || exit 1
 if [[ $COLLECT -eq 1 ]]; then
-    [[ -s "$BUILD/synth/envelope.json" ]] || die "nothing to collect under $BUILD"
+    synth_is_current || die "nothing to collect under $BUILD made from the current sources, request and klt"
+    for u in "${UTILS[@]}"; do
+        target_is_current "$u" || die "u$u is absent or was run on another netlist or request; sweep it again"
+    done
     publish
     exit 0
 fi
-scratch_lock flow/build/loader-sweep.lock || exit 1
 for u in "${UTILS[@]}"; do
     python3 "$HERE/pin-plan.py" --print "$u" > /dev/null || die "pin-plan.py --print $u failed"
 done
@@ -129,7 +152,8 @@ export PDK_ROOT
 # the targets of this run start from nothing.
 for u in "${UTILS[@]}"; do rm -rf "$BUILD/u$u"; done
 mkdir -p "$BUILD/synth"
-if [[ ! -s "$BUILD/synth/envelope.json" ]]; then
+if ! synth_is_current; then
+rm -rf "$BUILD/synth"; mkdir -p "$BUILD/synth"
 cp rtl/fabric-2x2/logic4_cfg_regs.v rtl/fabric-2x2/cfg_loader.v "$HERE/requests/synthesize.json" "$BUILD/synth/"
 echo "== synthesizing cfg_loader (typ 1.20 V, 25 C, 20 ns)"
 $KLT synthesize "$BUILD/synth/synthesize.json" --pdk ihp-sg13g2 --format json \
@@ -141,12 +165,14 @@ fi
 # so the sweep's requests name the netlist absolutely (flow/klt-flow.sh rel()).
 NET="$REPO/$(jq -r '.netlist_path | if type == "object" then .path else . end' "$BUILD/synth/envelope.json")"
 [[ -s "$NET" ]] || die "klt synthesize named no netlist"
-cp "$NET" "$BUILD/synth/cfg_loader_synth.v"
+[[ "$NET" -ef "$BUILD/synth/cfg_loader_synth.v" ]] || cp "$NET" "$BUILD/synth/cfg_loader_synth.v"
+{ synth_identity; (cd "$BUILD/synth" && sha256sum cfg_loader_synth.v); } > "$BUILD/synth/identity"
 
 one() { # <utilization>: one place-and-route; its envelope and exit code are kept
     local u=$1 dir="$BUILD/u$1" rc
     set +e
     mkdir -p "$dir"
+    sha256sum < "$BUILD/synth/cfg_loader_synth.v" > "$dir/netlist.sha256"
     python3 "$HERE/pin-plan.py" --print "$u" | jq --arg n "$NET" '.netlist=$n' > "$dir/place-and-route.json"
     [[ -s "$dir/place-and-route.json" ]] || { echo "$u: no request" > "$dir/rc"; exit 1; }
     $KLT place-and-route "$dir/place-and-route.json" --pdk ihp-sg13g2 --format json \

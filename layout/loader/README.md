@@ -14,7 +14,7 @@ laid out alone: nothing here joins it to the fabric.
 | `erc-negative-control.py`, `erc-control.sh` | scratch copies of the stream with supply straps removed, and `klt erc` on each: a line cut that the supply check reports only once both halves carry the supply's name (`--cut --label-west`), the same cut with the stream's single label (not reported: `erc.unconnected_net` counts labelled islands), and one strap whose removal the mesh hides (`--remove-strap`) |
 | `requests/` | `synthesize`, `lvs`, `erc-spec`, `sta`: the tile flow's request forms with `cfg_loader` as top (`erc-spec.json` is the tile's, byte for byte); `place-and-route.json` is `pin-plan.py`'s output |
 | `summarize.py` | reduces a record to `summary.json`: verdicts and figures, each named by its envelope |
-| `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the routed stream `cfg_loader.gds`, the as-built netlist `cfg_loader.routed.v`, the synthesized and the extracted netlists, the STA scripts; `sweep/` the utilization sweep's envelopes, `bench/` the loader bench on the routed netlist, `control/` the supply-check controls' verdicts; append-only, never overwritten |
+| `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the routed stream `cfg_loader.gds`, the as-built netlist `cfg_loader.routed.v`, the synthesized and the extracted netlists, the STA scripts, `place-and-route.request.json` (the request as run, with its utilization target); `sweep/` the utilization sweep's envelopes, `bench/` the loader bench on the routed netlist, `control/` the supply-check controls' verdicts; append-only, never overwritten |
 
 Results and their reading:
 [`measurements/20261228-loader-layout.md`](../../measurements/20261228-loader-layout.md)
@@ -88,8 +88,10 @@ KLT="$KLT" KLT_PY="uvx --from klayout==<pin> python" layout/loader/erc-control.s
 python3 layout/loader/summarize.py <record>
 ```
 
-Only one of `run.sh`, `sweep.sh` and the bench runs at a time in a worktree:
-they share `flow/build/loader/`, and `run.sh` holds a scratch lock on it.
+`run.sh` and a synthesizing bench run share `flow/build/loader/` and both
+take `flow/build/loader.lock`; a `--netlist` replay leaves that directory
+alone. `sweep.sh` (including `--collect`) holds its own lock, and reuses or
+publishes a result only if the sources, request and netlist still match.
 The sweep's `--out` must be a scratch directory while the record does not
 exist yet (`run.sh` refuses an existing record directory); `--collect`
 publishes every target still under `flow/build/loader-sweep/` into

@@ -8,7 +8,7 @@ What does it cost laid out, does it pass the tile's physical checks, does it
 meet the tile's 20 ns period at the three claim corners with extracted
 wires, and does the routed netlist still load the stream?
 
-Append-only. The record is `layout/loader/records/20261228-2e882d1/`:
+Append-only. The record is `layout/loader/records/20261228-8e42088/`:
 one envelope per step of `layout/loader/run.sh` (the tile flow,
 `flow/klt-flow.sh`, with `cfg_loader` as top), the routed stream
 `cfg_loader.gds`, the as-built netlist `cfg_loader.routed.v`, the synthesized
@@ -143,18 +143,24 @@ unconstrained endpoint, no max-transition or max-capacitance violation. The
   assumption was not tried.
 
 **Word rate.** `cfg_loader` takes one 32-bit word per cycle with
-`word_valid` high, so at the 20 ns period the stream rate is one word per
-cycle, 50 Mword/s (1.6 Gbit/s); the 246-word `cross_tile.bin` is 246 strobe
-cycles, 4.92 µs, plus the sync search. **That rate is supported by what STA
-shows met at 20 ns: setup on every path, hold on the register paths in the
-flow's sweep.** It is conditional on the stream source for the input hold
-and reset removal, which fail at zero input delay by up to 0.334 ns: the
-source must hold `word`, `word_valid` and `rst_n` for at least that long
-after the clock edge at the loader's pins (a source clocked by the same
-clock network gets that from its own insertion delay), or the inputs must
-be hold-repaired with the I/O constraints given to place-and-route. The
-bench's one strobe per four cycles is functional only, as in #229. Fmax is
-not reported as a figure.
+`word_valid` high, so at the 20 ns period the **protocol rate** is one word
+per cycle, 50 Mword/s (1.6 Gbit/s); the 246-word `cross_tile.bin` is 246
+strobe cycles, 4.92 µs, plus the sync search. Setup is met at 20 ns with
+extracted wires at the three claim corners. The rate is **not timing-signed
+off**: it holds only under both of these conditions.
+
+1. **Register-to-register hold with extracted wires is unverified.** It was
+   met only in the flow's post-route sweep, with placement-estimated
+   parasitics.
+2. **The stream source meets the input hold and reset removal**, which fail
+   at zero input delay by up to 0.334 ns: the source must hold `word`,
+   `word_valid` and `rst_n` for at least that long after the clock edge at
+   the loader's pins (a source clocked by the same clock network gets that
+   from its own insertion delay), or the inputs must be hold-repaired with
+   the I/O constraints given to place-and-route.
+
+The bench's one strobe per four cycles is functional only, as in #229. Fmax
+is not reported as a figure.
 
 ## The loader bench on the routed netlist (`bench/`)
 

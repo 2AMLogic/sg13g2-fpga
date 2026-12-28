@@ -1,5 +1,5 @@
 {
-  "record": "20261228-2e882d1",
+  "record": "20261228-8e42088",
   "top": "cfg_loader",
   "tools": {
     "klt": "0.10.9",
@@ -27,7 +27,8 @@
   "layout": {
     "status": "ok",
     "stage_reached": "route",
-    "utilization_pct_target": 87.3527,
+    "utilization_pct_target": 85,
+    "utilization_pct_floorplan": 87.3527,
     "die_area_um2": 75878.2,
     "core_area_um2": 69607.6,
     "utilization_pct_as_built": 96.1683,

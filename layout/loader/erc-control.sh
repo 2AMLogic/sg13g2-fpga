@@ -31,9 +31,9 @@ SCRATCH="$(mktemp -d flow/build/loader-control.XXXXXX)"
 trap 'rm -rf "$SCRATCH"' EXIT
 
 run() { # <name> <erc args...>: a failing erc is the point of the controls
-    local name=$1 rc; shift
-    set +e
-    $KLT erc "$@" > "$SCRATCH/$name.json" 2> "$SCRATCH/$name.stderr"; rc=$?
+    local name=$1 rc=0; shift
+    # Only erc's own exit status is captured; errexit stays on for the rest.
+    $KLT erc "$@" > "$SCRATCH/$name.json" 2> "$SCRATCH/$name.stderr" || rc=$?
     echo "$rc" > "$SCRATCH/$name.rc"
     # The full envelope is the per-gate antenna table (about 40 MB here, and
     # `--omit-antenna-tables` is refused on a graded run); the record keeps
@@ -42,6 +42,16 @@ run() { # <name> <erc args...>: a failing erc is the point of the controls
          provenance: {klt_version: .provenance.klt_version, klayout_version: .provenance.klayout_version}}' \
         "$SCRATCH/$name.json" > "$SCRATCH/$name.summary.json"
     rm -f "$SCRATCH/$name.json"
+    # A verdict, not a tool error: violations exit 3; a clean supply check
+    # exits 0 (or 4 when antenna is not checked).
+    jq -e --argjson rc "$rc" '(.erc_findings | type) == "array" and
+         ((.erc_status == "clean" and ($rc == 0 or $rc == 4) and (.erc_findings | length) == 0) or
+          (.erc_status == "violations" and $rc == 3 and (.erc_findings | length) > 0))' \
+        "$SCRATCH/$name.summary.json" > /dev/null || {
+        cat "$SCRATCH/$name.stderr" >&2
+        echo "error: klt erc on the '$name' copy exited $rc without a valid report; no control written" >&2
+        exit 1
+    }
     printf '   %s: exit %s, erc_status %s\n' "$name" "$rc" "$(jq -r '.erc_status // "none"' "$SCRATCH/$name.summary.json")"
 }
 echo "== cutting every supply conductor crossing one line (--cut ${X:-auto}), the stream's own labels"
@@ -52,6 +62,11 @@ echo "== the same cut with each supply labelled at the west end as well (--label
 $KLT_PY "$HERE/erc-negative-control.py" "$REC/cfg_loader.gds" "$SCRATCH/cutwl.gds" --cut ${X:--1} --label-west \
     | sed 's/^/   /' | tee "$SCRATCH/cutwl.txt"
 run cutwl "$SCRATCH/cutwl.gds" "$HERE/requests/erc-spec.json" --top cfg_loader --deck sg13g2 --pdk ihp-sg13g2 --format json
+jq -e '[.erc_findings[] | select(.rule == "erc.unconnected_net") | .net] | contains(["VDD", "VSS"])' \
+    "$SCRATCH/cutwl.summary.json" > /dev/null || {
+    echo "error: the labelled cut did not report erc.unconnected_net on VDD and VSS; no control written" >&2
+    exit 1
+}
 echo "== removing one TopMetal1 VDD strap (--remove-strap VDD --index 1)"
 $KLT_PY "$HERE/erc-negative-control.py" "$REC/cfg_loader.gds" "$SCRATCH/strap.gds" --remove-strap VDD --index 1 \
     | sed 's/^/   /' | tee "$SCRATCH/strap.txt"

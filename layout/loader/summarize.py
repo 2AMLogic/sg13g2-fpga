@@ -103,7 +103,9 @@ def summarize(rec):
         "layout": {
             "status": pnr.get("status"),
             "stage_reached": pnr.get("stage_reached"),
-            "utilization_pct_target": ((pnr.get("stages") or [{}])[0] or {}).get("utilization_pct"),
+            "utilization_pct_target": ((load(os.path.join(rec, "place-and-route.request.json")) or {})
+                                       .get("floorplan") or {}).get("utilization_pct"),
+            "utilization_pct_floorplan": ((pnr.get("stages") or [{}])[0] or {}).get("utilization_pct"),
             "die_area_um2": die,
             "core_area_um2": pnr.get("core_area_um2"),
             "utilization_pct_as_built": pnr.get("utilization_pct"),

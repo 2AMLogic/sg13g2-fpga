@@ -87,6 +87,13 @@ if [[ -n "$GIVEN_NETLIST" ]]; then
 fi
 # One run per worktree: the scratch paths below are fixed (the records name them).
 scratch_lock flow/build/fabric-2x2-loader.lock || exit 1
+# A synthesizing run also writes flow/build/loader/, which
+# layout/loader/run.sh owns under loader.lock: hold that lock too (on its own
+# descriptor). A --netlist replay neither writes nor removes that directory.
+if [[ -z "$GIVEN_NETLIST" ]]; then
+    exec 8>>flow/build/loader.lock
+    flock -n 8 || die "another run in this worktree holds flow/build/loader.lock; not touching its scratch files"
+fi
 if [[ -n "$OUT" && -e "$OUT" && -n "$(ls -A "$OUT")" ]]; then
     die "$OUT is not empty; records are append-only"
 fi
@@ -127,13 +134,20 @@ LIB="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog"
 MODELS=("$LIB/sg13g2_stdcell.v" "$LIB/sg13g2_udp.v")
 for f in "${MODELS[@]}"; do [[ -s "$f" ]] || die "missing cell model $f"; done
 
-rm -rf "$BUILD" "$RUN"; mkdir -p "$BUILD" "$RUN/logs"
+# The given netlist may live in a scratch directory (even this driver's own):
+# keep a private copy before anything is removed.
+if [[ -n "$GIVEN_NETLIST" ]]; then
+    GIVEN_COPY="$(mktemp)"
+    cp "$GIVEN_NETLIST" "$GIVEN_COPY"
+fi
+[[ -n "$GIVEN_NETLIST" ]] || rm -rf "$BUILD"
+rm -rf "$RUN"; mkdir -p "$BUILD" "$RUN/logs"
 LIBERTY="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
 [[ -s "$LIBERTY" ]] || die "missing $LIBERTY"
 
 if [[ -n "$GIVEN_NETLIST" ]]; then
     echo "== replaying on the given netlist $GIVEN_NETLIST (sha256 $(sha256sum "$GIVEN_NETLIST" | cut -d' ' -f1))"
-    cp "$GIVEN_NETLIST" "$RUN/cfg_loader_given.v"
+    mv "$GIVEN_COPY" "$RUN/cfg_loader_given.v"
 else
 echo "== synthesizing cfg_loader onto sg13g2_stdcell (typ 1.20 V, 25 C)"
 # The request and its sources live under flow/build/loader/, the one place klt
