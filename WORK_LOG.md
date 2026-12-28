@@ -8,6 +8,11 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ## Entries
 
+### 2026-12-28
+
+- **PR #231**: Load a FABulous frame stream into the assembled 2x2 fabric through cfg_loader (#229)
+- **Issue #229** (closed): Load a real bitstream into the assembled 2x2 fabric through configuration frames
+
 ### 2026-12-25
 
 - **PR #227**: Run klt erc on the assembled 2x2 fabric, covering antenna on the inter-tile nets
@@ -210,9 +215,4 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 - **Issue #37** (closed): T1 item 1 (design sources): commit the tile's synthesized netlist in the cited record and klt signoff --attest 1
 - **PR #46**: ci(signoff): bump klt pin to v0.8.0, attest T1 item 10, refresh README status
 - **Issue #36** (closed): T1 item 10 (repo hygiene): bump the signoff klt pin (attest and SDF support), fix README status, attest item 10
-
-### 2026-10-27
-
-- **PR #43**: feat(erc): declare VDD/VSS supplies and substrate tie in ERC spec, re-cite item 11
-- **Issue #42** (closed): T1 item 11 (power delivery): add nets[]/ties[] to the ERC supply spec and resolve tapcell_master null
 
