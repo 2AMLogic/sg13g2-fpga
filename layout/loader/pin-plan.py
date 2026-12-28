@@ -83,6 +83,22 @@ MARGIN_UM = 4.0
 #: smaller than area / utilization; the tile at 40 % came out at 41.9 %.
 SNAP_SHRINK = 0.94
 
+#: The stream-source and reset timing model (issue #237, layout/loader/README.md
+#: "Timing"). `word`, `word_valid` and the deassertion of `rst_n` arrive at the
+#: loader's pins no earlier than INPUT_EARLIEST_NS and no later than
+#: INPUT_LATEST_NS after the rising edge of `clk` at its pin. `klt
+#: place-and-route` takes one scalar input delay, so hold repair is given the
+#: earliest arrival (the hold-limiting bound); requests/sta.json applies both.
+INPUT_EARLIEST_NS = 0.0
+INPUT_LATEST_NS = 10.0
+OUTPUT_DELAY_NS = 0.0
+#: Slack `repair_timing` leaves at the repair corner (typ, placement parasitics).
+HOLD_MARGIN_NS = 0.1
+#: Without a fanout limit `repair_design` leaves the port-driven `rst_n` net (866
+#: RESET_B pins) as one net, and hold repair then drives all of it from a single
+#: buffer, over its max-capacitance limit. The limit makes it a buffer tree.
+MAX_FANOUT = 32
+
 #: Everything else is the tile flow's request form (layout/pin-plan.py BASE):
 #: the floorplan method, site, io layers, clock, seed and the PDN recipe with
 #: `extend_to_boundary` on the top metals.
@@ -109,7 +125,9 @@ BASE = {
         "site": "CoreSite",
     },
     "io": {"layer_h": "Metal3", "layer_v": "Metal2"},
-    "constraints": {"clock_port": "clk", "clock_period_ns": 20.0},
+    "constraints": {"clock_port": "clk", "clock_period_ns": 20.0,
+                    "input_delay_ns": INPUT_EARLIEST_NS, "output_delay_ns": OUTPUT_DELAY_NS,
+                    "hold_margin_ns": HOLD_MARGIN_NS, "max_fanout": MAX_FANOUT},
     "power": POWER,
     "seed": 1,
     "target_stage": "route",
@@ -187,6 +205,20 @@ def emit(utilization_pct):
         print(f"wrote {REQUEST_PATH}")
 
 
+def sta_problems():
+    """requests/sta.json must apply the timing model declared above."""
+    with open(os.path.join(HERE, "requests", "sta.json")) as fh:
+        cons = json.load(fh)["constraints"]
+    ports = ["rst_n", "word_valid"] + bus("word", 0, 31)
+    want = {p: {"min_ns": INPUT_EARLIEST_NS, "max_ns": INPUT_LATEST_NS} for p in ports}
+    problems = []
+    if cons.get("input_delays") != want:
+        problems.append("requests/sta.json input_delays differ from the timing model")
+    if "input_delay_ns" in cons or cons.get("output_delay_ns") != OUTPUT_DELAY_NS:
+        problems.append("requests/sta.json scalar I/O delays differ from the timing model")
+    return problems
+
+
 def check():
     if not os.path.exists(REQUEST_PATH):
         print(f"{REQUEST_PATH} is missing")
@@ -194,6 +226,9 @@ def check():
     util = json.loads(read_text(REQUEST_PATH))["floorplan"]["utilization_pct"]
     if read_text(REQUEST_PATH) != render(request(util)):
         print(f"{REQUEST_PATH} is not what layout/loader/pin-plan.py emits for {util} %")
+        return 3
+    for problem in sta_problems():
+        print(problem)
         return 3
     print(f"pin plan: requests match the plan ({util} % utilization)")
     return 0

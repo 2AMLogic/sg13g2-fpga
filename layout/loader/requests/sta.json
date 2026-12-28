@@ -4,14 +4,156 @@
   "hdl_toplevel": "cfg_loader",
   "pdk": {
     "cell_library": "sg13g2_stdcell",
-    "corners": ["slow_1p08V_125C", "typ_1p20V_25C", "fast_1p32V_m40C"]
+    "corners": [
+      "slow_1p08V_125C",
+      "typ_1p20V_25C",
+      "fast_1p32V_m40C"
+    ]
   },
   "constraints": {
     "clock_port": "clk",
     "clock_period_ns": 20.0,
-    "input_delay_ns": 0.0,
     "output_delay_ns": 0.0,
-    "propagated_clock": true
+    "propagated_clock": true,
+    "input_delays": {
+      "rst_n": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word_valid": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[0]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[1]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[2]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[3]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[4]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[5]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[6]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[7]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[8]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[9]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[10]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[11]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[12]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[13]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[14]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[15]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[16]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[17]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[18]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[19]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[20]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[21]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[22]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[23]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[24]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[25]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[26]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[27]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[28]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[29]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[30]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      },
+      "word[31]": {
+        "min_ns": 0.0,
+        "max_ns": 10.0
+      }
+    },
+    "max_violating_endpoints": 100
   },
   "spef": "__SPEF__",
   "geometry_source": "routed"

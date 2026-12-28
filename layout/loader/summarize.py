@@ -150,6 +150,12 @@ def summarize(rec):
                 for c in (sta.get("corners") or [])
             ],
         },
+        "sta_classes": {
+            corner: {name: {k: row.get(k) for k in ("endpoints_reachable", "endpoints_timed", "endpoints_uncovered",
+                                                    "violations", "worst")}
+                     for name, row in classes.items()}
+            for corner, classes in (load(os.path.join(rec, "sta-classes.json")) or {}).items()
+        } or None,
         "sweep": sweep,
         "control": control,
         "bench": {

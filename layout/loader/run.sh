@@ -13,7 +13,8 @@
 # Records: layout/loader/records/<id>/ (see flow/klt-flow.sh): one envelope
 # per step, the routed stream cfg_loader.gds, the as-built netlist
 # cfg_loader.routed.v, the synthesized netlist, the extracted gate-level
-# netlist, the STA scripts.
+# netlist, the STA scripts, sta-classes.json (the STA split by path class,
+# layout/loader/sta-classes.py) and pnr-evidence/ (the timing-repair stages).
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
@@ -39,5 +40,22 @@ RC=$?
 REC="$HERE/records/$RECORD_ID"
 if [[ -d "$REC" && -s flow/build/loader/place-and-route.json ]]; then
     cp flow/build/loader/place-and-route.json "$REC/place-and-route.request.json" || RC=1
+fi
+# What timing repair was given and did (issue #237): OpenROAD's own stage
+# scripts (set_input_delay, repair_timing) and the place/cts/route-stage logs.
+PNR=flow/build/loader/.klt/place-and-route
+if [[ -d "$REC" && -s "$REC/place-and-route.json" ]]; then
+    mkdir -p "$REC/pnr-evidence"
+    cp "$PNR"/pnr_cfg_loader_{place,cts}.tcl "$REC/pnr-evidence/" || RC=1
+    for stage in place cts; do
+        log=$(jq -er --arg s "pnr_cfg_loader_$stage.tcl" \
+              '.engine_logs[] | select(.script_name == $s) | .stdout_path.path' "$REC/place-and-route.json") &&
+            cp "$log" "$REC/pnr-evidence/$stage.log" || RC=1
+    done
+fi
+# Register, data-input, reset and output paths separately (issue #237). Needs
+# the DEF and SPEF still under flow/build/loader/, hence inside the lock.
+if [[ -d "$REC" && -s "$REC/sta.json" && -d "$REC/sta.tcl" ]]; then
+    python3 "$HERE/sta-classes.py" "$REC" || { src=$?; [[ $RC -ne 0 ]] || RC=$src; }
 fi
 exit "$RC"
