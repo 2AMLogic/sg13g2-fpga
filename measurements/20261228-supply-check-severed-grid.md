@@ -31,7 +31,7 @@ read the same on every row: uncut clean with 0 unlabelled islands, the cut at
 x = 21.02 µm reported as `erc.unlabelled_conductor` on both supplies (2
 islands each, 360.525 µm²), the west-labelled cut as `erc.unconnected_net`,
 the removed strap clean under the spec and 13 `VDD` islands under the
-rail-labelled one (`layout/records/20261228-d74a772/<pos>/`).
+rail-labelled one (`layout/records/20261228-488b258/<pos>/`).
 
 ## What changed
 
@@ -94,9 +94,9 @@ signoff manifest rests on, leaves `8/25` undeclared.
 
 | Item | Value |
 |---|---|
-| Tile record | `layout/records/20261228-d74a772/{x1y1,x2y1,x1y2,x2y2}/`, written by `layout/erc-control.sh` at revision `d74a772`: `erc.json`, `erc.rc`, `erc.check.{txt,rc}`, `supply-check.json`, `control/` |
+| Tile record | `layout/records/20261228-488b258/{x1y1,x2y1,x1y2,x2y2}/`, written by `layout/erc-control.sh` at revision `488b258`: `erc.json`, `erc.rc`, `erc.check.{txt,rc}`, `supply-check.json`, `control/` |
 | Tile streams | `layout/records/20261224-83b43eb/<pos>/logic_tile_routed.gds`, the committed streams the tile's DRC, LVS and STA envelopes were made on: x1y1 `515463e48a30…`, x2y1 `c6299871e414…`, x1y2 `1db4342db63c…`, x2y2 `b7a1d4420677…` |
-| Loader record | `layout/loader/records/20261228-d74a772/`, the same files |
+| Loader record | `layout/loader/records/20261228-488b258/`, the same files |
 | Loader stream | `layout/loader/records/20261228-8e42088/cfg_loader.gds`, sha256 `78a20858ff97…`, the stream of the #234 record |
 | Spec | `layout/requests/erc-spec.json` and `layout/loader/requests/erc-spec.json`, both sha256 `7ba8a21a92a8…`, the streams' own flows' spec (`flow/klt-flow.sh` passes it by repo-relative path) |
 | Tool | klt `0.10.9` (`af4268097dde…`, the `signoff.yml` pin), KLayout `0.30.12`, deck `sg13g2` (`bcfa8067d9f7…`), built-in `ihp-sg13g2` antenna table (`Ant_b`, 200.0) |
@@ -148,10 +148,17 @@ command runs on it.
 - **On the loader it is redundancy.** With one of four `VDD` TopMetal1 straps
   removed, `VDD` stays one island under the rail-labelled spec: every labelled
   rail still reaches the pin through the other straps.
+- **A clean rail probe counts only if it can see the rails.** The runner
+  counts the Metal1 followpin rails that exactly one supply's `8/25` label
+  names (`remove_strap.rail_labels`): 12 `VDD`, 13 `VSS`, 0 unnamed on each
+  tile position; 35, 35, 0 on the loader. With no `VDD` rail or any unnamed
+  rail, a clean probe reads `inconclusive` and the run fails. On an X1Y1 copy
+  with only the cells' `VDD` `8/25` labels removed (14 texts), the probe is
+  clean with 0 `VDD` and 12 unnamed rails, and the run fails that way.
 
 ## Signoff
 
-`manifests/sg13g2-fpga.json` cites `layout/records/20261228-d74a772/x1y1/erc.json`
+`manifests/sg13g2-fpga.json` cites `layout/records/20261228-488b258/x1y1/erc.json`
 for item 11 (with the record's own `lvs.json` and `place-and-route.json`, as
 before). Its `provenance.input.content_hash` is `sha256:515463e4…`, the hash
 of the same routed X1Y1 stream that items 2, 3, 4, 5, 7 and the other two
@@ -192,7 +199,7 @@ declared, measured, none); nothing else in the report changed.
 
 ## Commands
 
-Against the pinned toolchain, from the repo root, at revision `d74a772`
+Against the pinned toolchain, from the repo root, at revision `488b258`
 with a fresh record directory per run:
 
 ```sh

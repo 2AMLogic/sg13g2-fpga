@@ -316,9 +316,14 @@
     ],
     "net": "VDD",
     "x_um": 24.119999999999997,
-    "removed": "control: remove-strap\nnet: VDD\nindex: 0\ntopmetal1_straps_of_net: 1\nx_um: 24.119999999999997\ntopmetal1_area_um2_removed: 225.093\ntopvia2_cuts_removed: 1\ntopvia1_cuts_removed: 24",
+    "removed": "control: remove-strap\nnet: VDD\nindex: 0\ntopmetal1_straps_of_net: 1\nx_um: 24.119999999999997\ntopmetal1_area_um2_removed: 225.093\ntopvia2_cuts_removed: 1\ntopvia1_cuts_removed: 24\nmetal1_rails_labelled_vdd: 12\nmetal1_rails_labelled_vss: 13\nmetal1_rails_unnamed: 0",
     "expected": "disconnects",
     "reading": "disconnects",
+    "rail_labels": {
+      "vdd": 12,
+      "vss": 13,
+      "unnamed": 0
+    },
     "rails_labelled": {
       "spec_jq_filter": "(.stackup[] | select(.name == \"Metal1\")).label_layer = \"8/25\"",
       "uncut": {

@@ -551,7 +551,7 @@
       "reason": null,
       "graded_by_build": true,
       "citation": {
-        "file": "layout/records/20261228-d74a772/x1y1/erc.json",
+        "file": "layout/records/20261228-488b258/x1y1/erc.json",
         "command": null,
         "kind": "erc",
         "check_status": "clean",
@@ -566,7 +566,7 @@
         },
         "parts": [
           {
-            "file": "layout/records/20261228-d74a772/x1y1/erc.json",
+            "file": "layout/records/20261228-488b258/x1y1/erc.json",
             "command": null,
             "kind": "erc",
             "check_status": "clean",

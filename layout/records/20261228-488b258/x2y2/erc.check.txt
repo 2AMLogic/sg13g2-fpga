@@ -1,4 +1,4 @@
-report: layout/records/20261228-d74a772/x1y2/erc.json
+report: layout/records/20261228-488b258/x2y2/erc.json
 status: match
   [OK] provenance.input.content_hash
   [OK] provenance.spec.content_hash

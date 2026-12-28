@@ -6,3 +6,6 @@
    topmetal1_area_um2_removed: 225.093
    topvia2_cuts_removed: 1
    topvia1_cuts_removed: 24
+   metal1_rails_labelled_vdd: 12
+   metal1_rails_labelled_vss: 13
+   metal1_rails_unnamed: 0

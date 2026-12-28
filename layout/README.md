@@ -61,7 +61,7 @@ Record `20261224-83b43eb/x1y1` carries its own SDF reports, made under the
 pinned klt v0.10.9 on that position's routed netlist (issue #215), and is the
 record the signoff manifest cites for items 2–5, 7 and the LVS and
 place-and-route parts of 11; item 11's ERC part is cited from
-`records/20261228-d74a772/x1y1/`, the same stream under the revised supply check
+`records/20261228-488b258/x1y1/`, the same stream under the revised supply check
 (issue #238) ([`manifests/README.md`](../manifests/README.md)).
 
 Requirements and traps are those of [`flow/README.md`](../flow/README.md) (docker `openroad`
@@ -87,7 +87,7 @@ passes in the tree that produced them.
 TopMetal2 `134/25`, set as that layer's `label_layer`), each owning the two strap
 layers outright (`roles: ["TopMetal1", "TopMetal2"]`, issue #238), and one substrate tie
 (`psub`: Activ ∩ pSD outside NWell, to Metal1, net `VSS`). The record the manifest cites
-for ERC, `20261228-d74a772/x1y1` (klt v0.10.9, the pin), was made by
+for ERC, `20261228-488b258/x1y1` (klt v0.10.9, the pin), was made by
 `layout/erc-control.sh` on the committed X1Y1 stream of `20261224-83b43eb` (sha256
 `515463e4…`, the stream items 2–5 and 7 cite) and reads `erc_status: clean`, `VDD` and
 `VSS` one labelled island each with **0 unlabelled islands** on their owned roles, no
@@ -119,7 +119,9 @@ in a clean checkout. The committed grade's item 11 carries `supply_unlabelled_is
   the tile it is a connectivity blind spot**: the strap is the only one `VDD` has, and
   its removal cuts the Metal1 rails from each other and from the pin (13 islands once
   `Metal1` is named by the cells' supply pin labels, a control the graded spec does not
-  include). A `clean` supply check does not show that every rail is connected.
+  include; it reads `bridged` only when every rail carries one supply's label, and
+  `inconclusive` otherwise). A `clean` supply check does not show that every rail is
+  connected.
 - **What it does not cover.** A connected grid is not a delivered supply: IR drop,
   electromigration and current density on any strap, rail or via stack are not
   evaluated (`klt power` is not run), and the grid's physical signoff is the DRC deck's

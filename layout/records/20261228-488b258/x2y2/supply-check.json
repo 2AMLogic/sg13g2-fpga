@@ -1,7 +1,7 @@
 {
   "top": "logic_tile_routed",
-  "stream": "layout/records/20261224-83b43eb/x2y1/logic_tile_routed.gds",
-  "stream_sha256": "sha256:c6299871e414e31675a65b3ba6be0d19276c2a8165f3aa2710d2ecbbd3401154",
+  "stream": "layout/records/20261224-83b43eb/x2y2/logic_tile_routed.gds",
+  "stream_sha256": "sha256:b7a1d4420677e3ceba381d0a5b3c54b8ba7531a867a61d61943b928b9bd5e37d",
   "spec": "layout/requests/erc-spec.json",
   "spec_sha256": "sha256:7ba8a21a92a8f7713df73e753d926164c556065e7a0e844d579ba3750458ede8",
   "klt_version": "0.10.9",
@@ -170,7 +170,7 @@
       }
     ],
     "x_um": 21.02,
-    "removed": "control: cut\ntop: logic_tile_routed\ndie_um: [102.315, 102.315]\nx_um: 21.02\nstrip_width_um: 1.0\nmetal1_rails_crossing: 25\ntopmetal2_straps_crossing: 6\nmetal1_pieces_removed: 50\nmetal1_area_um2_removed: 12.2905\ntopmetal2_pieces_removed: 6\ntopmetal2_area_um2_removed: 6.6\nwest_labels_added: 0"
+    "removed": "control: cut\ntop: logic_tile_routed\ndie_um: [102.315, 102.315]\nx_um: 21.02\nstrip_width_um: 1.0\nmetal1_rails_crossing: 25\ntopmetal2_straps_crossing: 6\nmetal1_pieces_removed: 50\nmetal1_area_um2_removed: 13.1384\ntopmetal2_pieces_removed: 6\ntopmetal2_area_um2_removed: 6.6\nwest_labels_added: 0"
   },
   "cut_labelled_west": {
     "exit": 3,
@@ -279,7 +279,7 @@
       }
     ],
     "x_um": 21.02,
-    "removed": "control: cut\ntop: logic_tile_routed\ndie_um: [102.315, 102.315]\nx_um: 21.02\nstrip_width_um: 1.0\nmetal1_rails_crossing: 25\ntopmetal2_straps_crossing: 6\nmetal1_pieces_removed: 50\nmetal1_area_um2_removed: 12.2905\ntopmetal2_pieces_removed: 6\ntopmetal2_area_um2_removed: 6.6\nwest_labels_added: 3"
+    "removed": "control: cut\ntop: logic_tile_routed\ndie_um: [102.315, 102.315]\nx_um: 21.02\nstrip_width_um: 1.0\nmetal1_rails_crossing: 25\ntopmetal2_straps_crossing: 6\nmetal1_pieces_removed: 50\nmetal1_area_um2_removed: 13.1384\ntopmetal2_pieces_removed: 6\ntopmetal2_area_um2_removed: 6.6\nwest_labels_added: 3"
   },
   "remove_strap": {
     "exit": 0,
@@ -316,9 +316,14 @@
     ],
     "net": "VDD",
     "x_um": 24.119999999999997,
-    "removed": "control: remove-strap\nnet: VDD\nindex: 0\ntopmetal1_straps_of_net: 1\nx_um: 24.119999999999997\ntopmetal1_area_um2_removed: 225.093\ntopvia2_cuts_removed: 1\ntopvia1_cuts_removed: 24",
+    "removed": "control: remove-strap\nnet: VDD\nindex: 0\ntopmetal1_straps_of_net: 1\nx_um: 24.119999999999997\ntopmetal1_area_um2_removed: 225.093\ntopvia2_cuts_removed: 1\ntopvia1_cuts_removed: 24\nmetal1_rails_labelled_vdd: 12\nmetal1_rails_labelled_vss: 13\nmetal1_rails_unnamed: 0",
     "expected": "disconnects",
     "reading": "disconnects",
+    "rail_labels": {
+      "vdd": 12,
+      "vss": 13,
+      "unnamed": 0
+    },
     "rails_labelled": {
       "spec_jq_filter": "(.stackup[] | select(.name == \"Metal1\")).label_layer = \"8/25\"",
       "uncut": {
@@ -369,7 +374,7 @@
             "layer": null,
             "bbox": {
               "left": 0,
-              "bottom": 9640,
+              "bottom": 9680,
               "right": 102315,
               "top": 96160
             },
@@ -377,9 +382,9 @@
               {
                 "bbox": {
                   "left": 4320,
-                  "bottom": 9640,
+                  "bottom": 9680,
                   "right": 97920,
-                  "top": 13040
+                  "top": 13020
                 },
                 "layer": "Metal1",
                 "shape_count": 5
@@ -387,19 +392,9 @@
               {
                 "bbox": {
                   "left": 4320,
-                  "bottom": 17240,
+                  "bottom": 17200,
                   "right": 97920,
-                  "top": 20560
-                },
-                "layer": "Metal1",
-                "shape_count": 5
-              },
-              {
-                "bbox": {
-                  "left": 4320,
-                  "bottom": 24760,
-                  "right": 97920,
-                  "top": 28120
+                  "top": 20600
                 },
                 "layer": "Metal1",
                 "shape_count": 5
@@ -417,9 +412,19 @@
               {
                 "bbox": {
                   "left": 4320,
+                  "bottom": 24760,
+                  "right": 97920,
+                  "top": 28140
+                },
+                "layer": "Metal1",
+                "shape_count": 5
+              },
+              {
+                "bbox": {
+                  "left": 4320,
                   "bottom": 32320,
                   "right": 97920,
-                  "top": 35720
+                  "top": 35680
                 },
                 "layer": "Metal1",
                 "shape_count": 5
@@ -429,7 +434,7 @@
                   "left": 4320,
                   "bottom": 39920,
                   "right": 97920,
-                  "top": 43240
+                  "top": 43280
                 },
                 "layer": "Metal1",
                 "shape_count": 5
@@ -437,7 +442,7 @@
               {
                 "bbox": {
                   "left": 4320,
-                  "bottom": 47460,
+                  "bottom": 47440,
                   "right": 97920,
                   "top": 50840
                 },
@@ -447,9 +452,9 @@
               {
                 "bbox": {
                   "left": 4320,
-                  "bottom": 55040,
+                  "bottom": 55000,
                   "right": 97920,
-                  "top": 58380
+                  "top": 58360
                 },
                 "layer": "Metal1",
                 "shape_count": 5
@@ -457,7 +462,7 @@
               {
                 "bbox": {
                   "left": 4320,
-                  "bottom": 62600,
+                  "bottom": 62560,
                   "right": 97920,
                   "top": 65960
                 },
@@ -469,7 +474,7 @@
                   "left": 4320,
                   "bottom": 70120,
                   "right": 97920,
-                  "top": 73520
+                  "top": 73480
                 },
                 "layer": "Metal1",
                 "shape_count": 5
@@ -477,7 +482,7 @@
               {
                 "bbox": {
                   "left": 4320,
-                  "bottom": 77680,
+                  "bottom": 77720,
                   "right": 97920,
                   "top": 81080
                 },
@@ -487,9 +492,9 @@
               {
                 "bbox": {
                   "left": 4320,
-                  "bottom": 85280,
+                  "bottom": 85240,
                   "right": 97920,
-                  "top": 88600
+                  "top": 88500
                 },
                 "layer": "Metal1",
                 "shape_count": 5
@@ -497,7 +502,7 @@
               {
                 "bbox": {
                   "left": 4320,
-                  "bottom": 92800,
+                  "bottom": 92955,
                   "right": 97920,
                   "top": 96160
                 },
