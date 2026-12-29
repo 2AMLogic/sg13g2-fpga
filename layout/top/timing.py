@@ -50,8 +50,11 @@ def require(condition, message):
 
 
 def openroad(env, work):
-    proc = subprocess.run(["openroad", "-no_init", "-exit", "sta.tcl"], cwd=work, text=True, check=False,
-                          env={**os.environ, **env}, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    # The pinned openroad is a docker wrapper that passes no environment: the
+    # variables go into the script itself.
+    (work / "run.tcl").write_text("".join(f"set ::env({k}) {{{v}}}\n" for k, v in env.items()) + "source sta.tcl\n")
+    proc = subprocess.run(["openroad", "-no_init", "-exit", "run.tcl"], cwd=work, text=True, check=False,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if proc.returncode or "TIMING RUN COMPLETE" not in proc.stdout or re.search(r"^Error", proc.stdout, re.M):
         raise SystemExit(proc.stdout[-4000:])
     return proc.stdout.splitlines()
@@ -81,8 +84,18 @@ def portions(record, loader_record, top_json):
                                                     if c["net"] != wire["net"])
                 yield wire["net"], wire["resistance_ohm"], cap
 
+    # A bit of a declared bus keeps its index; any other escaped name is
+    # flattened the way netlist.py flattens it.
+    buses = {w for hi, _, w in netlist.module(loader_v, "cfg_loader")[1] if hi is not None}
     for raw, r, c in lumped(loader_record / "extract-parasitics.json"):
-        add(raw if raw in ports["cfg_loader"] else "ldr_" + re.sub(r"\W", "_", raw), "loader", [(r, c)])
+        bit = re.fullmatch(r"(\w+)\[\d+\]", raw)
+        if raw in ports["cfg_loader"]:
+            name = raw
+        elif bit and bit[1] in buses:
+            name = "ldr_" + raw
+        else:
+            name = "ldr_" + re.sub(r"\W", "_", raw)
+        add(name, "loader", [(r, c)])
     joins, models, _, _ = fabric_timing.read_inputs()
     for name, branches in fabric_timing.wire_model(fabric_timing.POSITIONS, models, joins, {}, False).items():
         add(name if name in ports["fabric_2x2"] else "fab_" + name, "fabric", branches)
@@ -187,10 +200,10 @@ def main():
             out = openroad({**env, "PHASE": "measure", "LIBERTY": lib(corner), "SPEF": "design.spef",
                             "ENDS": "ends.tsv"}, work)
             diag = out[out.index("ANNOTATION") + 1:]
-            diag = diag[:next(i for i, l in enumerate(diag) if l.startswith("PATH\t"))]
+            diag = diag[:diag.index("EXAMPLE_PATH_BEGIN")]
             rows = fabric_timing.rows(out, "PATH")
             got = {(r[0], r[2]) for r in rows if r[3] != "none"}
-            summary = {"annotation": [l for l in diag if "unannotated" in l]}
+            summary = {"annotation": [l.strip() for l in diag if l.strip()]}
             for side, check in (("max", "setup"), ("min", "hold")):
                 timed = [r for r in rows if r[2] == side and r[3] != "none"]
                 worst = min(timed, key=lambda r: float(r[4]))
@@ -208,6 +221,8 @@ def main():
                           for r in timed]
             require(got, f"{corner}: nothing timed")
             corners[corner] = summary
+            example = out[out.index("EXAMPLE_PATH_BEGIN") + 1:out.index("EXAMPLE_PATH_END")]
+            (record / f"timing-example-{corner}.txt").write_text("\n".join(example) + "\n")
         digest = hashlib.sha256((work / "design.spef").read_bytes()).hexdigest()
     (record / "timing-nets.tsv").write_text(
         "corner\tcheck\tnet\tend_pin\tstart_pin\tarrival_ns\tslack_ns\n" +

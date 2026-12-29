@@ -2,20 +2,56 @@
   "engine": "openroad",
   "netlist": "demo_2x2.v",
   "hdl_toplevel": "demo_2x2",
-  "pdk": {"cell_library": "sg13g2_stdcell", "corner": "typ_1p20V_25C"},
+  "pdk": {
+    "cell_library": "sg13g2_stdcell",
+    "corner": "typ_1p20V_25C"
+  },
   "floorplan": {
     "method": "explicit",
-    "die_area_um": [0, 0, 364.32, 579.6],
-    "core_area_um": [4.32, 3.78, 360.0, 574.56],
+    "die_area_um": [
+      0,
+      0,
+      364.32,
+      579.6
+    ],
+    "core_area_um": [
+      4.32,
+      3.78,
+      360.0,
+      574.56
+    ],
     "site": "CoreSite"
   },
-  "io": {"layer_h": "Metal3", "layer_v": "Metal2"},
-  "constraints": {"clock_port": "clk", "clock_period_ns": 20.0},
+  "io": {
+    "layer_h": "Metal3",
+    "layer_v": "Metal2"
+  },
+  "constraints": {
+    "clock_port": "clk",
+    "clock_period_ns": 20.0
+  },
   "macros": [
-    {"instance": "u_loader", "lef": "cfg_loader.lef", "gds": "cfg_loader.gds", "x_um": 40.32, "y_um": 40.32},
-    {"instance": "u_fabric", "lef": "fabric_2x2.lef", "gds": "fabric_2x2.gds", "x_um": 80.16, "y_um": 364.56}
+    {
+      "instance": "u_loader",
+      "lef": "cfg_loader.lef",
+      "gds": "cfg_loader.gds",
+      "x_um": 40.32,
+      "y_um": 40.32
+    },
+    {
+      "instance": "u_fabric",
+      "lef": "fabric_2x2.lef",
+      "gds": "fabric_2x2.gds",
+      "x_um": 80.16,
+      "y_um": 364.56
+    }
   ],
-  "library": {"route_layers": {"low": "Metal2", "high": "Metal5"}},
+  "library": {
+    "route_layers": {
+      "low": "Metal2",
+      "high": "Metal5"
+    }
+  },
   "seed": 1,
   "max_antenna_repair_iterations": 0,
   "target_stage": "route"

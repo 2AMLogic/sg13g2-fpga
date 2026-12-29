@@ -36,6 +36,10 @@ set launch [all_registers -clock_pins]
 # one loader period after the launching edge (setup) and that edge (hold).
 set_max_delay $::env(PERIOD) -from $launch -to $pins
 set_min_delay 0 -from $launch -to $pins
+# One path in full, so the record shows what an arrival includes.
+puts "EXAMPLE_PATH_BEGIN"
+report_checks -to [lindex $pins 0] -path_delay max -format full_clock_expanded -digits 4
+puts "EXAMPLE_PATH_END"
 foreach row $ends pin $pins {
     set net [lindex [split $row "\t"] 0]
     foreach side {max min} {

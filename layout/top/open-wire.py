@@ -18,7 +18,7 @@ gds, def_path, net, out = sys.argv[1:]
 text = open(def_path).read()
 units = float(re.search(r"UNITS DISTANCE MICRONS (\d+)", text)[1])
 nets = text[re.search(r"^NETS \d+ ;", text, re.M).end():text.index("END NETS")]
-name = re.escape(net.replace("[", "\\[").replace("]", "\\]"))
+name = re.escape(net)
 body = re.search(rf"^\s*- {name}\s(.*?);", nets, re.M | re.S)[1]
 segments = []
 for layer, points in re.findall(r"(?:ROUTED|NEW) (\w+) ((?:\( [^)]*\) ?)+)", body):

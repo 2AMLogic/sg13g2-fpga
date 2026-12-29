@@ -10,7 +10,9 @@ in the channel between the loader (below) and the fabric (above):
   * a TopMetal1 stub from every strap end of either macro to its supply's bar,
   * at each stub/bar crossing, the TopVia2 array copied from the loader's own
     strap crossings,
-  * a VDD and a VSS label on the bars.
+  * a VDD and a VSS label on the bars,
+  * a top-cell label on each loader pin whose port stays on the pad
+    (netlist.AT_PAD).
 
 It then checks that each macro in the output is the committed macro stream,
 shape for shape, at its placement.
@@ -23,6 +25,8 @@ import argparse
 import json
 
 import klayout.db as kdb
+
+import netlist
 
 TM1, TV2, TM2, TM2_LABEL = (126, 0), (133, 0), (134, 0), (134, 25)
 STRAP_W = 2.2
@@ -153,6 +157,22 @@ def main():
                                "loader_stubs": len(lower), "fabric_stubs": len(upper)}
         if not lower or (not upper and a.cut != net):
             raise SystemExit(f"{net}: {len(lower)} loader and {len(upper)} fabric strap ends")
+    # Ports on the loader's pads: its own pin labels, repeated in the top cell.
+    src = kdb.Layout()
+    src.read(a.loader)
+    pads = {}
+    for li in src.layer_indexes():
+        info = src.get_info(li)
+        if info.datatype != 25:
+            continue
+        for s in src.top_cell().shapes(li).each():
+            if s.is_text() and s.text.string.split("[")[0] in netlist.AT_PAD:
+                pads[s.text.string] = (info.layer, info.datatype, s.text.trans.disp.x + lx, s.text.trans.disp.y + ly0)
+    if len(pads) != 32:
+        raise SystemExit(f"{len(pads)} pad ports found on the loader, expected 32")
+    for name, (layer, datatype, x, y) in sorted(pads.items()):
+        top.shapes(ly.layer(layer, datatype)).insert(kdb.Text(name, kdb.Trans(kdb.Vector(x, y))))
+    report["pad_ports"] = {n: [x * ly.dbu, y * ly.dbu] for n, (_, _, x, y) in sorted(pads.items())}
     opt = kdb.SaveLayoutOptions()
     opt.gds2_write_timestamps = False
     ly.write(a.out, opt)
@@ -161,7 +181,7 @@ def main():
         with open(a.report, "w") as fh:
             json.dump(report, fh, indent=1)
             fh.write("\n")
-    print(json.dumps(report))
+    print(json.dumps({k: v for k, v in report.items() if k != "pad_ports"}))
 
 
 main()

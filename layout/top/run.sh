@@ -8,7 +8,12 @@
 # Usage: layout/top/run.sh
 # Env: KLT=<klt command> (default: klt; it must run the flow/toolchain.json
 #      KLayout engine), LOADER_RECORD / FABRIC_RECORD (repo-relative record
-#      directories), RECORD_ID to override.
+#      directories), RECORD_ID to override, KLT_ERC=<klt command> for `klt erc`.
+# `klt erc` alone runs under a later klt than the other steps: the pinned
+# release holds every gate to the no-diode antenna limit, and the PDK's limit
+# for a net with a connected diffusion (here the loader's drivers) arrived with
+# klayout-tools#11761. The pinned release's verdict is recorded beside it
+# (erc-pinned.json) and does not decide the run.
 # Records: layout/top/records/<id>/ (append-only, never overwritten).
 # Exit: 0 only when every step passes, every negative control fails as it
 # must, and the frame stream test passes on the LVS reference netlist.
@@ -27,6 +32,8 @@ KLT_PY=${KLT_PY:-uvx --from klayout=="$EXPECTED_KLAYOUT" python}
 PDK=ihp-sg13g2
 PDK_ROOT=$($KLT pdk find --pdk "$PDK" --format json | jq -er .root) || { echo "no SG13G2 PDK" >&2; exit 2; }
 export PDK_ROOT PDK
+KLT_ERC=${KLT_ERC:-uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@bd9b48408a33b82d6c2d95ffb8a5f298570ae40b --with klayout==$EXPECTED_KLAYOUT klt}
+(KLT=$KLT_ERC klt_engine_gate "layout/top/run.sh" KLT_ERC) || exit $?
 
 LOADER_RECORD=${LOADER_RECORD:-layout/loader/records/20261229T113832Z-87231f0}
 FABRIC_RECORD=${FABRIC_RECORD:-layout/fabric-2x2/records/20261225-db589e1}
@@ -102,11 +109,16 @@ lvs() {
 }
 lvs extract lvs "$REC/demo_2x2.gate.spice" "$GDS" "$REC/demo_2x2.lvs.v" || fail "lvs"
 [[ $(jq -r .status "$REC/lvs.json") == match ]] || fail "lvs is not match"
-erc() { $KLT erc "$1" layout/top/requests/erc-spec.json --top demo_2x2 --deck sg13g2 --pdk "$PDK" --format json; }
-step erc erc "$GDS"
-[[ $(jq -r .erc_status "$REC/erc.json") == clean ]] || fail "erc is not clean"
+erc() { # <klt command> <stream>
+  $1 erc "$2" layout/top/requests/erc-spec.json --top demo_2x2 --deck sg13g2 --pdk "$PDK" --format json
+}
+step erc erc "$KLT_ERC" "$GDS"
+step erc-pinned erc "$KLT" "$GDS"
+jq -e '.erc_status == "clean" and ([.gates[] | select(.antenna_verdict == "violate")] | length == 0)' \
+  "$REC/erc.json" >/dev/null || fail "erc reports a supply or antenna violation"
 for c in drc lvs erc; do
-  $KLT "$c" --check "$REC/$c.json" >"$REC/$c.check.txt" 2>&1; rc=$?
+  tool=$KLT; [[ $c == erc ]] && tool=$KLT_ERC
+  $tool "$c" --check "$REC/$c.json" >"$REC/$c.check.txt" 2>&1; rc=$?
   echo "$rc" >"$REC/$c.check.rc"; echo "== $c --check: exit $rc"
   [[ $rc -eq 0 ]] || fail "$c --check"
 done
@@ -123,7 +135,7 @@ lvs control/swap-extract control/swap-lvs "$B/swap.gate.spice" "$GDS" "$REC/cont
 [[ $(jq -r .status "$REC/control/swap-lvs.json") == mismatch ]] || fail "LVS did not report the swapped wires"
 $KLT_PY "$HERE/stitch.py" "$ROUTED" "$LOADER_GDS" "$FABRIC_GDS" "$B/place-and-route.json" "$B/cut.gds" \
   --cut VDD --report "$REC/control/cut-stitch.json" >/dev/null || die "cut stitch"
-step control/cut-erc erc "$B/cut.gds"
+step control/cut-erc erc "$KLT_ERC" "$B/cut.gds"
 jq -e '.erc_status != "clean" and ([.. | strings | select(. == "erc.expected_short_missing")] | length > 0)' \
   "$REC/control/cut-erc.json" >/dev/null || fail "the supply check did not report the cut supply"
 

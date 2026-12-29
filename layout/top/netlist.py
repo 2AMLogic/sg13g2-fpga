@@ -9,6 +9,8 @@ either macro is a top-level port of the same name. From it:
   demo_2x2.lvs.v  flat: each macro's committed gate-level netlist inlined once
                   and wired by the connection list (the LVS reference, and the
                   netlist the frame stream test and STA run on)
+The place-and-route netlist leaves out the ports in AT_PAD; the reference has
+them.
   links.json      the 632 connections
 
 Usage: netlist.py <loader.routed.v> <fabric.lvs.v> <outdir> [--swap A B]
@@ -23,6 +25,11 @@ from pathlib import Path
 TOP = "demo_2x2"
 TILES = ("x1y1", "x2y1", "x1y2", "x2y2")
 CFG_BITS = 158
+#: Ports that stay on the loader's own pin pads: place-and-route draws no wire
+#: for them (stitch.py labels them in the top cell). A wire from a die edge to
+#: these pads puts some of the loader's input gates over the antenna limit, and
+#: an input port has no diffusion on the net to earn a higher one.
+AT_PAD = ("word",)
 LINKS = [f"{t}_cfg[{i}]" for t in TILES for i in range(CFG_BITS)]
 
 DECL = re.compile(r"^\s*(input|output|wire)\s+(?:\[(\d+):(\d+)\]\s*)?(\\\S+\s|\w+)\s*;")
@@ -57,7 +64,7 @@ def top_ports(macros):
     return out
 
 
-def header(ports, cfg_wires=True):
+def header(ports):
     lines = [f"module {TOP} ({', '.join(ports)});"]
     for name, (direction, rng) in ports.items():
         lines.append(f"  {direction} {'' if rng is None else f'[{rng[0]}:{rng[1]}] '}{name};")
@@ -140,9 +147,9 @@ def main():
     ports = top_ports([loader, fabric])
     a.outdir.mkdir(parents=True, exist_ok=True)
 
-    hier = header(ports)
+    hier = header({n: p for n, p in ports.items() if n not in AT_PAD})
     for inst, cell, parsed in (("u_loader", "cfg_loader", loader), ("u_fabric", "fabric_2x2", fabric)):
-        conns = ",\n".join(f"    .{n}({n})" for n in parsed[0])
+        conns = ",\n".join(f"    .{n}({n})" for n in parsed[0] if n not in AT_PAD)
         hier.append(f"  {cell} {inst} (\n{conns});")
     (a.outdir / f"{TOP}.v").write_text("\n".join(hier + ["endmodule", ""]))
 

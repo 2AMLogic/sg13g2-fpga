@@ -66,6 +66,7 @@ verdicts = {}
 for g in gates:
     verdicts[g["antenna_verdict"]] = verdicts.get(g["antenna_verdict"], 0) + 1
 
+pinned = load("erc-pinned.json")
 status = lambda n: load(n)["status"] if (rec / n).exists() else None  # noqa: E731
 summary = {
     "record": rec.name, "issue": 250, "top": "demo_2x2",
@@ -79,6 +80,11 @@ summary = {
             "antenna_verdicts": verdicts, "finding_count": erc["erc_finding_count"],
             "antenna_tables_omitted": erc.get("antenna_tables_omitted"),
             "coverage": erc.get("erc_coverage"),
+            "klt": erc["provenance"].get("klt_version"),
+            "pinned_release_without_diode_credit": {
+                "klt": pinned["provenance"].get("klt_version"), "status": pinned["status"],
+                "erc_status": pinned["erc_status"],
+                "gates_over_limit": sum(g["antenna_verdict"] == "violate" for g in pinned["gates"])},
             "supply_islands": {n["name"]: n["matched_islands"] for n in erc["nets"]},
             "cfg_links_with_only_graded_gates": sum(
                 1 for n in links if by_label.get(n) and set(by_label[n]) <= {"pass", "violate"})},
