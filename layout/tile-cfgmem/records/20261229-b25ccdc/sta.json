@@ -1,0 +1,5416 @@
+{
+  "schema_version": 2,
+  "engine": "openroad",
+  "engine_version": "26Q3-1510-g6cb3f2b704",
+  "hdl_toplevel": "logic_tile_cfg_latch",
+  "status": "ok",
+  "def_path": {
+    "path": null,
+    "scope": "external"
+  },
+  "verilog_path": null,
+  "geometry_source": "routed",
+  "wire_load_model": null,
+  "wire_load_mode": null,
+  "macros": [],
+  "blackboxed_cells": [],
+  "clock_mode": "propagated",
+  "clock_targets": {
+    "clocks": [
+      {
+        "port": "clk",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[0]",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[1]",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[2]",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[3]",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[4]",
+        "period_ns": 20.0
+      }
+    ],
+    "clock_groups": [
+      [
+        "clk"
+      ],
+      [
+        "FrameStrobe[0]",
+        "FrameStrobe[1]",
+        "FrameStrobe[2]",
+        "FrameStrobe[3]",
+        "FrameStrobe[4]"
+      ]
+    ]
+  },
+  "clock_uncertainty": {
+    "applied": false
+  },
+  "clock_transition": {
+    "applied": false
+  },
+  "timing_derate": {
+    "applied": false
+  },
+  "spef_path": {
+    "path": null,
+    "scope": "external"
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.12",
+    "pdk": {
+      "name": "ihp-sg13g2",
+      "source": "PDK_ROOT environment variable",
+      "version": "fetched:0.3.0",
+      "install": {
+        "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
+        "version": "0.3.0",
+        "via": "artifact-broker",
+        "synced": "2026-12-26T06:20:24Z"
+      },
+      "store_layout": "flat"
+    },
+    "deck": null,
+    "input": {
+      "content_hash": "sha256:220ca447347e5b4750bfca618125d7913e464dabe03942611fff4e7acb1de528",
+      "role": "layout"
+    }
+  },
+  "corners": [
+    {
+      "corner": "slow_1p08V_125C",
+      "engine_log": {
+        "invocation_id": "8ce0b4f47892485685ab155c2e3d4154",
+        "script_name": "sta_logic_tile_cfg_latch__slow_1p08V_125C.tcl",
+        "script_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/sta_logic_tile_cfg_latch__slow_1p08V_125C.tcl",
+          "scope": "repo"
+        },
+        "script_sha256": "7d3bbb1795256c90550ab9c4b9fd4c828ad80952d3937932f7f4c26c9918c8be",
+        "metrics_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/logic_tile_cfg_latch__slow_1p08V_125C_metrics.json",
+          "scope": "repo"
+        },
+        "argv": [
+          "openroad",
+          "-no_init",
+          "-exit",
+          "-metrics",
+          "flow/build/tile-cfgmem/.klt/sta/logic_tile_cfg_latch__slow_1p08V_125C_metrics.json",
+          "flow/build/tile-cfgmem/.klt/sta/sta_logic_tile_cfg_latch__slow_1p08V_125C.tcl"
+        ],
+        "env_overrides": {
+          "KLT_OPENROAD_INVOCATION_ID": "8ce0b4f47892485685ab155c2e3d4154",
+          "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/8ce0b4f47892485685ab155c2e3d4154/container.cid"
+        },
+        "outcome": "exited",
+        "returncode": 0,
+        "container_id": "0690e4a1e16e51d43bf3265471b2208611a1e9528885403d6023a572a7b555d2",
+        "directory": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/8ce0b4f47892485685ab155c2e3d4154",
+          "scope": "repo"
+        },
+        "stdout_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/8ce0b4f47892485685ab155c2e3d4154/stdout.log",
+          "scope": "repo"
+        },
+        "stderr_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/8ce0b4f47892485685ab155c2e3d4154/stderr.log",
+          "scope": "repo"
+        },
+        "metadata_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/8ce0b4f47892485685ab155c2e3d4154/invocation.json",
+          "scope": "repo"
+        },
+        "retention_errors": []
+      },
+      "worst_slack_ns": 0,
+      "total_negative_slack_ns": 0,
+      "worst_hold_slack_ns": 0.25648,
+      "total_negative_hold_slack_ns": 0,
+      "fmax_mhz": 383.197,
+      "timing_status": "constrained",
+      "constraint_completeness": {
+        "status": "complete",
+        "unconstrained_endpoints": {
+          "status": "ok",
+          "count": 0,
+          "sample": [],
+          "truncated": false,
+          "reason": null
+        },
+        "unclocked_registers": {
+          "status": "ok",
+          "count": 0,
+          "sample": [],
+          "truncated": false,
+          "reason": null
+        },
+        "sample_limit": 20
+      },
+      "liberty_warnings": {
+        "count": 0,
+        "by_code": {
+          "STA-1253": 0,
+          "STA-1311": 0
+        },
+        "sample": [],
+        "sample_limit": 5,
+        "truncated": false
+      },
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "worst_setup_path": {
+        "status": "ok",
+        "check_type": "latch_setup",
+        "engine_check_role": "latch setup",
+        "startpoint": "FrameData[0]",
+        "endpoint": "u_store/_126_/D",
+        "slack_ns": 0.0,
+        "consistent_with_aggregate": true,
+        "reason": null
+      },
+      "worst_hold_path": {
+        "status": "ok",
+        "check_type": "hold",
+        "engine_check_role": "hold",
+        "startpoint": "e_in[0]",
+        "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+        "slack_ns": 0.25648,
+        "consistent_with_aggregate": true,
+        "reason": null
+      },
+      "worst_paths_by_group": {
+        "status": "ok",
+        "reason": null,
+        "setup": [
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_094_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_062_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_030_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_000_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.39037
+          }
+        ],
+        "hold": [
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.25648
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 5.06131
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_094_/D",
+            "slack_ns": 5.06131
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_062_/D",
+            "slack_ns": 5.06131
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_030_/D",
+            "slack_ns": 5.06131
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_000_/D",
+            "slack_ns": 5.06131
+          }
+        ]
+      },
+      "clock_skew_ns": 0,
+      "estimated_power_mw": 0.2671,
+      "power_basis": {
+        "activity_source": "engine_default",
+        "activity": null,
+        "duty": null,
+        "parasitics": "spef_annotated"
+      },
+      "port_paths": {
+        "FrameData[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[1]",
+            "endpoint": "u_store/_127_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[1]",
+            "endpoint": "u_store/_127_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_128_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_128_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[3]",
+            "endpoint": "u_store/_129_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[3]",
+            "endpoint": "u_store/_129_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[4]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[4]",
+            "endpoint": "u_store/_130_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[4]",
+            "endpoint": "u_store/_130_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[5]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[5]",
+            "endpoint": "u_store/_131_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[5]",
+            "endpoint": "u_store/_131_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[6]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[6]",
+            "endpoint": "u_store/_132_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[6]",
+            "endpoint": "u_store/_132_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[7]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[7]",
+            "endpoint": "u_store/_133_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[7]",
+            "endpoint": "u_store/_133_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[8]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[8]",
+            "endpoint": "u_store/_134_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[8]",
+            "endpoint": "u_store/_134_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[9]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[9]",
+            "endpoint": "u_store/_135_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[9]",
+            "endpoint": "u_store/_135_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[10]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[10]",
+            "endpoint": "u_store/_136_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[10]",
+            "endpoint": "u_store/_136_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[11]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[11]",
+            "endpoint": "u_store/_137_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[11]",
+            "endpoint": "u_store/_137_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[12]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[12]",
+            "endpoint": "u_store/_138_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[12]",
+            "endpoint": "u_store/_138_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[13]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[13]",
+            "endpoint": "u_store/_139_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[13]",
+            "endpoint": "u_store/_139_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[14]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[14]",
+            "endpoint": "u_store/_140_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[14]",
+            "endpoint": "u_store/_140_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[15]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[15]",
+            "endpoint": "u_store/_141_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[15]",
+            "endpoint": "u_store/_141_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[16]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[16]",
+            "endpoint": "u_store/_142_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[16]",
+            "endpoint": "u_store/_142_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[17]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[17]",
+            "endpoint": "u_store/_143_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[17]",
+            "endpoint": "u_store/_143_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[18]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[18]",
+            "endpoint": "u_store/_144_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[18]",
+            "endpoint": "u_store/_144_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[19]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[19]",
+            "endpoint": "u_store/_145_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[19]",
+            "endpoint": "u_store/_145_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[20]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[20]",
+            "endpoint": "u_store/_146_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[20]",
+            "endpoint": "u_store/_146_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[21]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[21]",
+            "endpoint": "u_store/_147_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[21]",
+            "endpoint": "u_store/_147_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[22]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[22]",
+            "endpoint": "u_store/_148_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[22]",
+            "endpoint": "u_store/_148_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[23]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[23]",
+            "endpoint": "u_store/_149_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[23]",
+            "endpoint": "u_store/_149_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[24]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[24]",
+            "endpoint": "u_store/_150_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[24]",
+            "endpoint": "u_store/_150_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[25]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[25]",
+            "endpoint": "u_store/_151_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[25]",
+            "endpoint": "u_store/_151_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[26]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[26]",
+            "endpoint": "u_store/_152_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[26]",
+            "endpoint": "u_store/_152_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[27]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[27]",
+            "endpoint": "u_store/_153_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[27]",
+            "endpoint": "u_store/_153_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[28]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[28]",
+            "endpoint": "u_store/_154_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[28]",
+            "endpoint": "u_store/_154_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[29]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[29]",
+            "endpoint": "u_store/_155_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[29]",
+            "endpoint": "u_store/_155_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[30]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[30]",
+            "endpoint": "u_store/_156_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[30]",
+            "endpoint": "u_store/_156_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[31]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[31]",
+            "endpoint": "u_store/_157_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[31]",
+            "endpoint": "u_store/_157_/D",
+            "slack_ns": 5.06131,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.40217,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.26742,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.67193,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.29325,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.12724,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.29485,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[3]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.95793,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.29525,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.41345,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.25648,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.66789,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.2971,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.12338,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.2987,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 17.96276,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.2991,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.39037,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.27826,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.65068,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.31263,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.10775,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.31422,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 17.94675,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.31465,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.4,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.269,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.6482,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.31493,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.10543,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.31652,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 17.94436,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.31695,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 17.39176,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 0.37684,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 17.39037,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "w_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 0.37937,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[2]",
+            "slack_ns": 17.63331,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[2]",
+            "endpoint": "n_out[2]",
+            "slack_ns": 0.39156,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[3]",
+            "slack_ns": 17.39773,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[3]",
+            "endpoint": "n_out[3]",
+            "slack_ns": 0.36741,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[0]",
+            "slack_ns": 17.66704,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[0]",
+            "slack_ns": 0.36004,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[1]",
+            "slack_ns": 17.6957,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[1]",
+            "endpoint": "e_out[1]",
+            "slack_ns": 0.33693,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[2]",
+            "slack_ns": 17.69121,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "e_out[2]",
+            "slack_ns": 0.35549,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[3]",
+            "slack_ns": 17.68492,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[3]",
+            "endpoint": "e_out[3]",
+            "slack_ns": 0.35466,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[0]",
+            "slack_ns": 17.63117,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "s_out[0]",
+            "slack_ns": 0.35803,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[1]",
+            "slack_ns": 17.65684,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[1]",
+            "endpoint": "s_out[1]",
+            "slack_ns": 0.32656,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[2]",
+            "slack_ns": 17.65768,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "s_out[2]",
+            "slack_ns": 0.35824,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[3]",
+            "slack_ns": 17.64917,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[3]",
+            "endpoint": "s_out[3]",
+            "slack_ns": 0.33857,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[0]",
+            "slack_ns": 17.66317,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "w_out[0]",
+            "slack_ns": 0.31827,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[1]",
+            "slack_ns": 17.4082,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[1]",
+            "endpoint": "w_out[1]",
+            "slack_ns": 0.33165,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[2]",
+            "slack_ns": 17.42921,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "w_out[2]",
+            "slack_ns": 0.35148,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[3]",
+            "slack_ns": 17.40381,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[3]",
+            "endpoint": "w_out[3]",
+            "slack_ns": 0.35483,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        }
+      },
+      "spef_annotation": {
+        "nets_annotated": 417,
+        "nets_total": 417,
+        "design_nets_annotated": 417,
+        "design_nets_total": 417,
+        "design_nets_missing_sample": [],
+        "reader_warning_count": 0,
+        "reader_warning_sample": [],
+        "unannotated_driver_count": 0,
+        "partially_unannotated_driver_count": 52,
+        "floating_driver_count": 0,
+        "floating_driver_sample": [],
+        "unannotated_driver_sample": [],
+        "unannotated_driver_detail": [],
+        "partially_unannotated_driver_sample": [
+          "FrameData[0]",
+          "ANTENNA_1/A",
+          "ANTENNA_2/A",
+          "ANTENNA_3/A",
+          "ANTENNA_4/A",
+          "ANTENNA_5/A",
+          "FrameData_O[0]",
+          "u_store/_030_/D",
+          "u_store/_062_/D",
+          "u_store/_094_/D",
+          "u_store/_126_/D",
+          "FrameData[10]",
+          "FrameData_O[10]",
+          "u_store/_008_/D",
+          "u_store/_040_/D",
+          "u_store/_072_/D",
+          "u_store/_104_/D",
+          "u_store/_136_/D",
+          "FrameData[11]",
+          "FrameData_O[11]"
+        ],
+        "delay_changed": true,
+        "annotation_complete": true,
+        "annotation_warning": null
+      },
+      "electrical_checks": {
+        "parasitics_source": "spef",
+        "max_transition": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "net_count": 0,
+          "worst_excess": null,
+          "worst_pin": null
+        },
+        "max_capacitance": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "pF",
+          "violation_count": 0,
+          "net_count": 0,
+          "worst_excess": null,
+          "worst_pin": null
+        },
+        "min_pulse_width": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        },
+        "min_period": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        }
+      },
+      "clock_propagation": {
+        "clock_sinks": 4,
+        "max_network_latency_ns": 0.198674,
+        "clock_sinks_sample": [
+          "u_tile/g_slice[1].u_slice/_18_/CLK",
+          "u_tile/g_slice[0].u_slice/_18_/CLK"
+        ]
+      },
+      "sdf": null,
+      "deck": {
+        "name": "sg13g2_stdcell__slow_1p08V_125C",
+        "content_hash": "sha256:1ac6a0301184b3a8aa1a4a01910967f624c8e869517777f529985f11f04588c3",
+        "released": false,
+        "path": {
+          "path": null,
+          "scope": "external"
+        }
+      }
+    },
+    {
+      "corner": "typ_1p20V_25C",
+      "engine_log": {
+        "invocation_id": "a6aa2f065c71499e9f311ba35d80a950",
+        "script_name": "sta_logic_tile_cfg_latch__typ_1p20V_25C.tcl",
+        "script_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/sta_logic_tile_cfg_latch__typ_1p20V_25C.tcl",
+          "scope": "repo"
+        },
+        "script_sha256": "ec137e464f3fd563f989fd54aeb30edd13e74bf19c32ee09e9318a4034c15b98",
+        "metrics_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/logic_tile_cfg_latch__typ_1p20V_25C_metrics.json",
+          "scope": "repo"
+        },
+        "argv": [
+          "openroad",
+          "-no_init",
+          "-exit",
+          "-metrics",
+          "flow/build/tile-cfgmem/.klt/sta/logic_tile_cfg_latch__typ_1p20V_25C_metrics.json",
+          "flow/build/tile-cfgmem/.klt/sta/sta_logic_tile_cfg_latch__typ_1p20V_25C.tcl"
+        ],
+        "env_overrides": {
+          "KLT_OPENROAD_INVOCATION_ID": "a6aa2f065c71499e9f311ba35d80a950",
+          "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/a6aa2f065c71499e9f311ba35d80a950/container.cid"
+        },
+        "outcome": "exited",
+        "returncode": 0,
+        "container_id": "ef1e9f50bd6a4401b50caff8eec9248c7ebc2a5d4dfa63dbc365afd3c186451c",
+        "directory": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/a6aa2f065c71499e9f311ba35d80a950",
+          "scope": "repo"
+        },
+        "stdout_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/a6aa2f065c71499e9f311ba35d80a950/stdout.log",
+          "scope": "repo"
+        },
+        "stderr_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/a6aa2f065c71499e9f311ba35d80a950/stderr.log",
+          "scope": "repo"
+        },
+        "metadata_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/a6aa2f065c71499e9f311ba35d80a950/invocation.json",
+          "scope": "repo"
+        },
+        "retention_errors": []
+      },
+      "worst_slack_ns": 0,
+      "total_negative_slack_ns": 0,
+      "worst_hold_slack_ns": 0.15987,
+      "total_negative_hold_slack_ns": 0,
+      "fmax_mhz": 612.856,
+      "timing_status": "constrained",
+      "constraint_completeness": {
+        "status": "complete",
+        "unconstrained_endpoints": {
+          "status": "ok",
+          "count": 0,
+          "sample": [],
+          "truncated": false,
+          "reason": null
+        },
+        "unclocked_registers": {
+          "status": "ok",
+          "count": 0,
+          "sample": [],
+          "truncated": false,
+          "reason": null
+        },
+        "sample_limit": 20
+      },
+      "liberty_warnings": {
+        "count": 0,
+        "by_code": {
+          "STA-1253": 0,
+          "STA-1311": 0
+        },
+        "sample": [],
+        "sample_limit": 5,
+        "truncated": false
+      },
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "worst_setup_path": {
+        "status": "ok",
+        "check_type": "latch_setup",
+        "engine_check_role": "latch setup",
+        "startpoint": "FrameData[0]",
+        "endpoint": "u_store/_126_/D",
+        "slack_ns": 0.0,
+        "consistent_with_aggregate": true,
+        "reason": null
+      },
+      "worst_hold_path": {
+        "status": "ok",
+        "check_type": "hold",
+        "engine_check_role": "hold",
+        "startpoint": "e_in[0]",
+        "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+        "slack_ns": 0.15987,
+        "consistent_with_aggregate": true,
+        "reason": null
+      },
+      "worst_paths_by_group": {
+        "status": "ok",
+        "reason": null,
+        "setup": [
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_094_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_062_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_030_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_000_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.3683
+          }
+        ],
+        "hold": [
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.15987
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 5.03689
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_094_/D",
+            "slack_ns": 5.03689
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_062_/D",
+            "slack_ns": 5.03689
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_030_/D",
+            "slack_ns": 5.03689
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_000_/D",
+            "slack_ns": 5.03689
+          }
+        ]
+      },
+      "clock_skew_ns": 0,
+      "estimated_power_mw": 0.3316,
+      "power_basis": {
+        "activity_source": "engine_default",
+        "activity": null,
+        "duty": null,
+        "parasitics": "spef_annotated"
+      },
+      "port_paths": {
+        "FrameData[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[1]",
+            "endpoint": "u_store/_127_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[1]",
+            "endpoint": "u_store/_127_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_128_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_128_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[3]",
+            "endpoint": "u_store/_129_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[3]",
+            "endpoint": "u_store/_129_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[4]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[4]",
+            "endpoint": "u_store/_130_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[4]",
+            "endpoint": "u_store/_130_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[5]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[5]",
+            "endpoint": "u_store/_131_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[5]",
+            "endpoint": "u_store/_131_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[6]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[6]",
+            "endpoint": "u_store/_132_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[6]",
+            "endpoint": "u_store/_132_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[7]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[7]",
+            "endpoint": "u_store/_133_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[7]",
+            "endpoint": "u_store/_133_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[8]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[8]",
+            "endpoint": "u_store/_134_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[8]",
+            "endpoint": "u_store/_134_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[9]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[9]",
+            "endpoint": "u_store/_135_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[9]",
+            "endpoint": "u_store/_135_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[10]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[10]",
+            "endpoint": "u_store/_136_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[10]",
+            "endpoint": "u_store/_136_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[11]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[11]",
+            "endpoint": "u_store/_137_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[11]",
+            "endpoint": "u_store/_137_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[12]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[12]",
+            "endpoint": "u_store/_138_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[12]",
+            "endpoint": "u_store/_138_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[13]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[13]",
+            "endpoint": "u_store/_139_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[13]",
+            "endpoint": "u_store/_139_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[14]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[14]",
+            "endpoint": "u_store/_140_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[14]",
+            "endpoint": "u_store/_140_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[15]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[15]",
+            "endpoint": "u_store/_141_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[15]",
+            "endpoint": "u_store/_141_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[16]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[16]",
+            "endpoint": "u_store/_142_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[16]",
+            "endpoint": "u_store/_142_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[17]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[17]",
+            "endpoint": "u_store/_143_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[17]",
+            "endpoint": "u_store/_143_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[18]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[18]",
+            "endpoint": "u_store/_144_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[18]",
+            "endpoint": "u_store/_144_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[19]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[19]",
+            "endpoint": "u_store/_145_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[19]",
+            "endpoint": "u_store/_145_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[20]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[20]",
+            "endpoint": "u_store/_146_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[20]",
+            "endpoint": "u_store/_146_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[21]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[21]",
+            "endpoint": "u_store/_147_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[21]",
+            "endpoint": "u_store/_147_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[22]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[22]",
+            "endpoint": "u_store/_148_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[22]",
+            "endpoint": "u_store/_148_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[23]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[23]",
+            "endpoint": "u_store/_149_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[23]",
+            "endpoint": "u_store/_149_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[24]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[24]",
+            "endpoint": "u_store/_150_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[24]",
+            "endpoint": "u_store/_150_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[25]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[25]",
+            "endpoint": "u_store/_151_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[25]",
+            "endpoint": "u_store/_151_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[26]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[26]",
+            "endpoint": "u_store/_152_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[26]",
+            "endpoint": "u_store/_152_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[27]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[27]",
+            "endpoint": "u_store/_153_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[27]",
+            "endpoint": "u_store/_153_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[28]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[28]",
+            "endpoint": "u_store/_154_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[28]",
+            "endpoint": "u_store/_154_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[29]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[29]",
+            "endpoint": "u_store/_155_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[29]",
+            "endpoint": "u_store/_155_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[30]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[30]",
+            "endpoint": "u_store/_156_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[30]",
+            "endpoint": "u_store/_156_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[31]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[31]",
+            "endpoint": "u_store/_157_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[31]",
+            "endpoint": "u_store/_157_/D",
+            "slack_ns": 5.03689,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.37425,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.16513,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.55089,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.18367,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.82045,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.18522,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 18.71704,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.18488,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.37966,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.15987,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.54894,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.18578,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.81831,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.18732,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 18.7148,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.18699,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.3683,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.17054,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.53951,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.19387,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.81013,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.19541,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 18.7063,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.1951,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.37304,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.16594,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.53733,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.19594,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.80806,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.19748,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 18.70425,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.19717,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 18.36916,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 0.23492,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.3683,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "w_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 0.23657,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[2]",
+            "slack_ns": 18.52047,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[2]",
+            "endpoint": "n_out[2]",
+            "slack_ns": 0.24239,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[3]",
+            "slack_ns": 18.37286,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[3]",
+            "endpoint": "n_out[3]",
+            "slack_ns": 0.22887,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[0]",
+            "slack_ns": 18.5403,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[0]",
+            "slack_ns": 0.2242,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[1]",
+            "slack_ns": 18.55835,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[1]",
+            "endpoint": "e_out[1]",
+            "slack_ns": 0.20948,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[2]",
+            "slack_ns": 18.55586,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "e_out[2]",
+            "slack_ns": 0.21939,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[3]",
+            "slack_ns": 18.5513,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[3]",
+            "endpoint": "e_out[3]",
+            "slack_ns": 0.22059,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[0]",
+            "slack_ns": 18.51853,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "s_out[0]",
+            "slack_ns": 0.22275,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[1]",
+            "slack_ns": 18.53502,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[1]",
+            "endpoint": "s_out[1]",
+            "slack_ns": 0.20286,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[2]",
+            "slack_ns": 18.53492,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "s_out[2]",
+            "slack_ns": 0.22101,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[3]",
+            "slack_ns": 18.52969,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[3]",
+            "endpoint": "s_out[3]",
+            "slack_ns": 0.21045,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[0]",
+            "slack_ns": 18.53839,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "w_out[0]",
+            "slack_ns": 0.19759,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[1]",
+            "slack_ns": 18.37903,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[1]",
+            "endpoint": "w_out[1]",
+            "slack_ns": 0.20539,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[2]",
+            "slack_ns": 18.39283,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "w_out[2]",
+            "slack_ns": 0.21687,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[3]",
+            "slack_ns": 18.37612,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[3]",
+            "endpoint": "w_out[3]",
+            "slack_ns": 0.22047,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        }
+      },
+      "spef_annotation": {
+        "nets_annotated": 417,
+        "nets_total": 417,
+        "design_nets_annotated": 417,
+        "design_nets_total": 417,
+        "design_nets_missing_sample": [],
+        "reader_warning_count": 0,
+        "reader_warning_sample": [],
+        "unannotated_driver_count": 0,
+        "partially_unannotated_driver_count": 52,
+        "floating_driver_count": 0,
+        "floating_driver_sample": [],
+        "unannotated_driver_sample": [],
+        "unannotated_driver_detail": [],
+        "partially_unannotated_driver_sample": [
+          "FrameData[0]",
+          "ANTENNA_1/A",
+          "ANTENNA_2/A",
+          "ANTENNA_3/A",
+          "ANTENNA_4/A",
+          "ANTENNA_5/A",
+          "FrameData_O[0]",
+          "u_store/_030_/D",
+          "u_store/_062_/D",
+          "u_store/_094_/D",
+          "u_store/_126_/D",
+          "FrameData[10]",
+          "FrameData_O[10]",
+          "u_store/_008_/D",
+          "u_store/_040_/D",
+          "u_store/_072_/D",
+          "u_store/_104_/D",
+          "u_store/_136_/D",
+          "FrameData[11]",
+          "FrameData_O[11]"
+        ],
+        "delay_changed": true,
+        "annotation_complete": true,
+        "annotation_warning": null
+      },
+      "electrical_checks": {
+        "parasitics_source": "spef",
+        "max_transition": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "net_count": 0,
+          "worst_excess": null,
+          "worst_pin": null
+        },
+        "max_capacitance": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "pF",
+          "violation_count": 0,
+          "net_count": 0,
+          "worst_excess": null,
+          "worst_pin": null
+        },
+        "min_pulse_width": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        },
+        "min_period": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        }
+      },
+      "clock_propagation": {
+        "clock_sinks": 4,
+        "max_network_latency_ns": 0.128852,
+        "clock_sinks_sample": [
+          "u_tile/g_slice[1].u_slice/_18_/CLK",
+          "u_tile/g_slice[0].u_slice/_18_/CLK"
+        ]
+      },
+      "sdf": null,
+      "deck": {
+        "name": "sg13g2_stdcell__typ_1p20V_25C",
+        "content_hash": "sha256:7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+        "released": false,
+        "path": {
+          "path": null,
+          "scope": "external"
+        }
+      }
+    },
+    {
+      "corner": "fast_1p32V_m40C",
+      "engine_log": {
+        "invocation_id": "190a33c9bf1a485ea113c63baa0e9f83",
+        "script_name": "sta_logic_tile_cfg_latch__fast_1p32V_m40C.tcl",
+        "script_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/sta_logic_tile_cfg_latch__fast_1p32V_m40C.tcl",
+          "scope": "repo"
+        },
+        "script_sha256": "c0d67012c7d4bad9a203b4e7692e20f9aa3b6cfe349a60ad8c2dae92f95280bc",
+        "metrics_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/logic_tile_cfg_latch__fast_1p32V_m40C_metrics.json",
+          "scope": "repo"
+        },
+        "argv": [
+          "openroad",
+          "-no_init",
+          "-exit",
+          "-metrics",
+          "flow/build/tile-cfgmem/.klt/sta/logic_tile_cfg_latch__fast_1p32V_m40C_metrics.json",
+          "flow/build/tile-cfgmem/.klt/sta/sta_logic_tile_cfg_latch__fast_1p32V_m40C.tcl"
+        ],
+        "env_overrides": {
+          "KLT_OPENROAD_INVOCATION_ID": "190a33c9bf1a485ea113c63baa0e9f83",
+          "KLT_OPENROAD_CIDFILE": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/190a33c9bf1a485ea113c63baa0e9f83/container.cid"
+        },
+        "outcome": "exited",
+        "returncode": 0,
+        "container_id": "ce7f2400e338b25d4d9c9aa95021c6ebf6465356e120c4eb9aada93995610aa2",
+        "directory": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/190a33c9bf1a485ea113c63baa0e9f83",
+          "scope": "repo"
+        },
+        "stdout_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/190a33c9bf1a485ea113c63baa0e9f83/stdout.log",
+          "scope": "repo"
+        },
+        "stderr_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/190a33c9bf1a485ea113c63baa0e9f83/stderr.log",
+          "scope": "repo"
+        },
+        "metadata_path": {
+          "path": "flow/build/tile-cfgmem/.klt/sta/openroad-logs/190a33c9bf1a485ea113c63baa0e9f83/invocation.json",
+          "scope": "repo"
+        },
+        "retention_errors": []
+      },
+      "worst_slack_ns": 0,
+      "total_negative_slack_ns": 0,
+      "worst_hold_slack_ns": 0.10062,
+      "total_negative_hold_slack_ns": 0,
+      "fmax_mhz": 939.368,
+      "timing_status": "constrained",
+      "constraint_completeness": {
+        "status": "complete",
+        "unconstrained_endpoints": {
+          "status": "ok",
+          "count": 0,
+          "sample": [],
+          "truncated": false,
+          "reason": null
+        },
+        "unclocked_registers": {
+          "status": "ok",
+          "count": 0,
+          "sample": [],
+          "truncated": false,
+          "reason": null
+        },
+        "sample_limit": 20
+      },
+      "liberty_warnings": {
+        "count": 0,
+        "by_code": {
+          "STA-1253": 0,
+          "STA-1311": 0
+        },
+        "sample": [],
+        "sample_limit": 5,
+        "truncated": false
+      },
+      "setup_violation_count": 0,
+      "hold_violation_count": 0,
+      "worst_setup_path": {
+        "status": "ok",
+        "check_type": "latch_setup",
+        "engine_check_role": "latch setup",
+        "startpoint": "FrameData[0]",
+        "endpoint": "u_store/_126_/D",
+        "slack_ns": 0.0,
+        "consistent_with_aggregate": true,
+        "reason": null
+      },
+      "worst_hold_path": {
+        "status": "ok",
+        "check_type": "hold",
+        "engine_check_role": "hold",
+        "startpoint": "e_in[0]",
+        "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+        "slack_ns": 0.10062,
+        "consistent_with_aggregate": true,
+        "reason": null
+      },
+      "worst_paths_by_group": {
+        "status": "ok",
+        "reason": null,
+        "setup": [
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_094_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_062_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_030_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_000_/D",
+            "slack_ns": 0.0
+          },
+          {
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.93545
+          }
+        ],
+        "hold": [
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.10062
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 5.02731
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_094_/D",
+            "slack_ns": 5.02731
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_062_/D",
+            "slack_ns": 5.02731
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_030_/D",
+            "slack_ns": 5.02731
+          },
+          {
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_000_/D",
+            "slack_ns": 5.02731
+          }
+        ]
+      },
+      "clock_skew_ns": 0,
+      "estimated_power_mw": 0.4051,
+      "power_basis": {
+        "activity_source": "engine_default",
+        "activity": null,
+        "duty": null,
+        "parasitics": "spef_annotated"
+      },
+      "port_paths": {
+        "FrameData[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[0]",
+            "endpoint": "u_store/_126_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[1]",
+            "endpoint": "u_store/_127_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[1]",
+            "endpoint": "u_store/_127_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_128_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[2]",
+            "endpoint": "u_store/_128_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[3]",
+            "endpoint": "u_store/_129_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[3]",
+            "endpoint": "u_store/_129_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[4]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[4]",
+            "endpoint": "u_store/_130_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[4]",
+            "endpoint": "u_store/_130_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[5]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[5]",
+            "endpoint": "u_store/_131_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[5]",
+            "endpoint": "u_store/_131_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[6]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[6]",
+            "endpoint": "u_store/_132_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[6]",
+            "endpoint": "u_store/_132_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[7]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[7]",
+            "endpoint": "u_store/_133_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[7]",
+            "endpoint": "u_store/_133_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[8]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[8]",
+            "endpoint": "u_store/_134_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[8]",
+            "endpoint": "u_store/_134_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[9]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[9]",
+            "endpoint": "u_store/_135_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[9]",
+            "endpoint": "u_store/_135_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[10]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[10]",
+            "endpoint": "u_store/_136_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[10]",
+            "endpoint": "u_store/_136_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[11]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[11]",
+            "endpoint": "u_store/_137_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[11]",
+            "endpoint": "u_store/_137_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[12]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[12]",
+            "endpoint": "u_store/_138_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[12]",
+            "endpoint": "u_store/_138_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[13]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[13]",
+            "endpoint": "u_store/_139_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[13]",
+            "endpoint": "u_store/_139_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[14]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[14]",
+            "endpoint": "u_store/_140_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[14]",
+            "endpoint": "u_store/_140_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[15]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[15]",
+            "endpoint": "u_store/_141_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[15]",
+            "endpoint": "u_store/_141_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[16]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[16]",
+            "endpoint": "u_store/_142_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[16]",
+            "endpoint": "u_store/_142_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[17]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[17]",
+            "endpoint": "u_store/_143_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[17]",
+            "endpoint": "u_store/_143_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[18]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[18]",
+            "endpoint": "u_store/_144_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[18]",
+            "endpoint": "u_store/_144_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[19]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[19]",
+            "endpoint": "u_store/_145_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[19]",
+            "endpoint": "u_store/_145_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[20]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[20]",
+            "endpoint": "u_store/_146_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[20]",
+            "endpoint": "u_store/_146_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[21]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[21]",
+            "endpoint": "u_store/_147_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[21]",
+            "endpoint": "u_store/_147_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[22]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[22]",
+            "endpoint": "u_store/_148_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[22]",
+            "endpoint": "u_store/_148_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[23]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[23]",
+            "endpoint": "u_store/_149_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[23]",
+            "endpoint": "u_store/_149_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[24]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[24]",
+            "endpoint": "u_store/_150_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[24]",
+            "endpoint": "u_store/_150_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[25]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[25]",
+            "endpoint": "u_store/_151_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[25]",
+            "endpoint": "u_store/_151_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[26]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[26]",
+            "endpoint": "u_store/_152_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[26]",
+            "endpoint": "u_store/_152_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[27]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[27]",
+            "endpoint": "u_store/_153_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[27]",
+            "endpoint": "u_store/_153_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[28]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[28]",
+            "endpoint": "u_store/_154_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[28]",
+            "endpoint": "u_store/_154_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[29]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[29]",
+            "endpoint": "u_store/_155_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[29]",
+            "endpoint": "u_store/_155_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[30]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[30]",
+            "endpoint": "u_store/_156_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[30]",
+            "endpoint": "u_store/_156_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "FrameData[31]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "latch_setup",
+            "engine_check_role": "latch setup",
+            "startpoint": "FrameData[31]",
+            "endpoint": "u_store/_157_/D",
+            "slack_ns": 0.0,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "FrameData[31]",
+            "endpoint": "u_store/_157_/D",
+            "slack_ns": 5.02731,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.93934,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.10297,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 19.05057,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.11033,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 19.2304,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.11113,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "n_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 19.16281,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "n_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.11114,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.9419,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.10062,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 19.04878,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.11199,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 19.22871,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.11279,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "e_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 19.16104,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "e_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.11281,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.93545,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.10653,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 19.04316,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.11682,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 19.22384,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.11762,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 19.15606,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "s_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.11765,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[0]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.93768,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[0]",
+            "endpoint": "u_tile/g_slice[0].u_slice/_18_/D",
+            "slack_ns": 0.10452,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[1]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 19.04177,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[1]",
+            "endpoint": "u_tile/g_slice[1].u_slice/_18_/D",
+            "slack_ns": 0.11822,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[2]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[2]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 19.22244,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[2]",
+            "endpoint": "u_tile/g_slice[2].u_slice/_18_/D",
+            "slack_ns": 0.11902,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_in[3]": {
+          "direction": "input",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "w_in[3]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 19.15462,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "hold",
+            "engine_check_role": "hold",
+            "startpoint": "w_in[3]",
+            "endpoint": "u_tile/g_slice[3].u_slice/_18_/D",
+            "slack_ns": 0.11904,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 18.93694,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[0]",
+            "slack_ns": 0.15778,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 18.93545,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "w_in[1]",
+            "endpoint": "n_out[1]",
+            "slack_ns": 0.1588,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[2]",
+            "slack_ns": 19.0363,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[2]",
+            "endpoint": "n_out[2]",
+            "slack_ns": 0.16164,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "n_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "n_out[3]",
+            "slack_ns": 18.93941,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[3]",
+            "endpoint": "n_out[3]",
+            "slack_ns": 0.15401,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[0]",
+            "slack_ns": 19.04762,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[0]",
+            "slack_ns": 0.15111,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[1]",
+            "slack_ns": 19.05968,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[1]",
+            "endpoint": "e_out[1]",
+            "slack_ns": 0.14196,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[2]",
+            "slack_ns": 19.05792,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "e_out[2]",
+            "slack_ns": 0.14732,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "e_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "e_out[3]",
+            "slack_ns": 19.05489,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "s_in[3]",
+            "endpoint": "e_out[3]",
+            "slack_ns": 0.14887,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[0]",
+            "slack_ns": 19.036,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "s_out[0]",
+            "slack_ns": 0.15023,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[1]",
+            "slack_ns": 19.04656,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[1]",
+            "endpoint": "s_out[1]",
+            "slack_ns": 0.13785,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[2]",
+            "slack_ns": 19.04615,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "s_out[2]",
+            "slack_ns": 0.1483,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "s_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "s_out[3]",
+            "slack_ns": 19.04339,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[3]",
+            "endpoint": "s_out[3]",
+            "slack_ns": 0.14256,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[0]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[0]",
+            "slack_ns": 19.04909,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[0]",
+            "endpoint": "w_out[0]",
+            "slack_ns": 0.13457,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[1]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[1]",
+            "slack_ns": 18.94447,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[1]",
+            "endpoint": "w_out[1]",
+            "slack_ns": 0.13942,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[2]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[2]",
+            "slack_ns": 18.95189,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "n_in[2]",
+            "endpoint": "w_out[2]",
+            "slack_ns": 0.14576,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        },
+        "w_out[3]": {
+          "direction": "output",
+          "setup": {
+            "status": "ok",
+            "check_type": "output_setup",
+            "engine_check_role": "output setup",
+            "startpoint": "s_in[0]",
+            "endpoint": "w_out[3]",
+            "slack_ns": 18.94214,
+            "consistent_with_aggregate": null,
+            "reason": null
+          },
+          "hold": {
+            "status": "ok",
+            "check_type": "output_hold",
+            "engine_check_role": "output hold",
+            "startpoint": "e_in[3]",
+            "endpoint": "w_out[3]",
+            "slack_ns": 0.14874,
+            "consistent_with_aggregate": null,
+            "reason": null
+          }
+        }
+      },
+      "spef_annotation": {
+        "nets_annotated": 417,
+        "nets_total": 417,
+        "design_nets_annotated": 417,
+        "design_nets_total": 417,
+        "design_nets_missing_sample": [],
+        "reader_warning_count": 0,
+        "reader_warning_sample": [],
+        "unannotated_driver_count": 0,
+        "partially_unannotated_driver_count": 52,
+        "floating_driver_count": 0,
+        "floating_driver_sample": [],
+        "unannotated_driver_sample": [],
+        "unannotated_driver_detail": [],
+        "partially_unannotated_driver_sample": [
+          "FrameData[0]",
+          "ANTENNA_1/A",
+          "ANTENNA_2/A",
+          "ANTENNA_3/A",
+          "ANTENNA_4/A",
+          "ANTENNA_5/A",
+          "FrameData_O[0]",
+          "u_store/_030_/D",
+          "u_store/_062_/D",
+          "u_store/_094_/D",
+          "u_store/_126_/D",
+          "FrameData[10]",
+          "FrameData_O[10]",
+          "u_store/_008_/D",
+          "u_store/_040_/D",
+          "u_store/_072_/D",
+          "u_store/_104_/D",
+          "u_store/_136_/D",
+          "FrameData[11]",
+          "FrameData_O[11]"
+        ],
+        "delay_changed": true,
+        "annotation_complete": true,
+        "annotation_warning": null
+      },
+      "electrical_checks": {
+        "parasitics_source": "spef",
+        "max_transition": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "net_count": 0,
+          "worst_excess": null,
+          "worst_pin": null
+        },
+        "max_capacitance": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "pF",
+          "violation_count": 0,
+          "net_count": 0,
+          "worst_excess": null,
+          "worst_pin": null
+        },
+        "min_pulse_width": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        },
+        "min_period": {
+          "coverage": "checked",
+          "limit_source": "liberty",
+          "unit": "ns",
+          "violation_count": 0,
+          "worst_slack_ns": null,
+          "worst_pin": null
+        }
+      },
+      "clock_propagation": {
+        "clock_sinks": 4,
+        "max_network_latency_ns": 0.088185,
+        "clock_sinks_sample": [
+          "u_tile/g_slice[1].u_slice/_18_/CLK",
+          "u_tile/g_slice[0].u_slice/_18_/CLK"
+        ]
+      },
+      "sdf": null,
+      "deck": {
+        "name": "sg13g2_stdcell__fast_1p32V_m40C",
+        "content_hash": "sha256:f191a3132d0f2f59ca2721884cdb1d8360c8fbf3e0012056af62583dd69ae701",
+        "released": false,
+        "path": {
+          "path": null,
+          "scope": "external"
+        }
+      }
+    }
+  ],
+  "spef_content_hash": "sha256:0d569ab9139ecae13a083e6c53f57018f2d8a12ba7cb49ae749a8ed1ef872635"
+}
