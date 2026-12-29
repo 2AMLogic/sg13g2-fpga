@@ -245,8 +245,10 @@ def check(ly, fab, tiles):
             findings.append(f"unexpected cell {cell.name}")
             continue
         origin, tr = fab.origin(tile, *pitch), inst.trans
-        if tr.rot != 0 or tr.is_mirror() or (tr.disp.x, tr.disp.y) != origin:
-            findings.append(f"{cell.name}: placed at {tr}, expected a translation to {origin} dbu")
+        problems = base.placement_findings(inst, origin, pitch, dbu)
+        if problems:
+            findings.extend(problems)
+            continue
         if not base.matches_committed_tile(cell, tiles[tile]):
             findings.append(f"{cell.name}: cell hierarchy differs from the committed tile")
         placed[tile] = {"cell": cell, "trans": tr, "pins": base.pin_shapes(ly, cell), "size": pitch,
@@ -352,7 +354,14 @@ def self_test(fab, tiles):
     clean = base.build(tiles, fab)
     expect("real assembly", check(clean, fab, tiles)[0], None)
     expect("x1y2 displaced 1 dbu in x", check(base.build(tiles, fab, displacements={(1, 2): (1, 0)}), fab, tiles)[0],
-           "expected a translation")
+           ": origin")
+    array = clean.dup()
+    target = next(i for i in array.top_cell().each_inst() if i.cell.name.endswith("_x2y2"))
+    target.cell_inst = kdb.CellInstArray(target.cell_index, target.trans, kdb.Vector(3 * tiles.pitch[0], 0),
+                                         kdb.Vector(0, 0), 2, 1)
+    reread = kdb.Layout()
+    reread.read_bytes(array.write_bytes(base._DETERMINISTIC))
+    expect("two placements in the x2y2 array", check(reread, fab, tiles)[0], "expected a single tile")
     bad = copy.copy(tiles)
     bad.by_tile = dict(tiles.by_tile)
     bad.by_tile[(1, 2)] = swap_labels("FrameStrobe_O[5]", "FrameStrobe_O[6]")(tiles[(1, 2)])
@@ -402,7 +411,7 @@ def main(argv):
         print("links joined: " + ", ".join(f"{k} {v['joined']}/{v['expected']}" for k, v in report["links"].items())
               + f"; nets exact: {report['nets']['exact']}")
     t = tiles[coords[0]]
-    box = ly.top_cell().bbox()
+    box = ly.top_cell().bbox() if not findings else None
     out = {
         "schema_version": 1,
         "tool": "layout/fabric-2x2-cfgmem/assemble.py",
@@ -410,8 +419,10 @@ def main(argv):
         "python_version": sys.version.split()[0],
         "tile": {"record": a.record, "gds_sha256": t.gds_sha256, "netlist_sha256": t.verilog_sha256,
                  "area_um2": round(t.bbox.area() * t.layout.dbu ** 2, 4)},
-        "fabric": {"top": TOP, "gds_sha256": base.sha256_file(stream), "bbox_um": base.box_um(box, ly.dbu),
-                   "area_um2": round(box.area() * ly.dbu ** 2, 4), "logic_tiles": [base.coord(*c).upper() for c in coords]},
+        "fabric": {"top": TOP, "gds_sha256": base.sha256_file(stream),
+                   "bbox_um": base.box_um(box, ly.dbu) if box is not None else None,
+                   "area_um2": round(box.area() * ly.dbu ** 2, 4) if box is not None else None,
+                   "logic_tiles": [base.coord(*c).upper() for c in coords]},
         "reference": reference,
         "check": {"status": "ok" if not findings else "violations", "findings": findings,
                   # the shape layout/fabric-2x2/erc-links.jq reads

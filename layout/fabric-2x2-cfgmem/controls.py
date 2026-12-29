@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Planted faults for the latch fabric's DRC, LVS and supply checks (issue
+"""Planted faults for the latch fabric's DRC, LVS, supply and frame-lane checks (issue
 #248). Every output is scratch: never a layout or netlist of record.
 
   controls.py drc    IN.gds OUT.gds          a 0.05 um wide Metal3 sliver beside the fabric
   controls.py supply IN.gds OUT.gds ASM.json cut every VDD TopMetal2 crossing of the X1|X2 seam,
                                              which splits VDD into a west and an east island
+  controls.py lanes  IN.gds OUT.gds          exchange both ends and routed net names of FrameData lanes 0 and 1
   controls.py lvs    IN.lvs.v OUT.lvs.v      exchange the D nets of two latches of X2Y1
 """
 import json
@@ -31,6 +32,22 @@ top = ly.cell("fabric_2x2")
 if mode == "drc":
     top.shapes(ly.layer(30, 0)).insert(kdb.DBox(-5.0, 10.0, -4.95, 12.0))
     print("planted a 0.05 x 2.0 um Metal3 box at (-5.0, 10.0) um")
+elif mode == "lanes":
+    # Permute both ends in every tile. The external pin groups still match,
+    # but the physical D pins now see the opposite row-data lane.
+    for inst in top.each_inst():
+        tile = inst.cell
+        coord = tile.name.rsplit("_", 1)[1]
+        swap = {f"{coord}_FrameData{end}[{i}]": f"{coord}_FrameData{end}[{1 - i}]"
+                for end in ("", "_O") for i in (0, 1)}
+        for layer in ly.layer_indexes():
+            for shape in list(tile.shapes(layer).each()):
+                if shape.is_text() and shape.text_string in swap:
+                    shape.text_string = swap[shape.text_string]
+                net = shape.property(1)  # DEF net name on routed shapes
+                if net in swap:
+                    shape.set_property(1, swap[net])
+    print("exchanged FrameData[0] and [1] pin labels and DEF net names on all four tiles")
 elif mode == "supply":
     asm = json.load(open(sys.argv[4]))
     cuts = [(e["at_um"], c["span_um"]) for e in asm["check"]["supply"]["shared_edges"] if e["axis"] == "x"

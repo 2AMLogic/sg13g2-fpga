@@ -36,15 +36,19 @@ done
 # A layout launched from its own directory must contend with the bench for
 # the worktree's lock, before it can clear the shared build.
 git init -q "$T"
-mkdir -p "$T/layout/loader"
-cp "$SCRIPT_DIR/../layout/loader/run.sh" "$T/layout/loader/"
-(
-    scratch_lock "$T/flow/build/loader.lock" || exit 1
-    cd "$T/layout/loader" || exit 1
-    if bash run.sh > "$T/layout.log" 2>&1; then exit 1; fi
-    grep -q 'another run in this worktree holds flow/build/loader.lock' "$T/layout.log"
-) || { cat "$T/layout.log" >&2; fail "layout did not take the worktree lock"; }
-[[ -f "$T/flow/build/loader/active" ]] || fail "layout cleared the shared build"
+for name in loader fabric-2x2-cfgmem; do
+    mkdir -p "$T/layout/$name" "$T/flow/build/$name"
+    echo active > "$T/flow/build/$name/active"
+    cp "$SCRIPT_DIR/../layout/$name/run.sh" "$T/layout/$name/"
+    (
+        scratch_lock "$T/flow/build/$name.lock" || exit 1
+        cd "$T/layout/$name" || exit 1
+        if RECORD_ID=contender bash run.sh > "$T/layout.log" 2>&1; then exit 1; fi
+        grep -Fq "another run in this worktree holds flow/build/$name.lock" "$T/layout.log"
+    ) || { cat "$T/layout.log" >&2; fail "$name layout did not take the worktree lock"; }
+    [[ "$(cat "$T/flow/build/$name/active")" == active && ! -e "$T/layout/$name/records/contender" ]] \
+        || fail "$name layout touched scratch or its record"
+done
 
 # Replay must reject an input that would be removed during cleanup, even
 # when named through a symlink outside the run directory.

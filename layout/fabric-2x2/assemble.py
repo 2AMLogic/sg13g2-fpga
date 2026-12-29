@@ -734,6 +734,20 @@ def matches_committed_tile(cell, tile):
     return kdb.LayoutDiff().compare(source, cell, kdb.LayoutDiff.Silent)
 
 
+def placement_findings(inst, origin, pitch, dbu):
+    """A coordinate holds one unrotated, unmirrored tile on its pitch box."""
+    findings = []
+    cell, tr = inst.cell, inst.trans
+    if inst.is_regular_array() or inst.is_complex() or tr.rot != 0 or tr.is_mirror():
+        findings.append(f"{cell.name}: expected a single tile in its original orientation ({inst.cell_inst})")
+    if (tr.disp.x, tr.disp.y) != origin:
+        findings.append(f"{cell.name}: origin ({tr.disp.x * dbu}, {tr.disp.y * dbu}) um, "
+                        f"expected ({origin[0] * dbu}, {origin[1] * dbu}) um)")
+    if inst.bbox() != kdb.Box(origin[0], origin[1], origin[0] + pitch[0], origin[1] + pitch[1]):
+        findings.append(f"{cell.name}: placed box {box_um(inst.bbox(), dbu)} um is not the pitch square at its origin")
+    return findings
+
+
 def check(ly, fab, tiles):
     """Geometric check of an assembled stream: (findings, report)."""
     findings, placed = [], {}
@@ -762,13 +776,7 @@ def check(ly, fab, tiles):
             continue
         tile, tr = (int(m.group(2)), int(m.group(3))), inst.trans
         origin = fab.origin(tile, *pitch)
-        if inst.is_regular_array() or tr.rot != 0 or tr.is_mirror():
-            findings.append(f"{cell.name}: not a pure translation ({tr})")
-        if (tr.disp.x, tr.disp.y) != origin:
-            findings.append(f"{cell.name}: origin ({tr.disp.x * dbu}, {tr.disp.y * dbu}) um, "
-                            f"expected ({origin[0] * dbu}, {origin[1] * dbu}) um)")
-        if inst.bbox() != kdb.Box(origin[0], origin[1], origin[0] + pitch[0], origin[1] + pitch[1]):
-            findings.append(f"{cell.name}: placed box {box_um(inst.bbox(), dbu)} um is not the pitch square at its origin")
+        findings.extend(placement_findings(inst, origin, pitch, dbu))
         t = tiles[tile]
         if not matches_committed_tile(cell, t):
             findings.append(f"{cell.name}: cell hierarchy differs from the committed tile")

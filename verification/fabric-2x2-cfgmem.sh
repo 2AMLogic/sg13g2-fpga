@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Frame streams into the assembled 2x2 fabric of latch-configured tiles
 # (issue #248), zero-delay, on the fabric_2x2.lvs.v of a
-# layout/fabric-2x2-cfgmem record whose klt lvs matched it. Three runs:
+# layout/fabric-2x2-cfgmem record checked from GDS through extraction and LVS. Three runs:
 #   * cross_tile.bin, unmodified: 632 held bits equal cross_tile.cfg, no
 #     unknown, and the cross-tile parity test passes 96 checks;
 #   * perturbed.bin: loads; 1 bit differs, 32 checks fail;
@@ -38,9 +38,29 @@ NETLIST="$REC/fabric_2x2.lvs.v"
 FIXDIR=verification/bitstream-2x2
 TB=verification/fabric-2x2-cfgmem/tb_fabric_cfgmem.v
 HARNESS=verification/gatelevel/fabric_2x2_harness.vh
-[[ "$(jq -r .status "$REC/lvs.json")" == match ]] || die "$REC/lvs.json is not a match"
-[[ "$(sha256sum "$NETLIST" | cut -d' ' -f1)" == "$(jq -r .environment.reference_sha256 "$REC/lvs.json" | sed 's/^sha256://')" ]] \
-    || die "$NETLIST is not the reference $REC/lvs.json matched"
+EXTRACT="$REC/extract.json"
+LVS="$REC/lvs.json"
+SPICE="$REC/fabric_2x2.gate.spice"
+LATCH_CHECK=layout/fabric-2x2-cfgmem/check-latches.py
+[[ "$(jq -er .status "$EXTRACT")" == extracted ]] || die "$EXTRACT is not a successful extraction"
+[[ "$(jq -er .status "$LVS")" == match ]] || die "$LVS is not a match"
+
+# Return the manifest line only after every producer/consumer digest agrees.
+checked_input() {
+    local file=$1 actual expected
+    shift
+    actual="$(sha256sum -- "$file")" || die "cannot hash $file"
+    while (( $# )); do
+        expected="$(jq -er "$2" "$1")" || die "missing $2 in $1"
+        [[ "${actual%% *}" == "${expected#sha256:}" ]] || die "$file differs from $2 in $1"
+        shift 2
+    done
+    printf '%s\n' "$actual"
+}
+GDS_HASH="$(checked_input "$REC/fabric_2x2.gds" "$EXTRACT" .provenance.input.content_hash)"
+SPICE_HASH="$(checked_input "$SPICE" "$EXTRACT" .netlist_sha256 "$LVS" .environment.layout_sha256)"
+REFERENCE_HASH="$(checked_input "$NETLIST" "$LVS" .environment.reference_sha256)"
+python3 "$LATCH_CHECK" "$SPICE" "$NETLIST"
 for f in cross_tile.{bin,cfg} perturbed.{bin,cfg}; do
     want="$(awk -v n="$f" '$2 == n { print $1 }' "$FIXDIR/PROVENANCE.txt")"
     [[ -n "$want" && "$(sha256sum "$FIXDIR/$f" | cut -d' ' -f1)" == "$want" ]] \
@@ -97,7 +117,8 @@ if [[ -n "$OUT" ]]; then
         echo "pdk: $(jq -r '"\(.variant) \(.version)"' <<<"$PDK_JSON")"
     } > "$STAGE/env.txt"
     {
-        sha256sum "$NETLIST" "$REC/fabric_2x2.gds" "$TB" "$HARNESS" verification/fabric-2x2-cfgmem.sh
+        printf '%s\n' "$REFERENCE_HASH" "$GDS_HASH" "$SPICE_HASH"
+        sha256sum "$EXTRACT" "$LVS" "$LATCH_CHECK" "$TB" "$HARNESS" verification/fabric-2x2-cfgmem.sh
         sha256sum "$FIXDIR/"{cross_tile,perturbed}.{bin,cfg}
         sha256sum "${MODELS[@]}" | sed "s#$LIB/#sg13g2_stdcell/verilog/#"
         sha256sum "$RUN/cut.v" | sed "s#$RUN/#scratch/#"
