@@ -1,0 +1,52 @@
+{
+ "layout": "every port at a die edge, pins chosen by the router; stream of run 20261229T200641Z at 68f0db7 (stopped at the first control, not kept)",
+ "pinned_release": {
+  "klt": "0.10.9",
+  "gate_count": 12701,
+  "erc_status": "clean",
+  "over_limit_count": 154
+ },
+ "with_diffusion_credit": {
+  "klt": "0.10.16.dev436+gbd9b48408a33",
+  "gate_count": 12701,
+  "erc_status": "clean",
+  "over_limit": [
+   {
+    "net": "A,word[24]",
+    "gate_area_um2": 0.1092,
+    "max_ratio": 225.39881
+   },
+   {
+    "net": "A,word[27]",
+    "gate_area_um2": 0.1092,
+    "max_ratio": 227.157051
+   },
+   {
+    "net": "A,word[28]",
+    "gate_area_um2": 0.1092,
+    "max_ratio": 233.310897
+   },
+   {
+    "net": "A,word[29]",
+    "gate_area_um2": 0.1092,
+    "max_ratio": 220.327381
+   },
+   {
+    "net": "A,word[31]",
+    "gate_area_um2": 0.1092,
+    "max_ratio": 204.774267
+   },
+   {
+    "net": "A,word[20]",
+    "gate_area_um2": 0.1092,
+    "max_ratio": 286.760531
+   },
+   {
+    "net": "A,word[12]",
+    "gate_area_um2": 0.1092,
+    "max_ratio": 222.346612
+   }
+  ],
+  "over_limit_count": 7
+ }
+}

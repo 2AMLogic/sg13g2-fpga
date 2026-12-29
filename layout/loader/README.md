@@ -3,8 +3,9 @@
 `cfg_loader` with its four `logic4_cfg_regs` blocks (issue #229, the
 circuit that loads a bitstream into the 2×2 fabric and holds its 632
 configuration bits), synthesized, placed and routed on IHP SG13G2 as one
-macro and checked with `klt drc` / `lvs` / `erc` / `sta` (issue #234). It is
-laid out alone: nothing here joins it to the fabric.
+macro and checked with `klt drc` / `lvs` / `erc` / `sta` (issue #234). This
+directory lays it out alone; [`layout/top/`](../top/README.md) joins it to the
+fabric (issue #250).
 
 | Path | What |
 |---|---|
@@ -54,7 +55,7 @@ fabric, its north edge toward the fabric's south edge:
   bundle has to cross another on its way: this is the fabric's distribution
   mirrored north-to-south. Within a group the bits are ordered (`ordered:
   true`), so every bundle is monotone.
-- **What it leaves to the joining step.** The loader die is wider than the
+- **What it left to the joining step** (done in [`layout/top/`](../top/README.md)). The loader die is wider than the
   fabric (about 1.3 to 2×, by utilization), so only its north edge can lie
   along a fabric edge; the west, east and south edges' wires route around on
   the upper metals, and the south edge's 160 `cfg` wires pass the loader

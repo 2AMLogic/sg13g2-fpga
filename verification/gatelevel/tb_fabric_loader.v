@@ -28,6 +28,26 @@ module tb_fabric_loader;
     reg [31:0] word = 32'b0;
     always #5 clk = ~clk;
 
+`ifdef JOINED
+    // The joined top (issue #250, layout/top): one netlist holding the loader
+    // and the fabric, so the 632 bits are its internal nets, read by name. The
+    // runner gives the harness's internal fabric names their `fab_` prefix.
+    wire loaded;
+    wire [3:0] load_error;
+    reg [3:0] stimulus;
+    wire [3:0] x1y1_n_out, x1y1_w_out, x2y1_e_out;
+    wire [3:0] x1y1_e_in, x1y1_s_in, x2y1_w_in;
+
+    demo_2x2 dut (
+        .clk(clk), .rst_n(rst_n), .word(word), .word_valid(strobe),
+        .loaded(loaded), .error(load_error),
+        .x1y1_clk(1'b0), .x2y1_clk(1'b0), .x1y2_clk(1'b0), .x2y2_clk(1'b0),
+        .x1y1_n_out(x1y1_n_out), .x1y1_w_out(x1y1_w_out), .x2y1_e_out(x2y1_e_out),
+        .x1y1_e_in(x1y1_e_in), .x1y1_s_in(x1y1_s_in), .x2y1_w_in(x2y1_w_in));
+
+    wire [CFG_N-1:0] x1y1_cfg = dut.x1y1_cfg, x2y1_cfg = dut.x2y1_cfg,
+                     x1y2_cfg = dut.x1y2_cfg, x2y2_cfg = dut.x2y2_cfg;
+`else
     wire [CFG_N-1:0] x1y1_cfg, x2y1_cfg, x1y2_cfg, x2y2_cfg;
     wire loaded;
     wire [3:0] load_error;
@@ -48,6 +68,7 @@ module tb_fabric_loader;
         .x2y2_clk(1'b0), .x2y2_cfg(x2y2_cfg),
         .x1y1_n_out(x1y1_n_out), .x1y1_w_out(x1y1_w_out), .x2y1_e_out(x2y1_e_out),
         .x1y1_e_in(x1y1_e_in), .x1y1_s_in(x1y1_s_in), .x2y1_w_in(x2y1_w_in));
+`endif
 
 `include "fabric_2x2_harness.vh"
 

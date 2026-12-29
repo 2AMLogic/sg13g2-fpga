@@ -1,0 +1,28 @@
+Startpoint: ldr_u_x1y1__354_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: fab_x1y1_g_slice_0__u_slice__09_/A0 (internal path endpoint)
+Path Group: path delay
+Path Type: max
+
+    Delay      Time   Description
+-------------------------------------------------------------
+   0.0000    0.0000   clock clk (rise edge)
+   0.0000    0.0000   clock source latency
+   0.0000    0.0000 ^ clk (in)
+   0.1002    0.1002 ^ ldr_clkbuf_0_clk/X (sg13g2_buf_16)
+   0.0806    0.1808 ^ ldr_clkbuf_4_0_0_clk/X (sg13g2_buf_16)
+   0.0528    0.2336 ^ ldr_clkbuf_leaf_0_clk/X (sg13g2_buf_16)
+   0.0000    0.2336 ^ ldr_u_x1y1__354_/CLK (sg13g2_dfrbpq_1)
+   0.2055    0.4391 ^ ldr_u_x1y1__354_/Q (sg13g2_dfrbpq_1)
+   0.0190    0.4581 ^ fab_x1y1_g_slice_0__u_slice__09_/A0 (sg13g2_mux4_1)
+             0.4581   data arrival time
+
+  20.0000   20.0000   max_delay
+   0.0000   20.0000   output external delay
+            20.0000   data required time
+-------------------------------------------------------------
+            20.0000   data required time
+            -0.4581   data arrival time
+-------------------------------------------------------------
+            19.5419   slack (MET)
+
+
