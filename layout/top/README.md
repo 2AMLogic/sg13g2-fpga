@@ -52,7 +52,8 @@ the merged stream with both macros' gates.
 `run.sh`). The pinned v0.10.9 holds every gate to the no-diode limit (200); the
 PDK allows more on a net with a connected diffusion, which klt models since
 klayout-tools#11761. The pinned release's verdict on the same stream is kept in
-`erc-pinned.json`. No limit is overridden in the spec.
+`erc-pinned.json.gz`. The antenna criterion at the repository pin remains open
+pending a release containing that fix. Both checks use the PDK limits.
 
 ## Running it
 

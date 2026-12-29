@@ -3,10 +3,13 @@
 Question: do the laid-out loader and the laid-out fabric make one checked
 layout once the 632 configuration wires between them are routed?
 
-Append-only. The record is `layout/top/records/20261229T204038Z-b9c1168/`;
-[`layout/top/README.md`](../layout/top/README.md) describes the flow. Its
-`NOTES.md` states two corrections made by hand after the run (a wrong rule name
-in the cut-supply assertion; the timing and summary steps run directly).
+The [append-only record](../layout/top/records/20261229T204038Z-b9c1168/)
+contains runner output through parasitic extraction. Its cut-supply ERC run
+reported the disconnected `VDD`, and the runner's assertion looked for a
+different rule. The timing and summary files came from separate invocations.
+End-to-end reproduction with the corrected runner remains open.
+See the [run log](../layout/top/records/20261229T204038Z-b9c1168/run.log) and
+[record notes](../layout/top/records/20261229T204038Z-b9c1168/NOTES.md).
 
 Inputs (hashes in `inputs.sha256`): loader
 `layout/loader/records/20261229T113832Z-87231f0/`, fabric
@@ -22,7 +25,8 @@ layer by layer.
 | Route violations | 0 |
 | `klt drc` (0.10.9) | `clean`: 60 rules checked; 8 skipped (MiM and nSD rules, no such geometry), 7 reported unchecked, 230 PDK rules not modelled |
 | `klt lvs` (0.10.9) | `match`, supply connectivity `match`, against the flat netlist made of the two macros' committed netlists and the connection list |
-| `klt erc` (`bd9b4840`, below) | `clean`: 12,701 of 12,701 gates graded and within the antenna limit, 1 island per supply; 0 connectivity and 0 antenna checks skipped, 1 inapplicable in each; `Ant.a` not evaluated |
+| `klt erc` (pinned v0.10.9) | Antenna criterion unmet pending a release containing klayout-tools#11761. 143 gates over the limit. |
+| `klt erc` with diffusion credit (`bd9b4840`, below) | `clean`: 12,701 of 12,701 gates graded and within the antenna limit, 1 island per supply; 0 connectivity and 0 antenna checks skipped, 1 inapplicable in each; `Ant.a` not evaluated |
 | Frame stream test on the LVS reference netlist | `cross_tile.bin`: 632 bits, 0 mismatches, 96 checks, 0 failures; both mutants fail, all four malformed streams refused |
 
 Negative controls, each failing as required:
@@ -38,8 +42,9 @@ Negative controls, each failing as required:
 The loader's `clk`, `rst_n`, stream port and status outputs, the four fabric
 user clocks and the fabric boundary ports are ports of `demo_2x2`, at die edges
 except `word[31:0]`. Those 32 are on the loader's own pin pads, 40 µm inside the
-south edge, labelled in the top cell; LVS matches them as top ports. A block
-that must present `word[]` at its edge is not what this record shows.
+south edge, labelled in the top cell. LVS matches them as top ports. A pad
+ring that brings `word[]` out to the die edge needs its own antenna check.
+The edge-routed trial exceeded the diffusion-aware limit on seven input nets.
 
 ## Antenna: which klt, and why
 
@@ -105,7 +110,7 @@ No end pin violates either check. OpenSTA runs outside `klt sta`
 
 ## Limits
 
-- One floorplan, one seed, one passing run.
+- One floorplan and one seed.
 - The antenna result depends on a klt later than the repository's pin.
 - Loader and fabric timing inside each macro are not re-run here; see
   [`20261228-loader-timing.md`](20261228-loader-timing.md) and
