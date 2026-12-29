@@ -76,6 +76,10 @@ if [[ "${1:-}" == "--pdk-root" ]]; then PDK_ARGS+=(--pdk-root "$2"); fi
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
 klt_engine_gate "${FLOW_WRAPPER:-flow/smoke/run.sh}"
+if [[ -n "$FLOW_ECO" && "$KLT_ECO" != "$KLT" ]]; then
+  # The subshell owns the second probe's temporary file and EXIT trap.
+  (KLT=$KLT_ECO klt_engine_gate "${FLOW_WRAPPER:-flow/smoke/run.sh}" KLT_ECO) || exit $?
+fi
 
 # Resolve the SG13G2 root explicitly and export it: a bare `klt pdk find` (what
 # the docker openroad wrapper falls back to) can pick another variant, and the

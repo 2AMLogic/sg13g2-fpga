@@ -60,6 +60,18 @@ if [[ -d "$REC" && -s "$REC/place-and-route.json" ]]; then
             cp "$log" "$REC/pnr-evidence/$stage.log" || RC=1
     done
 fi
+# Keep the producer files while we still own the fresh scratch tree. The route
+# Tcl names the ODB it wrote. The ECO and stream-merge envelopes each record
+# the SHA-256 of the file consumed by the next step.
+if [[ -f "$REC/from-def.rc" && $(cat "$REC/from-def.rc") == 0 ]]; then
+    evidence="$REC/pnr-evidence"
+    cp "$PNR/pnr_cfg_loader_route.tcl" "$PNR/cfg_loader_route.odb" "$evidence/" &&
+        eco_def=$(jq -er '.def_path' "$REC/eco.json") &&
+        cp "$eco_def" "$evidence/cfg_loader_eco.def" &&
+        odb_hash=$(jq -er '.eco.input.content_hash | sub("^sha256:"; "")' "$REC/eco.json") &&
+        def_hash=$(jq -er '.from_def.def_content_hash | sub("^sha256:"; "")' "$REC/from-def.json") &&
+        (cd "$evidence" && printf '%s  %s\n' "$odb_hash" cfg_loader_route.odb "$def_hash" cfg_loader_eco.def | sha256sum -c -) || RC=1
+fi
 # Register, data-input, reset and output paths separately (issue #237). Needs
 # the DEF and SPEF still under flow/build/loader/, hence inside the lock.
 if [[ -d "$REC" && -s "$REC/sta.json" && -d "$REC/sta.tcl" ]]; then

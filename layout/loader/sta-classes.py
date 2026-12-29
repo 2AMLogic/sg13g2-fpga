@@ -72,8 +72,12 @@ def main(argv):
     result, clean = {}, True
     for corner in (c["corner"] for c in sta["corners"]):
         # klt names the script after the DEF's stem: cfg_loader_eco after an ECO.
-        [script_in] = glob.glob(os.path.join(record, "sta.tcl", f"sta_cfg_loader*__{corner}.tcl"))
-        with open(script_in) as fh:
+        pattern = os.path.join(record, "sta.tcl", f"sta_cfg_loader*__{corner}.tcl")
+        matches = sorted(glob.glob(pattern))
+        if len(matches) != 1:
+            print(f"expected one STA script matching {pattern}, found {len(matches)}: {matches}", file=sys.stderr)
+            return 1
+        with open(matches[0]) as fh:
             base = fh.read()
         script = os.path.join(out_dir, f"{corner}.tcl.in")
         with open(script, "w") as fh:
