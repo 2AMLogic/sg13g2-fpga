@@ -106,6 +106,17 @@ case "${1:-}" in
     printf '{"netlist_path":"%s/synth.v"}\n' "$build" ;;
   place-and-route)
     build=$(dirname "$2")
+    if [[ " $* " == *" --eco "* ]]; then
+      printf 'repaired DEF\n' >"$build/repaired.def"
+      printf 'repaired netlist\n' >"$build/repaired.v"
+      printf '{"def_path":"%s/repaired.def","verilog_path":"%s/repaired.v"}\n' "$build" "$build"
+      exit "${STUB_ECO_RC:-0}"
+    elif [[ " $* " == *" --from-def "* ]]; then
+      # The merged stream identifies exactly which DEF the runner supplied.
+      cp "$4" "$build/merged.gds" || exit 1
+      printf '{"gds_path":"%s/merged.gds"}\n' "$build"
+      exit 0
+    fi
     touch "$build"/routed.{gds,def,v}
     printf '{"gds_path":"%s/routed.gds","def_path":"%s/routed.def","verilog_path":"%s/routed.v"}\n' "$build" "$build" "$build" ;;
   extract)
@@ -350,6 +361,28 @@ explicit_root_case() {
 }
 explicit_root_case "$SMOKE_RECS/explicit-root" "${SMOKE[@]}"
 explicit_root_case "$LAYOUT_RECS/explicit-root/x1y1" "${LAYOUT[@]}"
+
+# A successful ECO must supply every downstream artifact. Even if a failed
+# ECO emits paths, its output and the original route must stay out of the record.
+printf '{}\n' >flow/smoke/eco.json
+for eco_rc in 0 17; do
+  rec="$SMOKE_RECS/eco-$eco_rc"
+  rc=0
+  FLOW_ECO=eco.json KLT="$STUB" KLT_ECO="env STUB_ECO_RC=$eco_rc $STUB" \
+    KLT_STUB_MODE=erc-clean KLT_STUB_LOG="$LOG" RECORD_ID="eco-$eco_rc" \
+    "${SMOKE[@]}" >"$TMP/out" 2>"$TMP/err" || rc=$?
+  assert "ECO exit $eco_rc propagates" check_rc "$rc" "$eco_rc"
+  if [[ $eco_rc == 0 ]]; then
+    assert "merged stream came from repaired DEF" grep -qx 'repaired DEF' "$rec/counter.gds"
+    assert "record contains the repaired netlist" grep -qx 'repaired netlist' "$rec/counter.routed.v"
+    assert "STA receives repaired DEF" jq -e '.def | endswith("/repaired.def")' flow/build/smoke/sta.json
+  else
+    assert "failed ECO publishes no stream" check_absent "$rec/counter.gds"
+    assert "failed ECO publishes no netlist" check_absent "$rec/counter.routed.v"
+    assert "failed ECO skips stream merge" test -f "$rec/from-def.not-run"
+    assert "failed ECO skips STA" test -f "$rec/sta.not-run"
+  fi
+done
 
 for record in "${existing_records[@]}"; do
   assert "$record: existing record survives" cmp -s "$TMP/existing-summary.json" "$record/summary.json"
