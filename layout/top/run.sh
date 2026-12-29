@@ -136,7 +136,7 @@ lvs control/swap-extract control/swap-lvs "$B/swap.gate.spice" "$GDS" "$REC/cont
 $KLT_PY "$HERE/stitch.py" "$ROUTED" "$LOADER_GDS" "$FABRIC_GDS" "$B/place-and-route.json" "$B/cut.gds" \
   --cut VDD --report "$REC/control/cut-stitch.json" >/dev/null || die "cut stitch"
 step control/cut-erc erc "$KLT_ERC" "$B/cut.gds"
-jq -e '.erc_status != "clean" and ([.. | strings | select(. == "erc.expected_short_missing")] | length > 0)' \
+jq -e '.erc_status == "violations" and any(.erc_findings[]; .rule == "erc.unconnected_net" and .net == "VDD")' \
   "$REC/control/cut-erc.json" >/dev/null || fail "the supply check did not report the cut supply"
 
 # 7. the frame stream test on the LVS reference netlist
@@ -154,5 +154,7 @@ step extract-parasitics $KLT extract "$GDS" --deck sg13g2 --top demo_2x2 --pdk "
 python3 "$HERE/timing.py" "$REC" "$LOADER_RECORD" "$REC/extract-parasitics.json" || fail "timing"
 
 python3 "$HERE/summarize.py" "$REC" || fail "summarize"
+# Large files no `--check` reads are kept compressed (after summarize read them).
+gzip -n -9 "$REC/erc-pinned.json" "$REC/extract-parasitics.json" "$REC/control/cut-erc.json" || fail "gzip"
 echo "record: $REC (exit $RC)"
 exit "$RC"

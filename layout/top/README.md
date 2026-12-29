@@ -29,6 +29,13 @@ it, centred, with about 40 µm of channel between them and beside the loader,
 which is where the loader's pin plan expects the fabric to be. These margins
 were chosen, not minimized: no smaller floorplan was tried.
 
+**Ports.** Every port is at a die edge except `word[31:0]`, which stay on the
+loader's own pin pads (on its south edge, 40 µm inside the die edge) and are
+labelled there by `stitch.py`. With every port routed to an edge, seven `word[]`
+input nets were over the antenna limit (`die-edge-erc.json`): an input has no
+diffusion on its net to earn a higher limit. A narrower channel under the
+loader, to shorten those wires, failed global routing at 20 µm and at 10 µm.
+
 Signals use `Metal2`–`Metal5`. `TopMetal1`/`TopMetal2` carry only supplies, as
 the ERC spec declares them. Both macros bring `VDD` and `VSS` to their edges on
 `TopMetal1` straps; `stitch.py` adds one `TopMetal2` bar per supply in the
@@ -40,6 +47,12 @@ The LEF abstracts carry no antenna gate or diffusion area, so the router's
 antenna check has nothing to measure and repair is off
 (`max_antenna_repair_iterations: 0`). The antenna verdict is `klt erc`'s, on
 the merged stream with both macros' gates.
+
+`klt erc` alone runs under a later klt than the other steps (`KLT_ERC` in
+`run.sh`). The pinned v0.10.9 holds every gate to the no-diode limit (200); the
+PDK allows more on a net with a connected diffusion, which klt models since
+klayout-tools#11761. The pinned release's verdict on the same stream is kept in
+`erc-pinned.json`. No limit is overridden in the spec.
 
 ## Running it
 

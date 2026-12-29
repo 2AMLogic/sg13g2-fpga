@@ -1,0 +1,10122 @@
+{
+ "schema": "klt.socket/1",
+ "name": "cfg_loader",
+ "outline": {
+  "x0": 0.0,
+  "y0": 0.0,
+  "x1": 283.69,
+  "y1": 283.69
+ },
+ "pins": [
+  {
+   "name": "clk",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 4.32,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "error[0]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 38.88,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "error[1]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 39.84,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "error[2]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 40.800000000000004,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "error[3]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 41.76,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "loaded",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 37.92,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "rst_n",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 5.28,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[0]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 7.2,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[10]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 16.8,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[11]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 17.76,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[12]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 18.72,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[13]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 19.68,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[14]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 20.64,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[15]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 21.6,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[16]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 22.56,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[17]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 23.52,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[18]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 24.48,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[19]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 25.44,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[1]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 8.16,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[20]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 26.400000000000002,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[21]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 27.36,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[22]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 28.32,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[23]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 29.28,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[24]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 30.240000000000002,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[25]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 31.2,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[26]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 32.160000000000004,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[27]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 33.12,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[28]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 34.08,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[29]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 35.04,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[2]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 9.120000000000001,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[30]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 36.0,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[31]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 36.96,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[3]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 10.08,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[4]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 11.040000000000001,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[5]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 12.0,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[6]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 12.96,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[7]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 13.92,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[8]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 14.88,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word[9]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 15.84,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "word_valid",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 6.24,
+   "y": 0.36,
+   "direction": "INPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[0]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 52.32,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[100]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 214.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[101]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 215.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[102]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 216.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[103]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 217.14000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[104]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 217.98000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[105]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 218.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[106]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 219.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[107]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 220.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[108]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 221.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[109]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 222.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[10]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 61.92,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[110]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 223.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[111]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 223.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[112]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 224.70000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[113]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 225.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[114]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 226.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[115]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 227.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[116]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 228.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[117]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 228.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[118]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 229.74,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[119]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 230.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[11]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 62.88,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[120]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 231.42000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[121]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 232.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[122]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 233.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[123]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 233.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[124]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 234.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[125]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 235.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[126]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 236.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[127]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 237.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[128]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 238.14000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[129]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 238.98000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[12]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 63.84,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[130]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 239.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[131]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 240.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[132]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 241.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[133]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 242.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[134]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 243.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[135]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 244.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[136]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 244.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[137]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 245.70000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[138]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 246.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[139]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 247.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[13]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 64.8,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[140]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 248.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[141]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 249.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[142]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 249.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[143]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 250.74,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[144]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 251.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[145]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 252.42000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[146]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 253.26000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[147]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 254.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[148]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 254.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[149]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 255.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[14]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 65.76,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[150]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 256.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[151]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 257.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[152]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 258.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[153]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 259.14,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[154]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 259.98,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[155]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 260.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[156]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 261.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[157]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 262.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[15]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 66.72,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[16]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 67.68,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[17]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 68.64,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[18]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 69.60000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[19]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 70.56,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[1]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 53.28,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[20]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 71.52,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[21]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 72.48,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[22]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 73.44,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[23]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 74.4,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[24]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 75.36,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[25]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 76.32000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[26]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 77.28,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[27]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 78.24,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[28]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 79.2,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[29]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 80.16,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[2]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 54.24,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[30]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 81.12,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[31]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 82.08,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[32]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 83.04,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[33]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 84.0,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[34]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 84.96000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[35]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 85.92,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[36]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 86.88,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[37]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 87.84,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[38]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 88.8,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[39]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 89.76,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[3]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 55.2,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[40]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 90.72,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[41]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 91.68,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[42]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 92.64,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[43]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 93.60000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[44]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 94.56,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[45]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 95.52,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[46]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 96.48,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[47]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 97.44,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[48]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 98.4,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[49]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 99.36,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[4]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 56.160000000000004,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[50]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 100.32000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[51]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 101.28,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[52]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 102.24000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[53]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 103.2,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[54]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 104.16,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[55]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 105.12,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[56]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 106.08,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[57]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 107.04,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[58]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 108.0,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[59]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 108.96000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[5]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 57.120000000000005,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[60]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 109.92,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[61]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 110.88,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[62]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 111.84,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[63]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 112.8,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[64]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 113.76,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[65]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 114.72,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[66]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 115.68,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[67]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 116.64,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[68]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 117.60000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[69]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 118.56,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[6]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 58.08,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[70]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 119.52,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[71]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 120.48,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[72]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 121.44,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[73]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 122.4,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[74]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 123.36,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[75]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 124.32000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[76]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 125.28,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[77]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 126.24000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[78]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 127.2,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[79]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 128.16,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[7]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 59.04,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[80]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 197.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[81]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 198.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[82]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 199.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[83]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 200.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[84]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 201.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[85]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 202.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[86]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 202.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[87]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 203.70000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[88]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 204.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[89]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 205.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[8]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 60.0,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[90]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 206.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[91]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 207.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[92]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 207.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[93]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 208.74,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[94]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 209.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[95]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 210.42000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[96]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 211.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[97]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 212.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[98]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 212.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[99]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 213.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y1_cfg[9]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 60.96,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[0]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 56.160000000000004,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[100]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 84.42,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[101]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 85.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[102]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 86.10000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[103]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 86.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[104]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 87.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[105]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 88.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[106]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 89.46000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[107]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 90.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[108]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 91.14,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[109]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 91.98,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[10]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 65.76,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[110]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 92.82000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[111]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 93.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[112]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 94.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[113]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 95.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[114]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 96.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[115]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 97.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[116]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 97.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[117]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 98.7,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[118]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 99.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[119]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 100.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[11]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 66.72,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[120]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 101.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[121]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 102.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[122]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 102.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[123]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 103.74000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[124]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 104.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[125]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 105.42,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[126]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 106.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[127]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 107.10000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[128]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 107.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[129]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 108.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[12]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 67.68,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[130]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 109.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[131]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 110.46000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[132]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 111.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[133]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 112.14,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[134]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 112.98,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[135]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 113.82000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[136]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 114.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[137]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 115.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[138]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 116.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[139]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 117.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[13]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 68.64,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[140]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 118.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[141]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 118.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[142]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 119.7,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[143]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 120.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[144]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 121.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[145]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 122.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[146]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 123.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[147]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 123.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[148]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 124.74000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[149]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 125.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[14]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 69.60000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[150]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 126.42,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[151]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 127.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[152]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 128.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[153]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 128.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[154]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 129.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[155]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 130.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[156]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 131.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[157]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 132.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[15]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 70.56,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[16]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 71.52,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[17]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 72.48,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[18]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 73.44,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[19]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 74.4,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[1]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 57.120000000000005,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[20]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 75.36,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[21]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 76.32000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[22]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 77.28,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[23]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 78.24,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[24]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 79.2,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[25]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 80.16,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[26]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 81.12,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[27]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 82.08,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[28]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 83.04,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[29]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 84.0,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[2]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 58.08,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[30]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 84.96000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[31]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 85.92,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[32]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 86.88,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[33]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 87.84,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[34]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 88.8,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[35]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 89.76,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[36]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 90.72,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[37]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 91.68,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[38]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 92.64,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[39]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 93.60000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[3]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 59.04,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[40]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 94.56,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[41]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 95.52,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[42]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 96.48,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[43]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 97.44,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[44]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 98.4,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[45]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 99.36,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[46]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 100.32000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[47]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 101.28,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[48]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 102.24000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[49]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 103.2,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[4]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 60.0,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[50]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 104.16,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[51]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 105.12,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[52]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 106.08,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[53]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 107.04,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[54]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 108.0,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[55]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 108.96000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[56]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 109.92,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[57]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 110.88,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[58]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 111.84,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[59]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 112.8,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[5]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 60.96,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[60]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 113.76,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[61]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 114.72,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[62]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 115.68,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[63]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 116.64,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[64]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 117.60000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[65]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 118.56,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[66]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 119.52,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[67]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 120.48,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[68]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 121.44,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[69]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 122.4,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[6]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 61.92,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[70]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 123.36,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[71]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 124.32000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[72]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 125.28,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[73]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 126.24000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[74]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 127.2,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[75]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 128.16,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[76]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 129.12,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[77]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 130.08,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[78]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 131.04,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[79]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 132.0,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[7]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 62.88,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[80]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 67.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[81]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 68.46000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[82]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 69.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[83]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 70.14,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[84]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 70.98,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[85]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 71.82000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[86]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 72.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[87]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 73.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[88]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 74.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[89]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 75.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[8]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 63.84,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[90]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 76.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[91]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 76.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[92]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 77.7,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[93]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 78.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[94]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 79.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[95]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 80.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[96]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 81.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[97]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 81.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[98]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 82.74,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[99]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 0.36,
+   "y": 83.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x1y2_cfg[9]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 64.8,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[0]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 166.56,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[100]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 151.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[101]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 152.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[102]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 153.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[103]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 154.14000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[104]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 154.98,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[105]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 155.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[106]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 156.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[107]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 157.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[108]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 158.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[109]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 159.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[10]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 176.16,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[110]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 160.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[111]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 160.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[112]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 161.70000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[113]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 162.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[114]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 163.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[115]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 164.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[116]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 165.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[117]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 165.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[118]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 166.74,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[119]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 167.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[11]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 177.12,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[120]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 168.42000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[121]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 169.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[122]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 170.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[123]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 170.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[124]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 171.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[125]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 172.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[126]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 173.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[127]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 174.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[128]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 175.14000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[129]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 175.98,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[12]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 178.08,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[130]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 176.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[131]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 177.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[132]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 178.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[133]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 179.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[134]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 180.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[135]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 181.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[136]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 181.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[137]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 182.70000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[138]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 183.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[139]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 184.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[13]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 179.04,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[140]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 185.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[141]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 186.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[142]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 186.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[143]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 187.74,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[144]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 188.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[145]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 189.42000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[146]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 190.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[147]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 191.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[148]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 191.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[149]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 192.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[14]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 180.0,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[150]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 193.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[151]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 194.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[152]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 195.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[153]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 196.14000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[154]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 196.98000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[155]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 197.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[156]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 198.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[157]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 199.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[15]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 180.96,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[16]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 181.92000000000002,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[17]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 182.88,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[18]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 183.84,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[19]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 184.8,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[1]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 167.52,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[20]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 185.76,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[21]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 186.72,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[22]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 187.68,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[23]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 188.64000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[24]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 189.6,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[25]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 190.56,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[26]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 191.52,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[27]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 192.48000000000002,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[28]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 193.44,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[29]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 194.4,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[2]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 168.48,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[30]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 195.36,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[31]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 196.32,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[32]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 197.28,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[33]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 198.24,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[34]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 199.20000000000002,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[35]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 200.16,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[36]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 201.12,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[37]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 202.08,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[38]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 203.04,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[39]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 204.0,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[3]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 169.44,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[40]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 204.96,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[41]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 205.92000000000002,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[42]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 206.88,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[43]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 207.84,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[44]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 208.8,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[45]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 209.76,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[46]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 210.72,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[47]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 211.68,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[48]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 212.64000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[49]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 213.6,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[4]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 170.4,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[50]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 214.56,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[51]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 215.52,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[52]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 216.48000000000002,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[53]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 217.44,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[54]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 218.4,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[55]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 219.36,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[56]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 220.32,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[57]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 221.28,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[58]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 222.24,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[59]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 223.20000000000002,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[5]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 171.36,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[60]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 224.16,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[61]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 225.12,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[62]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 226.08,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[63]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 227.04,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[64]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 228.0,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[65]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 228.96,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[66]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 229.92000000000002,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[67]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 230.88,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[68]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 231.84,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[69]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 232.8,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[6]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 172.32,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[70]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 233.76,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[71]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 234.72,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[72]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 235.68,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[73]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 236.64000000000001,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[74]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 237.6,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[75]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 238.56,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[76]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 239.52,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[77]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 240.48000000000002,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[78]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 241.44,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[79]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 242.4,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[7]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 173.28,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[80]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 134.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[81]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 135.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[82]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 136.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[83]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 137.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[84]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 138.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[85]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 139.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[86]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 139.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[87]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 140.70000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[88]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 141.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[89]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 142.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[8]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 174.24,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[90]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 143.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[91]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 144.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[92]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 144.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[93]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 145.74,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[94]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 146.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[95]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 147.42000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[96]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 148.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[97]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 149.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[98]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 149.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[99]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 150.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y1_cfg[9]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 175.20000000000002,
+   "y": 0.36,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[0]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 186.72,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[100]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 21.42,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[101]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 22.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[102]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 23.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[103]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 23.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[104]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 24.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[105]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 25.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[106]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 26.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[107]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 27.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[108]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 28.14,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[109]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 28.98,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[10]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 196.32,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[110]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 29.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[111]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 30.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[112]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 31.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[113]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 32.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[114]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 33.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[115]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 34.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[116]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 34.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[117]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 35.7,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[118]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 36.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[119]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 37.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[11]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 197.28,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[120]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 38.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[121]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 39.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[122]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 39.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[123]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 40.74,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[124]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 41.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[125]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 42.42,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[126]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 43.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[127]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 44.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[128]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 44.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[129]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 45.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[12]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 198.24,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[130]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 46.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[131]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 47.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[132]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 48.300000000000004,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[133]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 49.14,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[134]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 49.980000000000004,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[135]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 50.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[136]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 51.660000000000004,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[137]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 52.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[138]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 53.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[139]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 54.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[13]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 199.20000000000002,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[140]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 55.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[141]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 55.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[142]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 56.7,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[143]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 57.54,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[144]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 58.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[145]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 59.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[146]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 60.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[147]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 60.9,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[148]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 61.74,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[149]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 62.58,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[14]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 200.16,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[150]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 63.42,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[151]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 64.26,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[152]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 65.1,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[153]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 65.94,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[154]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 66.78,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[155]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 67.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[156]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 68.46000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[157]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 69.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[15]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 201.12,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[16]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 202.08,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[17]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 203.04,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[18]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 204.0,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[19]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 204.96,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[1]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 187.68,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[20]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 205.92000000000002,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[21]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 206.88,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[22]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 207.84,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[23]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 208.8,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[24]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 209.76,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[25]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 210.72,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[26]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 211.68,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[27]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 212.64000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[28]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 213.6,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[29]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 214.56,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[2]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 188.64000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[30]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 215.52,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[31]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 216.48000000000002,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[32]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 217.44,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[33]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 218.4,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[34]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 219.36,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[35]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 220.32,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[36]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 221.28,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[37]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 222.24,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[38]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 223.20000000000002,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[39]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 224.16,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[3]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 189.6,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[40]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 225.12,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[41]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 226.08,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[42]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 227.04,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[43]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 228.0,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[44]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 228.96,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[45]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 229.92000000000002,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[46]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 230.88,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[47]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 231.84,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[48]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 232.8,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[49]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 233.76,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[4]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 190.56,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[50]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 234.72,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[51]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 235.68,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[52]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 236.64000000000001,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[53]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 237.6,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[54]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 238.56,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[55]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 239.52,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[56]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 240.48000000000002,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[57]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 241.44,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[58]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 242.4,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[59]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 243.36,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[5]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 191.52,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[60]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 244.32,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[61]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 245.28,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[62]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 246.24,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[63]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 247.20000000000002,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[64]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 248.16,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[65]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 249.12,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[66]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 250.08,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[67]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 251.04,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[68]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 252.0,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[69]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 252.96,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[6]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 192.48000000000002,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[70]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 253.92000000000002,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[71]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 254.88,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[72]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 255.84,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[73]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 256.8,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[74]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 257.76,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[75]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 258.72,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[76]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 259.68,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[77]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 260.64,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[78]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 261.6,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[79]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 262.56,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[7]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 193.44,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[80]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 4.62,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[81]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 5.46,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[82]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 6.3,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[83]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 7.140000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[84]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 7.98,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[85]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 8.82,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[86]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 9.66,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[87]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 10.5,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[88]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 11.34,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[89]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 12.18,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[8]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 194.4,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[90]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 13.02,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[91]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 13.86,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[92]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 14.700000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[93]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 15.540000000000001,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[94]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 16.38,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[95]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 17.22,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[96]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 18.06,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[97]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 18.900000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[98]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 19.740000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[99]",
+   "layer": [
+    30,
+    25
+   ],
+   "metal_layer": [
+    30,
+    0
+   ],
+   "x": 283.33,
+   "y": 20.580000000000002,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "x2y2_cfg[9]",
+   "layer": [
+    10,
+    25
+   ],
+   "metal_layer": [
+    10,
+    0
+   ],
+   "x": 195.36,
+   "y": 283.33,
+   "direction": "OUTPUT",
+   "use": "SIGNAL"
+  },
+  {
+   "name": "VDD",
+   "layer": [
+    126,
+    25
+   ],
+   "metal_layer": [
+    126,
+    0
+   ],
+   "x": 24.12,
+   "y": 0.8200000000000001,
+   "direction": "INOUT",
+   "use": "POWER"
+  },
+  {
+   "name": "VSS",
+   "layer": [
+    126,
+    25
+   ],
+   "metal_layer": [
+    126,
+    0
+   ],
+   "x": 17.92,
+   "y": 0.8200000000000001,
+   "direction": "INOUT",
+   "use": "GROUND"
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "definition": "Loader-to-fabric timing of the joined top (issue #250).\n\nPath definition:\n  start   the clock pin of a loader configuration flip-flop, launched by the\n          rising edge of `clk` at the top port (propagated clock, so the\n          loader's clock tree is included)\n  end     every standard-cell input of the fabric on one of the 632 cfg nets\n  checks  setup: latest arrival against one 20 ns period after that edge;\n          hold: earliest arrival against that edge itself\n  cfg     static while the fabric runs; no fabric clock is created and no\n          fabric register captures it\n\nWires: each net's RC is composed from extractions already made, in series from\ndriver to load: the loader record's (inside the loader), the top extraction's\n(the routing added here), the four tile records' (inside the fabric, as\nlayout/fabric-2x2/timing/run.py does). One nominal RC at all three corners.",
+ "period_ns": 20.0,
+ "links": 632,
+ "end_pins": 952,
+ "links_without_fabric_load": [],
+ "nets_annotated": 3316,
+ "nets_without_rc": [],
+ "spef_sha256": "8562f226202456677fc965f1849870aa560ccf5147583010d5651a37637de084",
+ "corners": {
+  "slow_1p08V_125C": {
+   "annotation": [
+    "Found 4 unannotated drivers.",
+    "ldr_clkload0/X",
+    "ldr_clkload1/X",
+    "ldr_clkload2/X",
+    "ldr_clkload3/X",
+    "Found 0 partially unannotated drivers."
+   ],
+   "internal_endpoint_warnings": 1001,
+   "setup": {
+    "nets_timed": 632,
+    "nets_unconstrained": 0,
+    "end_pins_timed": 952,
+    "end_pins_unconstrained": 0,
+    "violating_end_pins": 0,
+    "worst_slack_ns": 18.812585,
+    "arrival_ns": [
+     0.832343,
+     1.187414
+    ],
+    "worst_path": {
+     "net": "x2y1_cfg[77]",
+     "start": "ldr_u_x2y1__431_/Q",
+     "end": "fab_x2y1_u_sm__111_/A"
+    }
+   },
+   "hold": {
+    "nets_timed": 632,
+    "nets_unconstrained": 0,
+    "end_pins_timed": 952,
+    "end_pins_unconstrained": 0,
+    "violating_end_pins": 0,
+    "worst_slack_ns": 0.788682,
+    "arrival_ns": [
+     0.788682,
+     1.064876
+    ],
+    "worst_path": {
+     "net": "x1y2_cfg[27]",
+     "start": "ldr_u_x1y2__381_/Q",
+     "end": "fab_x1y2_g_slice_1__u_slice__10_/A2"
+    }
+   }
+  },
+  "typ_1p20V_25C": {
+   "annotation": [
+    "Found 4 unannotated drivers.",
+    "ldr_clkload0/X",
+    "ldr_clkload1/X",
+    "ldr_clkload2/X",
+    "ldr_clkload3/X",
+    "Found 0 partially unannotated drivers."
+   ],
+   "internal_endpoint_warnings": 1001,
+   "setup": {
+    "nets_timed": 632,
+    "nets_unconstrained": 0,
+    "end_pins_timed": 952,
+    "end_pins_unconstrained": 0,
+    "violating_end_pins": 0,
+    "worst_slack_ns": 19.22375,
+    "arrival_ns": [
+     0.543325,
+     0.77625
+    ],
+    "worst_path": {
+     "net": "x2y1_cfg[77]",
+     "start": "ldr_u_x2y1__431_/Q",
+     "end": "fab_x2y1_u_sm__111_/A"
+    }
+   },
+   "hold": {
+    "nets_timed": 632,
+    "nets_unconstrained": 0,
+    "end_pins_timed": 952,
+    "end_pins_unconstrained": 0,
+    "violating_end_pins": 0,
+    "worst_slack_ns": 0.507907,
+    "arrival_ns": [
+     0.507907,
+     0.676603
+    ],
+    "worst_path": {
+     "net": "x1y2_cfg[27]",
+     "start": "ldr_u_x1y2__381_/Q",
+     "end": "fab_x1y2_g_slice_1__u_slice__10_/A2"
+    }
+   }
+  },
+  "fast_1p32V_m40C": {
+   "annotation": [
+    "Found 4 unannotated drivers.",
+    "ldr_clkload0/X",
+    "ldr_clkload1/X",
+    "ldr_clkload2/X",
+    "ldr_clkload3/X",
+    "Found 0 partially unannotated drivers."
+   ],
+   "internal_endpoint_warnings": 1001,
+   "setup": {
+    "nets_timed": 632,
+    "nets_unconstrained": 0,
+    "end_pins_timed": 952,
+    "end_pins_unconstrained": 0,
+    "violating_end_pins": 0,
+    "worst_slack_ns": 19.47652,
+    "arrival_ns": [
+     0.370016,
+     0.52348
+    ],
+    "worst_path": {
+     "net": "x2y1_cfg[77]",
+     "start": "ldr_u_x2y1__431_/Q",
+     "end": "fab_x2y1_u_sm__111_/A"
+    }
+   },
+   "hold": {
+    "nets_timed": 632,
+    "nets_unconstrained": 0,
+    "end_pins_timed": 952,
+    "end_pins_unconstrained": 0,
+    "violating_end_pins": 0,
+    "worst_slack_ns": 0.346801,
+    "arrival_ns": [
+     0.346801,
+     0.462427
+    ],
+    "worst_path": {
+     "net": "x1y2_cfg[27]",
+     "start": "ldr_u_x1y2__381_/Q",
+     "end": "fab_x1y2_g_slice_1__u_slice__10_/A2"
+    }
+   }
+  }
+ }
+}

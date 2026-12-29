@@ -1,0 +1,20 @@
+== replaying on the given netlist /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-250/layout/top/records/20261229T204038Z-b9c1168/demo_2x2.lvs.v (sha256 459ff0187823c507a20a6bf3b6be519d1f2c6e79fe44e71ed09d6386a6346213)
+== building the swapped stream (payloads at 264 and 276 exchanged, select words in place) and four malformed streams
+   frame payloads 0000000000008000 and 00000000c0600000 exchanged; sha256 34d68e76de1e5a794a177c4b5a740da3d0292003d2fc87034d7bcb3e9e4fd4ab
+   malformed streams built: bad_select, dup_frame, incomplete, trailing
+   swapped: the assembler's decode differs from cross_tile.cfg in 10 bits
+   perturbed: the assembler's decode differs from cross_tile.cfg in 1 bits
+== compiling the bench (joined top netlist, SG13G2 cell models)
+== replaying the streams through the loader
+   cross_tile: config 0 mismatches; PASS: tb_fabric_loader (96 checks, 0 failures) (unknown values: 0)
+   perturbed: config 1 mismatches; FAIL: tb_fabric_loader (96 checks, 32 failures) (unknown values: 0)
+   swapped: config 10 mismatches; FAIL: tb_fabric_loader (96 checks, 48 failures) (unknown values: 48)
+   perturbed_decode: config 0 mismatches; FAIL: tb_fabric_loader (96 checks, 32 failures) (unknown values: 0)
+   swapped_decode: config 0 mismatches; FAIL: tb_fabric_loader (96 checks, 48 failures) (unknown values: 48)
+== checking that the loader refuses malformed streams
+   bad_select: refused, error=0001
+   dup_frame: refused, error=0010
+   incomplete: refused, error=0100
+   trailing: refused, error=1000
+== logs, netlist, envelope and hashes written to layout/top/records/20261229T204038Z-b9c1168/bench
+== PASS: cross_tile.bin loads through cfg_loader into the assembled fabric (632 bits, 96 checks); both mutants load and fail functionally; four malformed streams are refused

@@ -203,7 +203,10 @@ def main():
             diag = diag[:diag.index("EXAMPLE_PATH_BEGIN")]
             rows = fabric_timing.rows(out, "PATH")
             got = {(r[0], r[2]) for r in rows if r[3] != "none"}
-            summary = {"annotation": [l.strip() for l in diag if l.strip()]}
+            # OpenSTA warns (STA-1551) that each fabric cell input is not a natural
+            # endpoint; set_max_delay makes it one, and the example path shows it.
+            summary = {"annotation": [l.strip() for l in diag if l.strip() and not l.startswith("[WARNING STA-1551]")],
+                       "internal_endpoint_warnings": sum(l.startswith("[WARNING STA-1551]") for l in diag)}
             for side, check in (("max", "setup"), ("min", "hold")):
                 timed = [r for r in rows if r[2] == side and r[3] != "none"]
                 worst = min(timed, key=lambda r: float(r[4]))

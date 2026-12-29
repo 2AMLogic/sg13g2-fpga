@@ -1,0 +1,39 @@
+cfg_loader: 672 signal pins, outline 283.69 x 283.69
+== lef-cfg_loader
+   exit 0
+fabric_2x2: 700 signal pins, outline 204.63 x 204.63
+== lef-fabric_2x2
+   exit 0
+demo_2x2: 632 cfg links, 26 top ports, cells {'ldr_': 2536, 'fab_': 752}
+== place-and-route
+   exit 0
+{"channel_um": [324.01, 364.56], "bars": {"VSS": {"y_um": 337.01, "x_um": [57.14, 286.14], "loader_stubs": 4, "fabric_stubs": 4}, "VDD": {"y_um": 351.01, "x_um": [63.34, 292.34000000000003], "loader_stubs": 4, "fabric_stubs": 2}}, "cut": null, "macros_unchanged": true}
+== drc
+   exit 0
+== extract
+   exit 0
+== lvs
+   exit 0
+== erc
+   exit 0
+== erc-pinned
+   exit 3
+== drc --check: exit 0
+== lvs --check: exit 0
+== erc --check: exit 0
+== control/open-extract
+   exit 0
+== control/open-lvs
+   exit 3
+== control/swap-extract
+   exit 0
+== control/swap-lvs
+   exit 3
+== control/cut-erc
+   exit 3
+FAIL: the supply check did not report the cut supply
+== frame stream test
+== extract-parasitics
+   exit 0
+layout/top/run.sh: line 158: syntax error near unexpected token `('
+layout/top/run.sh: line 158: `echo "record: $REC (exit $RC)"'

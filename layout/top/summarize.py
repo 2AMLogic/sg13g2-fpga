@@ -67,6 +67,11 @@ for g in gates:
     verdicts[g["antenna_verdict"]] = verdicts.get(g["antenna_verdict"], 0) + 1
 
 pinned = load("erc-pinned.json")
+def counts(block):
+    """A coverage block with each list reduced to its length."""
+    return {k: len(v) if isinstance(v, list) else v for k, v in block.items()}
+
+
 status = lambda n: load(n)["status"] if (rec / n).exists() else None  # noqa: E731
 summary = {
     "record": rec.name, "issue": 250, "top": "demo_2x2",
@@ -75,11 +80,17 @@ summary = {
     "route_drc_violations": pnr["route_drc_violation_count"],
     "router_antenna_violations": pnr["antenna_violation_count"],
     "drc": drc["status"],
+    "drc_coverage": {k: v for k, v in counts(drc["coverage"]).items() if k in (
+        "rules_checked", "rules_skipped", "unchecked_rules", "unmodeled_rules", "checked", "skipped", "inapplicable")},
     "lvs": {"status": lvs["status"], "power_connectivity": lvs["power_connectivity"]["status"]},
     "erc": {"erc_status": erc["erc_status"], "status": erc["status"], "gate_count": erc["gate_count"],
             "antenna_verdicts": verdicts, "finding_count": erc["erc_finding_count"],
             "antenna_tables_omitted": erc.get("antenna_tables_omitted"),
-            "coverage": erc.get("erc_coverage"),
+            "connectivity_coverage": counts(erc["erc_coverage"]),
+            "antenna_coverage": counts(erc["coverage"]),
+            "antenna_rules_not_evaluated": [r["rule"] for r in erc["antenna_rules_not_evaluated"]],
+            "gates_with_credit_eligible_diffusion": sum(
+                bool(g.get("antenna_diode", {}).get("credit_eligible")) for g in gates),
             "klt": erc["provenance"].get("klt_version"),
             "pinned_release_without_diode_credit": {
                 "klt": pinned["provenance"].get("klt_version"), "status": pinned["status"],

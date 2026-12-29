@@ -1,0 +1,8 @@
+klt extract: l2n_extract_netlist still running (15s in stage, 39s total)
+klt extract: parasitics_compute still running (20s in stage, 69s total)
+klt extract: parasitics_compute still running (50s in stage, 99s total)
+klt extract: parasitics_compute still running (80s in stage, 129s total)
+klt extract: parasitics_compute still running (111s in stage, 160s total)
+klt extract: parasitics_compute still running (141s in stage, 190s total)
+klt extract: parasitics_compute still running (171s in stage, 220s total)
+klt: warning: resolved klayout engine version '0.30.12' differs from klayout==0.30.14, the version this klayout-tools build/commit was tested against -- report content may differ from a report generated with klayout==0.30.14: DRC/LVS report counts (deck content hash, rules_skipped, category_counts, ...) with the verdict itself unaffected; an extracted netlist's device parameters and parasitic R/C (issue #7824). To reproduce the exact engine: `uv tool install "klayout-tools==0.10.9" --with klayout==0.30.14` -- see docs/json-contract.md's "Shared `provenance` block".

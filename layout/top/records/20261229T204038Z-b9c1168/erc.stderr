@@ -1,0 +1,4 @@
+klt erc: gate_loop still running (10s in stage, 30s total) -- 1930/23106 nets
+klt erc: gate_loop still running (44s in stage, 64s total) -- 23106/23106 nets
+klt erc: gate_loop still running (74s in stage, 94s total) -- 23106/23106 nets
+klt erc: l2n_extract_netlist still running (21s in stage, 127s total)
