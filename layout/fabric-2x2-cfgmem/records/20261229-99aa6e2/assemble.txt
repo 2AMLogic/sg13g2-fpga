@@ -1,0 +1,2 @@
+fabric assembly: ok (0 findings)
+links joined: track 32/32, frame_data 64/64, frame_strobe 40/40; nets exact: True

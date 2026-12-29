@@ -1,0 +1,264 @@
+{
+  "record": "20261229-99aa6e2",
+  "issue": 248,
+  "tile_record": "layout/tile-cfgmem/records/20261228-303a5aa",
+  "top": "fabric_2x2",
+  "tile": {
+    "record": "layout/tile-cfgmem/records/20261228-303a5aa",
+    "gds_sha256": "a7b5bc6052d73aecec82d3e5334449af2a9457263dc04fbde466d6d578726e1b",
+    "netlist_sha256": "c1f2a4e64d04d70bcd7f12c64afa8bfe60d79be5977e670f64c2513d538a8fe0",
+    "area_um2": 23465.6442
+  },
+  "fabric": {
+    "top": "fabric_2x2",
+    "gds_sha256": "c2dd47af4de6d7c2e52a7c27ef9d2cc1176a8590dd23adcb05fa6d515d981f55",
+    "bbox_um": {
+      "left": 0.0,
+      "bottom": 0.0,
+      "right": 306.37,
+      "top": 306.37
+    },
+    "area_um2": 93862.5769,
+    "logic_tiles": [
+      "X1Y1",
+      "X1Y2",
+      "X2Y1",
+      "X2Y2"
+    ]
+  },
+  "reference": {
+    "sha256": "35b198d0d3f27c722fadd82510c2a959992ff37b69eed28b10834b6c9aef26dc",
+    "cell_count": 1404,
+    "port_count": 28,
+    "tile_netlist_sha256": "c1f2a4e64d04d70bcd7f12c64afa8bfe60d79be5977e670f64c2513d538a8fe0"
+  },
+  "tools": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klayout_version": "0.30.12",
+    "pdk": {
+      "name": "ihp-sg13g2",
+      "source": "PDK_ROOT environment variable",
+      "version": "fetched:0.3.0",
+      "install": {
+        "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
+        "version": "0.3.0",
+        "via": "artifact-broker",
+        "synced": "2026-12-26T06:20:18Z"
+      },
+      "store_layout": "flat"
+    }
+  },
+  "exit_codes": {
+    "assemble": 0,
+    "check-tiles": 0,
+    "control-drc-plant": 0,
+    "control-drc": 3,
+    "control-lvs-plant": 0,
+    "control-lvs": 3,
+    "control-supply-plant": 0,
+    "control-supply": 3,
+    "drc.check": 0,
+    "drc": 0,
+    "erc.check": 0,
+    "erc": 0,
+    "extract.check": 0,
+    "extract": 0,
+    "lvs.check": 0,
+    "lvs": 0,
+    "self-test": 0
+  },
+  "verdicts": {
+    "assembly": {
+      "status": "ok",
+      "findings": [],
+      "links": {
+        "track": {
+          "expected": 32,
+          "joined": 32
+        },
+        "frame_data": {
+          "expected": 64,
+          "joined": 64
+        },
+        "frame_strobe": {
+          "expected": 40,
+          "joined": 40
+        }
+      },
+      "nets": {
+        "signal_pins": 548,
+        "expected": 204,
+        "found": 204,
+        "exact": true
+      },
+      "unused_strobe_lanes": {
+        "x1": {
+          "bits": "5..19",
+          "nets_with_exact_pins": 15
+        },
+        "x2": {
+          "bits": "5..19",
+          "nets_with_exact_pins": 15
+        }
+      },
+      "clocks": {
+        "x1y1_clk": {
+          "layer": "30/0",
+          "x_um": 0.36,
+          "y_um": 188.885,
+          "on_fabric_edge": true,
+          "on_seam": false,
+          "routed_in_layout": false
+        },
+        "x1y2_clk": {
+          "layer": "30/0",
+          "x_um": 0.36,
+          "y_um": 35.7,
+          "on_fabric_edge": true,
+          "on_seam": false,
+          "routed_in_layout": false
+        },
+        "x2y1_clk": {
+          "layer": "30/0",
+          "x_um": 153.545,
+          "y_um": 188.885,
+          "on_fabric_edge": false,
+          "on_seam": true,
+          "routed_in_layout": false
+        },
+        "x2y2_clk": {
+          "layer": "30/0",
+          "x_um": 153.545,
+          "y_um": 35.7,
+          "on_fabric_edge": false,
+          "on_seam": true,
+          "routed_in_layout": false
+        }
+      },
+      "supply_connectivity": {
+        "VDD": [
+          [
+            "x1y1",
+            "x1y2",
+            "x2y1",
+            "x2y2"
+          ]
+        ],
+        "VSS": [
+          [
+            "x1y1",
+            "x1y2",
+            "x2y1",
+            "x2y2"
+          ]
+        ]
+      },
+      "supply_shorts": 0
+    },
+    "drc": {
+      "status": "clean",
+      "violation_count": 0,
+      "rules_skipped": [
+        "metal5.enclosing.mim.1",
+        "mim.enclosing.topvia1.1",
+        "nwell.enclosing.nactiv.1",
+        "nwell.enclosing.nactiv.dig.1",
+        "nwell.enclosing.nactiv.hv.1",
+        "nwell.space.nactiv.1",
+        "nwell.space.nactiv.dig.1",
+        "nwell.space.nactiv.hv.1"
+      ]
+    },
+    "lvs": {
+      "status": "match",
+      "mismatch_count": 136,
+      "error_count": 30,
+      "category_counts": {
+        "hints.rejected": 30,
+        "topology.power_only_pruned": 1,
+        "topology.reference_port_alias_joined": 104,
+        "topology.top_level_pins_anchored": 1
+      },
+      "power_connectivity": "match"
+    },
+    "erc": {
+      "status": "clean",
+      "erc_status": "clean",
+      "gate_count": 5750,
+      "erc_finding_count": 0,
+      "antenna_verdicts": {
+        "pass": 5750
+      },
+      "worst": {
+        "gate_id": "gate2897",
+        "net": "A,D,x1y1_FrameData[0],x1y1_FrameData_O[0],x2y1_FrameData[0],x2y1_FrameData_O[0]",
+        "layer": "TopMetal2",
+        "antenna_ratio": 112.359989,
+        "antenna_ratio_max": 200.0
+      },
+      "supplies": {
+        "VDD": {
+          "labels": {
+            "x1y1_VDD": 1,
+            "x2y1_VDD": 1,
+            "x1y2_VDD": 1,
+            "x2y2_VDD": 1
+          },
+          "findings": [],
+          "one_net": true,
+          "islands": 1
+        },
+        "VSS": {
+          "labels": {
+            "x1y1_VSS": 1,
+            "x2y1_VSS": 1,
+            "x1y2_VSS": 1,
+            "x2y2_VSS": 1
+          },
+          "findings": [],
+          "one_net": true,
+          "islands": 1
+        }
+      },
+      "links_covered": 32
+    }
+  },
+  "controls": {
+    "drc": {
+      "status": "violations",
+      "violation_count": 1,
+      "rules": [
+        "metal3.width.1"
+      ]
+    },
+    "lvs": {
+      "status": "mismatch",
+      "error_count": 32,
+      "category_counts": {
+        "hints.rejected": 30,
+        "topology": 2,
+        "topology.power_only_pruned": 1,
+        "topology.reference_port_alias_joined": 104,
+        "topology.top_level_pins_anchored": 1
+      }
+    },
+    "supply": {
+      "status": "violations",
+      "erc_status": "violations",
+      "erc_finding_count": 2,
+      "findings": [
+        {
+          "rule": "erc.expected_short_missing",
+          "net": "x1y1_VDD",
+          "other_net": "x2y1_VDD"
+        },
+        {
+          "rule": "erc.expected_short_missing",
+          "net": "x1y1_VDD",
+          "other_net": "x2y2_VDD"
+        }
+      ]
+    }
+  }
+}

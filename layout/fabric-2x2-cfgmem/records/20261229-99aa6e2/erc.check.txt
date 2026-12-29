@@ -1,0 +1,5 @@
+report: layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/erc.json
+status: match
+  [OK] provenance.input.content_hash
+  [OK] provenance.spec.content_hash
+  [OK] provenance.deck.content_hash

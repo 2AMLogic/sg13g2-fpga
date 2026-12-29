@@ -1,0 +1,4 @@
+cut TopMetal2 VDD at x=153.185 um, y=179.445..181.645 um
+cut TopMetal2 VDD at x=153.185 um, y=255.045..257.245 um
+cut TopMetal2 VDD at x=153.185 um, y=26.26..28.46 um
+cut TopMetal2 VDD at x=153.185 um, y=101.86..104.06 um
