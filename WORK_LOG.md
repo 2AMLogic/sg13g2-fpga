@@ -8,8 +8,23 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ## Entries
 
+### 2026-12-29
+
+- **PR #246**: layout: loader with klt erc clean after a post-route ECO
+
 ### 2026-12-28
 
+- **PR #245**: layout: close loader input and reset timing under a stated source model (ERC antenna still open)
+- **Issue #239** (closed): Measure the size of configuration storage placed inside the tile, compared with the external loader
+- **PR #244**: study: configuration storage inside the LOGIC4 tile (latch and flip-flop), with the latch tile laid out
+- **Issue #238** (closed): Make the supply check on the tile and the loader detect a severed power grid
+- **PR #242**: layout: make the supply check detect a severed power grid on the tile and the loader (issue #238)
+- **Issue #240** (closed): Write the decision record that fixes the measured tile area and shape (spec row 3)
+- **PR #241**: feat(spec): record and verify the measured LOGIC4 tile footprint
+- **Issue #234** (closed): Lay out the configuration loader and check it
+- **PR #236**: Lay out the configuration loader as one macro and check it (issue #234)
+- **Issue #233** (closed): Time the assembled 2x2 fabric across tile boundaries
+- **PR #235**: feat: measure configured fabric timing across tile boundaries
 - **PR #231**: Load a FABulous frame stream into the assembled 2x2 fabric through cfg_loader (#229)
 - **Issue #229** (closed): Load a real bitstream into the assembled 2x2 fabric through configuration frames
 
