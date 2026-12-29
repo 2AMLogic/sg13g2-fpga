@@ -53,12 +53,13 @@ KLayout 0.30.12 throughout.
 **Not by one uninterrupted `layout/loader/run.sh` run.** `run.sh` ran synthesis
 and place-and-route. The ECO was then not run again inside it, for lack of time:
 `eco.json` is from a run of the same ECO document and effective request on the
-route database of an earlier run of the same place-and-route request. That
-database is byte-identical to this run's (sha256
-`d1fcfd1a9a306f86ee8e02802714c64e8697d939d94c65fb83752d71e8962ce8`, also in
-`eco.json`'s `eco.input`). The later steps ran through `flow/klt-flow.sh` with
-the finished steps replayed. So `eco.json` names a scratch path, and the flow's
-ECO step (`FLOW_ECO`) has not been exercised end to end in one run.
+route database of an earlier run of the same place-and-route request. The ECO envelope records its input as
+`sha256:d1fcfd1a9a306f86ee8e02802714c64e8697d939d94c65fb83752d71e8962ce8`.
+The operator reported a matching hash for the database from this run. The
+record omits that database and the repaired DEF, so the comparison cannot
+be repeated from this record. The later steps ran through `flow/klt-flow.sh`
+with finished steps replayed. This record therefore leaves the end-to-end
+`FLOW_ECO` invocation unverified.
 
 ## Physical checks
 

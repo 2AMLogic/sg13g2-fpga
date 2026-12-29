@@ -22,7 +22,7 @@ Results and their reading:
 (record `20261228-8e42088`); the supply check on that record's stream under the
 revised spec, and its controls, in
 [`measurements/20261228-supply-check-severed-grid.md`](../../measurements/20261228-supply-check-severed-grid.md)
-(record `20261228-488b258`). The current layout, `klt erc` clean, is record
+(record `20261228-488b258`). The split-run ECO experiment reported a clean ERC in record
 `20261228-c44b5c8`
 ([`measurements/20261228-loader-antenna.md`](../../measurements/20261228-loader-antenna.md)).
 
@@ -124,21 +124,42 @@ results, with endpoint coverage, to `<record>/sta-classes.json`.
 
 ## Running it
 
-Against the pinned toolchain, from the repo root (the engine gate refuses
-any other KLayout before PDK discovery or any record write):
-
-Use the [commands of the timing record](../../measurements/20261228-loader-timing.md#commands)
-with a fresh record ID. `run.sh` now also applies `requests/eco.json` after
-place-and-route, with its own pinned klt (`KLT_ECO`). Check the pin plan with `python3 layout/loader/pin-plan.py --check`.
-
-The supply check on a record's stream, with its controls, is shared with the tile
-(issue #238; the #234 runner `layout/loader/erc-control.sh` became this script):
+Run from the repo root with the pinned Yosys, OpenROAD and SG13G2 PDK.
+Set `PDK_ROOT` if klt cannot discover the installation. The loader checks
+the pin plan and probes both klt commands for the pinned KLayout engine.
+Its `KLT_ECO` default selects the revision that implements `--eco`.
 
 ```sh
-layout/erc-control.sh <record>/cfg_loader.gds cfg_loader \
-  layout/loader/requests/erc-spec.json <new record dir>
+set -e
+release=$(jq -r '.["klayout-tools"].release' flow/toolchain.json)
+engine=$(jq -r '.klayout.version' flow/toolchain.json)
+export KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@$release --with klayout==$engine klt"
+export RECORD_ID="$(date -u +%Y%m%dT%H%M%SZ)-$(git rev-parse --short HEAD)"
+record="layout/loader/records/$RECORD_ID"
+layout/loader/run.sh
+verification/fabric-2x2-loader.sh --netlist "$record/cfg_loader.routed.v" --out "$record/bench"
+layout/erc-control.sh "$record/cfg_loader.gds" cfg_loader layout/loader/requests/erc-spec.json "$record/erc-control"
+python3 layout/loader/summarize.py "$record"
 ```
 
+For a record produced by this runner, recheck the routing script and both ECO
+handoffs from the checkout. The routing script writes `cfg_loader_route.odb`.
+The ECO envelope identifies the database it read, and the stream-merge
+envelope identifies the repaired DEF it read.
+
+```sh
+(
+  set -eu
+  cd "$record"
+  script=$(jq -er '.engine_logs[] | select(.script_name == "pnr_cfg_loader_route.tcl") | .script_sha256' place-and-route.json)
+  odb=$(jq -er '.eco.input.content_hash' eco.json)
+  def=$(jq -er '.from_def.def_content_hash' from-def.json)
+  cd pnr-evidence
+  printf '%s  %s\n' "$script" pnr_cfg_loader_route.tcl "${odb#sha256:}" cfg_loader_route.odb "${def#sha256:}" cfg_loader_eco.def | sha256sum -c -
+)
+```
+
+The supply control uses the same checker as the tile (issue #238).
 It runs the stream's own single label per supply (`--x` places the cut, `--strap-index`
 picks the removed `VDD` strap, default 1), refuses an existing output directory, and exits
 non-zero unless the uncut stream is clean, the cut is reported on both supplies, the
@@ -156,7 +177,7 @@ exist yet (`run.sh` refuses an existing record directory); `--collect`
 publishes the named targets from `flow/build/loader-sweep/` into
 `<record>/sweep` afterwards.
 
-Requirements and traps are those of [`flow/README.md`](../flow/README.md)
+Requirements and traps are those of [`flow/README.md`](../../flow/README.md)
 (docker `openroad` wrapper mounts only `$PWD`; `PDK_ROOT` is exported by the
 runners). Scratch output goes to `flow/build/loader/` and
 `flow/build/loader-sweep/`. As for the tile, DRC, LVS, ERC and the parasitic

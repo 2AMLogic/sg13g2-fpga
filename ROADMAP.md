@@ -172,10 +172,11 @@ for the cross-references in Next).
   input and reset hold close under a stated source model (inputs 0–10 ns
   after the clock edge, synchronous `rst_n` deassertion) on an 80,480 µm²
   die (`measurements/20261228-loader-timing.md`); that layout had three
-  antenna violations in `klt erc`. A later layout on the same die, with a
-  post-route ECO buffering eleven input nets, is `klt erc` clean (0 of 10,817
-  gates, no limit overridden) with the same timing result, DRC `clean` and LVS
-  `match` (`measurements/20261228-loader-antenna.md`).
+  antenna violations in `klt erc`. A split-run experiment on the same die
+  buffered eleven input nets and measured 0 of 10,817 gates over the limit,
+  DRC `clean` and LVS `match` (`measurements/20261228-loader-antenna.md`).
+  Issue #237 remains open for a continuous loader run that binds the route
+  database and the repaired DEF to those checks.
 - **Ratify a measured tile area** (spec row 3 Target; after Now 1). Done
   when: a decision record in `spec/decisions/` fixes the area and aspect
   figure from a named record.
