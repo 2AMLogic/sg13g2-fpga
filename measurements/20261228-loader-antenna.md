@@ -26,8 +26,8 @@ records are unchanged.
    `word[3,6,7,9,10,13,14,15,16,25]`. These are the input nets that were over,
    or near, the limit in the seed-3 layout: long wires from a south-edge pin to
    small gates. A buffer part-way along splits the wire. Its signal routing is
-   capped at Metal5 (`eco.pnr-request.json`), so it stays off the supply-only
-   TopMetals.
+   capped at Metal5, so it stays off the supply-only TopMetals. The archived
+   `eco.pnr-request.json` does **not** show that cap: see the correction below.
 3. The repaired DEF is merged with `--from-def`. DRC, LVS, ERC, extraction, STA
    and the bench all read the repaired stream and netlist.
 
@@ -38,6 +38,25 @@ P&R request or the tool versions can invalidate it; it then has to be rebuilt.
 981 nets outside the edit set changed route guides (`eco.json`). It runs no
 antenna repair; the antenna result is what `klt erc` measures afterwards, not a
 property the ECO guarantees.
+
+**Correction: the archived ECO request is not the effective one.** The
+record's `eco.pnr-request.json` is the ordinary, uncapped place-and-route
+request: it has no `.library.route_layers`. The request the ECO ran with is that
+file plus exactly this delta, which `layout/loader/run.sh` applies as
+`FLOW_ECO_JQ`:
+
+```sh
+jq '.library.route_layers={"low":"Metal2","high":"Metal5"}' eco.pnr-request.json
+```
+
+In review of PR #246 the repair Tcl was regenerated with klt `a14b44f11295`
+from the recorded edits and paths. The archived request selects
+`Metal2-TopMetal2` (SHA-256 `5c943a3e…`); with the delta above the script is
+`f1df8085…`, the `script_sha256` in `eco.json`. Replaying the archived file as
+is selects the wrong layers.
+
+`layout/loader/run.sh` now applies the ECO and seed 3 only with `LOADER_ECO=1`;
+its default is seed 1 with no ECO.
 
 ## Versions
 

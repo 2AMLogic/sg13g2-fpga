@@ -13,7 +13,7 @@ laid out alone: nothing here joins it to the fabric.
 | `sweep.sh` | `klt place-and-route` at each named utilization target on the pin plan's request, two at a time, one envelope per target kept: the utilizations tried behind "the smallest area that routed" |
 | `test-sweep.sh` | exercises synthesis reuse and collection after changes to the inputs, with a stub klt in a temporary checkout |
 | `erc-negative-control.py` | scratch copies of a routed stream (the loader's or the tile's) with supply conductors removed, for the controls of `layout/erc-control.sh`: a full-line cut that strands the west half of each supply (`--cut`), the same cut with each supply also labelled at the west end (`--label-west`), and one strap removed, which the graded spec does not report (`--remove-strap`) |
-| `requests/` | `eco.json`, the post-route ECO (one buffer on each long input net; its instance names belong to the seed-3 layout); `synthesize`, `lvs`, `erc-spec`, `sta`: the tile flow's request forms with `cfg_loader` as top (`erc-spec.json` is the tile's, byte for byte); `place-and-route.json` is `pin-plan.py`'s output |
+| `requests/` | `eco.json`, the post-route ECO (one buffer on each long input net; its instance names belong to the seed-3 layout; applied only with `LOADER_ECO=1`); `synthesize`, `lvs`, `erc-spec`, `sta`: the tile flow's request forms with `cfg_loader` as top (`erc-spec.json` is the tile's, byte for byte); `place-and-route.json` is `pin-plan.py`'s output |
 | `summarize.py` | reduces a record to `summary.json`: verdicts and figures, each named by its envelope |
 | `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc`, the routed stream `cfg_loader.gds`, the as-built netlist `cfg_loader.routed.v`, the synthesized and the extracted netlists, the STA scripts, `place-and-route.request.json` (the request as run, with its utilization target); `sweep/` the utilization sweep's envelopes, `bench/` the loader bench on the routed netlist, `control/` the supply-check controls' verdicts (of #234 in `20261228-8e42088`, under the revised check in `20261228-488b258`, which also holds that check's `erc.json` and `supply-check.json`); append-only, never overwritten |
 
@@ -126,8 +126,16 @@ results, with endpoint coverage, to `<record>/sta-classes.json`.
 
 Run from the repo root with the pinned Yosys, OpenROAD and SG13G2 PDK.
 Set `PDK_ROOT` if klt cannot discover the installation. The loader checks
-the pin plan and probes both klt commands for the pinned KLayout engine.
-Its `KLT_ECO` default selects the revision that implements `--eco`.
+the pin plan and probes klt for the pinned KLayout engine.
+
+The default run is place-and-route seed 1 with no ECO. That layout's timing
+record reports antenna violations in `klt erc`
+([`measurements/20261228-loader-timing.md`](../../measurements/20261228-loader-timing.md)).
+`LOADER_ECO=1` opts into the seed-3 layout plus `requests/eco.json`. It stays
+opt-in until a record from one uninterrupted run of it lands (issue #237).
+With it, `KLT_ECO` is probed too, and its default selects the revision that
+implements `--eco`. The commands below run the default; prefix
+`LOADER_ECO=1` to `layout/loader/run.sh` for the ECO flow.
 
 ```sh
 set -e
@@ -142,7 +150,7 @@ layout/erc-control.sh "$record/cfg_loader.gds" cfg_loader layout/loader/requests
 python3 layout/loader/summarize.py "$record"
 ```
 
-For a record produced by this runner, recheck the routing script and both ECO
+For a record produced by this runner with `LOADER_ECO=1`, recheck the routing script and both ECO
 handoffs from the checkout. The routing script writes `cfg_loader_route.odb`.
 The ECO envelope identifies the database it read, and the stream-merge
 envelope identifies the repaired DEF it read.

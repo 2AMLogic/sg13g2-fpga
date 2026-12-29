@@ -129,8 +129,7 @@ BASE = {
                     "input_delay_ns": INPUT_EARLIEST_NS, "output_delay_ns": OUTPUT_DELAY_NS,
                     "hold_margin_ns": HOLD_MARGIN_NS, "max_fanout": MAX_FANOUT},
     "power": POWER,
-    # requests/eco.json names instances of this seed's layout.
-    "seed": 3,
+    "seed": 1,
     # One pass (the default) leaves a net over its antenna limit at this density.
     "max_antenna_repair_iterations": 5,
     "target_stage": "route",

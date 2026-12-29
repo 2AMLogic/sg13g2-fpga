@@ -818,7 +818,7 @@
       }
     ]
   },
-  "seed": 3,
+  "seed": 1,
   "max_antenna_repair_iterations": 5,
   "target_stage": "route"
 }
