@@ -338,14 +338,15 @@ if [[ -n "$OUT" ]]; then
         [[ -n "$GIVEN_NETLIST" ]] || echo "yosys: $YOSYS_BANNER"
         echo "iverilog: $ICARUS_BANNER"
         if [[ -n "$GIVEN_NETLIST" ]]; then
-            echo "loader netlist: $GIVEN_NETLIST ($LOADER_SHA256), replayed as is; not synthesized here"
+            echo "${JOINED:+joined top, }loader netlist: $GIVEN_NETLIST ($LOADER_SHA256), replayed as is; not synthesized here"
         fi
         echo "pdk: $(jq -r '"\(.variant) \(.version)"' <<<"$PDK_JSON")"
         echo "liberty: sg13g2_stdcell_typ_1p20V_25C ($(sha256sum "$LIBERTY" | cut -d' ' -f1))"
     } > "$STAGE/env.txt"
     {
         sha256sum $LOADER_RTL "$TB" "$HARNESS" verification/fabric-2x2-loader.sh verification/record-guard.sh
-        sha256sum "$NETLIST" "$FIXDIR/"{cross_tile,perturbed}.{bin,cfg} "$FIXDIR/fabric_spec.json" "$ASSEMBLER"
+        [[ -n "$JOINED" ]] || sha256sum "$NETLIST"
+        sha256sum "$FIXDIR/"{cross_tile,perturbed}.{bin,cfg} "$FIXDIR/fabric_spec.json" "$ASSEMBLER"
         sha256sum "${MODELS[@]}" | sed "s#$LIB/#sg13g2_stdcell/verilog/#"
         sha256sum "$LOADER_NET" "$RUN/"{swapped,bad_select,dup_frame,incomplete,trailing}.bin "$RUN/swapped.cfg" \
             | sed "s#$RUN/#scratch/#"

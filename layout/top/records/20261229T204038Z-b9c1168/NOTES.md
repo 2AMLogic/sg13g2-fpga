@@ -18,3 +18,9 @@ corrected by hand, and the run was not repeated:
 
 `erc-pinned.json`, `extract-parasitics.json` and `control/cut-erc.json` were
 compressed afterwards (`gzip -n -9`), as the script now does itself.
+
+`bench/inputs.sha256` also lists the standalone fabric netlist
+(`layout/fabric-2x2/records/20261224-d445c14/fabric_2x2.lvs.v`). The joined
+replay does not compile it: its only design netlist is `demo_2x2.lvs.v`
+(`bench/cfg_loader_routed.v`, the runner's name for the replayed file). The
+script no longer lists it in this mode.
