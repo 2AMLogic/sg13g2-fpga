@@ -267,8 +267,19 @@ done
 BENCH_ARGS=(-I "$(dirname "$TB")")
 SOURCES=("$LOADER_NET" "$NETLIST")
 if [[ -n "$JOINED" ]]; then
-    # The joined netlist holds the fabric, under `fab_` names for its internal nets.
-    sed -E 's/\bdut\.(x[0-9]y[0-9]_(bel_o|u_sm|lut_in))/dut.fab_\1/g' "$HARNESS" > "$RUN/fabric_2x2_harness.vh"
+    # The flat LVS reference prefixes fabric internals with fab_. The harness
+    # uses six BEL outputs, 19 mux instances and six LUT input references.
+    python3 - "$HARNESS" "$RUN/fabric_2x2_harness.vh" <<'PYTHON' || die "cannot prepare the joined fabric harness"
+import re
+import sys
+from pathlib import Path
+
+source, target = map(Path, sys.argv[1:])
+rewritten, count = re.subn(r"\bdut\.(x[0-9]y[0-9]_(?:bel_o|u_sm|lut_in))", r"dut.fab_\1", source.read_text())
+if count != 31:
+    sys.exit(f"{source}: expected 31 fabric references for --joined, found {count}")
+target.write_text(rewritten)
+PYTHON
     BENCH_ARGS=(-DJOINED -I "$RUN")
     SOURCES=("$LOADER_NET")
 fi
