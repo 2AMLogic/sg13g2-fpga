@@ -339,7 +339,7 @@
         "role": "testbench",
         "path": "verification/test-record-guard.sh",
         "passed": true,
-        "content_hash": "sha256:bfe11d7e64d64f6d36961b63a055581d9cb2e3a4b8b4bd54cc1bb6d262fc0317"
+        "content_hash": "sha256:0d00bd6fce29f73c26b336ec72e529423732cb8da07a7f679358d3b6cc411269"
       },
       {
         "check": "present",
