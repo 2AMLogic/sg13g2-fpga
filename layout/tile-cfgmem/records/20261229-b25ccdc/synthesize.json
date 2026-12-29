@@ -1,0 +1,191 @@
+{
+  "schema_version": 2,
+  "engine": "yosys",
+  "engine_version": "0.67+post",
+  "hdl_toplevel": "logic_tile_cfg_latch",
+  "parameters": {},
+  "defines": {},
+  "run_id": "run-39caea887254424a8ee8fae7df0ec34f",
+  "status": "ok",
+  "instance_count": 339,
+  "area_um2": 8430.912,
+  "sequential_area_um2": 195.9552,
+  "instance_counts_by_type": {
+    "sg13g2_a21oi_1": 16,
+    "sg13g2_a22oi_1": 16,
+    "sg13g2_buf_1": 4,
+    "sg13g2_dfrbpq_1": 4,
+    "sg13g2_dlhq_1": 158,
+    "sg13g2_inv_1": 16,
+    "sg13g2_mux2_1": 20,
+    "sg13g2_mux4_1": 57,
+    "sg13g2_nor2_1": 20,
+    "sg13g2_nor2b_1": 20,
+    "sg13g2_nor3_1": 4,
+    "sg13g2_tiehi": 4
+  },
+  "macros": [],
+  "macro_instance_counts_by_type": {},
+  "macro_instance_count": 0,
+  "cells_without_area": [],
+  "leakage_power_nw": 102.08061099999999,
+  "leakage_by_type_nw": {
+    "sg13g2_a21oi_1": 0.11447700000000001,
+    "sg13g2_a22oi_1": 0.13888499999999998,
+    "sg13g2_buf_1": 0.110317,
+    "sg13g2_dfrbpq_1": 0.510517,
+    "sg13g2_dlhq_1": 0.368537,
+    "sg13g2_inv_1": 0.0630032,
+    "sg13g2_mux2_1": 0.246339,
+    "sg13g2_mux4_1": 0.464975,
+    "sg13g2_nor2_1": 0.08292350000000001,
+    "sg13g2_nor2b_1": 0.130258,
+    "sg13g2_nor3_1": 0.0950841,
+    "sg13g2_tiehi": 0.0580661
+  },
+  "timing": {
+    "source": "abc_stime",
+    "wire_load": null,
+    "critical_path_ps": 550.92,
+    "delay_target_ps": 20000,
+    "regions": [
+      {
+        "module": "logic_tile_switch_matrix",
+        "critical_path_ps": 454.08
+      },
+      {
+        "module": "lut4_slice",
+        "critical_path_ps": 550.92
+      }
+    ],
+    "scope": "region_local",
+    "scope_note": "ABC uses the configured output load in place of actual sink load across region boundaries. Design-wide timing closure requires a separate check even when every region meets the target.",
+    "wire_load_reported": true
+  },
+  "clock_targets": {
+    "clocks": [],
+    "delay_target_ps": 20000,
+    "delay_target_basis": "clock_period_ns",
+    "per_clock_enforced": false
+  },
+  "sta": null,
+  "sta_unavailable_reason": "the optional klt_statime_native extension is not installed (it is not shipped with the published klayout-tools package), so no gate-level static timing analysis was attempted -- from a repo checkout, run `uv sync --group statime` (or `maturin develop --release` inside native/statime/) and re-run to populate `sta`; from an installed package, `klt sta` with a `verilog` request gives a netlist-level timing estimate (needs OpenSTA)",
+  "structural": {
+    "latches": 0,
+    "expected_latches": 0,
+    "unexpected_latches": 0,
+    "comb_loops": 0,
+    "multi_driven": 0,
+    "has_critical": false
+  },
+  "cell_exclusions": {
+    "mode": "additive",
+    "requested": [],
+    "library_defaults": [
+      "sg13g2_lgcp_1",
+      "sg13g2_sighold",
+      "sg13g2_slgcp_1",
+      "sg13g2_sdfbbp_1",
+      "sg13g2_dfrbp_2"
+    ],
+    "effective": [
+      "sg13g2_lgcp_1",
+      "sg13g2_sighold",
+      "sg13g2_slgcp_1",
+      "sg13g2_sdfbbp_1",
+      "sg13g2_dfrbp_2"
+    ],
+    "validated": null,
+    "engine_supports_dont_use": true
+  },
+  "abc_constr": {
+    "source": "builtin",
+    "driving_cell": "sg13g2_buf_4",
+    "load_ff": 6.0
+  },
+  "warnings": {
+    "total": 158,
+    "by_category": {
+      "latch_inferred": 158
+    },
+    "representatives": [
+      {
+        "category": "latch_inferred",
+        "count": 158,
+        "text": "Latch inferred for signal `\\logic4_cfg_latch_store.\\g_bit[157].q' from process `\\logic4_cfg_latch_store.$proc$flow/build/tile-cfgmem/logic_tile_cfg_latch.v:52$198': $auto$proc_dlatch.cc:547:proc_dlatch$937"
+      }
+    ]
+  },
+  "memory_mapping": {
+    "status": "none_detected",
+    "reason": null,
+    "modules": [],
+    "script_path": {
+      "path": "flow/build/tile-cfgmem/.klt/synthesize/run-39caea887254424a8ee8fae7df0ec34f/logic_tile_cfg_latch_memory_evidence.ys",
+      "scope": "repo"
+    }
+  },
+  "blackbox_modules": [],
+  "netlist_path": {
+    "path": "flow/build/tile-cfgmem/.klt/synthesize/run-39caea887254424a8ee8fae7df0ec34f/logic_tile_cfg_latch_synth.v",
+    "scope": "repo"
+  },
+  "netlist_sha256": "ea3dc3459e442cd5f5327fbf5c51669cd7112dae41ef9ac982f72aa08a618ab0",
+  "netlist_sha256_banner_normalised": "0284c1792fc0175b2658cdc78500e67821fc2b55f19b09eae47f38188f4ec174",
+  "script_path": {
+    "path": "flow/build/tile-cfgmem/.klt/synthesize/run-39caea887254424a8ee8fae7df0ec34f/synth_logic_tile_cfg_latch.ys",
+    "scope": "repo"
+  },
+  "run_script_path": {
+    "path": "flow/build/tile-cfgmem/.klt/synthesize/run-39caea887254424a8ee8fae7df0ec34f/synth_logic_tile_cfg_latch.run.ys",
+    "scope": "repo"
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.12",
+    "pdk": {
+      "name": "ihp-sg13g2",
+      "source": "PDK_ROOT environment variable",
+      "version": "fetched:0.3.0",
+      "install": {
+        "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
+        "version": "0.3.0",
+        "via": "artifact-broker",
+        "synced": "2026-12-26T06:20:24Z"
+      },
+      "store_layout": "flat"
+    },
+    "deck": {
+      "name": "sg13g2_stdcell__typ_1p20V_25C",
+      "content_hash": "sha256:7677a8918689f452e80405ad16a83e744709342574f2aedcc507c2758986b396",
+      "released": false
+    },
+    "input": {
+      "content_hash": "sha256:86319558f1f424263c241cf3d7dbaf55c90be37fb249ef07551f9dc5b078ca31",
+      "role": "source"
+    },
+    "parameters": {},
+    "defines": {}
+  },
+  "equivalence": null,
+  "restructuring": null,
+  "arithmetic": null,
+  "baseline": null,
+  "latch_map": {
+    "mapped": {
+      "positive": {
+        "cell": "sg13g2_dlhq_1",
+        "enable": "GATE",
+        "data": "D",
+        "q": "Q"
+      }
+    },
+    "validated": true,
+    "techmap_path": {
+      "path": "flow/build/tile-cfgmem/.klt/synthesize/run-39caea887254424a8ee8fae7df0ec34f/logic_tile_cfg_latch_latch_map.v",
+      "scope": "repo"
+    }
+  }
+}

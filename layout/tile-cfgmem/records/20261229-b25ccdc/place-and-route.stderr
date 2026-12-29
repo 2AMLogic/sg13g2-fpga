@@ -1,0 +1,1 @@
+klt place-and-route: warning: 158 registers reached the 'route' stage with no clock reaching them in the in-flow constraints. The post-route corner sweep and spef_sta exclude these registers (timing_coverage.corner_sweep_excludes_unclocked_registers is true). Declare the root clock and use constraints.generated_clocks for a register-driven clock.

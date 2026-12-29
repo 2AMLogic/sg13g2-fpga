@@ -1,0 +1,85 @@
+run      corner            setup_wns  hold_wns  setup_viol  hold_viol  unclocked  completeness
+sta      slow_1p08V_125C     0.00000   0.25648           0          0          0  complete
+sta      typ_1p20V_25C       0.00000   0.15987           0          0          0  complete
+sta      fast_1p32V_m40C     0.00000   0.10062           0          0          0  complete
+control  slow_1p08V_125C     0.00000  -0.93869           0        158          0  complete
+control  typ_1p20V_25C       0.00000  -0.96311           0        158          0  complete
+control  fast_1p32V_m40C     0.00000  -0.97269           0        158          0  complete
+width    slow_1p08V_125C     0.00000   0.06131           0          0          0  complete
+width    typ_1p20V_25C       0.00000   0.03689           0          0          0  complete
+width    fast_1p32V_m40C     0.00000   0.02731           0          0          0  complete
+setup    slow_1p08V_125C    -0.15411   0.06131         158          0          0  complete
+setup    typ_1p20V_25C      -0.09908   0.03689         158          0          0  complete
+setup    fast_1p32V_m40C    -0.06555   0.02731         158          0          0  complete
+minimum  slow_1p08V_125C     0.00000   0.06131           0          0          0  complete
+minimum  typ_1p20V_25C       0.00000   0.03689           0          0          0  complete
+minimum  fast_1p32V_m40C     0.00000   0.02731           0          0          0  complete
+
+frame interface limits at the tile pins (ns)
+corner            min_strobe_width  data_setup  data_hold
+slow_1p08V_125C            0.09416     0.15411   -0.06131
+typ_1p20V_25C              0.05095     0.09908   -0.03689
+fast_1p32V_m40C            0.02435     0.06555   -0.02731
+
+logic paths into each output, worst setup delay (ns)
+output     corner            latch_tile  present_tile  difference  latch_startpoint / present_startpoint
+n_out[0]   slow_1p08V_125C      2.60824       2.28526    +0.32298  s_in[0] / s_in[0]
+n_out[1]   slow_1p08V_125C      2.60963       2.28093    +0.32870  s_in[0] / s_in[0]
+n_out[2]   slow_1p08V_125C      2.36669       2.24526    +0.12143  s_in[0] / s_in[0]
+n_out[3]   slow_1p08V_125C      2.60227       2.26985    +0.33242  s_in[0] / s_in[0]
+e_out[0]   slow_1p08V_125C      2.33296       2.05207    +0.28089  s_in[0] / s_in[0]
+e_out[1]   slow_1p08V_125C      2.30430       2.31366    -0.00936  s_in[0] / s_in[0]
+e_out[2]   slow_1p08V_125C      2.30879       2.31889    -0.01010  s_in[0] / s_in[0]
+e_out[3]   slow_1p08V_125C      2.31508       2.31690    -0.00182  s_in[0] / s_in[0]
+s_out[0]   slow_1p08V_125C      2.36883       2.27051    +0.09832  s_in[0] / s_in[0]
+s_out[1]   slow_1p08V_125C      2.34316       2.28925    +0.05391  s_in[0] / s_in[0]
+s_out[2]   slow_1p08V_125C      2.34232       2.30257    +0.03975  s_in[0] / s_in[0]
+s_out[3]   slow_1p08V_125C      2.35083       2.30155    +0.04928  s_in[0] / s_in[0]
+w_out[0]   slow_1p08V_125C      2.33683       2.31063    +0.02620  s_in[0] / s_in[0]
+w_out[1]   slow_1p08V_125C      2.59180       2.30749    +0.28431  s_in[0] / s_in[0]
+w_out[2]   slow_1p08V_125C      2.57079       2.31594    +0.25485  s_in[0] / s_in[0]
+w_out[3]   slow_1p08V_125C      2.59619       2.29566    +0.30053  s_in[0] / s_in[0]
+n_out[0]   typ_1p20V_25C        1.63084       1.43194    +0.19890  s_in[0] / s_in[0]
+n_out[1]   typ_1p20V_25C        1.63170       1.43091    +0.20079  s_in[0] / s_in[0]
+n_out[2]   typ_1p20V_25C        1.47953       1.40728    +0.07225  s_in[0] / s_in[0]
+n_out[3]   typ_1p20V_25C        1.62714       1.42165    +0.20549  s_in[0] / s_in[0]
+e_out[0]   typ_1p20V_25C        1.45970       1.28635    +0.17335  s_in[0] / s_in[0]
+e_out[1]   typ_1p20V_25C        1.44165       1.44967    -0.00802  s_in[0] / s_in[0]
+e_out[2]   typ_1p20V_25C        1.44414       1.45240    -0.00826  s_in[0] / s_in[0]
+e_out[3]   typ_1p20V_25C        1.44870       1.45084    -0.00214  s_in[0] / s_in[0]
+s_out[0]   typ_1p20V_25C        1.48147       1.42303    +0.05844  s_in[0] / s_in[0]
+s_out[1]   typ_1p20V_25C        1.46498       1.43390    +0.03108  s_in[0] / s_in[0]
+s_out[2]   typ_1p20V_25C        1.46508       1.44214    +0.02294  s_in[0] / s_in[0]
+s_out[3]   typ_1p20V_25C        1.47031       1.44227    +0.02804  s_in[0] / s_in[0]
+w_out[0]   typ_1p20V_25C        1.46161       1.44722    +0.01439  s_in[0] / s_in[0]
+w_out[1]   typ_1p20V_25C        1.62097       1.44532    +0.17565  s_in[0] / s_in[0]
+w_out[2]   typ_1p20V_25C        1.60717       1.45093    +0.15624  s_in[0] / s_in[0]
+w_out[3]   typ_1p20V_25C        1.62388       1.43808    +0.18580  s_in[0] / s_in[0]
+n_out[0]   fast_1p32V_m40C      1.06306       0.93186    +0.13120  s_in[0] / s_in[0]
+n_out[1]   fast_1p32V_m40C      1.06455       0.93187    +0.13268  s_in[0] / s_in[0]
+n_out[2]   fast_1p32V_m40C      0.96370       0.91584    +0.04786  s_in[0] / s_in[0]
+n_out[3]   fast_1p32V_m40C      1.06059       0.92532    +0.13527  s_in[0] / s_in[0]
+e_out[0]   fast_1p32V_m40C      0.95238       0.83677    +0.11561  s_in[0] / s_in[0]
+e_out[1]   fast_1p32V_m40C      0.94032       0.94534    -0.00502  s_in[0] / s_in[0]
+e_out[2]   fast_1p32V_m40C      0.94208       0.94729    -0.00521  s_in[0] / s_in[0]
+e_out[3]   fast_1p32V_m40C      0.94511       0.94621    -0.00110  s_in[0] / s_in[0]
+s_out[0]   fast_1p32V_m40C      0.96400       0.92625    +0.03775  s_in[0] / s_in[0]
+s_out[1]   fast_1p32V_m40C      0.95344       0.93641    +0.01703  s_in[0] / s_in[0]
+s_out[2]   fast_1p32V_m40C      0.95385       0.94031    +0.01354  s_in[0] / s_in[0]
+s_out[3]   fast_1p32V_m40C      0.95661       0.94033    +0.01628  s_in[0] / s_in[0]
+w_out[0]   fast_1p32V_m40C      0.95091       0.94378    +0.00713  s_in[0] / s_in[0]
+w_out[1]   fast_1p32V_m40C      1.05553       0.94258    +0.11295  s_in[0] / s_in[0]
+w_out[2]   fast_1p32V_m40C      1.04811       0.94583    +0.10228  s_in[0] / s_in[0]
+w_out[3]   fast_1p32V_m40C      1.05786       0.93892    +0.11894  s_in[0] / s_in[0]
+
+summary over the 16 outputs (ns)
+corner            latch_max  present_max  latch_mean  present_mean
+slow_1p08V_125C     2.60963      2.31889     2.43429       2.27978
+typ_1p20V_25C       1.63170      1.45240     1.52243       1.42837
+fast_1p32V_m40C     1.06455      0.94729     0.99201       0.93093
+
+worst setup path from each track input, period used (ns), maximum over the 16 inputs
+corner            latch_tile  present_tile
+slow_1p08V_125C      2.60963       2.31889
+typ_1p20V_25C        1.63170       1.45240
+fast_1p32V_m40C      1.06455       0.94729

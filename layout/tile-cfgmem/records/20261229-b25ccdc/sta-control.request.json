@@ -1,0 +1,697 @@
+{
+  "schema": "klt.sta.request/1",
+  "def": "__ROUTED_DEF__",
+  "hdl_toplevel": "logic_tile_cfg_latch",
+  "pdk": {
+    "cell_library": "sg13g2_stdcell",
+    "corners": [
+      "slow_1p08V_125C",
+      "typ_1p20V_25C",
+      "fast_1p32V_m40C"
+    ]
+  },
+  "spef": "__SPEF__",
+  "geometry_source": "routed",
+  "constraints": {
+    "clocks": [
+      {
+        "port": "clk",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[0]",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[1]",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[2]",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[3]",
+        "period_ns": 20.0
+      },
+      {
+        "port": "FrameStrobe[4]",
+        "period_ns": 20.0
+      }
+    ],
+    "clock_groups": [
+      [
+        "clk"
+      ],
+      [
+        "FrameStrobe[0]",
+        "FrameStrobe[1]",
+        "FrameStrobe[2]",
+        "FrameStrobe[3]",
+        "FrameStrobe[4]"
+      ]
+    ],
+    "propagated_clock": true,
+    "input_delays": {
+      "FrameData[0]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[1]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[2]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[3]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[4]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[5]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[6]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[7]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[8]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[9]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[10]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[11]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[12]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[13]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[14]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[15]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[16]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[17]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[18]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[19]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[20]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[21]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[22]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[23]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[24]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[25]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[26]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[27]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[28]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[29]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[30]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "FrameData[31]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": -11.0,
+        "max_ns": 0.0
+      },
+      "n_in[0]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "n_in[1]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "n_in[2]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "n_in[3]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "e_in[0]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "e_in[1]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "e_in[2]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "e_in[3]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "s_in[0]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "s_in[1]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "s_in[2]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "s_in[3]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "w_in[0]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "w_in[1]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "w_in[2]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "w_in[3]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[5]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[6]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[7]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[8]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[9]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[10]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[11]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[12]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[13]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[14]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[15]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[16]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[17]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[18]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameStrobe[19]": {
+        "clock": "FrameStrobe[0]",
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      }
+    },
+    "output_delays": {
+      "n_out[0]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "n_out[1]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "n_out[2]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "n_out[3]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "e_out[0]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "e_out[1]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "e_out[2]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "e_out[3]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "s_out[0]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "s_out[1]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "s_out[2]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "s_out[3]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "w_out[0]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "w_out[1]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "w_out[2]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "w_out[3]": {
+        "min_ns": 0.0,
+        "max_ns": 0.0
+      },
+      "FrameData_O[0]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[1]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[2]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[3]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[4]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[5]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[6]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[7]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[8]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[9]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[10]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[11]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[12]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[13]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[14]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[15]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[16]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[17]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[18]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[19]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[20]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[21]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[22]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[23]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[24]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[25]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[26]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[27]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[28]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[29]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[30]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameData_O[31]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[0]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[1]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[2]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[3]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[4]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[5]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[6]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[7]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[8]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[9]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[10]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[11]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[12]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[13]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[14]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[15]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[16]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[17]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[18]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      },
+      "FrameStrobe_O[19]": {
+        "clock": "FrameStrobe[0]",
+        "max_ns": 0.0
+      }
+    },
+    "report_ports": [
+      "FrameData[0]",
+      "FrameData[1]",
+      "FrameData[2]",
+      "FrameData[3]",
+      "FrameData[4]",
+      "FrameData[5]",
+      "FrameData[6]",
+      "FrameData[7]",
+      "FrameData[8]",
+      "FrameData[9]",
+      "FrameData[10]",
+      "FrameData[11]",
+      "FrameData[12]",
+      "FrameData[13]",
+      "FrameData[14]",
+      "FrameData[15]",
+      "FrameData[16]",
+      "FrameData[17]",
+      "FrameData[18]",
+      "FrameData[19]",
+      "FrameData[20]",
+      "FrameData[21]",
+      "FrameData[22]",
+      "FrameData[23]",
+      "FrameData[24]",
+      "FrameData[25]",
+      "FrameData[26]",
+      "FrameData[27]",
+      "FrameData[28]",
+      "FrameData[29]",
+      "FrameData[30]",
+      "FrameData[31]",
+      "n_in[0]",
+      "n_in[1]",
+      "n_in[2]",
+      "n_in[3]",
+      "e_in[0]",
+      "e_in[1]",
+      "e_in[2]",
+      "e_in[3]",
+      "s_in[0]",
+      "s_in[1]",
+      "s_in[2]",
+      "s_in[3]",
+      "w_in[0]",
+      "w_in[1]",
+      "w_in[2]",
+      "w_in[3]",
+      "n_out[0]",
+      "n_out[1]",
+      "n_out[2]",
+      "n_out[3]",
+      "e_out[0]",
+      "e_out[1]",
+      "e_out[2]",
+      "e_out[3]",
+      "s_out[0]",
+      "s_out[1]",
+      "s_out[2]",
+      "s_out[3]",
+      "w_out[0]",
+      "w_out[1]",
+      "w_out[2]",
+      "w_out[3]"
+    ]
+  }
+}
