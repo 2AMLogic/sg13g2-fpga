@@ -30,8 +30,6 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 [[ -n "$REC" ]] || die "--record DIR is required"
-RUN=flow/build/fabric-2x2-cfgmem-sim
-scratch_lock "$RUN.lock" || exit 1
 if [[ -n "$OUT" && -e "$OUT" && -n "$(ls -A "$OUT")" ]]; then die "$OUT is not empty; records are append-only"; fi
 
 NETLIST="$REC/fabric_2x2.lvs.v"
@@ -75,7 +73,13 @@ LIB="$(jq -r .root <<<"$PDK_JSON")/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog"
 MODELS=("$LIB/sg13g2_stdcell.v" "$LIB/sg13g2_udp.v")
 for f in "${MODELS[@]}"; do [[ -s "$f" ]] || die "missing cell model $f"; done
 
-rm -rf "$RUN"; mkdir -p "$RUN/logs"
+# Scratch is new for each run and only it (and an unpublished stage) is
+# removed: no input, earlier output or concurrent run can be in it.
+mkdir -p flow/build
+RUN="$(mktemp -d flow/build/fabric-2x2-cfgmem-sim.XXXXXX)"
+STAGE=""
+trap 'rm -rf "$RUN" "$STAGE"' EXIT
+mkdir "$RUN/logs"
 CUT='    assign x1y1_FrameData_O[3] = x1y1_FrameData[3];'
 [[ "$(grep -cFx "$CUT" "$NETLIST")" == 1 ]] || die "the lane to cut is not in $NETLIST"
 grep -vFx "$CUT" "$NETLIST" > "$RUN/cut.v"
@@ -107,7 +111,6 @@ run cut bench_cut "$FIXDIR/cross_tile.bin" 'config: 632 bits compared, [0-9]+ mi
 
 if [[ -n "$OUT" ]]; then
     STAGE="$(record_stage "$OUT")"
-    trap 'rm -rf "$STAGE"' EXIT
     mkdir "$STAGE/logs"
     cp "$RUN/logs/"*.sim.log "$STAGE/logs/"
     {

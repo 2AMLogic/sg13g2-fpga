@@ -14,10 +14,6 @@ set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(git -C "$HERE" rev-parse --show-toplevel)"
 cd "$REPO" || exit 2
-# shellcheck source=verification/record-guard.sh
-source "$REPO/verification/record-guard.sh"
-B=flow/build/fabric-2x2-cfgmem
-scratch_lock "$B.lock" || exit 1
 KLT=${KLT:-klt}
 TILE_REL=layout/tile-cfgmem/records/20261228-303a5aa
 if [[ "${1:-}" == "--tile-record" ]]; then TILE_REL=${2:?--tile-record needs a directory}; fi
@@ -39,8 +35,11 @@ REC="layout/fabric-2x2-cfgmem/records/$ID"
 [[ -e "$REC" ]] && { echo "record $REC exists; records are append-only" >&2; exit 2; }
 mkdir -p "$(dirname "$REC")" || exit 1
 mkdir "$REC" || exit 1
-rm -rf "$B" || exit 1
-mkdir -p "$B" || exit 1
+# Scratch is new for each run and only it is removed: no input, earlier output
+# or concurrent run can be in it. (The gate's EXIT trap is kept.)
+mkdir -p flow/build || exit 1
+B="$(mktemp -d flow/build/fabric-2x2-cfgmem.XXXXXX)" || exit 1
+trap 'rm -rf "$B"; rm -f "$KLT_STDERR"' EXIT
 FAILED=0
 
 # step <name> <expected rc> <command...>: keep stdout, stderr and rc.

@@ -20,14 +20,15 @@ layout/fabric-2x2-cfgmem/run.sh
 verification/fabric-2x2-cfgmem.sh --record layout/fabric-2x2-cfgmem/records/<id> --out measurements/<new-id>
 ```
 
-The layout run takes a per-worktree lock before reserving its record and
-clearing scratch. It re-extracts the lane-permuted GDS and checks for 32 D pins
+Each layout and simulation run works in its own new directory under
+`flow/build/` and removes only that, so a path passed to either driver is never
+deleted. The layout run re-extracts the lane-permuted GDS and checks for 32 D pins
 on the opposite lane in their row. The simulation driver also runs the latch
 pin comparison and verifies the recorded digests from the GDS through the
 extracted SPICE to both LVS inputs before invoking Icarus.
 
 To replay the digest, gate-pin and diagnostic regressions against the
 committed envelopes, run `verification/test-fabric-2x2-cfgmem.sh`.
-`verification/test-record-guard.sh` exercises contention for the layout lock.
+`verification/test-record-guard.sh` checks that both drivers preserve those paths.
 
 Results: [`measurements/20261229-99aa6e2-fabric-2x2-cfgmem/`](../../measurements/20261229-99aa6e2-fabric-2x2-cfgmem/README.md).
