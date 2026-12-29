@@ -171,8 +171,12 @@ for the cross-references in Next).
   `FrameData`/`FrameStrobe` chain that ADR-0006 deferred. Since #237 the
   input and reset hold close under a stated source model (inputs 0–10 ns
   after the clock edge, synchronous `rst_n` deassertion) on an 80,480 µm²
-  die (`measurements/20261228-loader-timing.md`); that layout has three
-  antenna violations in `klt erc`, so ERC `clean` is open again.
+  die (`measurements/20261228-loader-timing.md`); that layout had three
+  antenna violations in `klt erc`. A split-run experiment on the same die
+  buffered eleven input nets and measured 0 of 10,817 gates over the limit,
+  DRC `clean` and LVS `match` (`measurements/20261228-loader-antenna.md`).
+  Issue #237 remains open for a continuous loader run that binds the route
+  database and the repaired DEF to those checks.
 - **Ratify a measured tile area** (spec row 3 Target; after Now 1). Done
   when: a decision record in `spec/decisions/` fixes the area and aspect
   figure from a named record.

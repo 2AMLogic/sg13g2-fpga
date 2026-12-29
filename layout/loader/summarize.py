@@ -54,8 +54,25 @@ def sha256(path):
         return None
 
 
+def eco_summary(eco):
+    """The post-route ECO, or None for a record without one. The `layout`
+    block above it is place-and-route's report, taken before the ECO."""
+    if not eco:
+        return None
+    block = eco.get("eco") or {}
+    routing = block.get("routing") or {}
+    return {
+        "status": eco.get("status"),
+        "klt": (eco.get("provenance") or {}).get("klt_version"),
+        "inserted_buffers": (block.get("edits") or {}).get("inserted_buffers"),
+        "route_drc_violation_count": routing.get("route_drc_violation_count"),
+        "unrouted_net_count": routing.get("unrouted_net_count"),
+    }
+
+
 def summarize(rec):
     pnr = load(os.path.join(rec, "place-and-route.json")) or {}
+    eco = load(os.path.join(rec, "eco.json"))
     sta = load(os.path.join(rec, "sta.json")) or {}
     drc = load(os.path.join(rec, "drc.json")) or {}
     lvs = load(os.path.join(rec, "lvs.json")) or {}
@@ -97,7 +114,7 @@ def summarize(rec):
             "pdk": ((pnr.get("provenance") or {}).get("pdk") or {}).get("version"),
             "deck": ((synth.get("provenance") or {}).get("deck") or {}).get("name"),
         },
-        "exit_codes": {s: rc(rec, s) for s in ("synthesize", "place-and-route", "drc", "extract", "lvs", "erc",
+        "exit_codes": {s: rc(rec, s) for s in ("synthesize", "place-and-route", "eco", "from-def", "drc", "extract", "lvs", "erc",
                                                  "extract-parasitics", "sta")},
         "mapped_cells": {"count": synth.get("instance_count"), "area_um2": synth.get("area_um2")},
         "layout": {
@@ -119,6 +136,7 @@ def summarize(rec):
             "gds_sha256": sha256(os.path.join(rec, "cfg_loader.gds")),
             "routed_netlist_sha256": sha256(os.path.join(rec, "cfg_loader.routed.v")),
         },
+        "eco": eco_summary(eco),
         "drc": {"status": drc.get("status"), "violations": drc.get("violation_count"),
                 "rules_skipped": drc.get("coverage", {}).get("rules_skipped")
                 if isinstance(drc.get("coverage"), dict) else drc.get("rules_skipped")},
@@ -163,6 +181,10 @@ def summarize(rec):
             "verdicts": grep(os.path.join(bench_dir, "logs"), r"^(PASS|FAIL|REJECT): |^loader: |^config: ") if os.path.isdir(bench_dir) else None,
         },
     }
+    if eco:
+        provenance = eco.get("provenance") or {}
+        out["tools"]["klt_eco"] = provenance.get("klt_version")
+        out["tools"]["klt_eco_git_commit"] = provenance.get("klt_git_commit")
     if out["drc"]["rules_skipped"] is None:
         out["drc"]["rules_skipped"] = drc.get("rules_skipped")
     return out

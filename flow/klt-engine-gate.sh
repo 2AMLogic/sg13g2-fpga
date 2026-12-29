@@ -37,7 +37,7 @@ KLAYOUT_PIN_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/toolchain.json"
 
 replay_klt_stderr() { sed 's/^/  klt> /' "$KLT_STDERR" >&2; }
 
-klt_engine_gate() { # <wrapper invocation>
+klt_engine_gate() { # <wrapper invocation> [KLT_ECO]
   local probe resolved rc read_rc release
   EXPECTED_KLAYOUT=$(jq -r '.klayout.version // empty' "$KLAYOUT_PIN_FILE" 2>/dev/null)
   local pin_rc=$?
@@ -61,6 +61,10 @@ klt_engine_gate() { # <wrapper invocation>
     exit 2
   elif [[ "$resolved" != "$EXPECTED_KLAYOUT" ]]; then
     replay_klt_stderr
+    if [[ ${2:-} == KLT_ECO ]]; then
+      echo "klayout engine mismatch in KLT_ECO: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed $resolved. Select the pinned engine for the ECO command and rerun $1" >&2
+      exit 2
+    fi
     # Only the recovery hint needs the tag, so it is read here: an unreadable
     # tag leaves a placeholder and never changes the gate's verdict.
     release=$(jq -r '.["klayout-tools"].release // empty' "$KLAYOUT_PIN_FILE" 2>/dev/null) || release=

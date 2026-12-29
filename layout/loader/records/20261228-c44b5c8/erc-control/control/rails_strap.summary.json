@@ -1,0 +1,41 @@
+{
+  "status": "clean",
+  "erc_status": "clean",
+  "erc_finding_count": 0,
+  "erc_findings": [],
+  "nets": [
+    {
+      "name": "VDD",
+      "matched_islands": 1,
+      "expected_islands": 1,
+      "roles": [
+        "TopMetal1",
+        "TopMetal2"
+      ],
+      "unlabelled_islands": 0,
+      "unlabelled_area_um2": 0.0,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": 0
+    },
+    {
+      "name": "VSS",
+      "matched_islands": 1,
+      "expected_islands": 1,
+      "roles": [
+        "TopMetal1",
+        "TopMetal2"
+      ],
+      "unlabelled_islands": 0,
+      "unlabelled_area_um2": 0.0,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": 0
+    }
+  ],
+  "gate_count": 10817,
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klayout_version": "0.30.12",
+    "input": "sha256:314632c220a3776ba229109082005bf49a53543f073aa1edd92c3c055cf2b8df",
+    "spec": "sha256:89e422ccbf02c79aa5af97d9929789e31ec6dda1696714356d358b101b22de2a"
+  }
+}

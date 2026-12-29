@@ -106,6 +106,17 @@ case "${1:-}" in
     printf '{"netlist_path":"%s/synth.v"}\n' "$build" ;;
   place-and-route)
     build=$(dirname "$2")
+    if [[ " $* " == *" --eco "* ]]; then
+      printf 'repaired DEF\n' >"$build/repaired.def"
+      printf 'repaired netlist\n' >"$build/repaired.v"
+      printf '{"def_path":"%s/repaired.def","verilog_path":"%s/repaired.v"}\n' "$build" "$build"
+      exit "${STUB_ECO_RC:-0}"
+    elif [[ " $* " == *" --from-def "* ]]; then
+      # The merged stream identifies exactly which DEF the runner supplied.
+      cp "$4" "$build/merged.gds" || exit 1
+      printf '{"gds_path":"%s/merged.gds"}\n' "$build"
+      exit 0
+    fi
     touch "$build"/routed.{gds,def,v}
     printf '{"gds_path":"%s/routed.gds","def_path":"%s/routed.def","verilog_path":"%s/routed.v"}\n' "$build" "$build" "$build" ;;
   extract)
@@ -131,8 +142,9 @@ case "${1:-}" in
   sta)
     build=$(dirname "$2")
     mkdir -p "$build/.klt/sta"
-    top=$(jq -r '.hdl_toplevel' "$2")
-    touch "$build/.klt/sta/sta_$top.tcl"
+    # Like klt, name the script after the input DEF (an ECO's is not the top's).
+    def=$(jq -r '.def' "$2")
+    [[ -n "${STUB_STA_NO_TCL:-}" ]] || touch "$build/.klt/sta/sta_$(basename "$def" .def).tcl"
     printf '{}\n' ;;
   drc|lvs) printf '{}\n' ;;
   *) echo "klt stub: unexpected invocation: $*" >&2; exit 9 ;;
@@ -265,6 +277,16 @@ hint_case() { # <wrapper argv...>
 
 cli_cases smoke "$SMOKE_RECS" none "${SMOKE[@]}" -- flow/smoke/run.sh
 hint_case "${SMOKE[@]}"
+
+# Probe a separately selected ECO command only when an ECO will run. The
+# primary probe passes in every case. PDK discovery is the positive control.
+bad_eco="env KLT_STUB_MODE=mismatch $STUB"
+case_run smoke "$SMOKE_RECS" ok no none env FLOW_ECO=eco.json KLT_ECO="$bad_eco" "${SMOKE[@]}" -- \
+  "mismatch in KLT_ECO" "observed 0.30.13" "stub: version probe reported a different engine"
+case_run smoke "$SMOKE_RECS" ok no none env FLOW_ECO=eco.json KLT_ECO="env KLT_STUB_MODE=fail-after-json $STUB" "${SMOKE[@]}" -- \
+  "exited 17" "stub: version probe failed after printing the pinned version"
+case_run smoke "$SMOKE_RECS" ok yes none env FLOW_ECO=eco.json KLT_ECO="env $STUB" "${SMOKE[@]}" --
+case_run smoke "$SMOKE_RECS" ok yes none env FLOW_ECO= KLT_ECO="$bad_eco" "${SMOKE[@]}" --
 cli_cases tile "$LAYOUT_RECS" none "${LAYOUT[@]}" -- "layout/run.sh --position x1y1"
 hint_case "${LAYOUT[@]}"
 case_run tile "$LAYOUT_RECS" mismatch no none "${LAYOUT[@]}" --pdk-root '/tmp/IHP PDK' -- \
@@ -340,6 +362,37 @@ explicit_root_case() {
 }
 explicit_root_case "$SMOKE_RECS/explicit-root" "${SMOKE[@]}"
 explicit_root_case "$LAYOUT_RECS/explicit-root/x1y1" "${LAYOUT[@]}"
+
+# A successful ECO must supply every downstream artifact. Even if a failed
+# ECO emits paths, its output and the original route must stay out of the record.
+printf '{}\n' >flow/smoke/eco.json
+for eco_rc in 0 17; do
+  rec="$SMOKE_RECS/eco-$eco_rc"
+  rc=0
+  FLOW_ECO=eco.json KLT="$STUB" KLT_ECO="env STUB_ECO_RC=$eco_rc $STUB" \
+    KLT_STUB_MODE=erc-clean KLT_STUB_LOG="$LOG" RECORD_ID="eco-$eco_rc" \
+    "${SMOKE[@]}" >"$TMP/out" 2>"$TMP/err" || rc=$?
+  assert "ECO exit $eco_rc propagates" check_rc "$rc" "$eco_rc"
+  if [[ $eco_rc == 0 ]]; then
+    assert "merged stream came from repaired DEF" grep -qx 'repaired DEF' "$rec/counter.gds"
+    assert "record contains the repaired netlist" grep -qx 'repaired netlist' "$rec/counter.routed.v"
+    assert "STA receives repaired DEF" jq -e '.def | endswith("/repaired.def")' flow/build/smoke/sta.json
+    assert "record keeps the repaired DEF's STA script" test -f "$rec/sta.tcl"
+  else
+    assert "failed ECO publishes no stream" check_absent "$rec/counter.gds"
+    assert "failed ECO publishes no netlist" check_absent "$rec/counter.routed.v"
+    assert "failed ECO skips stream merge" test -f "$rec/from-def.not-run"
+    assert "failed ECO skips STA" test -f "$rec/sta.not-run"
+  fi
+done
+
+# An STA step that exits 0 but leaves no script to keep must fail the run.
+rec="$SMOKE_RECS/sta-no-tcl"
+rc=0
+STUB_STA_NO_TCL=1 KLT="$STUB" KLT_STUB_MODE=erc-clean KLT_STUB_LOG="$LOG" \
+  RECORD_ID=sta-no-tcl "${SMOKE[@]}" >"$TMP/out" 2>"$TMP/err" || rc=$?
+assert "missing STA script fails the run" check_rc "$rc" 1
+assert "missing STA script is reported" grep -qF 'sta: STA script not retained' "$TMP/err"
 
 for record in "${existing_records[@]}"; do
   assert "$record: existing record survives" cmp -s "$TMP/existing-summary.json" "$record/summary.json"

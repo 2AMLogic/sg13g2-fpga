@@ -1,0 +1,13 @@
+{
+  "note": "Attempts before this record, same netlist. Antenna counts are `klt erc` 0.10.9 gates over the limit. Scratch outputs were not kept. `eco.3-buffers.json` and `eco.2-buffers.json` are the rejected ECO documents (seed 3, 80 %).",
+  "full_place_and_route": [
+    {"change": "seed 3, otherwise the 20261228-b0e375b request", "die_area_um2": 80480, "antenna_violating_gates": 2, "erc_status": "clean", "drc": "not run"},
+    {"change": "seed 1, max_capacitance_pf 0.06", "die_area_um2": 80480, "antenna_violating_gates": 4, "erc_status": "clean", "drc": "not run"},
+    {"change": "seed 1, max_capacitance_pf 0.05, utilization 78 %", "die_area_um2": 82483.8, "antenna_violating_gates": 6, "erc_status": "clean", "drc": "not run"},
+    {"change": "seed 1, max_capacitance_pf 0.04", "result": "place-and-route failed at cts (2 placement violations)"}
+  ],
+  "eco_on_seed_3": [
+    {"buffers": 2, "signal_route_layers": "Metal2-TopMetal2 (default)", "antenna_violating_gates": 1, "erc_status": "clean", "drc": "not run"},
+    {"buffers": 3, "signal_route_layers": "Metal2-TopMetal2 (default)", "antenna_violating_gates": 3, "erc_status": "violations (erc.unlabelled_conductor, TopMetal1)", "drc": "clean"}
+  ]
+}

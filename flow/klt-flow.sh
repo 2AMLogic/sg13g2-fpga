@@ -25,6 +25,12 @@
 #   FLOW_WRAPPER=<how the calling wrapper was invoked>, repo-relative, which
 #   the engine-gate mismatch diagnostic names as the command to rerun
 #   (default: flow/smoke/run.sh),
+#   FLOW_ECO=<file> a `klt place-and-route --eco` document under FLOW_REQ_DIR,
+#   applied to the routed database after place-and-route (default: none). The
+#   repaired DEF is merged with `--from-def`, and every later step reads the
+#   repaired stream, DEF and netlist. KLT_ECO=<klt command> runs the ECO step
+#   only (default: $KLT), for a pinned klt that predates `--eco`.
+#   FLOW_ECO_JQ=<jq filter> edits the request the ECO step reads (default: .),
 #   KLT=<klt command> (default: klt), RECORD_ID=<id> to override the record id.
 #
 # Before anything runs, flow/klt-engine-gate.sh checks the selected KLT's
@@ -50,10 +56,13 @@ FLOW_SPEF=${FLOW_SPEF:-0}
 FLOW_STA_REQS=${FLOW_STA_REQS:-sta}
 FLOW_PNR_REQ=${FLOW_PNR_REQ:-place-and-route.json}
 FLOW_RECORD_SUBDIR=${FLOW_RECORD_SUBDIR:-}
+FLOW_ECO=${FLOW_ECO:-}
+FLOW_ECO_JQ=${FLOW_ECO_JQ:-.}
 TOP=$FLOW_TOP
 REQ="$FLOW_REQ_DIR"
 REPO="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 KLT=${KLT:-klt}
+KLT_ECO=${KLT_ECO:-$KLT}
 PDK=ihp-sg13g2
 PDK_ARGS=(--pdk "$PDK")
 if [[ "${1:-}" == "--pdk-root" ]]; then PDK_ARGS+=(--pdk-root "$2"); fi
@@ -67,6 +76,10 @@ if [[ "${1:-}" == "--pdk-root" ]]; then PDK_ARGS+=(--pdk-root "$2"); fi
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
 klt_engine_gate "${FLOW_WRAPPER:-flow/smoke/run.sh}"
+if [[ -n "$FLOW_ECO" && "$KLT_ECO" != "$KLT" ]]; then
+  # The subshell owns the second probe's temporary file and EXIT trap.
+  (KLT=$KLT_ECO klt_engine_gate "${FLOW_WRAPPER:-flow/smoke/run.sh}" KLT_ECO) || exit $?
+fi
 
 # Resolve the SG13G2 root explicitly and export it: a bare `klt pdk find` (what
 # the docker openroad wrapper falls back to) can pick another variant, and the
@@ -143,6 +156,25 @@ if [[ -n "$NETLIST" ]]; then
 else notrun place-and-route "synthesize produced no netlist_path"; fi
 GDS=$(field place-and-route '.gds_path'); DEF=$(field place-and-route '.def_path')
 VLOG=$(field place-and-route '.verilog_path')
+
+# 2b. post-route ECO (FLOW_ECO only). A failed ECO or merge leaves no layout
+#     for the later steps: they must not grade the unrepaired one.
+if [[ -n "$FLOW_ECO" ]]; then
+  ECO_DEF= ECO_VLOG=
+  if [[ -n "$DEF" ]] && cp "$REQ/$FLOW_ECO" "$B/eco.json" &&
+     jq "$FLOW_ECO_JQ" "$B/place-and-route.json" >"$B/eco-pnr.json"; then
+    step eco $KLT_ECO place-and-route "$B/eco-pnr.json" --eco "$B/eco.json" "${PDK_ARGS[@]}" --format json
+    if [[ $(cat "$REC/eco.rc") == 0 ]]; then
+      ECO_DEF=$(field eco '.def_path'); ECO_VLOG=$(field eco '.verilog_path')
+      cp "$B/eco.json" "$REC/eco.request.json" && cp "$B/eco-pnr.json" "$REC/eco.pnr-request.json" || remember_failure 1
+    fi
+  else notrun eco "place-and-route produced no def_path, or $FLOW_ECO is missing"; fi
+  GDS= DEF=$ECO_DEF VLOG=$ECO_VLOG
+  if [[ -n "$ECO_DEF" ]]; then
+    step from-def $KLT place-and-route "$B/place-and-route.json" --from-def "$(rel "$ECO_DEF")" "${PDK_ARGS[@]}" --format json
+    if [[ $(cat "$REC/from-def.rc") == 0 ]]; then GDS=$(field from-def '.gds_path'); fi
+  else notrun from-def "eco produced no def_path"; fi
+fi
 # Keep the routed stream and the as-built netlists in the record: the DRC, LVS
 # and ERC envelopes pin them by content hash and their `--check` re-hashes
 # them, and T1 item 2 needs the stream committed (flow/build/ is untracked).
@@ -195,7 +227,9 @@ fi
 #    routed DEF (and the SPEF when FLOW_SPEF=1). The envelope names the corner
 #    deck, not the Liberty path (klayout-tools#3785), so keep the generated
 #    script(s), whose read_liberty lines name the file: <req>.tcl/ (all scripts)
-#    when FLOW_SPEF=1, else <req>.tcl (the single typical-corner script).
+#    when FLOW_SPEF=1, else <req>.tcl (the single typical-corner script, which
+#    klt names after the input DEF, not the top: an ECO DEF is <top>_eco.def).
+#    A run whose script cannot be kept fails.
 if [[ "$FLOW_STA" == 1 ]]; then
   for req in $FLOW_STA_REQS; do
     if [[ -z "$DEF" ]]; then notrun "$req" "place-and-route produced no def_path"; continue; fi
@@ -207,10 +241,10 @@ if [[ "$FLOW_STA" == 1 ]]; then
        "$REQ/$req.json" >"$B/$req.json"
     step "$req" $KLT sta "$B/$req.json" "${PDK_ARGS[@]}" --format json
     if [[ "$FLOW_SPEF" == 1 ]]; then
-      mkdir -p "$REC/$req.tcl"; cp "$B"/.klt/sta/*.tcl "$REC/$req.tcl/" 2>/dev/null
+      mkdir -p "$REC/$req.tcl" && cp "$B"/.klt/sta/*.tcl "$REC/$req.tcl/"
     else
-      [[ -f "$B/.klt/sta/sta_$TOP.tcl" ]] && cp "$B/.klt/sta/sta_$TOP.tcl" "$REC/$req.tcl"
-    fi
+      cp "$B/.klt/sta/sta_$(basename "$DEF" .def).tcl" "$REC/$req.tcl"
+    fi || { echo "$req: STA script not retained in the record" >&2; remember_failure 1; }
     # Post-route SDF (request .sdf=true): keep one per corner in the record, so
     # a gate-level klt functional-verification run can point options.sdf at it.
     if compgen -G "$B/.klt/sta/*.sdf" >/dev/null; then
