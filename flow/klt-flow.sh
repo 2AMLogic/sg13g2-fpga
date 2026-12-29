@@ -227,7 +227,9 @@ fi
 #    routed DEF (and the SPEF when FLOW_SPEF=1). The envelope names the corner
 #    deck, not the Liberty path (klayout-tools#3785), so keep the generated
 #    script(s), whose read_liberty lines name the file: <req>.tcl/ (all scripts)
-#    when FLOW_SPEF=1, else <req>.tcl (the single typical-corner script).
+#    when FLOW_SPEF=1, else <req>.tcl (the single typical-corner script, which
+#    klt names after the input DEF, not the top: an ECO DEF is <top>_eco.def).
+#    A run whose script cannot be kept fails.
 if [[ "$FLOW_STA" == 1 ]]; then
   for req in $FLOW_STA_REQS; do
     if [[ -z "$DEF" ]]; then notrun "$req" "place-and-route produced no def_path"; continue; fi
@@ -239,10 +241,10 @@ if [[ "$FLOW_STA" == 1 ]]; then
        "$REQ/$req.json" >"$B/$req.json"
     step "$req" $KLT sta "$B/$req.json" "${PDK_ARGS[@]}" --format json
     if [[ "$FLOW_SPEF" == 1 ]]; then
-      mkdir -p "$REC/$req.tcl"; cp "$B"/.klt/sta/*.tcl "$REC/$req.tcl/" 2>/dev/null
+      mkdir -p "$REC/$req.tcl" && cp "$B"/.klt/sta/*.tcl "$REC/$req.tcl/"
     else
-      [[ -f "$B/.klt/sta/sta_$TOP.tcl" ]] && cp "$B/.klt/sta/sta_$TOP.tcl" "$REC/$req.tcl"
-    fi
+      cp "$B/.klt/sta/sta_$(basename "$DEF" .def).tcl" "$REC/$req.tcl"
+    fi || { echo "$req: STA script not retained in the record" >&2; remember_failure 1; }
     # Post-route SDF (request .sdf=true): keep one per corner in the record, so
     # a gate-level klt functional-verification run can point options.sdf at it.
     if compgen -G "$B/.klt/sta/*.sdf" >/dev/null; then

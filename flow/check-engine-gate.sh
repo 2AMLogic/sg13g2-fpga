@@ -142,8 +142,9 @@ case "${1:-}" in
   sta)
     build=$(dirname "$2")
     mkdir -p "$build/.klt/sta"
-    top=$(jq -r '.hdl_toplevel' "$2")
-    touch "$build/.klt/sta/sta_$top.tcl"
+    # Like klt, name the script after the input DEF (an ECO's is not the top's).
+    def=$(jq -r '.def' "$2")
+    [[ -n "${STUB_STA_NO_TCL:-}" ]] || touch "$build/.klt/sta/sta_$(basename "$def" .def).tcl"
     printf '{}\n' ;;
   drc|lvs) printf '{}\n' ;;
   *) echo "klt stub: unexpected invocation: $*" >&2; exit 9 ;;
@@ -376,6 +377,7 @@ for eco_rc in 0 17; do
     assert "merged stream came from repaired DEF" grep -qx 'repaired DEF' "$rec/counter.gds"
     assert "record contains the repaired netlist" grep -qx 'repaired netlist' "$rec/counter.routed.v"
     assert "STA receives repaired DEF" jq -e '.def | endswith("/repaired.def")' flow/build/smoke/sta.json
+    assert "record keeps the repaired DEF's STA script" test -f "$rec/sta.tcl"
   else
     assert "failed ECO publishes no stream" check_absent "$rec/counter.gds"
     assert "failed ECO publishes no netlist" check_absent "$rec/counter.routed.v"
@@ -383,6 +385,14 @@ for eco_rc in 0 17; do
     assert "failed ECO skips STA" test -f "$rec/sta.not-run"
   fi
 done
+
+# An STA step that exits 0 but leaves no script to keep must fail the run.
+rec="$SMOKE_RECS/sta-no-tcl"
+rc=0
+STUB_STA_NO_TCL=1 KLT="$STUB" KLT_STUB_MODE=erc-clean KLT_STUB_LOG="$LOG" \
+  RECORD_ID=sta-no-tcl "${SMOKE[@]}" >"$TMP/out" 2>"$TMP/err" || rc=$?
+assert "missing STA script fails the run" check_rc "$rc" 1
+assert "missing STA script is reported" grep -qF 'sta: STA script not retained' "$TMP/err"
 
 for record in "${existing_records[@]}"; do
   assert "$record: existing record survives" cmp -s "$TMP/existing-summary.json" "$record/summary.json"
