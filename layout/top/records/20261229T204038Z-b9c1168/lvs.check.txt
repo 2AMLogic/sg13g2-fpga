@@ -1,0 +1,5 @@
+report: layout/top/records/20261229T204038Z-b9c1168/lvs.json
+status: match
+  [OK] environment.layout_sha256
+  [OK] environment.reference_sha256
+  [OK] provenance.pin_order_sources[0].sha256

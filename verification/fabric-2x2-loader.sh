@@ -41,7 +41,11 @@
 # Not part of verification/run.sh or cold-start.sh: it needs the SG13G2 cell
 # models from the PDK, klt at the klayout-tools pin, and yosys (for synthesis).
 #
-# Usage: verification/fabric-2x2-loader.sh [--out DIR] [--netlist FILE]
+# --joined FILE (issue #250) replays the nine runs on the joined top netlist of
+# a layout/top record (demo_2x2.lvs.v, the reference its LVS matched): one
+# netlist holding loader and fabric, in place of the two side by side.
+#
+# Usage: verification/fabric-2x2-loader.sh [--out DIR] [--netlist FILE | --joined FILE]
 #   --out DIR       also keep the logs, the netlist, the envelope and the
 #                   hashes in DIR (must be empty or absent; results are
 #                   append-only evidence)
@@ -74,10 +78,12 @@ source "$REPO/verification/record-guard.sh"
 
 OUT=""
 GIVEN_NETLIST=""
+JOINED=""
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --out) OUT=${2:?--out needs a directory}; shift 2 ;;
         --netlist) GIVEN_NETLIST=${2:?--netlist needs a file}; shift 2 ;;
+        --joined) GIVEN_NETLIST=${2:?--joined needs a file}; JOINED=1; shift 2 ;;
         *) echo "unknown argument: $1" >&2; exit 2 ;;
     esac
 done
@@ -258,9 +264,28 @@ PY
     echo "   $c: the assembler's decode differs from cross_tile.cfg in $n bits"
 done
 
-echo "== compiling the bench (mapped loader, fabric netlist, SG13G2 cell models)"
-iverilog -g2012 -s tb_fabric_loader -I "$(dirname "$TB")" -o "$RUN/bench.vvp" \
-    "$LOADER_NET" "$NETLIST" "${MODELS[@]}" "$TB" \
+BENCH_ARGS=(-I "$(dirname "$TB")")
+SOURCES=("$LOADER_NET" "$NETLIST")
+if [[ -n "$JOINED" ]]; then
+    # The flat LVS reference prefixes fabric internals with fab_. The harness
+    # uses six BEL outputs, 19 mux instances and six LUT input references.
+    python3 - "$HARNESS" "$RUN/fabric_2x2_harness.vh" <<'PYTHON' || die "cannot prepare the joined fabric harness"
+import re
+import sys
+from pathlib import Path
+
+source, target = map(Path, sys.argv[1:])
+rewritten, count = re.subn(r"\bdut\.(x[0-9]y[0-9]_(?:bel_o|u_sm|lut_in))", r"dut.fab_\1", source.read_text())
+if count != 31:
+    sys.exit(f"{source}: expected 31 fabric references for --joined, found {count}")
+target.write_text(rewritten)
+PYTHON
+    BENCH_ARGS=(-DJOINED -I "$RUN")
+    SOURCES=("$LOADER_NET")
+fi
+echo "== compiling the bench (${JOINED:+joined top netlist, }SG13G2 cell models)"
+iverilog -g2012 -s tb_fabric_loader "${BENCH_ARGS[@]}" -o "$RUN/bench.vvp" \
+    "${SOURCES[@]}" "${MODELS[@]}" "$TB" \
     > "$RUN/logs/bench.compile.log" 2>&1 \
     || { grep -v 'sorry: ifnone' "$RUN/logs/bench.compile.log" | tail -20 >&2; die "iverilog compile failed"; }
 
@@ -324,14 +349,15 @@ if [[ -n "$OUT" ]]; then
         [[ -n "$GIVEN_NETLIST" ]] || echo "yosys: $YOSYS_BANNER"
         echo "iverilog: $ICARUS_BANNER"
         if [[ -n "$GIVEN_NETLIST" ]]; then
-            echo "loader netlist: $GIVEN_NETLIST ($LOADER_SHA256), replayed as is; not synthesized here"
+            echo "${JOINED:+joined top, }loader netlist: $GIVEN_NETLIST ($LOADER_SHA256), replayed as is; not synthesized here"
         fi
         echo "pdk: $(jq -r '"\(.variant) \(.version)"' <<<"$PDK_JSON")"
         echo "liberty: sg13g2_stdcell_typ_1p20V_25C ($(sha256sum "$LIBERTY" | cut -d' ' -f1))"
     } > "$STAGE/env.txt"
     {
         sha256sum $LOADER_RTL "$TB" "$HARNESS" verification/fabric-2x2-loader.sh verification/record-guard.sh
-        sha256sum "$NETLIST" "$FIXDIR/"{cross_tile,perturbed}.{bin,cfg} "$FIXDIR/fabric_spec.json" "$ASSEMBLER"
+        [[ -n "$JOINED" ]] || sha256sum "$NETLIST"
+        sha256sum "$FIXDIR/"{cross_tile,perturbed}.{bin,cfg} "$FIXDIR/fabric_spec.json" "$ASSEMBLER"
         sha256sum "${MODELS[@]}" | sed "s#$LIB/#sg13g2_stdcell/verilog/#"
         sha256sum "$LOADER_NET" "$RUN/"{swapped,bad_select,dup_frame,incomplete,trailing}.bin "$RUN/swapped.cfg" \
             | sed "s#$RUN/#scratch/#"
