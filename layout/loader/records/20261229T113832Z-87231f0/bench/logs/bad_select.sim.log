@@ -1,0 +1,3 @@
+loader: loaded=0 error=0001
+REJECT: tb_fabric_loader (error=0001)
+verification/gatelevel/tb_fabric_loader.v:90: $finish called at 9970000 (1ps)

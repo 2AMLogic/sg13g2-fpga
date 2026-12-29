@@ -175,8 +175,11 @@ for the cross-references in Next).
   antenna violations in `klt erc`. A split-run experiment on the same die
   buffered eleven input nets and measured 0 of 10,817 gates over the limit,
   DRC `clean` and LVS `match` (`measurements/20261228-loader-antenna.md`).
-  Issue #237 remains open for a continuous loader run that binds the route
-  database and the repaired DEF to those checks.
+  One uninterrupted loader run (record `20261229T113832Z-87231f0`) has since
+  reproduced that stream byte for byte, with `klt erc` clean, zero timing
+  violations in every path class at three corners, and the route database and
+  repaired DEF retained and hash-bound to those checks
+  (`measurements/20261229-loader-antenna-continuous.md`).
 - **Ratify a measured tile area** (spec row 3 Target; after Now 1). Done
   when: a decision record in `spec/decisions/` fixes the area and aspect
   figure from a named record.

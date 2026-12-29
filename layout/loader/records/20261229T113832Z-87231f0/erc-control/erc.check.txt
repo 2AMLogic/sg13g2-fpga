@@ -1,0 +1,5 @@
+report: layout/loader/records/20261229T113832Z-87231f0/erc-control/erc.json
+status: match
+  [OK] provenance.input.content_hash
+  [OK] provenance.spec.content_hash
+  [OK] provenance.deck.content_hash

@@ -10,7 +10,8 @@
 #
 # Usage: layout/loader/run.sh [--pdk-root DIR]
 # Env: KLT=<klt command> (default klt), RECORD_ID=<id> to override,
-# LOADER_ECO=1 to opt into the seed-3 post-route ECO (default 0).
+# LOADER_ECO=0 for the seed-1 layout with no post-route ECO (default 1:
+# seed 3 plus requests/eco.json).
 # Records: layout/loader/records/<id>/ (see flow/klt-flow.sh): one envelope
 # per step, the routed stream cfg_loader.gds, the as-built netlist
 # cfg_loader.routed.v, the synthesized netlist, the extracted gate-level
@@ -29,18 +30,17 @@ python3 "$HERE/pin-plan.py" --check || exit 2
 export RECORD_ID="${RECORD_ID:-$(date -u +%Y%m%d)-$(git -C "$REPO" rev-parse --short HEAD)}"
 [[ -e "$HERE/records/$RECORD_ID" ]] && { echo "record $HERE/records/$RECORD_ID exists; records are append-only" >&2; exit 2; }
 # The post-route ECO (requests/eco.json: one buffer on each input net whose
-# wire is over the antenna limit) is opt-in until a record from one
-# uninterrupted run of it lands (issue #237). Its instance names belong to the
-# seed-3 layout, so the opt-in also selects that seed.
-LOADER_ECO=${LOADER_ECO:-0}
+# wire is over the antenna limit) is the default: without it `klt erc` reports
+# antenna violations (issue #237). Its instance names belong to the seed-3
+# layout, so it also selects that seed. LOADER_ECO=0 runs seed 1 with no ECO.
+LOADER_ECO=${LOADER_ECO:-1}
 ECO=
 PNR_REQ=place-and-route.json
 ENV_PREFIX=
 case "$LOADER_ECO" in
-0) ;;
+0) ENV_PREFIX="LOADER_ECO=0 " ;;
 1)
     ECO=eco.json
-    ENV_PREFIX="LOADER_ECO=1 "
     # Beside flow/build/loader/, which the runner clears; under the same lock.
     jq '.seed=3' "$HERE/requests/place-and-route.json" >flow/build/loader.eco-pnr-seed3.json || exit 2
     PNR_REQ=../../../flow/build/loader.eco-pnr-seed3.json
