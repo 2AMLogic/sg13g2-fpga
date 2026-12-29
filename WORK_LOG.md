@@ -8,8 +8,25 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ## Entries
 
+### 2026-12-29
+
+- **PR #247**: layout: loader record from one uninterrupted ECO run, klt erc clean (issue #237)
+- **PR #246**: layout: loader with klt erc clean after a post-route ECO
+- **Issue #237** (closed): Fix the hold failures on the loader inputs and prove register hold with extracted wires
+
 ### 2026-12-28
 
+- **PR #245**: layout: close loader input and reset timing under a stated source model (ERC antenna still open)
+- **PR #244**: study: configuration storage inside the LOGIC4 tile (latch and flip-flop), with the latch tile laid out
+- **PR #242**: layout: make the supply check detect a severed power grid on the tile and the loader (issue #238)
+- **PR #241**: feat(spec): record and verify the measured LOGIC4 tile footprint
+- **PR #236**: Lay out the configuration loader as one macro and check it (issue #234)
+- **PR #235**: feat: measure configured fabric timing across tile boundaries
+- **Issue #239** (closed): Measure the size of configuration storage placed inside the tile, compared with the external loader
+- **Issue #238** (closed): Make the supply check on the tile and the loader detect a severed power grid
+- **Issue #240** (closed): Write the decision record that fixes the measured tile area and shape (spec row 3)
+- **Issue #234** (closed): Lay out the configuration loader and check it
+- **Issue #233** (closed): Time the assembled 2x2 fabric across tile boundaries
 - **PR #231**: Load a FABulous frame stream into the assembled 2x2 fabric through cfg_loader (#229)
 - **Issue #229** (closed): Load a real bitstream into the assembled 2x2 fabric through configuration frames
 
