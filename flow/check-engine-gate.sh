@@ -265,6 +265,16 @@ hint_case() { # <wrapper argv...>
 
 cli_cases smoke "$SMOKE_RECS" none "${SMOKE[@]}" -- flow/smoke/run.sh
 hint_case "${SMOKE[@]}"
+
+# Probe a separately selected ECO command only when an ECO will run. The
+# primary probe passes in every case. PDK discovery is the positive control.
+bad_eco="env KLT_STUB_MODE=mismatch $STUB"
+case_run smoke "$SMOKE_RECS" ok no none env FLOW_ECO=eco.json KLT_ECO="$bad_eco" "${SMOKE[@]}" -- \
+  "mismatch in KLT_ECO" "observed 0.30.13" "stub: version probe reported a different engine"
+case_run smoke "$SMOKE_RECS" ok no none env FLOW_ECO=eco.json KLT_ECO="env KLT_STUB_MODE=fail-after-json $STUB" "${SMOKE[@]}" -- \
+  "exited 17" "stub: version probe failed after printing the pinned version"
+case_run smoke "$SMOKE_RECS" ok yes none env FLOW_ECO=eco.json KLT_ECO="env $STUB" "${SMOKE[@]}" --
+case_run smoke "$SMOKE_RECS" ok yes none env FLOW_ECO= KLT_ECO="$bad_eco" "${SMOKE[@]}" --
 cli_cases tile "$LAYOUT_RECS" none "${LAYOUT[@]}" -- "layout/run.sh --position x1y1"
 hint_case "${LAYOUT[@]}"
 case_run tile "$LAYOUT_RECS" mismatch no none "${LAYOUT[@]}" --pdk-root '/tmp/IHP PDK' -- \

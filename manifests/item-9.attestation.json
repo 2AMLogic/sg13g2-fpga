@@ -17,14 +17,14 @@
         "role": "testbench",
         "path": "flow/klt-engine-gate.sh",
         "passed": true,
-        "content_hash": "sha256:edfaab389191f32199d624d3b277980f5e51c19ca51b374fe54fd46be7d84182"
+        "content_hash": "sha256:3bea6fb452ea87b2f61871fc017ba1d69588385b4f58c027150d2524f6ff5a09"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "flow/klt-flow.sh",
         "passed": true,
-        "content_hash": "sha256:17ad895f367eb6e041df9c22cba264a17b6db1abd94e70f864de4ba7d769ed84"
+        "content_hash": "sha256:8f3a5859742ec542c0d880fcc80183f52cc51ad7b301d9686812a8afd79a3afc"
       },
       {
         "check": "present",

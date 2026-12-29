@@ -72,6 +72,7 @@ def eco_summary(eco):
 
 def summarize(rec):
     pnr = load(os.path.join(rec, "place-and-route.json")) or {}
+    eco = load(os.path.join(rec, "eco.json"))
     sta = load(os.path.join(rec, "sta.json")) or {}
     drc = load(os.path.join(rec, "drc.json")) or {}
     lvs = load(os.path.join(rec, "lvs.json")) or {}
@@ -135,7 +136,7 @@ def summarize(rec):
             "gds_sha256": sha256(os.path.join(rec, "cfg_loader.gds")),
             "routed_netlist_sha256": sha256(os.path.join(rec, "cfg_loader.routed.v")),
         },
-        "eco": eco_summary(load(os.path.join(rec, "eco.json"))),
+        "eco": eco_summary(eco),
         "drc": {"status": drc.get("status"), "violations": drc.get("violation_count"),
                 "rules_skipped": drc.get("coverage", {}).get("rules_skipped")
                 if isinstance(drc.get("coverage"), dict) else drc.get("rules_skipped")},
@@ -180,6 +181,10 @@ def summarize(rec):
             "verdicts": grep(os.path.join(bench_dir, "logs"), r"^(PASS|FAIL|REJECT): |^loader: |^config: ") if os.path.isdir(bench_dir) else None,
         },
     }
+    if eco:
+        provenance = eco.get("provenance") or {}
+        out["tools"]["klt_eco"] = provenance.get("klt_version")
+        out["tools"]["klt_eco_git_commit"] = provenance.get("klt_git_commit")
     if out["drc"]["rules_skipped"] is None:
         out["drc"]["rules_skipped"] = drc.get("rules_skipped")
     return out
