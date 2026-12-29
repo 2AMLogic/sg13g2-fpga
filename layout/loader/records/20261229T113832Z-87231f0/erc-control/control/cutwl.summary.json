@@ -1,0 +1,114 @@
+{
+  "status": "violations",
+  "erc_status": "violations",
+  "erc_finding_count": 2,
+  "erc_findings": [
+    {
+      "rule": "erc.unconnected_net",
+      "description": "declared net 'VDD' resolves to 2 disconnected electrical islands (expected exactly one)",
+      "net": "VDD",
+      "other_net": null,
+      "gate_id": null,
+      "layer": null,
+      "bbox": {
+        "left": 0,
+        "bottom": 0,
+        "right": 283690,
+        "top": 283690
+      },
+      "islands": [
+        {
+          "bbox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 133920,
+            "top": 283690
+          },
+          "layer": "Metal1",
+          "shape_count": 330
+        },
+        {
+          "bbox": {
+            "left": 134920,
+            "bottom": 0,
+            "right": 283690,
+            "top": 283690
+          },
+          "layer": "Metal1",
+          "shape_count": 330
+        }
+      ]
+    },
+    {
+      "rule": "erc.unconnected_net",
+      "description": "declared net 'VSS' resolves to 2 disconnected electrical islands (expected exactly one)",
+      "net": "VSS",
+      "other_net": null,
+      "gate_id": null,
+      "layer": null,
+      "bbox": {
+        "left": 0,
+        "bottom": 0,
+        "right": 283690,
+        "top": 283690
+      },
+      "islands": [
+        {
+          "bbox": {
+            "left": 0,
+            "bottom": 0,
+            "right": 133920,
+            "top": 283690
+          },
+          "layer": "Metal1",
+          "shape_count": 330
+        },
+        {
+          "bbox": {
+            "left": 134920,
+            "bottom": 0,
+            "right": 283690,
+            "top": 283690
+          },
+          "layer": "Metal1",
+          "shape_count": 330
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "VDD",
+      "matched_islands": 2,
+      "expected_islands": 1,
+      "roles": [
+        "TopMetal1",
+        "TopMetal2"
+      ],
+      "unlabelled_islands": 0,
+      "unlabelled_area_um2": 0.0,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": 0
+    },
+    {
+      "name": "VSS",
+      "matched_islands": 2,
+      "expected_islands": 1,
+      "roles": [
+        "TopMetal1",
+        "TopMetal2"
+      ],
+      "unlabelled_islands": 0,
+      "unlabelled_area_um2": 0.0,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": 0
+    }
+  ],
+  "gate_count": 10817,
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klayout_version": "0.30.12",
+    "input": "sha256:5d662913d05d361909e1b221aabd4fa5b76738e8c1b7e4f9161250a19c4984c9",
+    "spec": "sha256:7ba8a21a92a8f7713df73e753d926164c556065e7a0e844d579ba3750458ede8"
+  }
+}
