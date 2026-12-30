@@ -3,11 +3,13 @@
 # verification/record-guard.sh and its use by the fabric and layout drivers:
 # a run that finds the scratch lock held declines before touching scratch
 # files, of two runs publishing to one destination only one succeeds and its
-# record stays intact, and the latch-fabric drivers (which use per-run scratch)
+# record stays intact, a synthesizing loader bench stays in its own scratch
+# (issue #243), and the latch-fabric drivers (which use per-run scratch)
 # delete no path they were given.
 #
 # Needs bash, coreutils, flock, git, jq and python3: the drivers run in a temp
-# tree with stub EDA tools and no PDK or real fixture.
+# tree with stub EDA tools and no PDK. The synthesizing bench case copies the
+# committed netlist and bitstream fixtures its hash checks require.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -36,7 +38,7 @@ for name in gatelevel loader; do
 done
 
 # A layout launched from its own directory must contend with the bench for
-# the worktree's lock, before it can clear the shared build.
+# the worktree's lock, before it can clear its build.
 git init -q "$T"
 for name in loader; do
     mkdir -p "$T/layout/$name" "$T/flow/build/$name"
@@ -64,6 +66,56 @@ for netlist in "$input" "$T/alias.v"; do
     grep -q 'must be outside flow/build/fabric-2x2-loader' "$T/replay.log" || fail "replay refused for the wrong reason"
     [[ "$(cat "$input")" == routed ]] || fail "replay changed the input"
 done
+
+# A synthesizing loader bench runs while the layout's lock is held: it reaches
+# synthesis with the committed request and both RTL sources staged in its own
+# scratch, and leaves the layout's scratch alone. The stub klt checks what was
+# staged, then fails at dispatch.
+S="$T/synth-tree"
+mkdir -p "$S/verification/common/flow" "$S/flow/build/loader" "$S/rtl" \
+    "$S/layout/loader/requests" "$S/layout/fabric-2x2/records/20261224-d445c14" \
+    "$S/stub" "$S/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/"{verilog,lib}
+cp "$SCRIPT_DIR/record-guard.sh" "$SCRIPT_DIR/fabric-2x2-loader.sh" "$S/verification/"
+cp "$SCRIPT_DIR/common/flow/toolchain-pins.sh" "$S/verification/common/flow/"
+cp -r "$SCRIPT_DIR/bitstream-2x2" "$S/verification/"
+cp -r "$SCRIPT_DIR/../rtl/fabric-2x2" "$S/rtl/"
+cp "$SCRIPT_DIR/../flow/toolchain.json" "$S/flow/"
+cp "$SCRIPT_DIR/../layout/loader/requests/synthesize.json" "$S/layout/loader/requests/"
+cp "$SCRIPT_DIR/../layout/fabric-2x2/records/20261224-d445c14/fabric_2x2.lvs.v" \
+    "$S/layout/fabric-2x2/records/20261224-d445c14/"
+for f in verilog/sg13g2_stdcell.v verilog/sg13g2_udp.v lib/sg13g2_stdcell_typ_1p20V_25C.lib; do
+    echo model > "$S/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/$f"
+done
+cat > "$S/stub/klt" <<STUB
+#!/usr/bin/env bash
+case "\$1 \$2" in
+    "version --format") jq -c '{version: ."klayout-tools".reported_version, git_commit: "stub"}' "$S/flow/toolchain.json" ;;
+    "pdk find") echo '{"root": "$S/pdk", "variant": "stub", "version": "0"}' ;;
+    synthesize\ *)
+        d="\$(dirname "\$2")"
+        [[ "\$2" == flow/build/fabric-2x2-loader/synth/synthesize.json ]] &&
+            cmp "\$2" layout/loader/requests/synthesize.json &&
+            cmp "\$d/cfg_loader.v" rtl/fabric-2x2/cfg_loader.v &&
+            cmp "\$d/logic4_cfg_regs.v" rtl/fabric-2x2/logic4_cfg_regs.v &&
+            touch "$S/dispatched"
+        exit 1 ;;
+    *) exit 1 ;;
+esac
+STUB
+printf '#!/usr/bin/env bash\necho "Icarus Verilog version %s (stub)"\n' \
+    "$(jq -r '."icarus-verilog".version' "$S/flow/toolchain.json")" > "$S/stub/iverilog"
+printf '#!/usr/bin/env bash\necho "Yosys (stub)"\n' > "$S/stub/yosys"
+chmod +x "$S/stub/"*
+echo routed > "$S/flow/build/loader/sentinel"
+(
+    scratch_lock "$S/flow/build/loader.lock" || exit 1
+    rc=0
+    PATH="$S/stub:$PATH" KLT="$S/stub/klt" bash "$S/verification/fabric-2x2-loader.sh" \
+        > "$S/synth.log" 2>&1 || rc=$?
+    [[ $rc -eq 1 && -f "$S/dispatched" ]] && grep -q 'klt synthesize failed' "$S/synth.log"
+) || { cat "$S/synth.log" >&2; fail "synthesizing bench did not dispatch its staged request with the layout lock held"; }
+[[ "$(cat "$S/flow/build/loader/sentinel" 2>/dev/null)" == routed && "$(ls -A "$S/flow/build/loader")" == sentinel ]] \
+    || fail "synthesizing bench touched the layout's scratch"
 
 # The latch-fabric drivers, run past their scratch setup with stub tools. Their
 # inputs and outputs sit where a fixed scratch directory would be, named

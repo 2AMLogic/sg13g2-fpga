@@ -1,0 +1,5 @@
+loader: cfg_loader, 2115 cells, 60802.5474 um^2, 866 sg13g2_dfrbpq_1
+  configuration storage, 4 x logic4_cfg_regs: 4 x 10744.8768 = 42979.5072 um^2, 632 flip-flops
+  frame handling, cfg_loader: 17823.0402 um^2, 234 flip-flops
+four-tile baseline, x1y1 3557.4336 + x1y2 3557.4336 + x2y1 3557.4336 + x2y2 3557.4336 = 14229.7344 um^2 (sg13g2_stdcell__typ_1p20V_25C, yosys 0.67+post)
+ratio loader / four tiles: 4.273; storage alone: 3.020; frame handling alone: 1.253
