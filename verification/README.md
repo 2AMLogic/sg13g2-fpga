@@ -66,6 +66,8 @@ must record the banners the bench runner checked.
 share: one run per worktree holds the fixed scratch directories (a second one
 declines before touching them), and a record is staged beside its destination
 and renamed into place, so of two runs naming one `--out` only one publishes.
+It also checks that a synthesizing loader bench runs with the layout lock held
+and leaves `flow/build/loader/` alone (issue #243).
 
 `verification/test-generator-log-normalize.sh` is the committed regression
 test for the FABulous generator-log normalization that

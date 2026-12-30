@@ -178,9 +178,10 @@ non-zero unless the uncut stream is clean, the cut is reported on both supplies,
 removed strap stays clean under the spec, and the rails on that copy read as
 `--strap-expect` declares (default `bridged`, which is the loader's).
 
-`run.sh` and a synthesizing bench run share `flow/build/loader/` and both
-take `flow/build/loader.lock`; a `--netlist` replay leaves that directory
-alone. Keep the replay input outside `flow/build/fabric-2x2-loader/`, which
+`run.sh` owns `flow/build/loader/` under `flow/build/loader.lock`. A
+synthesizing bench run takes neither: it stages `requests/synthesize.json` and
+the two RTL sources in `flow/build/fabric-2x2-loader/synth/`, under the bench's
+own lock. Keep the replay input outside `flow/build/fabric-2x2-loader/`, which
 the bench clears before each run. `sweep.sh` (including `--collect`) holds
 its own lock. It hashes the staged sources and synthesis request before
 synthesis and checks them against the live inputs before reuse or publication.

@@ -61,8 +61,9 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 KLT=${KLT:-klt}
-BUILD="flow/build/loader"
 RUN="flow/build/fabric-2x2-loader"
+SYNTH="$RUN/synth"
+SYNTH_REQ="layout/loader/requests/synthesize.json"
 NETLIST="layout/fabric-2x2/records/20261224-d445c14/fabric_2x2.lvs.v"
 NETLIST_SHA256="c7f6521ea9d3a66ebabe69c83e76038953146a421f13e63c3ebb7a1558ba4c66"
 TILEREC="layout/records/20261224-83b43eb"
@@ -99,13 +100,6 @@ if [[ -n "$GIVEN_NETLIST" ]]; then
 fi
 # One run per worktree: the scratch paths below are fixed (the records name them).
 scratch_lock flow/build/fabric-2x2-loader.lock || exit 1
-# A synthesizing run also writes flow/build/loader/, which
-# layout/loader/run.sh owns under loader.lock: hold that lock too (on its own
-# descriptor). A --netlist replay neither writes nor removes that directory.
-if [[ -z "$GIVEN_NETLIST" ]]; then
-    exec 8>>flow/build/loader.lock
-    flock -n 8 || die "another run in this worktree holds flow/build/loader.lock; not touching its scratch files"
-fi
 if [[ -n "$OUT" && -e "$OUT" && -n "$(ls -A "$OUT")" ]]; then
     die "$OUT is not empty; records are append-only"
 fi
@@ -146,10 +140,6 @@ LIB="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog"
 MODELS=("$LIB/sg13g2_stdcell.v" "$LIB/sg13g2_udp.v")
 for f in "${MODELS[@]}"; do [[ -s "$f" ]] || die "missing cell model $f"; done
 
-if [[ -z "$GIVEN_NETLIST" ]]; then
-    rm -rf "$BUILD"
-    mkdir -p "$BUILD"
-fi
 rm -rf "$RUN"
 mkdir -p "$RUN/logs"
 LIBERTY="$PDK_ROOT/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
@@ -163,19 +153,12 @@ if [[ -n "$GIVEN_NETLIST" ]]; then
     echo "== replaying on the given netlist $GIVEN_NETLIST (sha256 $LOADER_SHA256)"
 else
 echo "== synthesizing cfg_loader onto sg13g2_stdcell (typ 1.20 V, 25 C)"
-# The request and its sources live under flow/build/loader/, the one place klt
-# names output paths for (flow/README.md); the record keeps copies.
-cp $LOADER_RTL "$BUILD/"
-cat > "$BUILD/synthesize.json" <<'EOF'
-{
-  "engine": "yosys",
-  "sources": ["logic4_cfg_regs.v", "cfg_loader.v"],
-  "hdl_toplevel": "cfg_loader",
-  "pdk": {"cell_library": "sg13g2_stdcell", "corner": "typ_1p20V_25C"},
-  "constraints": {"clock_port": "clk", "clock_period_ns": 20.0}
-}
-EOF
-$KLT synthesize "$BUILD/synthesize.json" --pdk ihp-sg13g2 --format json \
+# The request (the one layout/loader uses) and its sources are staged in the
+# bench's own scratch, under its lock. flow/build/ is not excluded by git, so
+# klt names the output paths there (flow/README.md); the record keeps copies.
+mkdir -p "$SYNTH"
+cp $LOADER_RTL "$SYNTH_REQ" "$SYNTH/"
+$KLT synthesize "$SYNTH/synthesize.json" --pdk ihp-sg13g2 --format json \
     > "$RUN/synthesize.json" 2> "$RUN/logs/synthesize.stderr" \
     || { cat "$RUN/logs/synthesize.stderr" >&2; die "klt synthesize failed"; }
 [[ "$(jq -r .status "$RUN/synthesize.json")" == ok ]] || die "klt synthesize did not report ok"
@@ -357,6 +340,7 @@ if [[ -n "$OUT" ]]; then
     {
         sha256sum $LOADER_RTL "$TB" "$HARNESS" verification/fabric-2x2-loader.sh verification/record-guard.sh
         [[ -n "$JOINED" ]] || sha256sum "$NETLIST"
+        [[ -n "$GIVEN_NETLIST" ]] || sha256sum "$SYNTH_REQ"
         sha256sum "$FIXDIR/"{cross_tile,perturbed}.{bin,cfg} "$FIXDIR/fabric_spec.json" "$ASSEMBLER"
         sha256sum "${MODELS[@]}" | sed "s#$LIB/#sg13g2_stdcell/verilog/#"
         sha256sum "$LOADER_NET" "$RUN/"{swapped,bad_select,dup_frame,incomplete,trailing}.bin "$RUN/swapped.cfg" \
