@@ -3,7 +3,7 @@
 **Functional and physical only. No timing:** no STA, no SDF or SPEF, and no
 setup, hold or Fmax claim (#249). Experimental: ADR-0006 stays in force.
 
-Layout record: `layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/` (`summary.json` has
+Layout record: `layout/fabric-2x2-cfgmem/records/20261230-586e220/` (`summary.json` has
 every verdict and exit status). Simulation logs and input hashes: this
 directory. Tile: `layout/tile-cfgmem/records/20261228-303a5aa/`, used
 unchanged (GDS sha256 `a7b5bc60…`, netlist `c1f2a4e6…`). Tools: klt 0.10.9,
@@ -14,7 +14,7 @@ KLayout 0.30.12, Icarus 13.0, PDK `fetched:0.3.0`.
 ```sh
 export KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 --with klayout==0.30.12 klt"
 layout/fabric-2x2-cfgmem/run.sh
-verification/fabric-2x2-cfgmem.sh --record layout/fabric-2x2-cfgmem/records/20261229-99aa6e2 --out <new dir>
+verification/fabric-2x2-cfgmem.sh --record layout/fabric-2x2-cfgmem/records/20261230-586e220 --out <new dir>
 ```
 
 ## Connectivity across the seams
@@ -59,6 +59,7 @@ needs no clock; the BEL flip-flops do.
 |---|---|---|
 | `klt drc` | clean, 0 violations. Skipped, as in the tile records: `metal5.enclosing.mim.1`, `mim.enclosing.topvia1.1`, `nwell.enclosing.nactiv.{1,dig.1,hv.1}`, `nwell.space.nactiv.{1,dig.1,hv.1}`. No density check | 0 |
 | `klt extract` | ok | 0 |
+| latch `D`/`GATE` comparison, extracted SPICE vs Verilog by `Q` (`check-latches.py`) | match, 632 latches | 0 |
 | `klt lvs` | match, power connectivity match | 0 |
 | `klt erc` | clean; antenna pass on 5750/5750 gates; `VDD` and `VSS` one island each | 0 |
 | assembly supply check | one connected group of four tiles per supply, 0 VDD–VSS shorts | 0 |
@@ -70,6 +71,7 @@ Planted faults:
 | DRC: 0.05 µm Metal3 sliver beside the fabric | `metal3.width.1`, 1 violation | 3 |
 | LVS: `D` nets of two X2Y1 latches exchanged in the reference | `mismatch`: 2 `topology` entries beyond the clean run's | 3 |
 | supply: all four `VDD` TopMetal2 crossings of the X1\|X2 seam cut | `erc.expected_short_missing` ×2 (`x1y1_VDD` not joined to `x2y1_VDD`, `x2y2_VDD`) | 3 |
+| lanes: `FrameData[0]` and `[1]` pin labels and DEF net names exchanged in all four tiles, then re-extracted | latch comparison `mismatch`: 32 `D` pins on the other lane of their row | 3 |
 
 The supply control's envelope is kept without its per-gate list.
 

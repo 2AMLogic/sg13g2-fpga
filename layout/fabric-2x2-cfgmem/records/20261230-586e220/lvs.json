@@ -2,11 +2,11 @@
   "schema_version": 3,
   "engine": "klayout",
   "layout": {
-    "path": "layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/fabric_2x2.gate.spice",
+    "path": "layout/fabric-2x2-cfgmem/records/20261230-586e220/fabric_2x2.gate.spice",
     "scope": "repo"
   },
   "reference": {
-    "path": "layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/fabric_2x2.lvs.v",
+    "path": "layout/fabric-2x2-cfgmem/records/20261230-586e220/fabric_2x2.lvs.v",
     "scope": "repo"
   },
   "top": "FABRIC_2X2",
@@ -189,7 +189,7 @@
     "layout_sha256": "bab1ce75f0c0317ac95b8adb04edd2b47d9fb1af9cfd537c33bae06be59a3f27",
     "layout_netlist_closure": [
       {
-        "path": "layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/fabric_2x2.gate.spice",
+        "path": "layout/fabric-2x2-cfgmem/records/20261230-586e220/fabric_2x2.gate.spice",
         "scope": "repo",
         "sha256": "bab1ce75f0c0317ac95b8adb04edd2b47d9fb1af9cfd537c33bae06be59a3f27"
       }
@@ -210,7 +210,7 @@
         "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
         "version": "0.3.0",
         "via": "artifact-broker",
-        "synced": "2026-12-26T06:20:18Z"
+        "synced": "2026-12-26T06:20:24Z"
       },
       "store_layout": "flat"
     },

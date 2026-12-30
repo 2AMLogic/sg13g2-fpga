@@ -3,7 +3,7 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LAYOUT="$HERE/../layout/fabric-2x2-cfgmem"
-REC="$LAYOUT/records/20261229-99aa6e2"
+REC="$LAYOUT/records/20261230-586e220"
 T="$(mktemp -d)"
 trap 'rm -rf "$T"' EXIT
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -47,7 +47,7 @@ jq -e '.latches == 632 and .mismatches == [{
 check_control() {
     jq -es --arg control "$1" -f "$LAYOUT/check-control.jq" "$2" >/dev/null
 }
-for control in drc lvs supply; do
+for control in drc lvs supply lanes; do
     envelope="$REC/control-$control.json"
     check_control "$control" "$envelope" || fail "$control rejected its recorded diagnostic"
     if check_control "$control" /dev/null; then fail "$control accepted empty output"; fi
@@ -55,6 +55,7 @@ for control in drc lvs supply; do
         drc) edit='.violations[0].rule = "other"' ;;
         lvs) edit='(.mismatches[] | select(.category == "topology") | .category) = "other"' ;;
         supply) edit='.erc_findings[1].other_net = .erc_findings[0].other_net' ;;
+        lanes) edit='.mismatches[0].pin = "GATE"' ;;
     esac
     jq "$edit" "$envelope" > "$T/wrong.json"
     if check_control "$control" "$T/wrong.json"; then fail "$control accepted the wrong finding"; fi

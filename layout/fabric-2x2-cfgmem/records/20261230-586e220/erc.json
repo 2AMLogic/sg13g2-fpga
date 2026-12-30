@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "file": {
-    "path": "layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/fabric_2x2.gds",
+    "path": "layout/fabric-2x2-cfgmem/records/20261230-586e220/fabric_2x2.gds",
     "scope": "repo"
   },
   "top": "fabric_2x2",

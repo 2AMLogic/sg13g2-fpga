@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
   "file": {
-    "path": "layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/fabric_2x2.gds",
+    "path": "layout/fabric-2x2-cfgmem/records/20261230-586e220/fabric_2x2.gds",
     "scope": "repo"
   },
   "deck": "sg13g2",
@@ -568,7 +568,7 @@
         "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
         "version": "0.3.0",
         "via": "artifact-broker",
-        "synced": "2026-12-26T06:20:18Z"
+        "synced": "2026-12-26T06:20:24Z"
       },
       "store_layout": "flat"
     },

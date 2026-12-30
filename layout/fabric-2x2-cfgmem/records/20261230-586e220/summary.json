@@ -1,5 +1,5 @@
 {
-  "record": "20261229-99aa6e2",
+  "record": "20261230-586e220",
   "issue": 248,
   "tile_record": "layout/tile-cfgmem/records/20261228-303a5aa",
   "top": "fabric_2x2",
@@ -44,7 +44,7 @@
         "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
         "version": "0.3.0",
         "via": "artifact-broker",
-        "synced": "2026-12-26T06:20:18Z"
+        "synced": "2026-12-26T06:20:24Z"
       },
       "store_layout": "flat"
     }
@@ -53,10 +53,17 @@
     "assemble": 0,
     "check-tiles": 0,
     "control-drc-plant": 0,
+    "control-drc.check": 0,
     "control-drc": 3,
+    "control-lanes-extract": 0,
+    "control-lanes-plant": 0,
+    "control-lanes.check": 0,
+    "control-lanes": 3,
     "control-lvs-plant": 0,
+    "control-lvs.check": 0,
     "control-lvs": 3,
     "control-supply-plant": 0,
+    "control-supply.check": 0,
     "control-supply": 3,
     "drc.check": 0,
     "drc": 0,
@@ -64,11 +71,17 @@
     "erc": 0,
     "extract.check": 0,
     "extract": 0,
+    "latch-pins": 0,
     "lvs.check": 0,
     "lvs": 0,
     "self-test": 0
   },
   "verdicts": {
+    "latch_pins": {
+      "status": "match",
+      "latches": 632,
+      "mismatches": []
+    },
     "assembly": {
       "status": "ok",
       "findings": [],
@@ -225,6 +238,11 @@
     }
   },
   "controls": {
+    "frame_lanes": {
+      "status": "mismatch",
+      "latches": 632,
+      "mismatched_pins": 32
+    },
     "drc": {
       "status": "violations",
       "violation_count": 1,

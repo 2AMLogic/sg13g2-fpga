@@ -1,5 +1,6 @@
 real assembly: ok (0 findings)
-x1y2 displaced 1 dbu in x: ok (1 findings)
+x1y2 displaced 1 dbu in x: ok (3 findings)
+two placements in the x2y2 array: ok (3 findings)
 unused strobe lanes 5 and 6 swapped by pin identity (x1y2): ok (8 findings)
 strobe lanes 7 and 8 bridged: ok (4 findings)
 self-test passed

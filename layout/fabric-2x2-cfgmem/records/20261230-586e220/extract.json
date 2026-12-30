@@ -1,14 +1,14 @@
 {
   "schema_version": 8,
   "file": {
-    "path": "layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/fabric_2x2.gds",
+    "path": "layout/fabric-2x2-cfgmem/records/20261230-586e220/fabric_2x2.gds",
     "scope": "repo"
   },
   "deck": "sg13g2",
   "top": "fabric_2x2",
   "dbu_um": 0.001,
   "netlist_path": {
-    "path": "layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/fabric_2x2.gate.spice",
+    "path": "layout/fabric-2x2-cfgmem/records/20261230-586e220/fabric_2x2.gate.spice",
     "scope": "repo"
   },
   "netlist_sha256": "bab1ce75f0c0317ac95b8adb04edd2b47d9fb1af9cfd537c33bae06be59a3f27",
@@ -105839,7 +105839,7 @@
         "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
         "version": "0.3.0",
         "via": "artifact-broker",
-        "synced": "2026-12-26T06:20:18Z"
+        "synced": "2026-12-26T06:20:24Z"
       },
       "store_layout": "flat"
     },
@@ -105866,17 +105866,17 @@
   },
   "timing": {
     "stages": {
-      "read_layout": 0.033,
-      "l2n_extract_netlist": 2.056,
-      "device_extraction": 9.239,
+      "read_layout": 0.036,
+      "l2n_extract_netlist": 2.711,
+      "device_extraction": 13.435,
       "diagnostics": 0.0,
       "unsupported_devices": 0.0,
       "unmodeled_marker_diagnostic": 0.0,
-      "netlist_write": 0.028,
-      "netlist_hash": 0.001,
-      "netlist_normalized_hash": 0.006
+      "netlist_write": 0.036,
+      "netlist_hash": 0.002,
+      "netlist_normalized_hash": 0.012
     },
-    "total_seconds": 15.279,
-    "unattributed_seconds": 3.915
+    "total_seconds": 21.099,
+    "unattributed_seconds": 4.868
   }
 }

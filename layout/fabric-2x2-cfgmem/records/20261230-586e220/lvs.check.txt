@@ -1,4 +1,4 @@
-report: layout/fabric-2x2-cfgmem/records/20261229-99aa6e2/lvs.json
+report: layout/fabric-2x2-cfgmem/records/20261230-586e220/lvs.json
 status: match
   [OK] environment.layout_sha256
   [OK] environment.reference_sha256

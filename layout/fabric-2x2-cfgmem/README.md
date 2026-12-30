@@ -31,4 +31,4 @@ To replay the digest, gate-pin and diagnostic regressions against the
 committed envelopes, run `verification/test-fabric-2x2-cfgmem.sh`.
 `verification/test-record-guard.sh` checks that both drivers preserve those paths.
 
-Results: [`measurements/20261229-99aa6e2-fabric-2x2-cfgmem/`](../../measurements/20261229-99aa6e2-fabric-2x2-cfgmem/README.md).
+Results: [`measurements/20261230-586e220-fabric-2x2-cfgmem/`](../../measurements/20261230-586e220-fabric-2x2-cfgmem/README.md).

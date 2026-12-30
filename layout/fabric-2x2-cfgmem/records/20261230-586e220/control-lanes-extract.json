@@ -1,0 +1,8 @@
+{
+  "status": "extracted",
+  "netlist_sha256": "118b55bb1a8452cc614d2e0219b8aade31f7c4e2098335f5e02c9d1f8e4a790d",
+  "input": {
+    "content_hash": "sha256:2302756178fa00f20e5b81ec3469c7c20d3dd171f1592fb0b6171ca8c808e319",
+    "role": "layout"
+  }
+}
