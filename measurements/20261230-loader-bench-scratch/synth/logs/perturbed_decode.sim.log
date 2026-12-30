@@ -1,0 +1,5 @@
+loader: loaded=1 error=0000
+config: 632 bits compared, 0 mismatches, 0 unknowns
+unknown values: 0
+FAIL: tb_fabric_loader (96 checks, 32 failures)
+verification/gatelevel/tb_fabric_loader.v:134: $finish called at 10050000 (1ps)

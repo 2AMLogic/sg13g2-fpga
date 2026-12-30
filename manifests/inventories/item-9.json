@@ -44,6 +44,7 @@
     "rtl/fabric-2x2/cfg_loader.v",
     "rtl/fabric-2x2/logic4_cfg_regs.v",
     "rtl/fabric-2x2/io_overlay.py",
+    "layout/loader/requests/synthesize.json",
     "verification/test-fixtures-regenerate-fail.sh",
     "verification/test-toolchain-pins.sh",
     "verification/test-record-guard.sh",

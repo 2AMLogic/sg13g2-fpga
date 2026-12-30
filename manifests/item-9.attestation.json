@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 99/99 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 101/101 attestation checks passed (klt signoff --attest)",
   "source": "manifests/inventories/item-9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 99,
-    "passed_count": 99,
+    "check_count": 101,
+    "passed_count": 101,
     "checks": [
       {
         "check": "present",
@@ -25,6 +25,13 @@
         "path": "flow/klt-flow.sh",
         "passed": true,
         "content_hash": "sha256:6b600029d2fee444d5df82b26c07c05aec893ac44e7ed77f8a7da2cdb3b15fb7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "layout/loader/requests/synthesize.json",
+        "passed": true,
+        "content_hash": "sha256:b9b5fd154107b75e929dbdd5d1fc103d3b8778d9a79186444df0b4f3e2d0edbc"
       },
       {
         "check": "present",
@@ -276,7 +283,7 @@
         "role": "testbench",
         "path": "verification/fabric-2x2-loader.sh",
         "passed": true,
-        "content_hash": "sha256:81b33091fdb37f998d6171352855574c72a03103d908bd08c055b309c5221c10"
+        "content_hash": "sha256:e9b5ba247573414e7af877d994c6b5d940532b0ba2a7dc3906a348c750260422"
       },
       {
         "check": "present",
@@ -339,7 +346,7 @@
         "role": "testbench",
         "path": "verification/test-record-guard.sh",
         "passed": true,
-        "content_hash": "sha256:0d00bd6fce29f73c26b336ec72e529423732cb8da07a7f679358d3b6cc411269"
+        "content_hash": "sha256:168483f2e7f1af60d51864e7edb358ab2e8e016d35c7472d3954bdd618f143c9"
       },
       {
         "check": "present",
@@ -370,6 +377,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "flow/klt-flow.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "layout/loader/requests/synthesize.json",
         "declared": 0,
         "passed": true
       },
@@ -734,7 +748,7 @@
         "path": "manifests/inventories/item-9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:af02a9b1d8bd60e21e5045c02a07fcce986289f3aeec33fcf6b2bcbfb90c5cc9"
+      "content_hash": "sha256:fff5318befa2e387491b55e7e70893859c2718a43d7f30bdd839e5904ad5e54c"
     }
   }
 }
