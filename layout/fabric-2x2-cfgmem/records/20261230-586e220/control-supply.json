@@ -1,0 +1,88 @@
+{
+  "status": "violations",
+  "erc_status": "violations",
+  "erc_finding_count": 2,
+  "erc_findings": [
+    {
+      "rule": "erc.expected_short_missing",
+      "description": "declared nets 'x1y1_VDD' and 'x2y1_VDD' are declared one net (\"same_net_as\") but the tie is not drawn: they resolve to separate electrical nets",
+      "net": "x1y1_VDD",
+      "other_net": "x2y1_VDD",
+      "gate_id": null,
+      "layer": null,
+      "bbox": null,
+      "islands": null
+    },
+    {
+      "rule": "erc.expected_short_missing",
+      "description": "declared nets 'x1y1_VDD' and 'x2y2_VDD' are declared one net (\"same_net_as\") but the tie is not drawn: they resolve to separate electrical nets",
+      "net": "x1y1_VDD",
+      "other_net": "x2y2_VDD",
+      "gate_id": null,
+      "layer": null,
+      "bbox": null,
+      "islands": null
+    }
+  ],
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.12",
+    "pdk": {
+      "name": "ihp-sg13g2",
+      "source": "built-in",
+      "version": null
+    },
+    "deck": {
+      "name": "sg13g2",
+      "content_hash": "sha256:bcfa8067d9f73bdf8a5918df39d0209799a1b422e7191274f401bd5e8b01d208",
+      "released": true
+    },
+    "input": {
+      "content_hash": "sha256:a9fe84097160641d29feab8c15d86e37837e30e68db4383f91f93d56cbd77f34",
+      "role": "layout"
+    },
+    "spec": {
+      "content_hash": "sha256:75fb6907aa0b95f2b6821886e7391679ae85c58e52640dfe52ae7f95d1eca5ad"
+    },
+    "devices": [],
+    "net_exclusions": [],
+    "label_layers": [
+      {
+        "name": "Metal1",
+        "label_layer": "8/25",
+        "label_text_count": 34256
+      },
+      {
+        "name": "Metal2",
+        "label_layer": "10/25",
+        "label_text_count": 224
+      },
+      {
+        "name": "Metal3",
+        "label_layer": "30/25",
+        "label_text_count": 324
+      },
+      {
+        "name": "TopMetal1",
+        "label_layer": "126/25",
+        "label_text_count": 8
+      },
+      {
+        "name": "TopMetal2",
+        "label_layer": "134/25",
+        "label_text_count": 8
+      }
+    ],
+    "substrate_bodies": [
+      {
+        "kind": "substrate",
+        "id": "vsubs",
+        "ties": [
+          "psub"
+        ]
+      }
+    ]
+  }
+}

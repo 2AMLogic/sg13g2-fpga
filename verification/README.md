@@ -20,6 +20,7 @@ verification/fabric-2x2-gatelevel.sh  # issue #219: the cross-tile configuration
 KLT="uvx --from klayout-tools==<pin> klt" verification/fabric-2x2-loader.sh  # issue #229: a FABulous frame stream loaded through cfg_loader (synthesized onto sg13g2_stdcell) into that netlist, with two mutants and four malformed streams, and the loader's mapped area; needs the PDK, klt at the pin and yosys
 KLT="uvx --from klayout-tools==<pin> klt" verification/fabric-2x2-loader.sh --netlist <loader record>/cfg_loader.routed.v --out DIR  # issue #234: the same nine runs on a routed loader netlist instead of a fresh synthesis
 KLT="uvx --from klayout-tools==<pin> klt" verification/tile-cfgmem.sh [--out DIR]  # issue #239: frame transactions into the two experimental tiles of rtl/experimental/ against the committed map and the stamped tile, two broken stores as negative controls, both mapped onto sg13g2_stdcell with the base tile as a control and the area accounting; --netlist FILE replays on a routed latch-tile netlist; needs the PDK, klt at the pin and yosys
+verification/fabric-2x2-cfgmem.sh --record <layout/fabric-2x2-cfgmem record> [--out DIR]  # issue #248: cross_tile.bin and perturbed.bin as frame transactions into the assembled latch-tile fabric netlist, zero delay, with a cut-lane control; needs the PDK and klt (to locate it)
 ```
 
 Needs `iverilog`/`vvp` on `PATH` at the pinned version, `python3`, `uv`, `curl`.

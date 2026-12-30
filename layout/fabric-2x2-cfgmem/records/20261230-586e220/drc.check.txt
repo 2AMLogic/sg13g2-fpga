@@ -1,0 +1,4 @@
+report: layout/fabric-2x2-cfgmem/records/20261230-586e220/drc.json
+status: match
+  [OK] provenance.input.content_hash
+  [OK] provenance.deck.content_hash

@@ -2,15 +2,17 @@
 # verification/test-record-guard.sh -- committed regression test for
 # verification/record-guard.sh and its use by the fabric and layout drivers:
 # a run that finds the scratch lock held declines before touching scratch
-# files, and of two runs publishing to one destination only one succeeds and
-# its record stays intact.
+# files, of two runs publishing to one destination only one succeeds and its
+# record stays intact, and the latch-fabric drivers (which use per-run scratch)
+# delete no path they were given.
 #
-# Needs bash, coreutils, flock and git: the drivers run in a temp tree
-# and stop before any EDA tool, PDK or fixture is read.
+# Needs bash, coreutils, flock, git, jq and python3: the drivers run in a temp
+# tree with stub EDA tools and no PDK or real fixture.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-T="$(mktemp -d)"
+# Resolved: the drivers compare resolved input paths against their tree.
+T="$(cd "$(mktemp -d)" && pwd -P)"
 trap 'rm -rf "$T"' EXIT
 fail() { echo "test-record-guard: FAIL: $*" >&2; exit 1; }
 # shellcheck source=verification/record-guard.sh
@@ -36,15 +38,19 @@ done
 # A layout launched from its own directory must contend with the bench for
 # the worktree's lock, before it can clear the shared build.
 git init -q "$T"
-mkdir -p "$T/layout/loader"
-cp "$SCRIPT_DIR/../layout/loader/run.sh" "$T/layout/loader/"
-(
-    scratch_lock "$T/flow/build/loader.lock" || exit 1
-    cd "$T/layout/loader" || exit 1
-    if bash run.sh > "$T/layout.log" 2>&1; then exit 1; fi
-    grep -q 'another run in this worktree holds flow/build/loader.lock' "$T/layout.log"
-) || { cat "$T/layout.log" >&2; fail "layout did not take the worktree lock"; }
-[[ -f "$T/flow/build/loader/active" ]] || fail "layout cleared the shared build"
+for name in loader; do
+    mkdir -p "$T/layout/$name" "$T/flow/build/$name"
+    echo active > "$T/flow/build/$name/active"
+    cp "$SCRIPT_DIR/../layout/$name/run.sh" "$T/layout/$name/"
+    (
+        scratch_lock "$T/flow/build/$name.lock" || exit 1
+        cd "$T/layout/$name" || exit 1
+        if RECORD_ID=contender bash run.sh > "$T/layout.log" 2>&1; then exit 1; fi
+        grep -Fq "another run in this worktree holds flow/build/$name.lock" "$T/layout.log"
+    ) || { cat "$T/layout.log" >&2; fail "$name layout did not take the worktree lock"; }
+    [[ "$(cat "$T/flow/build/$name/active")" == active && ! -e "$T/layout/$name/records/contender" ]] \
+        || fail "$name layout touched scratch or its record"
+done
 
 # Replay must reject an input that would be removed during cleanup, even
 # when named through a symlink outside the run directory.
@@ -58,6 +64,107 @@ for netlist in "$input" "$T/alias.v"; do
     grep -q 'must be outside flow/build/fabric-2x2-loader' "$T/replay.log" || fail "replay refused for the wrong reason"
     [[ "$(cat "$input")" == routed ]] || fail "replay changed the input"
 done
+
+# The latch-fabric drivers, run past their scratch setup with stub tools. Their
+# inputs and outputs sit where a fixed scratch directory would be, named
+# directly or through a symlink: everything there must survive.
+ROOT="$SCRIPT_DIR/.."
+MODELS="$T/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog"
+mkdir -p "$T/stub" "$MODELS" "$T/verification/common/flow" "$T/verification/bitstream-2x2" \
+    "$T/verification/fabric-2x2-cfgmem" "$T/verification/gatelevel"
+cp "$ROOT/flow/klt-engine-gate.sh" "$ROOT/flow/toolchain.json" "$T/flow/"
+cp "$SCRIPT_DIR/common/flow/toolchain-pins.sh" "$T/verification/common/flow/"
+cp "$SCRIPT_DIR/fabric-2x2-cfgmem.sh" "$T/verification/"
+klayout="$(jq -r .klayout.version "$T/flow/toolchain.json")"
+icarus="$(jq -r '."icarus-verilog".version' "$T/flow/toolchain.json")"
+
+cat > "$T/stub/klt" <<STUB
+#!/usr/bin/env bash
+case "\$1 \$2" in
+    "version --format") echo '{"klayout_version": "$klayout"}' ;;
+    "pdk find") echo '{"root": "$T/pdk", "variant": "stub", "version": "0"}' ;;
+    *) exit 1 ;;
+esac
+STUB
+cat > "$T/stub/klt-python" <<STUB
+#!/usr/bin/env bash
+[[ \$1 == -c ]] && echo $klayout
+STUB
+cat > "$T/stub/iverilog" <<STUB
+#!/usr/bin/env bash
+if [[ \$1 == -V ]]; then echo "Icarus Verilog version $icarus (stub)"; exit; fi
+while [[ \$1 != -o ]]; do shift; done
+touch "\$2"
+STUB
+cat > "$T/stub/vvp" <<'STUB'
+#!/usr/bin/env bash
+m=0 u=0 verdict='PASS: tb_fabric_cfgmem (96 checks, 0 failures)'
+if [[ "$*" == *perturbed.bin* ]]; then m=1 verdict='FAIL: tb_fabric_cfgmem (96 checks, 32 failures)'; fi
+if [[ "$*" == *+cut* ]]; then u=5 verdict='FAIL: tb_fabric_cfgmem (96 checks, 40 failures)'; fi
+printf '%s\n' 'stream: 80 frame records, 40 written to columns X1 and X2' \
+    "config: 632 bits compared, $m mismatches, $u unknowns" "unknown values: $u" "$verdict"
+STUB
+chmod +x "$T/stub/"*
+
+intact() { [[ "$(cat "$1" 2>/dev/null)" == "$2" ]] || fail "$1 was deleted or changed"; }
+
+# Layout: --tile-record inside the once-fixed scratch directory.
+mkdir -p "$T/layout/fabric-2x2-cfgmem"
+cp "$ROOT/layout/fabric-2x2-cfgmem/run.sh" "$T/layout/fabric-2x2-cfgmem/"
+tile="$T/flow/build/fabric-2x2-cfgmem/tile"
+mkdir -p "$tile"
+echo active > "$T/flow/build/fabric-2x2-cfgmem/active"
+echo routed > "$tile/logic_tile_cfg_latch.gds"
+ln -s "$tile" "$T/tile-alias"
+n=0
+for record in "$tile" "$T/tile-alias"; do
+    n=$((n + 1))
+    if RECORD_ID="keep$n" KLT="$T/stub/klt" KLT_PY="$T/stub/klt-python" \
+        bash "$T/layout/fabric-2x2-cfgmem/run.sh" --tile-record "$record" > "$T/layout.log" 2>&1; then
+        fail "layout passed with stub tools"
+    fi
+    grep -q '== check-tiles' "$T/layout.log" || { cat "$T/layout.log" >&2; fail "layout stopped before its steps"; }
+    intact "$tile/logic_tile_cfg_latch.gds" routed
+    intact "$T/flow/build/fabric-2x2-cfgmem/active" active
+done
+[[ -z "$(compgen -G "$T/flow/build/fabric-2x2-cfgmem.??????")" ]] || fail "layout left its scratch behind"
+
+# Simulation: --record and --out inside the once-fixed scratch directory.
+old="$T/flow/build/fabric-2x2-cfgmem-sim"
+rec="$old/record"
+mkdir -p "$rec"
+echo gds > "$rec/fabric_2x2.gds"
+echo spice > "$rec/fabric_2x2.gate.spice"
+printf '%s\n' 'module stub;' '    assign x1y1_FrameData_O[3] = x1y1_FrameData[3];' > "$rec/fabric_2x2.lvs.v"
+digest() { sha256sum "$1" | cut -d' ' -f1; }
+jq -n --arg g "$(digest "$rec/fabric_2x2.gds")" --arg s "$(digest "$rec/fabric_2x2.gate.spice")" \
+    '{status: "extracted", netlist_sha256: $s, provenance: {input: {content_hash: $g}}}' > "$rec/extract.json"
+jq -n --arg s "$(digest "$rec/fabric_2x2.gate.spice")" --arg v "$(digest "$rec/fabric_2x2.lvs.v")" \
+    '{status: "match", environment: {layout_sha256: $s, reference_sha256: $v}}' > "$rec/lvs.json"
+for f in cross_tile.{bin,cfg} perturbed.{bin,cfg}; do
+    echo "$f" > "$T/verification/bitstream-2x2/$f"
+    echo "$(digest "$T/verification/bitstream-2x2/$f") $f" >> "$T/verification/bitstream-2x2/PROVENANCE.txt"
+done
+touch "$T/layout/fabric-2x2-cfgmem/check-latches.py" "$T/verification/fabric-2x2-cfgmem/tb_fabric_cfgmem.v" \
+    "$T/verification/gatelevel/fabric_2x2_harness.vh"
+echo model > "$MODELS/sg13g2_stdcell.v"
+echo model > "$MODELS/sg13g2_udp.v"
+ln -s "$rec" "$T/record-alias"
+cp "$rec/extract.json" "$T/extract.saved"
+
+replay() { # <record> <out>
+    PATH="$T/stub:$PATH" KLT="$T/stub/klt" bash "$T/verification/fabric-2x2-cfgmem.sh" \
+        --record "$1" --out "$2" > "$T/replay.log" 2>&1 || { cat "$T/replay.log" >&2; fail "stub replay of $1 failed"; }
+}
+replay "$rec" "$old/out"
+published="$(cat "$old/out/env.txt")"
+replay "$T/record-alias" "$T/second-out"
+intact "$old/out/env.txt" "$published"
+intact "$rec/fabric_2x2.gds" gds
+intact "$rec/fabric_2x2.gate.spice" spice
+intact "$rec/extract.json" "$(cat "$T/extract.saved")"
+[[ -f "$rec/fabric_2x2.lvs.v" && -f "$rec/lvs.json" ]] || fail "replay deleted its record"
+[[ -z "$(compgen -G "$old.??????")" ]] || fail "replay left its scratch behind"
 
 # Both stages exist before either publishes: the overlap the up-front
 # emptiness check cannot see. Once for an absent destination, once for an

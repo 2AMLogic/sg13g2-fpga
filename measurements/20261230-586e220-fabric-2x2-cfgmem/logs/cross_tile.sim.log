@@ -1,0 +1,5 @@
+stream: 80 frame records, 40 written to columns X1 and X2
+config: 632 bits compared, 0 mismatches, 0 unknowns
+unknown values: 0
+PASS: tb_fabric_cfgmem (96 checks, 0 failures)
+verification/fabric-2x2-cfgmem/tb_fabric_cfgmem.v:135: $finish called at 905000 (1ps)

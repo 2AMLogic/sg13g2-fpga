@@ -1,0 +1,1666 @@
+{
+ "schema_version": 1,
+ "tool": "layout/fabric-2x2-cfgmem/assemble.py",
+ "klayout_version": "0.30.12",
+ "python_version": "3.14.9",
+ "tile": {
+  "record": "layout/tile-cfgmem/records/20261228-303a5aa",
+  "gds_sha256": "a7b5bc6052d73aecec82d3e5334449af2a9457263dc04fbde466d6d578726e1b",
+  "netlist_sha256": "c1f2a4e64d04d70bcd7f12c64afa8bfe60d79be5977e670f64c2513d538a8fe0",
+  "area_um2": 23465.6442
+ },
+ "fabric": {
+  "top": "fabric_2x2",
+  "gds_sha256": "c2dd47af4de6d7c2e52a7c27ef9d2cc1176a8590dd23adcb05fa6d515d981f55",
+  "bbox_um": {
+   "left": 0.0,
+   "bottom": 0.0,
+   "right": 306.37,
+   "top": 306.37
+  },
+  "area_um2": 93862.5769,
+  "logic_tiles": [
+   "X1Y1",
+   "X1Y2",
+   "X2Y1",
+   "X2Y2"
+  ]
+ },
+ "reference": {
+  "sha256": "35b198d0d3f27c722fadd82510c2a959992ff37b69eed28b10834b6c9aef26dc",
+  "cell_count": 1404,
+  "port_count": 28,
+  "tile_netlist_sha256": "c1f2a4e64d04d70bcd7f12c64afa8bfe60d79be5977e670f64c2513d538a8fe0"
+ },
+ "check": {
+  "status": "ok",
+  "findings": [],
+  "fabric_link_detail": [
+   {
+    "from": "x1y1_e_out[0]",
+    "to": "x2y1_e_in[0]"
+   },
+   {
+    "from": "x1y1_e_out[1]",
+    "to": "x2y1_e_in[1]"
+   },
+   {
+    "from": "x1y1_e_out[2]",
+    "to": "x2y1_e_in[2]"
+   },
+   {
+    "from": "x1y1_e_out[3]",
+    "to": "x2y1_e_in[3]"
+   },
+   {
+    "from": "x1y1_s_out[0]",
+    "to": "x1y2_s_in[0]"
+   },
+   {
+    "from": "x1y1_s_out[1]",
+    "to": "x1y2_s_in[1]"
+   },
+   {
+    "from": "x1y1_s_out[2]",
+    "to": "x1y2_s_in[2]"
+   },
+   {
+    "from": "x1y1_s_out[3]",
+    "to": "x1y2_s_in[3]"
+   },
+   {
+    "from": "x1y2_n_out[0]",
+    "to": "x1y1_n_in[0]"
+   },
+   {
+    "from": "x1y2_n_out[1]",
+    "to": "x1y1_n_in[1]"
+   },
+   {
+    "from": "x1y2_n_out[2]",
+    "to": "x1y1_n_in[2]"
+   },
+   {
+    "from": "x1y2_n_out[3]",
+    "to": "x1y1_n_in[3]"
+   },
+   {
+    "from": "x1y2_e_out[0]",
+    "to": "x2y2_e_in[0]"
+   },
+   {
+    "from": "x1y2_e_out[1]",
+    "to": "x2y2_e_in[1]"
+   },
+   {
+    "from": "x1y2_e_out[2]",
+    "to": "x2y2_e_in[2]"
+   },
+   {
+    "from": "x1y2_e_out[3]",
+    "to": "x2y2_e_in[3]"
+   },
+   {
+    "from": "x2y1_s_out[0]",
+    "to": "x2y2_s_in[0]"
+   },
+   {
+    "from": "x2y1_s_out[1]",
+    "to": "x2y2_s_in[1]"
+   },
+   {
+    "from": "x2y1_s_out[2]",
+    "to": "x2y2_s_in[2]"
+   },
+   {
+    "from": "x2y1_s_out[3]",
+    "to": "x2y2_s_in[3]"
+   },
+   {
+    "from": "x2y1_w_out[0]",
+    "to": "x1y1_w_in[0]"
+   },
+   {
+    "from": "x2y1_w_out[1]",
+    "to": "x1y1_w_in[1]"
+   },
+   {
+    "from": "x2y1_w_out[2]",
+    "to": "x1y1_w_in[2]"
+   },
+   {
+    "from": "x2y1_w_out[3]",
+    "to": "x1y1_w_in[3]"
+   },
+   {
+    "from": "x2y2_n_out[0]",
+    "to": "x2y1_n_in[0]"
+   },
+   {
+    "from": "x2y2_n_out[1]",
+    "to": "x2y1_n_in[1]"
+   },
+   {
+    "from": "x2y2_n_out[2]",
+    "to": "x2y1_n_in[2]"
+   },
+   {
+    "from": "x2y2_n_out[3]",
+    "to": "x2y1_n_in[3]"
+   },
+   {
+    "from": "x2y2_w_out[0]",
+    "to": "x1y2_w_in[0]"
+   },
+   {
+    "from": "x2y2_w_out[1]",
+    "to": "x1y2_w_in[1]"
+   },
+   {
+    "from": "x2y2_w_out[2]",
+    "to": "x1y2_w_in[2]"
+   },
+   {
+    "from": "x2y2_w_out[3]",
+    "to": "x1y2_w_in[3]"
+   }
+  ],
+  "links": {
+   "track": {
+    "expected": 32,
+    "joined": 32
+   },
+   "frame_data": {
+    "expected": 64,
+    "joined": 64
+   },
+   "frame_strobe": {
+    "expected": 40,
+    "joined": 40
+   }
+  },
+  "nets": {
+   "signal_pins": 548,
+   "expected": 204,
+   "found": 204,
+   "exact": true
+  },
+  "unused_strobe_lanes": {
+   "x1": {
+    "bits": "5..19",
+    "nets_with_exact_pins": 15
+   },
+   "x2": {
+    "bits": "5..19",
+    "nets_with_exact_pins": 15
+   }
+  },
+  "clocks": {
+   "x1y1_clk": {
+    "layer": "30/0",
+    "x_um": 0.36,
+    "y_um": 188.885,
+    "on_fabric_edge": true,
+    "on_seam": false,
+    "routed_in_layout": false
+   },
+   "x1y2_clk": {
+    "layer": "30/0",
+    "x_um": 0.36,
+    "y_um": 35.7,
+    "on_fabric_edge": true,
+    "on_seam": false,
+    "routed_in_layout": false
+   },
+   "x2y1_clk": {
+    "layer": "30/0",
+    "x_um": 153.545,
+    "y_um": 188.885,
+    "on_fabric_edge": false,
+    "on_seam": true,
+    "routed_in_layout": false
+   },
+   "x2y2_clk": {
+    "layer": "30/0",
+    "x_um": 153.545,
+    "y_um": 35.7,
+    "on_fabric_edge": false,
+    "on_seam": true,
+    "routed_in_layout": false
+   }
+  },
+  "joins": [
+   {
+    "pins": [
+     "x1y1_e_out[0]",
+     "x2y1_e_in[0]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_e_out[1]",
+     "x2y1_e_in[1]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_e_out[2]",
+     "x2y1_e_in[2]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_e_out[3]",
+     "x2y1_e_in[3]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_w_in[0]",
+     "x2y1_w_out[0]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_w_in[1]",
+     "x2y1_w_out[1]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_w_in[2]",
+     "x2y1_w_out[2]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_w_in[3]",
+     "x2y1_w_out[3]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[0]",
+     "x2y1_FrameData[0]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[1]",
+     "x2y1_FrameData[1]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[2]",
+     "x2y1_FrameData[2]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[3]",
+     "x2y1_FrameData[3]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[4]",
+     "x2y1_FrameData[4]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[5]",
+     "x2y1_FrameData[5]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[6]",
+     "x2y1_FrameData[6]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[7]",
+     "x2y1_FrameData[7]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[8]",
+     "x2y1_FrameData[8]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[9]",
+     "x2y1_FrameData[9]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[10]",
+     "x2y1_FrameData[10]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[11]",
+     "x2y1_FrameData[11]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[12]",
+     "x2y1_FrameData[12]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[13]",
+     "x2y1_FrameData[13]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[14]",
+     "x2y1_FrameData[14]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[15]",
+     "x2y1_FrameData[15]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[16]",
+     "x2y1_FrameData[16]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[17]",
+     "x2y1_FrameData[17]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[18]",
+     "x2y1_FrameData[18]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[19]",
+     "x2y1_FrameData[19]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[20]",
+     "x2y1_FrameData[20]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[21]",
+     "x2y1_FrameData[21]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[22]",
+     "x2y1_FrameData[22]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[23]",
+     "x2y1_FrameData[23]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[24]",
+     "x2y1_FrameData[24]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[25]",
+     "x2y1_FrameData[25]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[26]",
+     "x2y1_FrameData[26]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[27]",
+     "x2y1_FrameData[27]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[28]",
+     "x2y1_FrameData[28]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[29]",
+     "x2y1_FrameData[29]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[30]",
+     "x2y1_FrameData[30]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y1_FrameData_O[31]",
+     "x2y1_FrameData[31]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_e_out[0]",
+     "x2y2_e_in[0]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_e_out[1]",
+     "x2y2_e_in[1]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_e_out[2]",
+     "x2y2_e_in[2]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_e_out[3]",
+     "x2y2_e_in[3]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_w_in[0]",
+     "x2y2_w_out[0]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_w_in[1]",
+     "x2y2_w_out[1]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_w_in[2]",
+     "x2y2_w_out[2]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_w_in[3]",
+     "x2y2_w_out[3]"
+    ],
+    "kind": "track",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[0]",
+     "x2y2_FrameData[0]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[1]",
+     "x2y2_FrameData[1]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[2]",
+     "x2y2_FrameData[2]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[3]",
+     "x2y2_FrameData[3]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[4]",
+     "x2y2_FrameData[4]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[5]",
+     "x2y2_FrameData[5]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[6]",
+     "x2y2_FrameData[6]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[7]",
+     "x2y2_FrameData[7]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[8]",
+     "x2y2_FrameData[8]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[9]",
+     "x2y2_FrameData[9]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[10]",
+     "x2y2_FrameData[10]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[11]",
+     "x2y2_FrameData[11]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[12]",
+     "x2y2_FrameData[12]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[13]",
+     "x2y2_FrameData[13]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[14]",
+     "x2y2_FrameData[14]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[15]",
+     "x2y2_FrameData[15]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[16]",
+     "x2y2_FrameData[16]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[17]",
+     "x2y2_FrameData[17]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[18]",
+     "x2y2_FrameData[18]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[19]",
+     "x2y2_FrameData[19]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[20]",
+     "x2y2_FrameData[20]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[21]",
+     "x2y2_FrameData[21]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[22]",
+     "x2y2_FrameData[22]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[23]",
+     "x2y2_FrameData[23]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[24]",
+     "x2y2_FrameData[24]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[25]",
+     "x2y2_FrameData[25]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[26]",
+     "x2y2_FrameData[26]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[27]",
+     "x2y2_FrameData[27]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[28]",
+     "x2y2_FrameData[28]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[29]",
+     "x2y2_FrameData[29]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[30]",
+     "x2y2_FrameData[30]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameData_O[31]",
+     "x2y2_FrameData[31]"
+    ],
+    "kind": "frame_data",
+    "layer": "30/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[4]",
+     "x1y1_FrameStrobe[4]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[5]",
+     "x1y1_FrameStrobe[5]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[6]",
+     "x1y1_FrameStrobe[6]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[7]",
+     "x1y1_FrameStrobe[7]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[15]",
+     "x1y1_FrameStrobe[15]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[17]",
+     "x1y1_FrameStrobe[17]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[18]",
+     "x1y1_FrameStrobe[18]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[19]",
+     "x1y1_FrameStrobe[19]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_n_out[0]",
+     "x1y1_n_in[0]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_n_out[1]",
+     "x1y1_n_in[1]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_n_out[2]",
+     "x1y1_n_in[2]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_n_out[3]",
+     "x1y1_n_in[3]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_s_in[0]",
+     "x1y1_s_out[0]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_s_in[1]",
+     "x1y1_s_out[1]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_s_in[2]",
+     "x1y1_s_out[2]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_s_in[3]",
+     "x1y1_s_out[3]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[0]",
+     "x1y1_FrameStrobe[0]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[1]",
+     "x1y1_FrameStrobe[1]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[2]",
+     "x1y1_FrameStrobe[2]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[3]",
+     "x1y1_FrameStrobe[3]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[8]",
+     "x1y1_FrameStrobe[8]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[9]",
+     "x1y1_FrameStrobe[9]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[10]",
+     "x1y1_FrameStrobe[10]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[11]",
+     "x1y1_FrameStrobe[11]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[12]",
+     "x1y1_FrameStrobe[12]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[13]",
+     "x1y1_FrameStrobe[13]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[14]",
+     "x1y1_FrameStrobe[14]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x1y2_FrameStrobe_O[16]",
+     "x1y1_FrameStrobe[16]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[4]",
+     "x2y1_FrameStrobe[4]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[5]",
+     "x2y1_FrameStrobe[5]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[6]",
+     "x2y1_FrameStrobe[6]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[7]",
+     "x2y1_FrameStrobe[7]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[15]",
+     "x2y1_FrameStrobe[15]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[17]",
+     "x2y1_FrameStrobe[17]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[18]",
+     "x2y1_FrameStrobe[18]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[19]",
+     "x2y1_FrameStrobe[19]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_n_out[0]",
+     "x2y1_n_in[0]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_n_out[1]",
+     "x2y1_n_in[1]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_n_out[2]",
+     "x2y1_n_in[2]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_n_out[3]",
+     "x2y1_n_in[3]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_s_in[0]",
+     "x2y1_s_out[0]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_s_in[1]",
+     "x2y1_s_out[1]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_s_in[2]",
+     "x2y1_s_out[2]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_s_in[3]",
+     "x2y1_s_out[3]"
+    ],
+    "kind": "track",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[0]",
+     "x2y1_FrameStrobe[0]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[1]",
+     "x2y1_FrameStrobe[1]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[2]",
+     "x2y1_FrameStrobe[2]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[3]",
+     "x2y1_FrameStrobe[3]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[8]",
+     "x2y1_FrameStrobe[8]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[9]",
+     "x2y1_FrameStrobe[9]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[10]",
+     "x2y1_FrameStrobe[10]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[11]",
+     "x2y1_FrameStrobe[11]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[12]",
+     "x2y1_FrameStrobe[12]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[13]",
+     "x2y1_FrameStrobe[13]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[14]",
+     "x2y1_FrameStrobe[14]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   },
+   {
+    "pins": [
+     "x2y2_FrameStrobe_O[16]",
+     "x2y1_FrameStrobe[16]"
+    ],
+    "kind": "frame_strobe",
+    "layer": "10/0",
+    "cross_offset_um": 0.0
+   }
+  ],
+  "supply": {
+   "shared_edges": [
+    {
+     "between": [
+      "X1Y1",
+      "X2Y1"
+     ],
+     "axis": "x",
+     "at_um": 153.185,
+     "contacts": [
+      {
+       "layer": "134/0",
+       "net": "VDD",
+       "span_um": [
+        179.445,
+        181.645
+       ]
+      },
+      {
+       "layer": "134/0",
+       "net": "VDD",
+       "span_um": [
+        255.045,
+        257.245
+       ]
+      },
+      {
+       "layer": "134/0",
+       "net": "VSS",
+       "span_um": [
+        173.245,
+        175.445
+       ]
+      },
+      {
+       "layer": "134/0",
+       "net": "VSS",
+       "span_um": [
+        248.845,
+        251.045
+       ]
+      }
+     ],
+     "joined": {
+      "VDD": true,
+      "VSS": true
+     }
+    },
+    {
+     "between": [
+      "X1Y2",
+      "X2Y2"
+     ],
+     "axis": "x",
+     "at_um": 153.185,
+     "contacts": [
+      {
+       "layer": "134/0",
+       "net": "VDD",
+       "span_um": [
+        26.26,
+        28.46
+       ]
+      },
+      {
+       "layer": "134/0",
+       "net": "VDD",
+       "span_um": [
+        101.86,
+        104.06
+       ]
+      },
+      {
+       "layer": "134/0",
+       "net": "VSS",
+       "span_um": [
+        20.06,
+        22.26
+       ]
+      },
+      {
+       "layer": "134/0",
+       "net": "VSS",
+       "span_um": [
+        95.66,
+        97.86
+       ]
+      }
+     ],
+     "joined": {
+      "VDD": true,
+      "VSS": true
+     }
+    },
+    {
+     "between": [
+      "X1Y2",
+      "X1Y1"
+     ],
+     "axis": "y",
+     "at_um": 153.185,
+     "contacts": [
+      {
+       "layer": "126/0",
+       "net": "VDD",
+       "span_um": [
+        23.02,
+        25.22
+       ]
+      },
+      {
+       "layer": "126/0",
+       "net": "VDD",
+       "span_um": [
+        98.62,
+        100.82
+       ]
+      },
+      {
+       "layer": "126/0",
+       "net": "VSS",
+       "span_um": [
+        16.82,
+        19.02
+       ]
+      },
+      {
+       "layer": "126/0",
+       "net": "VSS",
+       "span_um": [
+        92.42,
+        94.62
+       ]
+      }
+     ],
+     "joined": {
+      "VDD": true,
+      "VSS": true
+     }
+    },
+    {
+     "between": [
+      "X2Y2",
+      "X2Y1"
+     ],
+     "axis": "y",
+     "at_um": 153.185,
+     "contacts": [
+      {
+       "layer": "126/0",
+       "net": "VDD",
+       "span_um": [
+        176.205,
+        178.405
+       ]
+      },
+      {
+       "layer": "126/0",
+       "net": "VDD",
+       "span_um": [
+        251.805,
+        254.005
+       ]
+      },
+      {
+       "layer": "126/0",
+       "net": "VSS",
+       "span_um": [
+        170.005,
+        172.205
+       ]
+      },
+      {
+       "layer": "126/0",
+       "net": "VSS",
+       "span_um": [
+        245.605,
+        247.805
+       ]
+      }
+     ],
+     "joined": {
+      "VDD": true,
+      "VSS": true
+     }
+    }
+   ],
+   "connectivity": {
+    "VDD": [
+     [
+      "x1y1",
+      "x1y2",
+      "x2y1",
+      "x2y2"
+     ]
+    ],
+    "VSS": [
+     [
+      "x1y1",
+      "x1y2",
+      "x2y1",
+      "x2y2"
+     ]
+    ]
+   },
+   "shorts": 0
+  }
+ }
+}
