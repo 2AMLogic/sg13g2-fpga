@@ -3495,7 +3495,7 @@
         "sha256": "b3943b5757f106b62bf54d3477f76e4ea6deed9ff3e9772dab598e03b9f4b863",
         "version": "0.3.0",
         "via": "artifact-broker",
-        "synced": "2026-11-23T06:49:45Z"
+        "synced": "2026-11-23T07:18:05Z"
       },
       "store_layout": "flat"
     },
@@ -3603,7 +3603,7 @@
     }
   },
   "engine_log": {
-    "invocation_id": "6dba5c40b6654c0abae456d1773935dd",
+    "invocation_id": "4f992fb75ccd448eb0f5cb3f6c1aabbc",
     "script_name": "sta_fabric_2x2.tcl",
     "script_path": {
       "path": "flow/build/fabric-power/workload/.klt/sta/sta_fabric_2x2.tcl",
@@ -3623,26 +3623,26 @@
       "flow/build/fabric-power/workload/.klt/sta/sta_fabric_2x2.tcl"
     ],
     "env_overrides": {
-      "KLT_OPENROAD_INVOCATION_ID": "6dba5c40b6654c0abae456d1773935dd",
-      "KLT_OPENROAD_CIDFILE": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/6dba5c40b6654c0abae456d1773935dd/container.cid"
+      "KLT_OPENROAD_INVOCATION_ID": "4f992fb75ccd448eb0f5cb3f6c1aabbc",
+      "KLT_OPENROAD_CIDFILE": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/4f992fb75ccd448eb0f5cb3f6c1aabbc/container.cid"
     },
     "outcome": "exited",
     "returncode": 0,
     "container_id": null,
     "directory": {
-      "path": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/6dba5c40b6654c0abae456d1773935dd",
+      "path": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/4f992fb75ccd448eb0f5cb3f6c1aabbc",
       "scope": "repo"
     },
     "stdout_path": {
-      "path": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/6dba5c40b6654c0abae456d1773935dd/stdout.log",
+      "path": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/4f992fb75ccd448eb0f5cb3f6c1aabbc/stdout.log",
       "scope": "repo"
     },
     "stderr_path": {
-      "path": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/6dba5c40b6654c0abae456d1773935dd/stderr.log",
+      "path": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/4f992fb75ccd448eb0f5cb3f6c1aabbc/stderr.log",
       "scope": "repo"
     },
     "metadata_path": {
-      "path": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/6dba5c40b6654c0abae456d1773935dd/invocation.json",
+      "path": "flow/build/fabric-power/workload/.klt/sta/openroad-logs/4f992fb75ccd448eb0f5cb3f6c1aabbc/invocation.json",
       "scope": "repo"
     },
     "retention_errors": []
