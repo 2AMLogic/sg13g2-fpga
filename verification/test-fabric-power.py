@@ -6,6 +6,7 @@ Tool-free: no PDK, simulator, klt or OpenROAD.
 import gzip
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,7 @@ _spec.loader.exec_module(power)
 
 class FabricPower(unittest.TestCase):
     def setUp(self):
+        os.chdir(ROOT)  # the runners read repo-relative paths
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.tmp = Path(tmp.name)
@@ -66,7 +68,9 @@ class FabricPower(unittest.TestCase):
     def test_changed_toolchain_pin_invalidates_the_record(self):
         bound = [line.split("  ")[1] for line in (ROOT / RECORD / "inputs.sha256").read_text().splitlines()]
         self.assertIn("flow/toolchain.json", bound)
-        for name in bound:
+        # The timing loader also reads files the power record does not bind.
+        loaded = [str((ROOT / p).resolve().relative_to(ROOT)) for p in power.timing.read_inputs()[3]]
+        for name in [*bound, *loaded]:
             if not name.startswith("PDK/"):
                 (self.tmp / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / name, self.tmp / name)

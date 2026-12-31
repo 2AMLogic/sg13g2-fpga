@@ -48,7 +48,7 @@
   "x1y1_u_sm__230_/X": "0",
   "x1y1_u_sm__231_/X": "0"
  },
- "annotated_wires": 1417,
+ "extracted_wires": 1417,
  "nets_with_cell_pins": 1417,
  "nets_without_extracted_wire": [],
  "extracted_wires_without_net": [],

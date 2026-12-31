@@ -4,12 +4,12 @@ This program is licensed under the BSD-3 license. See the LICENSE file for detai
 Components of this program may be licensed under more restrictive licenses which must be honored.
 [INFO ODB-0227] LEF file: /home/ubuntu/share/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lef/sg13g2_tech.lef, created 19 layers, 70 vias
 [INFO ODB-0227] LEF file: /home/ubuntu/share/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lef/sg13g2_stdcell.lef, created 84 library cells
-[INFO ODB-0127] Reading DEF file: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-262/flow/build/fabric-power/workload/fabric_2x2.def
+[INFO ODB-0127] Reading DEF file: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/pr-264/flow/build/fabric-power/workload/fabric_2x2.def
 [INFO ODB-0128] Design: fabric_2x2
 [INFO ODB-0130]     Created 701 pins.
 [INFO ODB-0131]     Created 752 components and 4836 component-terminals.
 [INFO ODB-0133]     Created 1421 nets and 3332 connections.
-[INFO ODB-0134] Finished DEF file: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-262/flow/build/fabric-power/workload/fabric_2x2.def
+[INFO ODB-0134] Finished DEF file: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/pr-264/flow/build/fabric-power/workload/fabric_2x2.def
 ===KLT_STA_SPEF_NET_CHECK_BEGIN===
 1417 1417
 1417 1421

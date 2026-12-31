@@ -1,6 +1,6 @@
 read_lef /home/ubuntu/share/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lef/sg13g2_tech.lef
 read_lef /home/ubuntu/share/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lef/sg13g2_stdcell.lef
-read_def /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-262/flow/build/fabric-power/workload/fabric_2x2.def
+read_def /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/pr-264/flow/build/fabric-power/workload/fabric_2x2.def
 read_liberty /home/ubuntu/share/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib
 set_cmd_units -time ns -capacitance pF
 create_clock -name power_period_ref -period 20.0 [get_ports power_period_ref]
@@ -45,7 +45,7 @@ puts "===KLT_STA_DELAY_PRE_BEGIN==="
 report_checks -path_delay min_max -digits 6 -unconstrained
 puts "===KLT_STA_DELAY_PRE_END==="
 puts "===KLT_STA_SPEF_READ_BEGIN==="
-read_spef /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/issue-262/flow/build/fabric-power/workload/fabric_2x2.spef
+read_spef /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/pr-264/flow/build/fabric-power/workload/fabric_2x2.spef
 puts "===KLT_STA_SPEF_READ_END==="
 puts "===KLT_STA_DELAY_POST_BEGIN==="
 report_checks -path_delay min_max -digits 6 -unconstrained
