@@ -84,7 +84,6 @@ SUPPLY_JSON=$(jq -c '[.nets[] | select(.kind == "supply") | .name]' "$SPEC") || 
 SUPPLIES=$(jq -r '.[]' <<<"$SUPPLY_JSON")
 [[ -n "$SUPPLIES" ]] || { echo "$SPEC declares no supply net" >&2; exit 2; }
 KLT=${KLT:-klt}
-KLT_PY=${KLT_PY:-uvx --from klayout==$(jq -r .klayout.version flow/toolchain.json) python}
 NEG="$REPO/layout/loader/erc-negative-control.py"
 [[ -s "$NEG" ]] || { echo "missing $NEG" >&2; exit 2; }
 
@@ -93,13 +92,7 @@ NEG="$REPO/layout/loader/erc-negative-control.py"
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
 klt_engine_gate "layout/erc-control.sh $INV"
-# The controls are written by KLT_PY, not by klt: hold it to the same pin.
-PY_KLAYOUT=$($KLT_PY -c 'import klayout; print(klayout.__version__)' 2>"$KLT_STDERR") &&
-  [[ "$PY_KLAYOUT" == "$EXPECTED_KLAYOUT" ]] || {
-  replay_klt_stderr
-  echo "klayout engine mismatch in KLT_PY: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed '${PY_KLAYOUT:-none}'" >&2
-  exit 2
-}
+klt_python_gate
 PDK_FIND=$($KLT pdk find --pdk ihp-sg13g2 --format json 2>"$KLT_STDERR") || { replay_klt_stderr; exit 2; }
 PDK_ROOT=${PDK_ROOT:-$(jq -r '.root // empty' <<<"$PDK_FIND")}
 [[ -n "$PDK_ROOT" ]] || { echo "'$KLT pdk find' reported no readable .root" >&2; exit 2; }

@@ -23,9 +23,7 @@ PDK=ihp-sg13g2
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
 klt_engine_gate "layout/fabric-2x2-cfgmem/run.sh"
-KLT_PY=${KLT_PY:-uvx --from klayout=="$EXPECTED_KLAYOUT" python}
-[[ "$($KLT_PY -c 'import klayout; print(klayout.__version__)')" == "$EXPECTED_KLAYOUT" ]] \
-  || { echo "KLT_PY is not klayout $EXPECTED_KLAYOUT" >&2; exit 2; }
+klt_python_gate
 PDK_ROOT=$($KLT pdk find --pdk "$PDK" --format json | jq -r '.root // empty')
 [[ -n "$PDK_ROOT" ]] || { echo "cannot resolve the SG13G2 PDK root" >&2; exit 2; }
 export PDK_ROOT PDK
