@@ -37,28 +37,21 @@ KLT="uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.1
 ```
 
 The `--with klayout==0.30.12` constraint selects the pinned KLayout engine in
-the same disposable environment as the tool; `flow/klt-engine-gate.sh`
-enforces it for every runner (`flow/klt-flow.sh` and
-`layout/fabric-2x2/run.sh` both source it): before PDK discovery or any
-record/build write it probes the selected `KLT` (`klt version --format json`)
+the same disposable environment as the tool. Before PDK discovery,
+`flow/klt-engine-gate.sh` probes the selected `KLT` with `klt version --format json`
 and compares the **resolved** `.klayout_version` against `toolchain.json`'s
-`.klayout.version` pin. A mismatch or an unreadable probe exits nonzero,
-naming the required and observed versions (or saying the probe failed), and
-no record directory or `flow/build/` output is touched. Every command in the
-gate must exit 0 before the versions are compared: a probe that fails *after*
-printing the pinned version, or one whose JSON is followed by unparsable
-text, is rejected like an unreadable probe, and so is a `toolchain.json` that
-`jq` cannot fully parse.
-`flow/check-engine-gate.sh` runs these cases (plus the mismatch and a
-valid-probe control) against the smoke, tile and fabric wrappers with a stub
-`KLT` — no PDK or tools needed — asserting each rejection exits 2 before PDK
-discovery, with no record directory created and `flow/build/` untouched; for
-the fabric wrapper it also asserts that a failed `KLT` probe stops the run
-before its Python-binding check (`KLT_PY`) runs, and covers that check's own
-mismatch and failure. On a mismatch the message names the `KLT=` assignment
-to set and says to rerun the wrapper that was invoked (`FLOW_WRAPPER`, which
-`layout/run.sh` sets); do not run `flow/klt-flow.sh` directly (it is not
-runnable without the wrapper's variables).
+`.klayout.version` pin. The baseline fabric, latch fabric, joined top and
+supply-control runners then probe the Python interpreter they use for layout
+work (`KLT_PY`, default `uvx --from klayout==<pin> python`). Both probes
+must exit 0 and report the pin. A failed probe replays its stderr and stops
+the runner with exit 2 before it can create a record or replace build outputs.
+
+`flow/check-engine-gate.sh` exercises those four runners and the CLI-only
+smoke and tile wrappers with stub tools. It covers mismatched and missing
+versions, failure after reporting the pin, malformed CLI JSON and an unreadable
+pin. Valid probes reach PDK discovery. A primary CLI mismatch prints a pinned
+`KLT=` command and names the wrapper to rerun. For smoke and tile layouts,
+that wrapper supplies the variables required by `flow/klt-flow.sh`.
 
 **Record attribution across the engine change.** Each envelope's
 `provenance.klayout_version` (with `klayout_version_mismatch: true` where it

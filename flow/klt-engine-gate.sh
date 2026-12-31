@@ -1,13 +1,5 @@
-# flow/klt-engine-gate.sh -- the KLayout engine gate that flow/klt-flow.sh
-# (the runner behind flow/smoke/run.sh and layout/run.sh) and
-# layout/fabric-2x2/run.sh share (issue #195; the gate is issue #130's and
-# its stderr replay issue #134's). Each runner carried a private copy of the
-# pin read, the klt probe, the JSON read and the diagnostics, and the copies
-# had drifted: the fabric runner overwrote the klt probe's stderr with its
-# Python probe's before checking the klt probe's status, so it reported a
-# missing version field where the probe had failed, without the probe's
-# reason. Source it; it only defines the gate, resolved against the tree it
-# sits in:
+# flow/klt-engine-gate.sh -- shared KLayout preflight for the flow and layout
+# runners. Source it and call the gates for the engines the runner uses.
 #
 #   klt_engine_gate <wrapper invocation>
 #                 probe the selected $KLT and exit 2 from the calling script,
@@ -16,6 +8,11 @@
 #                 mismatch diagnostic tells the user to rerun <wrapper
 #                 invocation> with the pinned KLT; a runner that is exec'd by
 #                 its wrappers cannot read it from $0.
+#
+#   klt_python_gate
+#                 after klt_engine_gate succeeds, resolve KLT_PY (default
+#                 uvx --from klayout==<pin> python) and check its binding
+#                 against the same pin before using it for layout work.
 #
 # On success the caller keeps EXPECTED_KLAYOUT (the pin), KLT_STDERR (a
 # scratch file, removed on exit) and replay_klt_stderr (print that file,
@@ -70,6 +67,21 @@ klt_engine_gate() { # <wrapper invocation> [KLT_ECO]
     release=$(jq -r '.["klayout-tools"].release // empty' "$KLAYOUT_PIN_FILE" 2>/dev/null) || release=
     echo "klayout engine mismatch: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed $resolved. Select the pinned engine in the environment and rerun your original wrapper with it, e.g.
   KLT=\"uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@${release:-<klayout-tools.release>} --with klayout==$EXPECTED_KLAYOUT klt\" $1 (flow/README.md)" >&2
+    exit 2
+  fi
+}
+
+klt_python_gate() {
+  local resolved rc=0
+  KLT_PY=${KLT_PY:-uvx --from klayout=="$EXPECTED_KLAYOUT" python}
+  resolved=$($KLT_PY -c 'import klayout; print(klayout.__version__)' 2>"$KLT_STDERR") || rc=$?
+  if (( rc != 0 )); then
+    replay_klt_stderr
+    echo "klayout engine probe failed in KLT_PY: '$KLT_PY' exited $rc (required: $EXPECTED_KLAYOUT per flow/toolchain.json)" >&2
+    exit 2
+  elif [[ "$resolved" != "$EXPECTED_KLAYOUT" ]]; then
+    replay_klt_stderr
+    echo "klayout engine mismatch in KLT_PY: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed '${resolved:-none}'" >&2
     exit 2
   fi
 }

@@ -1,11 +1,7 @@
 #!/usr/bin/env bash
 # Wrapper checks for the shared engine gate (flow/klt-engine-gate.sh; the gate
-# is issue #130 review, the sharing issue #195). flow/smoke/run.sh and
-# layout/run.sh run it through flow/klt-flow.sh; layout/fabric-2x2/run.sh
-# sources it and follows it with its own Python-binding check (KLT_PY). Every
-# case below must exit 2 before PDK discovery, before any record directory is
-# created and before the wrapper's flow/build/<build>/ output (its sentinel
-# included) is touched:
+# is issue #130 review, the sharing issues #195 and #257). Rejected probes
+# must exit 2 before PDK discovery, record creation or layout work:
 #
 #   fail-after-json     the probe prints the pinned version, then exits nonzero
 #   garbage-after-json  the probe prints the pinned version, then unparsable
@@ -15,17 +11,14 @@
 #   corrupt-pin         flow/toolchain.json does not parse (scratch copy of
 #                       the tree; the committed pin is never touched)
 #
-# plus, for the fabric runner alone, a CLI probe that reports the pin
-# followed by a Python binding that reports another engine (py-mismatch) or
-# exits nonzero (py-failure), and one positive control per wrapper: a valid
-# probe reaches PDK discovery, where the stub deliberately fails -- still
-# before any record or build write. A CLI failure must also stop the fabric
-# runner before Python is invoked. The --all cases also cover a failed
-# synthesis and the ERC exit-4 convention. The explicit PDK-root cases
+# The two fabrics, joined top and supply controls also check KLT_PY after
+# the CLI passes. Cover a wrong or missing Python version and a nonzero
+# exit after printing the pin. Valid probes must reach the failing PDK stub.
+# The --all cases also cover a failed synthesis and the ERC exit-4
+# convention. The explicit PDK-root cases
 # check that smoke and tile pass the selector to ERC without the unsupported
 # root flag, while retaining the root for the other PDK-aware verbs. All
-# three wrappers run against a stub KLT, the fabric one also against a
-# stub KLT_PY; no PDK, klt, yosys, openroad or klayout needed.
+# wrappers run against stub tools. No PDK or EDA toolchain is needed.
 # layout/run.sh takes the position it lays the tile out for (issue #190): the
 # gate cases name one, and the scratch tree gets that position's request.
 #
@@ -57,15 +50,20 @@ mkdir "$TMP/repo"
 cd "$TMP/repo"
 unset GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE GIT_INDEX_FILE
 git init -q
-mkdir -p flow/smoke layout/fabric-2x2 rtl/common tiles
+mkdir -p flow/smoke layout/{fabric-2x2,fabric-2x2-cfgmem,top,loader} verification rtl/common tiles
 cp "$REPO/flow/klt-flow.sh" "$REPO/flow/klt-engine-gate.sh" "$REPO/flow/toolchain.json" flow/
 # The scratch copy names a klt tag no release carries, so the mismatch hint
 # can only match it by reading flow/toolchain.json.
 KLT_TAG=v0.0.0-engine-gate-check
 jq --arg tag "$KLT_TAG" '.["klayout-tools"].release = $tag' "$REPO/flow/toolchain.json" >flow/toolchain.json
 cp "$REPO/flow/smoke/"{run.sh,counter.v,*.json} flow/smoke/
-cp "$REPO/layout/run.sh" layout/
-cp "$REPO/layout/fabric-2x2/run.sh" layout/fabric-2x2/
+cp "$REPO/layout/"{run.sh,erc-control.sh} layout/
+for runner in fabric-2x2 fabric-2x2-cfgmem top; do
+  cp "$REPO/layout/$runner/run.sh" "layout/$runner/"
+done
+cp "$REPO/verification/record-guard.sh" verification/
+cp "$REPO/layout/loader/erc-negative-control.py" layout/loader/
+echo fixture >tiles/logic_tile_cfg_latch.gds
 cp -R "$REPO/layout/requests" layout/
 cp -R "$REPO/rtl/common/rtl" rtl/common/
 
@@ -82,7 +80,7 @@ echo "stub: $*" >>"$KLT_STUB_LOG"
 case "${1:-}" in
   version)
     case "${KLT_STUB_MODE:-}" in
-      ok|corrupt-pin|synth-failure|erc-not-checked|erc-failure|erc-clean|py-mismatch|py-failure) printf '{"klayout_version":"0.30.12"}\n'; exit 0 ;;
+      ok|corrupt-pin|synth-failure|erc-not-checked|erc-failure|erc-clean|py-*) printf '{"klayout_version":"0.30.12"}\n'; exit 0 ;;
       fail-after-json) printf '{"klayout_version":"0.30.12"}\n'; echo 'stub: version probe failed after printing the pinned version' >&2; exit 17 ;;
       garbage-after-json) printf '{"klayout_version":"0.30.12"}\nnot json at all\n'; echo 'stub: version probe wrote garbage after the json' >&2; exit 0 ;;
       mismatch) printf '{"klayout_version":"0.30.13"}\n'; echo 'stub: version probe reported a different engine' >&2; exit 0 ;;
@@ -153,7 +151,7 @@ EOF
 chmod +x "$TMP/bin/$STUB"
 LOG="$TMP/stub.log"
 
-# Stub python for the fabric runner's KLT_PY binding check: the version it
+# Stub python for the runners' KLT_PY binding check: the version it
 # prints is selected by KLT_STUB_MODE, every invocation logged to PY_STUB_LOG.
 PYSTUB=engine-gate-test-python
 cat >"$TMP/bin/$PYSTUB" <<'EOF'
@@ -163,19 +161,21 @@ echo "stub: $*" >>"$PY_STUB_LOG"
 case "${KLT_STUB_MODE:-}" in
   ok) printf '0.30.12\n' ;;
   py-mismatch) printf '0.30.13\n'; echo 'stub: python probe reported a different engine' >&2 ;;
-  py-failure) echo 'stub: python probe failed' >&2; exit 17 ;;
+  py-empty) echo 'stub: python probe wrote nothing' >&2 ;;
+  py-failure) printf '0.30.12\n'; echo 'stub: python probe failed after printing the pin' >&2; exit 17 ;;
   *) echo "python stub: unknown KLT_STUB_MODE '${KLT_STUB_MODE:-}'" >&2; exit 9 ;;
 esac
 EOF
 chmod +x "$TMP/bin/$PYSTUB"
+ln -s "$PYSTUB" "$TMP/bin/uvx"
 PYLOG="$TMP/py-stub.log"
 
 check_rc()       { [[ "$1" -eq "$2" ]]; }
 check_absent()   { [[ ! -e "$1" ]]; }
 check_sentinel() { [[ -f "$1" && "$(cat "$1")" == "$SENTINEL_TEXT" ]]; }
 check_pdk()      { grep -q '^stub: pdk ' "$LOG"; }
-check_no_pdk()   { ! grep -q '^stub: pdk ' "$LOG"; }
-check_py_ran()   { grep -q '^stub: -c ' "$PYLOG"; }
+check_only_version() { [[ -s "$LOG" ]] && ! grep -qvxF 'stub: version --format json' "$LOG"; }
+check_py_ran()   { [[ $(wc -l <"$PYLOG") -eq 1 ]] && grep -qF "stub: $1 " "$PYLOG"; }
 check_py_skipped() { [[ ! -s "$PYLOG" ]]; }
 check_grep()     { grep -qF -- "$2" "$1"; }
 check_not_grep() { ! grep -qF -- "$2" "$1"; }
@@ -189,29 +189,30 @@ assert() { # <label> <check-function args...>
   fi
 }
 
-# one gate case: <flow/build name> <records dir> <mode> <reached pdk find:
-# yes|no> <KLT_PY: probed|skipped|none> <wrapper argv...> -- <fixed strings
+# one gate case: <flow/build name> <records dir> <mode> <PDK error or no>
+# <KLT_PY: probed|default|skipped> <wrapper argv...> -- <fixed strings
 # that must appear in stderr...>
 case_run() {
-  local build=$1 recs=$2 mode=$3 want_pdk=$4 py=$5; shift 5
+  local build=$1 recs=$2 mode=$3 pdk_error=$4 py=$5; shift 5
   local wrapper=()
   while [[ $1 != -- ]]; do wrapper+=("$1"); shift; done
   shift
   local rc=0
   : >"$LOG"; : >"$PYLOG"
-  KLT_STUB_MODE=$mode KLT_STUB_LOG="$LOG" KLT="$STUB" KLT_PY="$PYSTUB" PY_STUB_LOG="$PYLOG" \
+  KLT_STUB_MODE=$mode KLT_STUB_LOG="$LOG" KLT="$STUB" KLT_ERC="$STUB" KLT_PY="env $PYSTUB" PY_STUB_LOG="$PYLOG" \
     RECORD_ID=$SCRATCH_ID "${wrapper[@]}" >"$TMP/out" 2>"$TMP/err" || rc=$?
   local label
   label="[${wrapper[*]}] $mode"
   assert "$label: exits 2" check_rc "$rc" 2
-  if [[ "$want_pdk" == yes ]]; then
+  if [[ "$pdk_error" != no ]]; then
     assert "$label: gate passed, reached pdk find" check_pdk
-    assert "$label: pdk failure named" check_grep "$TMP/err" "cannot resolve the SG13G2 PDK root"
+    assert "$label: pdk failure named" check_grep "$TMP/err" "$pdk_error"
   else
-    assert "$label: stopped before pdk find" check_no_pdk
+    assert "$label: stopped before pdk find or layout" check_only_version
   fi
   case $py in
-    probed)  assert "$label: KLT_PY probed" check_py_ran ;;
+    probed)  assert "$label: KLT_PY probed" check_py_ran "-c" ;;
+    default) assert "$label: default pinned Python probed" check_py_ran "--from klayout==$(jq -r .klayout.version flow/toolchain.json) python -c" ;;
     skipped) assert "$label: KLT_PY skipped" check_py_skipped ;;
   esac
   assert "$label: record absent" check_absent "$recs/$SCRATCH_ID"
@@ -226,7 +227,7 @@ SMOKE=(flow/smoke/run.sh); SMOKE_RECS=flow/smoke/records
 LAYOUT=(layout/run.sh --position x1y1); LAYOUT_RECS=layout/records
 FABRIC=(layout/fabric-2x2/run.sh --tile-record tiles); FABRIC_RECS=layout/fabric-2x2/records
 
-for build in smoke tile fabric-2x2; do
+for build in smoke tile fabric-2x2 fabric-2x2-cfgmem top supply-check; do
   mkdir -p "flow/build/$build"
   printf '%s' "$SENTINEL_TEXT" >"flow/build/$build/$SENTINEL"
 done
@@ -237,27 +238,35 @@ for record in "${existing_records[@]}"; do
   cp "$TMP/existing-summary.json" "$record/summary.json"
 done
 
-# The CLI gate cases every wrapper goes through, through the one gate:
+PDK_ERROR="cannot resolve the SG13G2 PDK root"
+
+# Run the CLI cases and, for runners that use Python, the binding cases:
 # <flow/build name> <records dir> <KLT_PY once the CLI gate passes:
-# probed|none> <wrapper argv...> -- <the wrapper invocation its mismatch
-# hint names>
-cli_cases() {
+# probed|skipped> <wrapper argv...> -- <invocation in mismatch hint> [PDK error]
+gate_cases() {
   local build=$1 recs=$2 py=$3; shift 3
   local wrapper=()
   while [[ $1 != -- ]]; do wrapper+=("$1"); shift; done
   shift
-  local hint=$1 skip=none
-  [[ $py == probed ]] && skip=skipped
-  case_run "$build" "$recs" ok yes "$py" "${wrapper[@]}" -- "stub: not json"
-  case_run "$build" "$recs" fail-after-json no "$skip" "${wrapper[@]}" -- "probe failed" "exited 17" \
+  local hint=$1
+  case_run "$build" "$recs" ok "${2:-$PDK_ERROR}" "$py" "${wrapper[@]}" -- "stub: not json"
+  case_run "$build" "$recs" fail-after-json no skipped "${wrapper[@]}" -- "probe failed" "exited 17" \
     "stub: version probe failed after printing the pinned version"
-  case_run "$build" "$recs" garbage-after-json no "$skip" "${wrapper[@]}" -- "probe failed" \
+  case_run "$build" "$recs" garbage-after-json no skipped "${wrapper[@]}" -- "probe failed" \
     "reported no .klayout_version" "stub: version probe wrote garbage after the json"
-  case_run "$build" "$recs" empty no "$skip" "${wrapper[@]}" -- "reported no .klayout_version" \
+  case_run "$build" "$recs" empty no skipped "${wrapper[@]}" -- "reported no .klayout_version" \
     "stub: version probe wrote nothing"
-  case_run "$build" "$recs" mismatch no "$skip" "${wrapper[@]}" -- "mismatch: required 0.30.12" \
+  case_run "$build" "$recs" mismatch no skipped "${wrapper[@]}" -- "mismatch: required 0.30.12" \
     "observed 0.30.13" 'KLT="uvx' "klayout-tools@$KLT_TAG --with" "rerun your original wrapper" "$hint" \
     "stub: version probe reported a different engine"
+  if [[ $py == probed ]]; then
+    case_run "$build" "$recs" py-mismatch no probed "${wrapper[@]}" -- \
+      "mismatch in KLT_PY: required 0.30.12" "observed '0.30.13'" "  klt> stub: python probe reported a different engine"
+    case_run "$build" "$recs" py-empty no probed "${wrapper[@]}" -- \
+      "mismatch in KLT_PY" "observed 'none'" "  klt> stub: python probe wrote nothing"
+    case_run "$build" "$recs" py-failure no probed "${wrapper[@]}" -- \
+      "probe failed in KLT_PY" "exited 17" "  klt> stub: python probe failed after printing the pin"
+  fi
 }
 
 # finding: the recovery hint must not suggest invoking the shared runner,
@@ -275,38 +284,39 @@ hint_case() { # <wrapper argv...>
   assert "$label: hint never names the shared gate" check_not_grep "$TMP/err" "klt-engine-gate.sh"
 }
 
-cli_cases smoke "$SMOKE_RECS" none "${SMOKE[@]}" -- flow/smoke/run.sh
+gate_cases smoke "$SMOKE_RECS" skipped "${SMOKE[@]}" -- flow/smoke/run.sh
 hint_case "${SMOKE[@]}"
 
 # Probe a separately selected ECO command only when an ECO will run. The
 # primary probe passes in every case. PDK discovery is the positive control.
 bad_eco="env KLT_STUB_MODE=mismatch $STUB"
-case_run smoke "$SMOKE_RECS" ok no none env FLOW_ECO=eco.json KLT_ECO="$bad_eco" "${SMOKE[@]}" -- \
+case_run smoke "$SMOKE_RECS" ok no skipped env FLOW_ECO=eco.json KLT_ECO="$bad_eco" "${SMOKE[@]}" -- \
   "mismatch in KLT_ECO" "observed 0.30.13" "stub: version probe reported a different engine"
-case_run smoke "$SMOKE_RECS" ok no none env FLOW_ECO=eco.json KLT_ECO="env KLT_STUB_MODE=fail-after-json $STUB" "${SMOKE[@]}" -- \
+case_run smoke "$SMOKE_RECS" ok no skipped env FLOW_ECO=eco.json KLT_ECO="env KLT_STUB_MODE=fail-after-json $STUB" "${SMOKE[@]}" -- \
   "exited 17" "stub: version probe failed after printing the pinned version"
-case_run smoke "$SMOKE_RECS" ok yes none env FLOW_ECO=eco.json KLT_ECO="env $STUB" "${SMOKE[@]}" --
-case_run smoke "$SMOKE_RECS" ok yes none env FLOW_ECO= KLT_ECO="$bad_eco" "${SMOKE[@]}" --
-cli_cases tile "$LAYOUT_RECS" none "${LAYOUT[@]}" -- "layout/run.sh --position x1y1"
+case_run smoke "$SMOKE_RECS" ok "$PDK_ERROR" skipped env FLOW_ECO=eco.json KLT_ECO="env $STUB" "${SMOKE[@]}" --
+case_run smoke "$SMOKE_RECS" ok "$PDK_ERROR" skipped env FLOW_ECO= KLT_ECO="$bad_eco" "${SMOKE[@]}" --
+gate_cases tile "$LAYOUT_RECS" skipped "${LAYOUT[@]}" -- "layout/run.sh --position x1y1"
 hint_case "${LAYOUT[@]}"
-case_run tile "$LAYOUT_RECS" mismatch no none "${LAYOUT[@]}" --pdk-root '/tmp/IHP PDK' -- \
+case_run tile "$LAYOUT_RECS" mismatch no skipped "${LAYOUT[@]}" --pdk-root '/tmp/IHP PDK' -- \
   'layout/run.sh --position x1y1 --pdk-root /tmp/IHP\ PDK'
 
-# The fabric runner: the same CLI cases, each stopping before its KLT_PY
-# binding check is invoked, then that check behind a passing CLI probe.
-cli_cases fabric-2x2 "$FABRIC_RECS" probed "${FABRIC[@]}" -- layout/fabric-2x2/run.sh
+gate_cases fabric-2x2 "$FABRIC_RECS" probed "${FABRIC[@]}" -- layout/fabric-2x2/run.sh
 hint_case "${FABRIC[@]}"
-case_run fabric-2x2 "$FABRIC_RECS" py-mismatch no probed "${FABRIC[@]}" -- \
-  "mismatch in KLT_PY: required 0.30.12" "observed '0.30.13'" \
-  "stub: python probe reported a different engine"
-case_run fabric-2x2 "$FABRIC_RECS" py-failure no probed "${FABRIC[@]}" -- \
-  "mismatch in KLT_PY" "stub: python probe failed"
+case_run fabric-2x2 "$FABRIC_RECS" ok "$PDK_ERROR" default env -u KLT_PY "${FABRIC[@]}" --
+case_run fabric-2x2 "$FABRIC_RECS" ok no skipped env KLT_PY="$TMP/bin/missing-python" "${FABRIC[@]}" -- \
+  "probe failed in KLT_PY" "exited 127" "  klt> " "$TMP/bin/missing-python"
+gate_cases fabric-2x2-cfgmem layout/fabric-2x2-cfgmem/records probed \
+  layout/fabric-2x2-cfgmem/run.sh --tile-record tiles -- layout/fabric-2x2-cfgmem/run.sh
+gate_cases top layout/top/records probed layout/top/run.sh -- layout/top/run.sh "no SG13G2 PDK"
+gate_cases supply-check control-records probed layout/erc-control.sh tiles/logic_tile_cfg_latch.gds \
+  tile layout/requests/erc-spec.json "control-records/$SCRATCH_ID" -- layout/erc-control.sh "  klt> stub: not json"
 
 # Corrupt only the fixture's pin. Check the same record and build paths that
 # each wrapper would write on success.
 pin_case() {
   local build=$1 recs=$2; shift 2
-  case_run "$build" "$recs" corrupt-pin no none "$@" --
+  case_run "$build" "$recs" corrupt-pin no skipped "$@" --
   assert "[$*] corrupt-pin: pin read named" check_grep "$TMP/err" "cannot read .klayout.version"
 }
 printf 'this line is not json\n' >>flow/toolchain.json

@@ -28,7 +28,7 @@ scratch_lock flow/build/top.lock || exit 1
 source "$REPO/flow/klt-engine-gate.sh"
 KLT=${KLT:-klt}
 klt_engine_gate "layout/top/run.sh"
-KLT_PY=${KLT_PY:-uvx --from klayout=="$EXPECTED_KLAYOUT" python}
+klt_python_gate
 PDK=ihp-sg13g2
 PDK_ROOT=$($KLT pdk find --pdk "$PDK" --format json | jq -er .root) || { echo "no SG13G2 PDK" >&2; exit 2; }
 export PDK_ROOT PDK

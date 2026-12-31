@@ -37,23 +37,11 @@ PDK=ihp-sg13g2
 PDK_ARGS=(--pdk "$PDK")
 POSITIONS="x1y1 x2y1 x1y2 x2y2"
 
-# Engine-version gate (flow/klt-engine-gate.sh, issue #130): the selected KLT's and the
-# assembler's resolved KLayout engine must both be the flow/toolchain.json pin
-# before PDK discovery or any record/build write. The klt probe runs first
-# through the gate the tile and smoke runners use; a failing probe stops the
-# run here with the probe's own stderr replayed. Only a passing klt probe is
-# followed by the Python-binding check.
+# Check both klt and the assembler's Python before PDK discovery or any record write.
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
 klt_engine_gate "layout/fabric-2x2/run.sh"
-KLT_PY=${KLT_PY:-uvx --from klayout=="$EXPECTED_KLAYOUT" python}
-PY_KLAYOUT=$($KLT_PY -c 'import klayout; print(klayout.__version__)' 2>"$KLT_STDERR")
-PY_RC=$?
-if [[ $PY_RC -ne 0 || "$PY_KLAYOUT" != "$EXPECTED_KLAYOUT" ]]; then
-  replay_klt_stderr
-  echo "klayout engine mismatch in KLT_PY: required $EXPECTED_KLAYOUT (flow/toolchain.json), observed '${PY_KLAYOUT:-none}'" >&2
-  exit 2
-fi
+klt_python_gate
 
 # Resolve the SG13G2 root explicitly and export it (the trap flow/klt-flow.sh
 # documents: a bare `klt pdk find` can pick another variant).
