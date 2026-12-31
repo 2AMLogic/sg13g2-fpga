@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 10,
-  "summary": "T1 item 10 (Repo hygiene): 6/6 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 10 (Repo hygiene): 7/7 attestation checks passed (klt signoff --attest)",
   "source": "manifests/inventories/item-10.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 6,
-    "passed_count": 6,
+    "check_count": 7,
+    "passed_count": 7,
     "checks": [
       {
         "check": "present",
@@ -39,6 +39,17 @@
         "path": "README.md",
         "passed": true,
         "content_hash": "sha256:921248a4374901b4c7eab8418ff021a6503a3bb03bbbdd6cc472a78858366ff7"
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "x1y1-sta-route",
+        "argv": [
+          "layout/check-x1y1-route.sh"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
       },
       {
         "check": "command",
@@ -85,7 +96,7 @@
         "path": "manifests/inventories/item-10.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:da47ca6d1206efe6926f64e95e11d6d95ed07214e5cb08ee109a29e3e392c47d"
+      "content_hash": "sha256:389f8f19ee0551cbe9a00372a38f92d97bab759281959facd01b4efd5bc0089f"
     }
   }
 }

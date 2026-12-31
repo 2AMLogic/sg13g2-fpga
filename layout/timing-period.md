@@ -16,7 +16,9 @@ had been run when this period was written.
 | Claim corners | `slow_1p08V_125C`, `typ_1p20V_25C`, `fast_1p32V_m40C` | `spec/target-spec.md` row 1. `sta.json`. |
 | Information corners | `slow_1p35V_125C`, `typ_1p50V_25C`, `fast_1p65V_m40C` | Outside the setup/hold claim. `sta-info.json`, same period. |
 
-Fmax is not reported as a figure.
+The timing claim is setup and hold at the stated 20.0 ns period. T1 item 8
+reports the separate per-corner `fmax_mhz` tool estimates for X1Y1. Those
+estimates are unratified. [X1Y1 characterization](../measurements/20261231-x1y1-characterization.md)
 
 ## Where the period is set (issue #91)
 

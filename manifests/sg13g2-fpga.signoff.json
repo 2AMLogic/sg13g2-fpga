@@ -453,7 +453,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:3197eb3d5aab55411267e37858589a842cb29eb6448221f536219103d3a70d50",
+        "content_hash": "sha256:e04ddff0697123af0fa5a418f8fe6b4e7337102360f5d951bd483a22ae7970f6",
         "input_verified": true,
         "exit_status": 0,
         "attestation": {
@@ -514,7 +514,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:da47ca6d1206efe6926f64e95e11d6d95ed07214e5cb08ee109a29e3e392c47d",
+        "content_hash": "sha256:389f8f19ee0551cbe9a00372a38f92d97bab759281959facd01b4efd5bc0089f",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -523,15 +523,15 @@
             "path": "manifests/inventories/item-10.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:da47ca6d1206efe6926f64e95e11d6d95ed07214e5cb08ee109a29e3e392c47d",
+          "content_hash": "sha256:389f8f19ee0551cbe9a00372a38f92d97bab759281959facd01b4efd5bc0089f",
           "input_verified": true,
-          "summary": "T1 item 10 (Repo hygiene): 6/6 attestation checks passed (klt signoff --attest)",
+          "summary": "T1 item 10 (Repo hygiene): 7/7 attestation checks passed (klt signoff --attest)",
           "source": "manifests/inventories/item-10.json",
           "attestation": {
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
-            "check_count": 6,
-            "passed_count": 6,
+            "check_count": 7,
+            "passed_count": 7,
             "description": "Repo hygiene: README, license, and the CI workflows that keep the evidence formats valid and re-run the benches behind the results."
           }
         }
