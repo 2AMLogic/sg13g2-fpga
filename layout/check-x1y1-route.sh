@@ -6,11 +6,18 @@ if (( $# > 2 )); then
   echo "Usage: $0 [DEF [GDS]]" >&2
   exit 2
 fi
+# An empty argument is a failed replay output, not a request for the default.
+for arg in "$@"; do
+  if [[ -z "$arg" ]]; then
+    echo "$0: empty DEF or GDS path" >&2
+    exit 2
+  fi
+done
 
 layout=$(cd "$(dirname "$0")" && pwd)
 signed="$layout/records/20261224-83b43eb/x1y1"
-def=${1:-"$layout/records/20261231-b5bccb6/x1y1/logic_tile_routed.def"}
-gds=${2:-"$signed/logic_tile_routed.gds"}
+def=${1-"$layout/records/20261231-b5bccb6/x1y1/logic_tile_routed.def"}
+gds=${2-"$signed/logic_tile_routed.gds"}
 
 check_input() {
   local file=$1 envelope=$2 expected actual

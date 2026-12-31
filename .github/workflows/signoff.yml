@@ -151,6 +151,9 @@ jobs:
       - name: Run the pin-abutment self-test on the committed position envelope
         run: python3 layout/check-pin-abutment.py --self-test --position x1y1 layout/records/20261224-83b43eb/x1y1/place-and-route.json
 
+      - name: Check the X1Y1 route checker rejects empty replay paths
+        run: bash layout/check-x1y1-route-selftest.sh
+
       - name: Run the cost-per-LUT estimator self-test
         run: python3 measurements/cost-per-lut/estimate.py --self-test
 
