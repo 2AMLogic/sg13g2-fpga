@@ -77,7 +77,7 @@ klt_python_gate() {
   resolved=$($KLT_PY -c 'import klayout; print(klayout.__version__)' 2>"$KLT_STDERR") || rc=$?
   if (( rc != 0 )); then
     replay_klt_stderr
-    echo "klayout engine probe failed in KLT_PY: '$KLT_PY' exited $rc (required: $EXPECTED_KLAYOUT per flow/toolchain.json)" >&2
+    echo "klayout engine probe failed in KLT_PY: exited $rc (required: $EXPECTED_KLAYOUT per flow/toolchain.json)" >&2
     exit 2
   elif [[ "$resolved" != "$EXPECTED_KLAYOUT" ]]; then
     replay_klt_stderr

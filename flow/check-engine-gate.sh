@@ -264,8 +264,10 @@ gate_cases() {
       "mismatch in KLT_PY: required 0.30.12" "observed '0.30.13'" "  klt> stub: python probe reported a different engine"
     case_run "$build" "$recs" py-empty no probed "${wrapper[@]}" -- \
       "mismatch in KLT_PY" "observed 'none'" "  klt> stub: python probe wrote nothing"
-    case_run "$build" "$recs" py-failure no probed "${wrapper[@]}" -- \
-      "probe failed in KLT_PY" "exited 17" "  klt> stub: python probe failed after printing the pin"
+    local marker=engine-gate-test-private-value
+    case_run "$build" "$recs" py-failure no probed env KLT_PY="env TEST_VALUE=$marker $PYSTUB" "${wrapper[@]}" -- \
+      "probe failed in KLT_PY" "exited 17" "required: 0.30.12" "  klt> stub: python probe failed after printing the pin"
+    assert "[$build] py-failure: stderr omits the override value" check_not_grep "$TMP/err" "$marker"
   fi
 }
 
