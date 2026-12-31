@@ -3,19 +3,19 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 8,
-  "summary": "T1 item 8 (Characterization report): one row per ratified spec row from layout/records/20261224-83b43eb/x1y1, the 2x2 fabric record 20261224-d445c14 and the bench records; row 4 is evidenced at 2x2 only, fabric ERC/antenna is no evidence; power is a default-activity estimate; no Fmax claimed",
-  "source": "measurements/20261225-characterization.md",
+  "summary": "X1Y1 tile area, setup and hold at 20 ns, unratified Fmax estimates and engine-default power for three claim corners and three information corners on the reproduced DEF/GDS pair.",
+  "source": "measurements/20261231-x1y1-characterization.md",
   "provenance": {
-    "klt_version": "0.8.0",
+    "klt_version": "0.10.9",
     "klayout_version": null,
     "pdk": null,
     "deck": null,
     "input": {
       "path": {
-        "path": "measurements/20261225-characterization.md",
+        "path": "measurements/20261231-x1y1-characterization.md",
         "scope": "repo"
       },
-      "content_hash": "sha256:3197eb3d5aab55411267e37858589a842cb29eb6448221f536219103d3a70d50"
+      "content_hash": "sha256:e04ddff0697123af0fa5a418f8fe6b4e7337102360f5d951bd483a22ae7970f6"
     }
   }
 }

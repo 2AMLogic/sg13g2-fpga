@@ -6,6 +6,10 @@
   "hygiene": ["README.md", "LICENSE", ".github/workflows/signoff.yml", ".github/workflows/verification.yml"],
   "checks": [
     {
+      "name": "x1y1-sta-route",
+      "argv": ["layout/check-x1y1-route.sh"]
+    },
+    {
       "name": "pin-abutment-self-test",
       "argv": ["python3", "layout/check-pin-abutment.py", "--self-test", "--position", "x1y1", "layout/records/20261224-83b43eb/x1y1/place-and-route.json"]
     },

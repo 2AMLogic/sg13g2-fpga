@@ -67,6 +67,11 @@ place-and-route parts of 11; item 11's ERC part is cited from
 `records/20261228-488b258/x1y1/`, the same stream under the revised supply check
 (issue #238) ([`manifests/README.md`](../manifests/README.md)).
 
+For item 5, `layout/check-x1y1-route.sh` checks the DEF reproduced in
+`records/20261231-b5bccb6/x1y1/` against both STA envelopes and the signed GDS
+against item 2 and parasitic extraction. The same P&R run reproduced both
+outputs. [Replay command and hashes](../measurements/20261231-x1y1-characterization.md#reproducing-the-route-binding)
+
 Requirements and traps are those of [`flow/README.md`](../flow/README.md) (docker `openroad`
 wrapper mounts only `$PWD`; run from the repo, `PDK_ROOT` is exported by the script). Scratch
 output goes to `flow/build/tile/`. The routed stream is also copied into each
