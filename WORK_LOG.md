@@ -8,6 +8,17 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ## Entries
 
+### 2026-12-31
+
+- **PR #268**: fix: bind X1Y1 timing and characterization to the signed route
+- **Issue #266** (closed): Bind X1Y1 timing to its routed DEF and complete the tile characterization
+- **PR #264**: Measure 2x2 fabric workload power from simulated switching activity
+- **Issue #262** (closed): Measure workload power of the 2x2 fabric from simulated switching activity on the G3 cross-tile design
+- **PR #261**: Validate the pinned Python KLayout binding across layout runners
+- **Issue #257** (closed): Reuse the pinned Python KLayout gate across layout runners
+- **PR #259**: refactor: reuse the tile pin plan in the loader
+- **Issue #252** (closed): Reuse the tile pin plan’s supply recipe and bus dimensions in the loader
+
 ### 2026-12-30
 
 - **PR #256**: Give the loader bench its own synthesis scratch and reuse the committed request
