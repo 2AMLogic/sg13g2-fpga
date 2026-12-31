@@ -1,0 +1,5 @@
+VCD info: dumpfile flow/build/fabric-power/window.vcd opened for output.
+window_ns: 80 160
+unknown values: 0
+PASS: tb_fabric_power (96 checks, 0 failures)
+verification/gatelevel/tb_fabric_power.v:86: $finish called at 160000 (1ps)

@@ -198,7 +198,13 @@ for the cross-references in Next).
   `cfg[*]`), which is an in-tile configuration memory's case.
 - **Wilton-class switch matrix (G5/G6).** First: does the sibling close
   G5/G6, and is the result a re-stamp or a spec change here?
-- **Workload power.** First: can `klt sta` take a simulation activity file?
+- **Workload power.** First estimate recorded (#262): the pinned `klt sta`
+  (v0.10.9) takes per-instance-pin activity through
+  `constraints.power_activity_pins`, not an activity file; the G3 cross-tile
+  design on the 2×2 fabric is 0.0776 mW typical at one vector per 20 ns,
+  without clock or glitch power
+  (`measurements/20261231-fabric-2x2-power.md`). A newer klt documents
+  `constraints.power_activity_file` (VCD/SAIF); this repo's pin predates it.
 - **Fmax figure.** First: spec row 5 defers whether any Fmax is ratified; is
   one worth ratifying given a 0.027 ns fast-corner hold margin at 20.0 ns?
 - **Shuttle seat and measured silicon.** First: an assembled, re-verified

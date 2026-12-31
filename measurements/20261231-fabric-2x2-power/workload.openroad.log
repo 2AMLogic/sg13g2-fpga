@@ -1,0 +1,453 @@
+OpenROAD 26Q3-1510-g6cb3f2b704 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /home/ubuntu/share/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lef/sg13g2_tech.lef, created 19 layers, 70 vias
+[INFO ODB-0227] LEF file: /home/ubuntu/share/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/lef/sg13g2_stdcell.lef, created 84 library cells
+[INFO ODB-0127] Reading DEF file: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/pr-264/flow/build/fabric-power/workload/fabric_2x2.def
+[INFO ODB-0128] Design: fabric_2x2
+[INFO ODB-0130]     Created 701 pins.
+[INFO ODB-0131]     Created 752 components and 4836 component-terminals.
+[INFO ODB-0133]     Created 1421 nets and 3332 connections.
+[INFO ODB-0134] Finished DEF file: /home/ubuntu/GitHub/sg13g2-fpga/.loom/worktrees/pr-264/flow/build/fabric-power/workload/fabric_2x2.def
+===KLT_STA_SPEF_NET_CHECK_BEGIN===
+1417 1417
+1417 1421
+===KLT_STA_SPEF_NET_CHECK_END===
+===KLT_STA_SPEF_MISSING_NETS_BEGIN===
+x1y1_e_in[0]
+x1y1_s_in[0]
+x2y1_w_in[0]
+power_period_ref
+===KLT_STA_SPEF_MISSING_NETS_END===
+===KLT_STA_DELAY_PRE_BEGIN===
+Startpoint: x1y1_g_slice_0__u_slice__18_/CLK (internal pin)
+Endpoint: x1y1_g_slice_0__u_slice__18_/CLK (internal pin)
+Path Group: unconstrained
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000 ^ x1y1_g_slice_0__u_slice__18_/CLK (sg13g2_dfrbpq_1)
+               0.000000   data arrival time
+-----------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: x2y2_cfg[146] (input port)
+Endpoint: x1y2_g_slice_0__u_slice__13_/A3 (internal pin)
+Path Group: unconstrained
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000 ^ input external delay
+   0.000000    0.000000 ^ x2y2_cfg[146] (in)
+   0.217072    0.217072 v x2y2_u_sm__231_/X (sg13g2_mux4_1)
+   0.215184    0.432256 ^ x2y2_g_slice_3__u_slice__13_/X (sg13g2_mux4_1)
+   0.133286    0.565542 ^ x2y2_g_slice_3__u_slice__14_/X (sg13g2_mux2_1)
+   0.127217    0.692759 ^ x2y2_u_sm_place14/X (sg13g2_buf_1)
+   0.111308    0.804067 ^ x2y2_u_sm__224_/X (sg13g2_mux2_1)
+   0.065370    0.869438 v x2y2_u_sm__226_/Y (sg13g2_a22oi_1)
+   0.225461    1.094899 ^ x2y2_u_sm__229_/Y (sg13g2_a21oi_1)
+   0.363836    1.458735 ^ x2y1_u_sm__221_/X (sg13g2_mux4_1)
+   0.272437    1.731172 v x2y1_g_slice_3__u_slice__12_/X (sg13g2_mux4_1)
+   0.198756    1.929929 v x2y1_g_slice_3__u_slice__13_/X (sg13g2_mux4_1)
+   0.134192    2.064121 v x2y1_g_slice_3__u_slice__14_/X (sg13g2_mux2_1)
+   0.115264    2.179385 v x2y1_u_sm_place14/X (sg13g2_buf_1)
+   0.133351    2.312735 v x2y1_u_sm_place13/X (sg13g2_buf_1)
+   0.131145    2.443881 v x2y1_u_sm__168_/X (sg13g2_mux2_1)
+   0.083072    2.526953 ^ x2y1_u_sm__170_/Y (sg13g2_a22oi_1)
+   0.165455    2.692408 v x2y1_u_sm__173_/Y (sg13g2_a21oi_1)
+   0.252924    2.945333 v x2y2_u_sm__220_/X (sg13g2_mux4_1)
+   0.215377    3.160710 ^ x2y2_g_slice_2__u_slice__13_/X (sg13g2_mux4_1)
+   0.105689    3.266399 ^ x2y2_g_slice_2__u_slice__14_/X (sg13g2_mux2_1)
+   0.129114    3.395513 ^ x2y2_u_sm_place16/X (sg13g2_buf_1)
+   0.158276    3.553789 ^ x2y2_u_sm_place15/X (sg13g2_buf_1)
+   0.119653    3.673442 ^ x2y2_u_sm__209_/X (sg13g2_mux2_1)
+   0.065826    3.739268 v x2y2_u_sm__211_/Y (sg13g2_a22oi_1)
+   0.207491    3.946759 ^ x2y2_u_sm__214_/Y (sg13g2_a21oi_1)
+   0.296517    4.243276 ^ x2y1_u_sm__218_/X (sg13g2_mux4_1)
+   0.154318    4.397593 v x2y1_g_slice_2__u_slice__12_/X (sg13g2_mux4_1)
+   0.197820    4.595414 v x2y1_g_slice_2__u_slice__13_/X (sg13g2_mux4_1)
+   0.154794    4.750208 v x2y1_g_slice_2__u_slice__14_/X (sg13g2_mux2_1)
+   0.108025    4.858232 v x2y1_u_sm_place16/X (sg13g2_buf_1)
+   0.126875    4.985107 v x2y1_u_sm_place15/X (sg13g2_buf_1)
+   0.204891    5.189999 v x2y1_u_sm__199_/X (sg13g2_mux4_1)
+   0.055902    5.245901 ^ x2y1_u_sm__200_/Y (sg13g2_nor2_1)
+   0.095137    5.341038 v x2y1_u_sm__201_/Y (sg13g2_a21oi_1)
+   0.252115    5.593153 v x1y1_u_sm__231_/X (sg13g2_mux4_1)
+   0.215379    5.808532 ^ x1y1_g_slice_3__u_slice__13_/X (sg13g2_mux4_1)
+   0.133286    5.941818 ^ x1y1_g_slice_3__u_slice__14_/X (sg13g2_mux2_1)
+   0.117777    6.059596 ^ x1y1_u_sm_place14/X (sg13g2_buf_1)
+   0.106057    6.165653 ^ x1y1_u_sm__147_/X (sg13g2_mux2_1)
+   0.065178    6.230831 v x1y1_u_sm__149_/Y (sg13g2_a22oi_1)
+   0.225177    6.456007 ^ x1y1_u_sm__152_/Y (sg13g2_a21oi_1)
+   0.228250    6.684258 ^ x1y2_u_sm__227_/X (sg13g2_mux4_1)
+   0.033014    6.717271 v x1y2_u_sm__228_/Y (sg13g2_nor2_1)
+   0.205850    6.923121 ^ x1y2_u_sm__229_/Y (sg13g2_a21oi_1)
+   0.363789    7.286910 ^ x1y1_u_sm__217_/X (sg13g2_mux4_1)
+   0.201749    7.488659 ^ x1y1_g_slice_2__u_slice__12_/X (sg13g2_mux4_1)
+   0.167663    7.656322 ^ x1y1_g_slice_2__u_slice__13_/X (sg13g2_mux4_1)
+   0.132892    7.789214 ^ x1y1_g_slice_2__u_slice__14_/X (sg13g2_mux2_1)
+   0.117417    7.906631 ^ x1y1_u_sm_place16/X (sg13g2_buf_1)
+   0.172868    8.079499 ^ x1y1_u_sm__115_/X (sg13g2_mux4_1)
+   0.032502    8.112001 v x1y1_u_sm__116_/Y (sg13g2_nor2_1)
+   0.205440    8.317441 ^ x1y1_u_sm__117_/Y (sg13g2_a21oi_1)
+   0.372425    8.689866 ^ x1y1_u_sm__206_/X (sg13g2_mux4_1)
+   0.272515    8.962381 v x1y1_g_slice_1__u_slice__12_/X (sg13g2_mux4_1)
+   0.198760    9.161141 v x1y1_g_slice_1__u_slice__13_/X (sg13g2_mux4_1)
+   0.152160    9.313301 v x1y1_g_slice_1__u_slice__14_/X (sg13g2_mux2_1)
+   0.130422    9.443724 v x1y1_u_sm_place17/X (sg13g2_buf_1)
+   0.203690    9.647414 v x1y1_u_sm__171_/X (sg13g2_mux4_1)
+   0.055902    9.703316 ^ x1y1_u_sm__172_/Y (sg13g2_nor2_1)
+   0.094836    9.798152 v x1y1_u_sm__173_/Y (sg13g2_a21oi_1)
+   0.251767   10.049918 v x1y2_u_sm__231_/X (sg13g2_mux4_1)
+   0.215364   10.265283 ^ x1y2_g_slice_3__u_slice__13_/X (sg13g2_mux4_1)
+   0.105771   10.371054 ^ x1y2_g_slice_3__u_slice__14_/X (sg13g2_mux2_1)
+   0.129600   10.500654 ^ x1y2_u_sm_place14/X (sg13g2_buf_1)
+   0.187571   10.688225 ^ x1y2_u_sm__212_/X (sg13g2_mux4_1)
+   0.032520   10.720744 v x1y2_u_sm__213_/Y (sg13g2_nor2_1)
+   0.187653   10.908397 ^ x1y2_u_sm__214_/Y (sg13g2_a21oi_1)
+   0.296460   11.204857 ^ x1y1_u_sm__203_/X (sg13g2_mux4_1)
+   0.154317   11.359175 v x1y1_g_slice_0__u_slice__12_/X (sg13g2_mux4_1)
+   0.197820   11.556994 v x1y1_g_slice_0__u_slice__13_/X (sg13g2_mux4_1)
+   0.154530   11.711525 v x1y1_g_slice_0__u_slice__14_/X (sg13g2_mux2_1)
+   0.135704   11.847228 v x1y1_u_sm_place19/X (sg13g2_buf_1)
+   0.088832   11.936061 ^ x1y1_u_sm__163_/Y (sg13g2_a22oi_1)
+   0.166644   12.102704 v x1y1_u_sm__166_/Y (sg13g2_a21oi_1)
+   0.238537   12.341241 v x1y2_u_sm__219_/X (sg13g2_mux4_1)
+   0.127072   12.468313 ^ x1y2_g_slice_2__u_slice__13_/X (sg13g2_mux4_1)
+   0.104888   12.573200 ^ x1y2_g_slice_2__u_slice__14_/X (sg13g2_mux2_1)
+   0.129188   12.702389 ^ x1y2_u_sm_place16/X (sg13g2_buf_1)
+   0.158232   12.860620 ^ x1y2_u_sm_place15/X (sg13g2_buf_1)
+   0.188550   13.049170 ^ x1y2_u_sm__143_/X (sg13g2_mux4_1)
+   0.032896   13.082067 v x1y2_u_sm__144_/Y (sg13g2_nor2_1)
+   0.187560   13.269627 ^ x1y2_u_sm__145_/Y (sg13g2_a21oi_1)
+   0.249115   13.518742 ^ x2y2_u_sm__216_/X (sg13g2_mux4_1)
+   0.238327   13.757068 v x2y2_g_slice_1__u_slice__13_/X (sg13g2_mux4_1)
+   0.152179   13.909246 v x2y2_g_slice_1__u_slice__14_/X (sg13g2_mux2_1)
+   0.115523   14.024769 v x2y2_u_sm_place18/X (sg13g2_buf_1)
+   0.196583   14.221353 v x2y2_u_sm__115_/X (sg13g2_mux4_1)
+   0.055902   14.277254 ^ x2y2_u_sm__116_/Y (sg13g2_nor2_1)
+   0.095318   14.372573 v x2y2_u_sm__117_/Y (sg13g2_a21oi_1)
+   0.241472   14.614044 v x2y1_u_sm__216_/X (sg13g2_mux4_1)
+   0.215184   14.829229 ^ x2y1_g_slice_1__u_slice__13_/X (sg13g2_mux4_1)
+   0.134441   14.963670 ^ x2y1_g_slice_1__u_slice__14_/X (sg13g2_mux2_1)
+   0.124277   15.087947 ^ x2y1_u_sm_place18/X (sg13g2_buf_1)
+   0.138391   15.226338 ^ x2y1_u_sm_place17/X (sg13g2_buf_1)
+   0.177590   15.403928 ^ x2y1_u_sm__192_/X (sg13g2_mux4_1)
+   0.032530   15.436458 v x2y1_u_sm__193_/Y (sg13g2_nor2_1)
+   0.189301   15.625759 ^ x2y1_u_sm__194_/Y (sg13g2_a21oi_1)
+   0.157142   15.782901 ^ x1y1_u_sm__133_/X (sg13g2_mux2_1)
+   0.065214   15.848114 v x1y1_u_sm__135_/Y (sg13g2_a22oi_1)
+   0.210962   16.059076 ^ x1y1_u_sm__138_/Y (sg13g2_a21oi_1)
+   0.230246   16.289322 ^ x2y1_u_sm__204_/X (sg13g2_mux4_1)
+   0.103167   16.392490 ^ x2y1_g_slice_0__u_slice__13_/X (sg13g2_mux4_1)
+   0.137703   16.530193 ^ x2y1_g_slice_0__u_slice__14_/X (sg13g2_mux2_1)
+   0.121039   16.651232 ^ x2y1_u_sm_place20/X (sg13g2_buf_1)
+   0.151665   16.802896 ^ x2y1_u_sm_place19/X (sg13g2_buf_1)
+   0.076483   16.879379 v x2y1_u_sm__163_/Y (sg13g2_a22oi_1)
+   0.214813   17.094193 ^ x2y1_u_sm__166_/Y (sg13g2_a21oi_1)
+   0.239114   17.333307 ^ x2y2_u_sm__204_/X (sg13g2_mux4_1)
+   0.138730   17.472036 v x2y2_g_slice_0__u_slice__13_/X (sg13g2_mux4_1)
+   0.154548   17.626585 v x2y2_g_slice_0__u_slice__14_/X (sg13g2_mux2_1)
+   0.128249   17.754835 v x2y2_u_sm_place20/X (sg13g2_buf_1)
+   0.085288   17.840122 ^ x2y2_u_sm__198_/Y (sg13g2_a22oi_1)
+   0.166260   18.006382 v x2y2_u_sm__201_/Y (sg13g2_a21oi_1)
+   0.253264   18.259647 v x1y2_u_sm__216_/X (sg13g2_mux4_1)
+   0.215392   18.475039 ^ x1y2_g_slice_1__u_slice__13_/X (sg13g2_mux4_1)
+   0.115131   18.590170 ^ x1y2_g_slice_1__u_slice__14_/X (sg13g2_mux2_1)
+   0.132609   18.722778 ^ x1y2_u_sm_place18/X (sg13g2_buf_1)
+   0.181000   18.903778 ^ x1y2_u_sm__136_/X (sg13g2_mux4_1)
+   0.033147   18.936926 v x1y2_u_sm__137_/Y (sg13g2_nor2_1)
+   0.187644   19.124569 ^ x1y2_u_sm__138_/Y (sg13g2_a21oi_1)
+   0.229747   19.354317 ^ x2y2_u_sm__192_/X (sg13g2_mux4_1)
+   0.033145   19.387461 v x2y2_u_sm__193_/Y (sg13g2_nor2_1)
+   0.189475   19.576937 ^ x2y2_u_sm__194_/Y (sg13g2_a21oi_1)
+   0.237938   19.814875 ^ x1y2_u_sm__204_/X (sg13g2_mux4_1)
+   0.103512   19.918386 ^ x1y2_g_slice_0__u_slice__13_/X (sg13g2_mux4_1)
+   0.106494   20.024879 ^ x1y2_g_slice_0__u_slice__14_/X (sg13g2_mux2_1)
+   0.134591   20.159472 ^ x1y2_u_sm_place20/X (sg13g2_buf_1)
+   0.075596   20.235067 v x1y2_u_sm__121_/Y (sg13g2_a22oi_1)
+   0.232481   20.467548 ^ x1y2_u_sm__124_/Y (sg13g2_a21oi_1)
+   0.228322   20.695871 ^ x2y2_u_sm__178_/X (sg13g2_mux4_1)
+   0.033015   20.728886 v x2y2_u_sm__179_/Y (sg13g2_nor2_1)
+   0.207866   20.936752 ^ x2y2_u_sm__180_/Y (sg13g2_a21oi_1)
+   0.371454   21.308205 ^ x1y2_u_sm__202_/X (sg13g2_mux4_1)
+   0.272516   21.580721 v x1y2_g_slice_0__u_slice__12_/X (sg13g2_mux4_1)
+   0.000000   21.580721 v x1y2_g_slice_0__u_slice__13_/A3 (sg13g2_mux4_1)
+              21.580721   data arrival time
+-----------------------------------------------------------------
+(Path is unconstrained)
+
+
+===KLT_STA_DELAY_PRE_END===
+===KLT_STA_SPEF_READ_BEGIN===
+===KLT_STA_SPEF_READ_END===
+===KLT_STA_DELAY_POST_BEGIN===
+Startpoint: x1y1_g_slice_0__u_slice__18_/CLK (internal pin)
+Endpoint: x1y1_g_slice_0__u_slice__18_/CLK (internal pin)
+Path Group: unconstrained
+Path Type: min
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000 ^ x1y1_g_slice_0__u_slice__18_/CLK (sg13g2_dfrbpq_1)
+               0.000000   data arrival time
+-----------------------------------------------------------------
+(Path is unconstrained)
+
+
+Startpoint: x2y2_cfg[146] (input port)
+Endpoint: x1y2_g_slice_2__u_slice__13_/A1 (internal pin)
+Path Group: unconstrained
+Path Type: max
+
+      Delay        Time   Description
+-----------------------------------------------------------------
+   0.000000    0.000000 ^ input external delay
+   0.000000    0.000000 ^ x2y2_cfg[146] (in)
+   0.233796    0.233796 v x2y2_u_sm__231_/X (sg13g2_mux4_1)
+   0.231654    0.465450 ^ x2y2_g_slice_3__u_slice__13_/X (sg13g2_mux4_1)
+   0.161003    0.626453 ^ x2y2_g_slice_3__u_slice__14_/X (sg13g2_mux2_1)
+   0.155588    0.782041 ^ x2y2_u_sm_place14/X (sg13g2_buf_1)
+   0.122833    0.904874 ^ x2y2_u_sm__224_/X (sg13g2_mux2_1)
+   0.072108    0.976982 v x2y2_u_sm__226_/Y (sg13g2_a22oi_1)
+   0.353623    1.330606 ^ x2y2_u_sm__229_/Y (sg13g2_a21oi_1)
+   0.423909    1.754514 ^ x2y1_u_sm__221_/X (sg13g2_mux4_1)
+   0.280606    2.035120 v x2y1_g_slice_3__u_slice__12_/X (sg13g2_mux4_1)
+   0.216279    2.251400 v x2y1_g_slice_3__u_slice__13_/X (sg13g2_mux4_1)
+   0.149698    2.401098 v x2y1_g_slice_3__u_slice__14_/X (sg13g2_mux2_1)
+   0.141726    2.542823 v x2y1_u_sm_place14/X (sg13g2_buf_1)
+   0.164833    2.707656 v x2y1_u_sm_place13/X (sg13g2_buf_1)
+   0.143340    2.850996 v x2y1_u_sm__168_/X (sg13g2_mux2_1)
+   0.087531    2.938528 ^ x2y1_u_sm__170_/Y (sg13g2_a22oi_1)
+   0.258815    3.197343 v x2y1_u_sm__173_/Y (sg13g2_a21oi_1)
+   0.295760    3.493103 v x2y2_u_sm__220_/X (sg13g2_mux4_1)
+   0.225012    3.718116 ^ x2y2_g_slice_2__u_slice__13_/X (sg13g2_mux4_1)
+   0.122281    3.840397 ^ x2y2_g_slice_2__u_slice__14_/X (sg13g2_mux2_1)
+   0.161812    4.002209 ^ x2y2_u_sm_place16/X (sg13g2_buf_1)
+   0.196456    4.198666 ^ x2y2_u_sm_place15/X (sg13g2_buf_1)
+   0.134293    4.332958 ^ x2y2_u_sm__209_/X (sg13g2_mux2_1)
+   0.071070    4.404028 v x2y2_u_sm__211_/Y (sg13g2_a22oi_1)
+   0.334913    4.738941 ^ x2y2_u_sm__214_/Y (sg13g2_a21oi_1)
+   0.369733    5.108674 ^ x2y1_u_sm__218_/X (sg13g2_mux4_1)
+   0.131964    5.240637 ^ x2y1_g_slice_2__u_slice__12_/X (sg13g2_mux4_1)
+   0.176103    5.416740 ^ x2y1_g_slice_2__u_slice__13_/X (sg13g2_mux4_1)
+   0.165971    5.582711 ^ x2y1_g_slice_2__u_slice__14_/X (sg13g2_mux2_1)
+   0.144902    5.727613 ^ x2y1_u_sm_place16/X (sg13g2_buf_1)
+   0.179173    5.906786 ^ x2y1_u_sm_place15/X (sg13g2_buf_1)
+   0.209318    6.116104 ^ x2y1_u_sm__199_/X (sg13g2_mux4_1)
+   0.036860    6.152964 v x2y1_u_sm__200_/Y (sg13g2_nor2_1)
+   0.304624    6.457588 ^ x2y1_u_sm__201_/Y (sg13g2_a21oi_1)
+   0.308634    6.766222 ^ x1y1_u_sm__231_/X (sg13g2_mux4_1)
+   0.183355    6.949577 ^ x1y1_g_slice_3__u_slice__13_/X (sg13g2_mux4_1)
+   0.154889    7.104466 ^ x1y1_g_slice_3__u_slice__14_/X (sg13g2_mux2_1)
+   0.146315    7.250781 ^ x1y1_u_sm_place14/X (sg13g2_buf_1)
+   0.119339    7.370120 ^ x1y1_u_sm__147_/X (sg13g2_mux2_1)
+   0.071900    7.442020 v x1y1_u_sm__149_/Y (sg13g2_a22oi_1)
+   0.346532    7.788552 ^ x1y1_u_sm__152_/Y (sg13g2_a21oi_1)
+   0.272779    8.061332 ^ x1y2_u_sm__227_/X (sg13g2_mux4_1)
+   0.036676    8.098007 v x1y2_u_sm__228_/Y (sg13g2_nor2_1)
+   0.344298    8.442305 ^ x1y2_u_sm__229_/Y (sg13g2_a21oi_1)
+   0.430258    8.872562 ^ x1y1_u_sm__217_/X (sg13g2_mux4_1)
+   0.214258    9.086821 ^ x1y1_g_slice_2__u_slice__12_/X (sg13g2_mux4_1)
+   0.180676    9.267496 ^ x1y1_g_slice_2__u_slice__13_/X (sg13g2_mux4_1)
+   0.159122    9.426618 ^ x1y1_g_slice_2__u_slice__14_/X (sg13g2_mux2_1)
+   0.151205    9.577824 ^ x1y1_u_sm_place16/X (sg13g2_buf_1)
+   0.194690    9.772512 ^ x1y1_u_sm__115_/X (sg13g2_mux4_1)
+   0.037975    9.810488 v x1y1_u_sm__116_/Y (sg13g2_nor2_1)
+   0.316484   10.126971 ^ x1y1_u_sm__117_/Y (sg13g2_a21oi_1)
+   0.426801   10.553772 ^ x1y1_u_sm__206_/X (sg13g2_mux4_1)
+   0.282698   10.836471 v x1y1_g_slice_1__u_slice__12_/X (sg13g2_mux4_1)
+   0.209423   11.045894 v x1y1_g_slice_1__u_slice__13_/X (sg13g2_mux4_1)
+   0.175950   11.221844 v x1y1_g_slice_1__u_slice__14_/X (sg13g2_mux2_1)
+   0.162034   11.383877 v x1y1_u_sm_place17/X (sg13g2_buf_1)
+   0.219035   11.602913 v x1y1_u_sm__171_/X (sg13g2_mux4_1)
+   0.061285   11.664198 ^ x1y1_u_sm__172_/Y (sg13g2_nor2_1)
+   0.128868   11.793066 v x1y1_u_sm__173_/Y (sg13g2_a21oi_1)
+   0.277718   12.070785 v x1y2_u_sm__231_/X (sg13g2_mux4_1)
+   0.232099   12.302883 ^ x1y2_g_slice_3__u_slice__13_/X (sg13g2_mux4_1)
+   0.117349   12.420233 ^ x1y2_g_slice_3__u_slice__14_/X (sg13g2_mux2_1)
+   0.164325   12.584558 ^ x1y2_u_sm_place14/X (sg13g2_buf_1)
+   0.208663   12.793221 ^ x1y2_u_sm__212_/X (sg13g2_mux4_1)
+   0.036717   12.829938 v x1y2_u_sm__213_/Y (sg13g2_nor2_1)
+   0.305858   13.135797 ^ x1y2_u_sm__214_/Y (sg13g2_a21oi_1)
+   0.350939   13.486735 ^ x1y1_u_sm__203_/X (sg13g2_mux4_1)
+   0.163825   13.650561 v x1y1_g_slice_0__u_slice__12_/X (sg13g2_mux4_1)
+   0.208579   13.859140 v x1y1_g_slice_0__u_slice__13_/X (sg13g2_mux4_1)
+   0.178500   14.037640 v x1y1_g_slice_0__u_slice__14_/X (sg13g2_mux2_1)
+   0.161312   14.198952 v x1y1_u_sm_place19/X (sg13g2_buf_1)
+   0.105962   14.304914 ^ x1y1_u_sm__163_/Y (sg13g2_a22oi_1)
+   0.229160   14.534074 v x1y1_u_sm__166_/Y (sg13g2_a21oi_1)
+   0.281777   14.815851 v x1y2_u_sm__219_/X (sg13g2_mux4_1)
+   0.145866   14.961718 ^ x1y2_g_slice_2__u_slice__13_/X (sg13g2_mux4_1)
+   0.118119   15.079837 ^ x1y2_g_slice_2__u_slice__14_/X (sg13g2_mux2_1)
+   0.164883   15.244720 ^ x1y2_u_sm_place16/X (sg13g2_buf_1)
+   0.202702   15.447422 ^ x1y2_u_sm_place15/X (sg13g2_buf_1)
+   0.210340   15.657762 ^ x1y2_u_sm__143_/X (sg13g2_mux4_1)
+   0.036138   15.693900 v x1y2_u_sm__144_/Y (sg13g2_nor2_1)
+   0.323613   16.017513 ^ x1y2_u_sm__145_/Y (sg13g2_a21oi_1)
+   0.318426   16.335939 ^ x2y2_u_sm__216_/X (sg13g2_mux4_1)
+   0.191456   16.527395 ^ x2y2_g_slice_1__u_slice__13_/X (sg13g2_mux4_1)
+   0.157172   16.684566 ^ x2y2_g_slice_1__u_slice__14_/X (sg13g2_mux2_1)
+   0.157002   16.841568 ^ x2y2_u_sm_place18/X (sg13g2_buf_1)
+   0.195801   17.037369 ^ x2y2_u_sm__115_/X (sg13g2_mux4_1)
+   0.037859   17.075230 v x2y2_u_sm__116_/Y (sg13g2_nor2_1)
+   0.294614   17.369843 ^ x2y2_u_sm__117_/Y (sg13g2_a21oi_1)
+   0.298241   17.668085 ^ x2y1_u_sm__216_/X (sg13g2_mux4_1)
+   0.178529   17.846613 ^ x2y1_g_slice_1__u_slice__13_/X (sg13g2_mux4_1)
+   0.167216   18.013828 ^ x2y1_g_slice_1__u_slice__14_/X (sg13g2_mux2_1)
+   0.155614   18.169443 ^ x2y1_u_sm_place18/X (sg13g2_buf_1)
+   0.172189   18.341633 ^ x2y1_u_sm_place17/X (sg13g2_buf_1)
+   0.193022   18.534655 ^ x2y1_u_sm__192_/X (sg13g2_mux4_1)
+   0.036417   18.571072 v x2y1_u_sm__193_/Y (sg13g2_nor2_1)
+   0.327987   18.899059 ^ x2y1_u_sm__194_/Y (sg13g2_a21oi_1)
+   0.196032   19.095091 ^ x1y1_u_sm__133_/X (sg13g2_mux2_1)
+   0.071420   19.166512 v x1y1_u_sm__135_/Y (sg13g2_a22oi_1)
+   0.359284   19.525795 ^ x1y1_u_sm__138_/Y (sg13g2_a21oi_1)
+   0.293417   19.819212 ^ x2y1_u_sm__204_/X (sg13g2_mux4_1)
+   0.117016   19.936228 ^ x2y1_g_slice_0__u_slice__13_/X (sg13g2_mux4_1)
+   0.163087   20.099316 ^ x2y1_g_slice_0__u_slice__14_/X (sg13g2_mux2_1)
+   0.149344   20.248659 ^ x2y1_u_sm_place20/X (sg13g2_buf_1)
+   0.188470   20.437128 ^ x2y1_u_sm_place19/X (sg13g2_buf_1)
+   0.088450   20.525578 v x2y1_u_sm__163_/Y (sg13g2_a22oi_1)
+   0.351889   20.877468 ^ x2y1_u_sm__166_/Y (sg13g2_a21oi_1)
+   0.301547   21.179014 ^ x2y2_u_sm__204_/X (sg13g2_mux4_1)
+   0.115218   21.294233 ^ x2y2_g_slice_0__u_slice__13_/X (sg13g2_mux4_1)
+   0.165906   21.460138 ^ x2y2_g_slice_0__u_slice__14_/X (sg13g2_mux2_1)
+   0.177678   21.637817 ^ x2y2_u_sm_place20/X (sg13g2_buf_1)
+   0.089276   21.727093 v x2y2_u_sm__198_/Y (sg13g2_a22oi_1)
+   0.342725   22.069818 ^ x2y2_u_sm__201_/Y (sg13g2_a21oi_1)
+   0.325599   22.395418 ^ x1y2_u_sm__216_/X (sg13g2_mux4_1)
+   0.188845   22.584263 ^ x1y2_g_slice_1__u_slice__13_/X (sg13g2_mux4_1)
+   0.134422   22.718685 ^ x1y2_g_slice_1__u_slice__14_/X (sg13g2_mux2_1)
+   0.177334   22.896019 ^ x1y2_u_sm_place18/X (sg13g2_buf_1)
+   0.202565   23.098583 ^ x1y2_u_sm__136_/X (sg13g2_mux4_1)
+   0.035588   23.134171 v x1y2_u_sm__137_/Y (sg13g2_nor2_1)
+   0.311569   23.445740 ^ x1y2_u_sm__138_/Y (sg13g2_a21oi_1)
+   0.278582   23.724323 ^ x2y2_u_sm__192_/X (sg13g2_mux4_1)
+   0.036978   23.761301 v x2y2_u_sm__193_/Y (sg13g2_nor2_1)
+   0.322229   24.083530 ^ x2y2_u_sm__194_/Y (sg13g2_a21oi_1)
+   0.305104   24.388634 ^ x1y2_u_sm__204_/X (sg13g2_mux4_1)
+   0.126452   24.515085 ^ x1y2_g_slice_0__u_slice__13_/X (sg13g2_mux4_1)
+   0.117995   24.633080 ^ x1y2_g_slice_0__u_slice__14_/X (sg13g2_mux2_1)
+   0.163578   24.796658 ^ x1y2_u_sm_place20/X (sg13g2_buf_1)
+   0.088404   24.885061 v x1y2_u_sm__121_/Y (sg13g2_a22oi_1)
+   0.385949   25.271011 ^ x1y2_u_sm__124_/Y (sg13g2_a21oi_1)
+   0.280403   25.551414 ^ x2y2_u_sm__178_/X (sg13g2_mux4_1)
+   0.036691   25.588104 v x2y2_u_sm__179_/Y (sg13g2_nor2_1)
+   0.362849   25.950954 ^ x2y2_u_sm__180_/Y (sg13g2_a21oi_1)
+   0.449754   26.400707 ^ x1y2_u_sm__217_/X (sg13g2_mux4_1)
+   0.291061   26.691769 v x1y2_g_slice_2__u_slice__10_/X (sg13g2_mux4_1)
+   0.000000   26.691769 v x1y2_g_slice_2__u_slice__13_/A1 (sg13g2_mux4_1)
+              26.691769   data arrival time
+-----------------------------------------------------------------
+(Path is unconstrained)
+
+
+===KLT_STA_DELAY_POST_END===
+===KLT_STA_PARASITIC_ANNOTATION_BEGIN===
+Found 4 unannotated drivers.
+ power_period_ref
+ x1y1_e_in[0]
+ x1y1_s_in[0]
+ x2y1_w_in[0]
+Found 0 partially unannotated drivers.
+===KLT_STA_PARASITIC_ANNOTATION_END===
+===KLT_STA_FLOATING_DRIVERS_BEGIN===
+===KLT_STA_FLOATING_DRIVERS_END===
+===KLT_STA_DRIVER_NETS_BEGIN===
+KLT_DRIVER_NET x1y1_u_sm__110_/Y 1 x1y1_n_out[2]
+KLT_DRIVER_NET x1y1_u_sm__180_/Y 1 x1y1_w_out[0]
+KLT_DRIVER_NET x1y1_u_sm__187_/Y 1 x1y1_w_out[1]
+KLT_DRIVER_NET x1y1_u_sm__194_/Y 1 x1y1_w_out[2]
+KLT_DRIVER_NET x1y1_u_sm__214_/Y 1 x1y1_n_out[1]
+KLT_DRIVER_NET x1y1_u_sm__229_/Y 1 x1y1_n_out[0]
+KLT_DRIVER_NET x1y2_u_sm__152_/Y 1 x1y2_s_out[0]
+KLT_DRIVER_NET x1y2_u_sm__159_/Y 1 x1y2_s_out[1]
+KLT_DRIVER_NET x1y2_u_sm__166_/Y 1 x1y2_s_out[2]
+KLT_DRIVER_NET x1y2_u_sm__173_/Y 1 x1y2_s_out[3]
+KLT_DRIVER_NET x1y2_u_sm__180_/Y 1 x1y2_w_out[0]
+KLT_DRIVER_NET x1y2_u_sm__187_/Y 1 x1y2_w_out[1]
+KLT_DRIVER_NET x1y2_u_sm__194_/Y 1 x1y2_w_out[2]
+KLT_DRIVER_NET x1y2_u_sm__201_/Y 1 x1y2_w_out[3]
+KLT_DRIVER_NET x2y1_u_sm__110_/Y 1 x2y1_n_out[2]
+KLT_DRIVER_NET x2y1_u_sm__117_/Y 1 x2y1_n_out[3]
+KLT_DRIVER_NET x2y1_u_sm__124_/Y 1 x2y1_e_out[0]
+KLT_DRIVER_NET x2y1_u_sm__131_/Y 1 x2y1_e_out[1]
+KLT_DRIVER_NET x2y1_u_sm__138_/Y 1 x2y1_e_out[2]
+KLT_DRIVER_NET x2y1_u_sm__214_/Y 1 x2y1_n_out[1]
+KLT_DRIVER_NET x2y1_u_sm__229_/Y 1 x2y1_n_out[0]
+KLT_DRIVER_NET x2y2_u_sm__124_/Y 1 x2y2_e_out[0]
+KLT_DRIVER_NET x2y2_u_sm__131_/Y 1 x2y2_e_out[1]
+KLT_DRIVER_NET x2y2_u_sm__138_/Y 1 x2y2_e_out[2]
+KLT_DRIVER_NET x2y2_u_sm__145_/Y 1 x2y2_e_out[3]
+KLT_DRIVER_NET x2y2_u_sm__152_/Y 1 x2y2_s_out[0]
+KLT_DRIVER_NET x2y2_u_sm__159_/Y 1 x2y2_s_out[1]
+KLT_DRIVER_NET x2y2_u_sm__166_/Y 1 x2y2_s_out[2]
+KLT_DRIVER_NET x2y2_u_sm__173_/Y 1 x2y2_s_out[3]
+===KLT_STA_DRIVER_NETS_END===
+===KLT_STA_SETUP_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_STA_SETUP_VIOLATIONS_END===
+===KLT_STA_HOLD_VIOLATIONS_BEGIN===
+No paths found.
+
+===KLT_STA_HOLD_VIOLATIONS_END===
+===KLT_STA_WORST_PATHS_BEGIN===
+===KLT_STA_WORST_PATHS_END===
+===KLT_STA_MAX_SLEW_BEGIN===
+KLT_ELECTRICAL_OK
+===KLT_STA_MAX_SLEW_END===
+===KLT_STA_MAX_CAP_BEGIN===
+KLT_ELECTRICAL_OK
+===KLT_STA_MAX_CAP_END===
+===KLT_STA_MIN_PULSE_BEGIN===
+KLT_ELECTRICAL_OK
+===KLT_STA_MIN_PULSE_END===
+===KLT_STA_MIN_PERIOD_BEGIN===
+KLT_ELECTRICAL_OK
+===KLT_STA_MIN_PERIOD_END===
+===KLT_STA_CONSTRAINT_COMPLETENESS_BEGIN===
+CHECK	unconstrained_endpoints	48
+ITEM	unconstrained_endpoints	x1y1_n_out[0]
+ITEM	unconstrained_endpoints	x1y1_n_out[1]
+ITEM	unconstrained_endpoints	x1y1_n_out[2]
+ITEM	unconstrained_endpoints	x1y1_n_out[3]
+ITEM	unconstrained_endpoints	x1y1_w_out[0]
+ITEM	unconstrained_endpoints	x1y1_w_out[1]
+ITEM	unconstrained_endpoints	x1y1_w_out[2]
+ITEM	unconstrained_endpoints	x1y1_w_out[3]
+ITEM	unconstrained_endpoints	x1y2_s_out[0]
+ITEM	unconstrained_endpoints	x1y2_s_out[1]
+ITEM	unconstrained_endpoints	x1y2_s_out[2]
+ITEM	unconstrained_endpoints	x1y2_s_out[3]
+ITEM	unconstrained_endpoints	x1y2_w_out[0]
+ITEM	unconstrained_endpoints	x1y2_w_out[1]
+ITEM	unconstrained_endpoints	x1y2_w_out[2]
+ITEM	unconstrained_endpoints	x1y2_w_out[3]
+ITEM	unconstrained_endpoints	x2y1_e_out[0]
+ITEM	unconstrained_endpoints	x2y1_e_out[1]
+ITEM	unconstrained_endpoints	x2y1_e_out[2]
+ITEM	unconstrained_endpoints	x2y1_e_out[3]
+CHECK	unclocked_registers	16
+ITEM	unclocked_registers	x1y1_g_slice_0__u_slice__18_/CLK
+ITEM	unclocked_registers	x1y1_g_slice_1__u_slice__18_/CLK
+ITEM	unclocked_registers	x1y1_g_slice_2__u_slice__18_/CLK
+ITEM	unclocked_registers	x1y1_g_slice_3__u_slice__18_/CLK
+ITEM	unclocked_registers	x1y2_g_slice_0__u_slice__18_/CLK
+ITEM	unclocked_registers	x1y2_g_slice_1__u_slice__18_/CLK
+ITEM	unclocked_registers	x1y2_g_slice_2__u_slice__18_/CLK
+ITEM	unclocked_registers	x1y2_g_slice_3__u_slice__18_/CLK
+ITEM	unclocked_registers	x2y1_g_slice_0__u_slice__18_/CLK
+ITEM	unclocked_registers	x2y1_g_slice_1__u_slice__18_/CLK
+ITEM	unclocked_registers	x2y1_g_slice_2__u_slice__18_/CLK
+ITEM	unclocked_registers	x2y1_g_slice_3__u_slice__18_/CLK
+ITEM	unclocked_registers	x2y2_g_slice_0__u_slice__18_/CLK
+ITEM	unclocked_registers	x2y2_g_slice_1__u_slice__18_/CLK
+ITEM	unclocked_registers	x2y2_g_slice_2__u_slice__18_/CLK
+ITEM	unclocked_registers	x2y2_g_slice_3__u_slice__18_/CLK
+===KLT_STA_CONSTRAINT_COMPLETENESS_END===

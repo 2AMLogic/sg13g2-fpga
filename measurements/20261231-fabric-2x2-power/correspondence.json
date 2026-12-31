@@ -1,0 +1,58 @@
+{
+ "assembly_netlist": "layout/fabric-2x2/records/20261224-d445c14/fabric_2x2.lvs.v",
+ "assembly_gds_sha256": "ab999e93eb47065e5574a99e09f8b873a52848426658d0ce688fa598a8a9c781",
+ "instances": 752,
+ "cells": {
+  "sg13g2_a21oi_1": 64,
+  "sg13g2_a22oi_1": 64,
+  "sg13g2_buf_1": 32,
+  "sg13g2_buf_16": 12,
+  "sg13g2_dfrbpq_1": 16,
+  "sg13g2_inv_1": 64,
+  "sg13g2_mux2_1": 80,
+  "sg13g2_mux4_1": 228,
+  "sg13g2_nor2_1": 80,
+  "sg13g2_nor2b_1": 80,
+  "sg13g2_nor3_1": 16,
+  "sg13g2_tiehi": 16
+ },
+ "cell_pin_connections": 3332,
+ "ports": 700,
+ "added_ports": [
+  "power_period_ref"
+ ],
+ "seam_joins": 32,
+ "harness_loopback_joins": {
+  "x2y1_w_in[0]": "x2y1_e_out[3]",
+  "x1y1_e_in[0]": "x1y1_w_out[3]",
+  "x1y1_s_in[0]": "x1y1_n_out[3]"
+ },
+ "forced_cell_outputs": {
+  "x2y1_u_sm__217_/X": "stimulus0",
+  "x2y1_u_sm__218_/X": "stimulus1",
+  "x2y1_u_sm__219_/X": "stimulus2",
+  "x2y1_u_sm__220_/X": "stimulus3",
+  "x2y1_u_sm__203_/X": "0",
+  "x2y1_u_sm__204_/X": "0",
+  "x2y1_u_sm__205_/X": "0",
+  "x2y1_u_sm__222_/X": "0",
+  "x2y1_u_sm__230_/X": "0",
+  "x2y1_u_sm__231_/X": "0",
+  "x1y1_u_sm__207_/X": "0",
+  "x1y1_u_sm__215_/X": "0",
+  "x1y1_u_sm__216_/X": "0",
+  "x1y1_u_sm__203_/X": "0",
+  "x1y1_u_sm__204_/X": "0",
+  "x1y1_u_sm__205_/X": "0",
+  "x1y1_u_sm__222_/X": "0",
+  "x1y1_u_sm__230_/X": "0",
+  "x1y1_u_sm__231_/X": "0"
+ },
+ "extracted_wires": 1417,
+ "nets_with_cell_pins": 1417,
+ "nets_without_extracted_wire": [],
+ "extracted_wires_without_net": [],
+ "unknown_nets": [],
+ "toggling_nets": 101,
+ "static_nets": 1316
+}

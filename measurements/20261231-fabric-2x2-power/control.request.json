@@ -1,0 +1,15 @@
+{
+ "schema": "klt.sta.request/1",
+ "def": "fabric_2x2.def",
+ "hdl_toplevel": "fabric_2x2",
+ "pdk": {
+  "cell_library": "sg13g2_stdcell",
+  "corner": "typ_1p20V_25C"
+ },
+ "constraints": {
+  "clock_port": "power_period_ref",
+  "clock_period_ns": 20
+ },
+ "spef": "fabric_2x2.spef",
+ "geometry_source": "routed"
+}

@@ -1,0 +1,48 @@
+# The committed fabric workload-power record (issue #262): a tool-free check
+# that its activity, DEF, SPEF, requests and summary regenerate from the
+# committed inputs and that every bound SHA-256 matches. No PDK, simulator, klt
+# or OpenROAD; the PDK files' hashes are recorded but not re-verified here.
+# Not a required status check.
+name: power-record
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  RECORD: measurements/20261231-fabric-2x2-power
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Check the record
+        run: python3 layout/fabric-2x2/power/run.py --check "$RECORD"
+
+      - name: Regression tests for the power flow
+        run: python3 verification/test-fabric-power.py
+
+      - name: A changed activity, metrics or input file must fail the check
+        run: |
+          must_fail() {
+            if python3 layout/fabric-2x2/power/run.py --check "$1"; then
+              echo "::error::the check accepted a modified $2"
+              exit 1
+            fi
+          }
+          for file in activity.tsv workload.metrics.json; do
+            copy="$RUNNER_TEMP/$file.record"
+            cp -r "$RECORD" "$copy"
+            echo >> "$copy/$file"
+            must_fail "$copy" "$file"
+          done
+          echo >> verification/bitstream-2x2/cross_tile.cfg
+          must_fail "$RECORD" cross_tile.cfg
