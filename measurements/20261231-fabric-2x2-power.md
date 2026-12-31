@@ -110,7 +110,8 @@ place-and-route runs. [Correspondence record](20261231-fabric-2x2-power/correspo
   the timing record); no net with a cell pin lacks a wire and no wire lacks a
   net. No driver is partially annotated. The four names both responses list as
   missing and unannotated are `power_period_ref` and the three emptied receiver
-  ports.
+  ports. The script compares the engine's counts and names in both responses
+  with the generated design and refuses any other difference.
 - **Overrides.** The workload request names every instance pin in the design,
   grouped by (activity, duty); each pin appears against its net in the activity
   table, and the response echoes the same list.
@@ -142,7 +143,9 @@ python3 layout/fabric-2x2/power/run.py --check measurements/20261231-fabric-2x2-
 
 It re-derives the activity table from the VCD, regenerates the DEF, SPEF,
 requests and correspondence record byte for byte, checks every hash and
-recomputes the summary. The five PDK files (LEF, Liberty, cell models) are
+recomputes the summary. It also rejects a VCD that ends before the window does.
+The [toolchain pins](../flow/toolchain.json) are a bound input, so changing that
+file invalidates the record. The five PDK files (LEF, Liberty, cell models) are
 bound by hash but only re-verified with `--pdk-root <dir>`; the CI workflow
 `power-record` runs without a PDK.
 

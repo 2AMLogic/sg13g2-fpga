@@ -12,6 +12,8 @@ come from the SPEF, built from the tiles' committed extractions by the fabric
 timing runner's own functions.
 """
 import argparse
+import contextlib
+import fcntl
 import gzip
 import importlib.util
 import json
@@ -36,6 +38,7 @@ NETLIST = timing.FAB / "fabric_2x2.lvs.v"
 BENCH = Path("verification/gatelevel/tb_fabric_power.v")
 G3_BIN = timing.CFG.with_suffix(".bin")
 PDK_PIN = Path("flow/pdk.json")
+TOOLCHAIN_PIN = Path("flow/toolchain.json")
 COVERAGE = Path("measurements/20261228-fabric-2x2-timing/coverage.tsv")
 CORNER = "typ_1p20V_25C"
 PERIOD_NS = 20
@@ -116,7 +119,7 @@ def read_def_nets(path):
 
 
 def parse_vcd(text):
-    """net bit -> [(time_ps, value)], one settled value per timestep."""
+    """(net bit -> [(time_ps, value)], final time_ps), one settled value per timestep."""
     require("$timescale\n\t1ps" in text or "$timescale 1ps" in text, "expected 1 ps timescale")
     codes = defaultdict(list)
     header, body = text.split("$enddefinitions $end", 1)
@@ -141,7 +144,7 @@ def parse_vcd(text):
             pad = "0" if value[0] == "1" else value[0]  # VCD left extension
             for name, bit in zip(names, value.rjust(len(names), pad), strict=True):
                 changes[name][now] = bit
-    return {name: sorted(values.items()) for name, values in changes.items()}
+    return {name: sorted(values.items()) for name, values in changes.items()}, now
 
 
 def window_bounds():
@@ -172,8 +175,10 @@ def measure_activity(history, start, end):
 
 
 def activity_table(vcd_text, ports, instances, nets, loops):
-    history = parse_vcd(vcd_text)
+    history, final = parse_vcd(vcd_text)
     start, end = window_bounds()
+    # A dump cut short (size limit, full disk) would read as inactive nets.
+    require(final >= end, f"VCD ends at {final} ps, before the window ends at {end} ps")
     for receiver, source in loops.items():
         require(history[receiver] == history[source], f"loopback {receiver} differs from {source}")
     table = {}
@@ -264,7 +269,7 @@ def derive(out, vcd_text):
         "seam_joins": len(joins),
         "harness_loopback_joins": loops,
         "forced_cell_outputs": forces,
-        "annotated_wires": len(wires),
+        "extracted_wires": len(wires),
         "nets_with_cell_pins": len(table),
         "nets_without_extracted_wire": sorted(set(table) - set(wires)),
         "extracted_wires_without_net": sorted(set(wires) - set(table)),
@@ -281,7 +286,7 @@ def bound_inputs(timing_inputs):
     sta_only = {HERE.parent / "timing" / "sta.tcl", timing.STA_REQUEST,
                 *(timing.TILES / tile / "sta.json" for tile in timing.POSITIONS)}
     paths = [*(p for p in timing_inputs if p not in sta_only), G3_BIN, NETLIST, BENCH, timing.BENCH, PDK_PIN,
-             COVERAGE, HERE / "run.py", HERE.parent / "timing" / "run.py"]
+             COVERAGE, TOOLCHAIN_PIN, HERE / "run.py", HERE.parent / "timing" / "run.py"]
     return {str(p.resolve().relative_to(ROOT)): sha(ROOT / p) for p in paths}
 
 
@@ -303,6 +308,27 @@ def power(record, name):
     return values
 
 
+def check_annotation(name, annotation, record):
+    """The engine's own SPEF annotation counts must match the generated design."""
+    wires = read_json(record / "correspondence.json")["extracted_wires"]
+    design_nets = len(read_def_nets(record / "fabric_2x2.def"))
+    # The added clock port and the emptied loopback receivers have no wire.
+    dangling = sorted([PERIOD_PORT, *timing.harness()[0]])
+    expected = {
+        "nets_annotated": wires, "nets_total": wires,
+        "design_nets_annotated": wires, "design_nets_total": design_nets,
+        "design_nets_missing_sample": dangling,
+        "unannotated_driver_count": len(dangling), "unannotated_driver_sample": dangling,
+        "partially_unannotated_driver_count": 0, "partially_unannotated_driver_sample": [],
+        "floating_driver_count": 0, "reader_warning_count": 0,
+    }
+    for key, value in expected.items():
+        found = annotation[key]
+        if isinstance(value, list):
+            found = sorted(found)
+        require(found == value, f"{name}: SPEF annotation {key} is {found}, expected {value}")
+
+
 def check_responses(record):
     for name in RUNS:
         response = read_json(record / f"{name}.sta.json")
@@ -311,6 +337,7 @@ def check_responses(record):
         source = "pins" if name == "workload" else "engine_default"
         require(response["status"] == "ok" and basis["activity_source"] == source
                 and basis["parasitics"] == "spef_annotated", f"{name}: unexpected power basis")
+        check_annotation(name, response["spef_annotation"], record)
         if name == "workload":
             pins = [p for e in request["constraints"]["power_activity_pins"] for p in e["pins"]]
             require(basis["pin_overrides"] == {"count": len(pins), "pins": pins}, "override list differs")
@@ -370,13 +397,44 @@ def command(args, **kwargs):
     return proc.stdout
 
 
+@contextlib.contextmanager
+def scratch_lock(path):
+    """Hold path for the block, or fail at once if another run holds it."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError(f"another run in this worktree holds {path}; not touching its scratch files")
+        yield
+
+
+def publish(record, destination):
+    """Copy record beside destination, then rename it into place.
+
+    The destination is complete or absent. Like verification/record-guard.sh,
+    the rename replaces only an absent or empty directory.
+    """
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f".{destination.name}.staging.", dir=destination.parent) as tmp:
+        stage = Path(tmp) / "record"
+        shutil.copytree(record, stage)
+        stage.rename(destination)
+
+
 def run(destination):
+    # One fixed scratch directory per worktree; the lock lies outside it.
+    with scratch_lock(Path("flow/build/fabric-power.lock")):
+        produce(destination)
+
+
+def produce(destination):
     require(not destination.exists(), f"{destination} exists; records are append-only")
     check_g3_binary()
     klt = shlex.split(os.environ.get("KLT", KLT_DEFAULT))
     version = command([*klt, "--version"]).strip()
     require(version == f"klt {KLT_VERSION}", f"expected klt {KLT_VERSION}, got {version}")
-    toolchain = read_json(Path("flow/toolchain.json"))
+    toolchain = read_json(TOOLCHAIN_PIN)
     openroad = command(["openroad", "-version"]).strip()
     require(openroad.split()[0] == toolchain["openroad"]["version"], f"unpinned openroad {openroad}")
     icarus = subprocess.run(["iverilog", "-V"], text=True, capture_output=True, check=False).stdout.splitlines()[0]
@@ -431,8 +489,7 @@ def run(destination):
     check_responses(record)
     (record / "summary.tsv").write_text(summary(record))
     (record / "outputs.sha256").write_text(manifest(record))
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(record, destination)
+    publish(record, destination)
     print((destination / "summary.tsv").read_text(), end="")
 
 

@@ -27,6 +27,9 @@ jobs:
       - name: Check the record
         run: python3 layout/fabric-2x2/power/run.py --check "$RECORD"
 
+      - name: Regression tests for the power flow
+        run: python3 verification/test-fabric-power.py
+
       - name: A changed activity, metrics or input file must fail the check
         run: |
           must_fail() {
