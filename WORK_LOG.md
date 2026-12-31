@@ -8,8 +8,18 @@ Chronological record of merged PRs and closed issues, newest first. Maintained b
 
 ## Entries
 
+### 2026-12-30
+
+- **PR #256**: Give the loader bench its own synthesis scratch and reuse the committed request
+- **Issue #243** (closed): Isolate functional loader synthesis scratch and reuse the committed synthesis request
+- **PR #253**: Assemble an experimental 2x2 fabric from the latch-configured tile (#248)
+- **Issue #248** (closed): Assemble a 2x2 fabric from the tile that stores its own configuration
+
 ### 2026-12-29
 
+- **PR #255**: Timing constraints and three-corner report for the latch-based trial tile
+- **Issue #249** (closed): Add timing constraints and a timing report for the latch-based tile
+- **PR #254**: layout: join the configuration loader to the 2x2 fabric in one checked layout (issue #250)
 - **PR #247**: layout: loader record from one uninterrupted ECO run, klt erc clean (issue #237)
 - **PR #246**: layout: loader with klt erc clean after a post-route ECO
 - **Issue #237** (closed): Fix the hold failures on the loader inputs and prove register hold with extracted wires
