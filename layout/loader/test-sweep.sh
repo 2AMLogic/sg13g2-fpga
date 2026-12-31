@@ -7,7 +7,7 @@ tree="$(mktemp -d)"
 trap 'rm -rf "$tree"' EXIT
 git init -q "$tree"
 cp --parents flow/{klt-engine-gate.sh,toolchain.json} verification/record-guard.sh \
-    layout/loader/{sweep.sh,pin-plan.py,requests/synthesize.json} \
+    layout/pin-plan.py layout/loader/{sweep.sh,pin-plan.py,requests/synthesize.json} \
     measurements/20261228-fabric-2x2-loader/synthesize.json \
     rtl/fabric-2x2/{logic4_cfg_regs,cfg_loader}.v "$tree"
 cd "$tree"
