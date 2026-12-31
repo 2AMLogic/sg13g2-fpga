@@ -51,6 +51,7 @@ Usage: pin-plan.py --emit <util>   write requests/place-and-route.json for
                                    when it drifted
         pin-plan.py --print <util> the request on stdout
 """
+import importlib.util
 import json
 import math
 import os
@@ -59,21 +60,14 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 
-#: The four LOGIC4 tiles, each with the loader edge of its horizontal half
-#: (cfg[0..79], the tile's own horizontal exterior edge) and of its vertical
-#: half (cfg[80..157]). The loader is south of the fabric: see the module
-#: docstring.
-TILES = {
-    "x1y1": ("south", "west"),
-    "x2y1": ("south", "east"),
-    "x1y2": ("north", "west"),
-    "x2y2": ("north", "east"),
-}
-CFG_BITS = 158
-CFG_ON_HORIZONTAL = 80
+# The loader shares the fabric tile's supply straps and per-tile cfg bus split.
+_spec = importlib.util.spec_from_file_location(
+    "tile_pin_plan", os.path.join(HERE, os.pardir, "pin-plan.py"))
+tile = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(tile)
+
 #: The stream port, on the south (far) edge, west end, in this order.
-STREAM = ["clk", "rst_n", "word_valid"] + [f"word[{i}]" for i in range(32)] + ["loaded"] + [
-    f"error[{i}]" for i in range(4)]
+STREAM = ["clk", "rst_n", "word_valid"] + tile.bus("word", 0, 31) + ["loaded"] + tile.bus("error", 0, 3)
 
 #: Mapped cell area of cfg_loader (issue #229), read from the committed
 #: envelope so the estimate follows the netlist, not a copied number.
@@ -99,20 +93,6 @@ HOLD_MARGIN_NS = 0.1
 #: buffer, over its max-capacitance limit. The limit makes it a buffer tree.
 MAX_FANOUT = 32
 
-#: Everything else is the tile flow's request form (layout/pin-plan.py BASE):
-#: the floorplan method, site, io layers, clock, seed and the PDN recipe with
-#: `extend_to_boundary` on the top metals.
-POWER = {
-    "power_net": "VDD",
-    "ground_net": "VSS",
-    "straps": [
-        {"layer": "Metal1", "width_um": 0.44, "pitch_um": 7.56, "offset_um": 0, "followpins": True},
-        {"layer": "TopMetal1", "width_um": 2.2, "pitch_um": 75.6, "offset_um": 13.6, "spacing_um": 4.0,
-         "extend_to_boundary": True},
-        {"layer": "TopMetal2", "width_um": 2.2, "pitch_um": 75.6, "offset_um": 13.6, "spacing_um": 4.0,
-         "extend_to_boundary": True},
-    ],
-}
 BASE = {
     "engine": "openroad",
     "netlist": "__SYNTH_NETLIST__",
@@ -128,7 +108,7 @@ BASE = {
     "constraints": {"clock_port": "clk", "clock_period_ns": 20.0,
                     "input_delay_ns": INPUT_EARLIEST_NS, "output_delay_ns": OUTPUT_DELAY_NS,
                     "hold_margin_ns": HOLD_MARGIN_NS, "max_fanout": MAX_FANOUT},
-    "power": POWER,
+    "power": tile.POWER,
     "seed": 1,
     # One pass (the default) leaves a net over its antenna limit at this density.
     "max_antenna_repair_iterations": 5,
@@ -145,10 +125,6 @@ def die_side_um(utilization_pct):
     return (math.sqrt(area / (utilization_pct / 100.0)) + 2 * MARGIN_UM) * SNAP_SHRINK
 
 
-def bus(prefix, lo, hi):
-    return [f"{prefix}[{i}]" for i in range(lo, hi + 1)]
-
-
 def ordered(pins, edge, span):
     return {"pins": pins, "edge": edge, "range_um": [round(v, 2) for v in span], "ordered": True}
 
@@ -157,6 +133,8 @@ def constraints(utilization_pct):
     """io.pin_constraints of the loader at a utilization target."""
     d = die_side_um(utilization_pct)
     lo, mid, hi = MARGIN_UM, d / 2, d - MARGIN_UM
+    cfg_split = tile.CFG_ON_HORIZONTAL
+    last_cfg_bit = tile.CFG_BITS - 1
     cons = []
     # Stream port at the west end of the south edge (39 pins, 0.96 um slots).
     stream_end = lo + 46.0
@@ -170,13 +148,13 @@ def constraints(utilization_pct):
             first_lo, first_hi = stream_end + 2.0, lo + 0.62 * (hi - lo)
         else:
             first_lo, first_hi = lo, split - 1.0
-        cons.append(ordered(bus(f"{tiles[0]}_cfg", 0, CFG_ON_HORIZONTAL - 1), edge, [first_lo, first_hi]))
-        cons.append(ordered(bus(f"{tiles[1]}_cfg", 0, CFG_ON_HORIZONTAL - 1), edge, [first_hi + 2.0, hi]))
+        cons.append(ordered(tile.bus(f"{tiles[0]}_cfg", 0, cfg_split - 1), edge, [first_lo, first_hi]))
+        cons.append(ordered(tile.bus(f"{tiles[1]}_cfg", 0, cfg_split - 1), edge, [first_hi + 2.0, hi]))
     # Vertical halves: on the west and east edges the north tile is at the
     # north end, as on the fabric's own west and east edges.
     for edge, tiles in (("west", ("x1y1", "x1y2")), ("east", ("x2y1", "x2y2"))):
-        cons.append(ordered(bus(f"{tiles[0]}_cfg", CFG_ON_HORIZONTAL, CFG_BITS - 1), edge, [mid + 1.0, hi]))
-        cons.append(ordered(bus(f"{tiles[1]}_cfg", CFG_ON_HORIZONTAL, CFG_BITS - 1), edge, [lo, mid - 1.0]))
+        cons.append(ordered(tile.bus(f"{tiles[0]}_cfg", cfg_split, last_cfg_bit), edge, [mid + 1.0, hi]))
+        cons.append(ordered(tile.bus(f"{tiles[1]}_cfg", cfg_split, last_cfg_bit), edge, [lo, mid - 1.0]))
     return cons
 
 
@@ -211,7 +189,7 @@ def sta_problems():
     """requests/sta.json must apply the timing model declared above."""
     with open(os.path.join(HERE, "requests", "sta.json")) as fh:
         cons = json.load(fh)["constraints"]
-    ports = ["rst_n", "word_valid"] + bus("word", 0, 31)
+    ports = ["rst_n", "word_valid"] + tile.bus("word", 0, 31)
     want = {p: {"min_ns": INPUT_EARLIEST_NS, "max_ns": INPUT_LATEST_NS} for p in ports}
     problems = []
     if cons.get("input_delays") != want:
