@@ -180,3 +180,10 @@ uvx --from klayout==0.30.12 python layout/fabric-2x2/assemble.py \
   --fabric-csv rtl/fabric-2x2/fabric.csv \
   --tile-csv rtl/common/fabulous/Tile/LOGIC4/LOGIC4.csv
 ```
+
+## Workload power
+
+`power/run.py` replays the G3 cross-tile design on the recorded fabric netlist,
+turns the simulated toggles into `klt sta` per-pin activity and reports power
+beside the engine-default figure. `--check` verifies a committed record with
+Python alone. See `measurements/20261231-fabric-2x2-power.md`.

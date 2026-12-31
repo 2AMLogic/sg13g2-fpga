@@ -1,0 +1,15 @@
+{
+	"timing__setup__ws": 1e+39,
+	"timing__hold__ws": 1e+39,
+	"timing__setup__tns": 0,
+	"timing__hold__tns": 0,
+	"timing__fmax": 3.74647e+07,
+	"power__internal__total": 4.2127e-05,
+	"power__switching__total": 3.52915e-05,
+	"power__leakage__total": 1.70739e-07,
+	"power__total": 7.75892e-05,
+	"clock__skew__setup": 0,
+	"flow__warnings__count": 0,
+	"flow__errors__count": 0,
+	"flow__warnings__type_count": 0
+}
