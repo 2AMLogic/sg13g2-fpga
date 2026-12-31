@@ -149,7 +149,8 @@ file invalidates the record. The five PDK files (LEF, Liberty, cell models) are
 bound by hash but only re-verified with `--pdk-root <dir>`; the CI workflow
 `power-record` runs without a PDK.
 
-To produce a new record (the destination must not exist):
+To produce a new record (the destination must not exist, and must not be inside
+the scratch directory `flow/build/fabric-power`, which every run empties):
 
 ```sh
 python3 layout/fabric-2x2/power/run.py --out measurements/<new-record>

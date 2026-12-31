@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +97,22 @@ class FabricPower(unittest.TestCase):
                     pass
         with power.scratch_lock(lock):
             pass
+
+    def test_destination_inside_scratch_is_rejected(self):
+        scratch = (ROOT / power.SCRATCH).resolve()
+        link = self.tmp / "link"
+        link.symlink_to(scratch)
+        with mock.patch.object(power, "scratch_lock") as lock, mock.patch.object(power, "produce") as produce:
+            for destination in (scratch, scratch / "trial-a", scratch / "record" / "nested",
+                                link / "trial-a", ROOT / "measurements" / ".." / power.SCRATCH / "trial-a"):
+                with self.subTest(destination=destination):
+                    with self.assertRaisesRegex(ValueError, "inside the scratch directory"):
+                        power.run(destination)
+            lock.assert_not_called()
+            produce.assert_not_called()
+            outside = ROOT / "measurements" / "judge-trial-b"
+            power.run(outside)
+            produce.assert_called_once_with(outside)
 
     def test_publication_is_complete_or_absent(self):
         source, destination = self.tmp / "source", self.tmp / "out" / "record"

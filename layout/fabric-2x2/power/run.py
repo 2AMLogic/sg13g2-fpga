@@ -44,6 +44,7 @@ CORNER = "typ_1p20V_25C"
 PERIOD_NS = 20
 VECTOR_NS = 5
 VECTORS = 16
+SCRATCH = Path("flow/build/fabric-power")  # emptied by every --out run
 PERIOD_PORT = "power_period_ref"  # unconnected; carries the 20 ns clock definition
 KLT_VERSION = "0.10.9"
 KLT_DEFAULT = ("uvx --from klayout-tools@git+https://github.com/2AMLogic/klayout-tools@v0.10.9 "
@@ -423,6 +424,9 @@ def publish(record, destination):
 
 
 def run(destination):
+    # A record published inside the scratch directory would be deleted by the next run.
+    require(not destination.resolve().is_relative_to(SCRATCH.resolve()),
+            f"{destination} is inside the scratch directory {SCRATCH}; choose another --out")
     # One fixed scratch directory per worktree; the lock lies outside it.
     with scratch_lock(Path("flow/build/fabric-power.lock")):
         produce(destination)
@@ -447,21 +451,20 @@ def produce(destination):
     os.environ["PDK_ROOT"] = pdk["root"]
 
     # Fixed, git-visible scratch so klt records repo-relative paths.
-    build = Path("flow/build/fabric-power")
-    shutil.rmtree(build, ignore_errors=True)
-    record = build / "record"
+    shutil.rmtree(SCRATCH, ignore_errors=True)
+    record = SCRATCH / "record"
     record.mkdir(parents=True)
 
-    command(["iverilog", "-g2012", "-s", "tb_fabric_power", "-I", str(BENCH.parent), "-o", str(build / "tb.vvp"),
+    command(["iverilog", "-g2012", "-s", "tb_fabric_power", "-I", str(BENCH.parent), "-o", str(SCRATCH / "tb.vvp"),
              str(NETLIST), str(library / "verilog/sg13g2_stdcell.v"), str(library / "verilog/sg13g2_udp.v"),
              str(BENCH)])
-    log = command(["vvp", str(build / "tb.vvp"), f"+cfg={timing.CFG}", f"+vcd={build / 'window.vcd'}"], timeout=600)
+    log = command(["vvp", str(SCRATCH / "tb.vvp"), f"+cfg={timing.CFG}", f"+vcd={SCRATCH / 'window.vcd'}"], timeout=600)
     start, end = window_bounds()
     for line in (f"window_ns: {start // 1000} {end // 1000}", "unknown values: 0",
                  "PASS: tb_fabric_power (96 checks, 0 failures)"):
         require(line in log.splitlines(), f"simulation log lacks '{line}':\n{log}")
     (record / "sim.log").write_text(log)
-    vcd = (build / "window.vcd").read_text()
+    vcd = (SCRATCH / "window.vcd").read_text()
     (record / "window.vcd.gz").write_bytes(gzip.compress(vcd.encode(), mtime=0))
 
     inputs, _ = derive(record, vcd)
@@ -470,7 +473,7 @@ def produce(destination):
 
     for name in RUNS:
         # klt writes its scratch next to the request, so run a copy outside the record.
-        work = build / name
+        work = SCRATCH / name
         work.mkdir()
         for file in (f"{name}.request.json", "fabric_2x2.def", "fabric_2x2.spef"):
             shutil.copyfile(record / file, work / file)
