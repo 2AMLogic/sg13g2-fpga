@@ -160,18 +160,27 @@ def read_text(path):
         return fh.read()
 
 
+def emit_request(path, req, context=""):
+    """Write `req` to a missing `path`; refuse a file that differs. `context`
+    qualifies the plan in the refusal. Shared with the tile-cfgmem and loader
+    plans. Exclusive creation keeps a concurrently created file intact."""
+    want = render(req)
+    try:
+        with open(path, "x") as fh:
+            fh.write(want)
+    except FileExistsError:
+        if read_text(path) != want:
+            raise SystemExit(f"{path} differs from the plan{context}; edit the plan, then remove the "
+                             "stale request before --emit writes it again") from None
+        return
+    print(f"wrote {path}")
+
+
 def emit():
     for pos in sorted(POSITIONS):
         path = request_path(pos)
-        want = render(request(pos))
-        if os.path.exists(path) and read_text(path) != want:
-            raise SystemExit(f"{path} differs from the plan; edit the plan, then remove the "
-                             "stale request before --emit writes it again")
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        if not os.path.exists(path):
-            with open(path, "w") as fh:
-                fh.write(want)
-            print(f"wrote {path}")
+        emit_request(path, request(pos))
 
 
 def check():

@@ -99,34 +99,18 @@ def request():
     return req
 
 
-def render(req):
-    return json.dumps(req, indent=2) + "\n"
-
-
 def request_path():
     return os.path.join(HERE, "requests", "place-and-route.json")
 
 
-def read_text(path):
-    with open(path) as fh:
-        return fh.read()
-
-
 def emit():
     path = request_path()
-    want = render(request())
-    if os.path.exists(path) and read_text(path) != want:
-        raise SystemExit(f"{path} differs from the plan; edit the plan, then remove the "
-                         "stale request before --emit writes it again")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    if not os.path.exists(path):
-        with open(path, "w") as fh:
-            fh.write(want)
-        print(f"wrote {path}")
+    tile.emit_request(path, request())
 
 
 def check():
-    ok = os.path.exists(request_path()) and read_text(request_path()) == render(request())
+    ok = os.path.exists(request_path()) and tile.read_text(request_path()) == tile.render(request())
     if not ok:
         print(f"{request_path()} is not what layout/tile-cfgmem/pin-plan.py emits")
     print("pin plan: " + ("drifted" if not ok else "request matches the plan"))
@@ -140,7 +124,7 @@ def main(argv):
     if argv[:1] == ["--check"]:
         return check()
     if argv[:1] == ["--print"]:
-        sys.stdout.write(render(request()))
+        sys.stdout.write(tile.render(request()))
         return 0
     print(__doc__)
     return 2
