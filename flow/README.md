@@ -66,7 +66,9 @@ comparing against the 0.30.12 records. See
 The script writes a new `flow/smoke/records/<UTC date>-<short HEAD>/` (it
 refuses to overwrite one; records are append-only evidence) containing one
 envelope per step, `<step>.rc` with its exit code, and `<step>.not-run` with a
-reason for any step that could not run. Scratch output goes to `flow/build/`
+reason for any step that could not run. `flow/capture-step.sh`, shared with the
+fabric and joined-top runners, writes each step's envelope, exit code and any
+stderr. Scratch output goes to `flow/build/`
 (see below). The runner saves the record before returning the first failed
 step or consistency check's exit code. A clean connectivity ERC with antenna
 `not_checked` keeps its raw exit code 4 in the record and allows the flow to

@@ -3,15 +3,22 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 101/101 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 103/103 attestation checks passed (klt signoff --attest)",
   "source": "manifests/inventories/item-9.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 101,
-    "passed_count": 101,
+    "check_count": 103,
+    "passed_count": 103,
     "checks": [
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "flow/capture-step.sh",
+        "passed": true,
+        "content_hash": "sha256:3627e990b8cf2ced05d906a7e1712144c4430cc055682b0e484020c618490656"
+      },
       {
         "check": "present",
         "role": "testbench",
@@ -24,7 +31,7 @@
         "role": "testbench",
         "path": "flow/klt-flow.sh",
         "passed": true,
-        "content_hash": "sha256:6b600029d2fee444d5df82b26c07c05aec893ac44e7ed77f8a7da2cdb3b15fb7"
+        "content_hash": "sha256:616c4f329aaff99ecb61d83872ae7fc278ef705cb2b5786a763411ef3bcd5c81"
       },
       {
         "check": "present",
@@ -346,7 +353,7 @@
         "role": "testbench",
         "path": "verification/test-record-guard.sh",
         "passed": true,
-        "content_hash": "sha256:f42750fdb6210c6ec79d640e9e99c74b433a794da3f1789d350120415ab65fb4"
+        "content_hash": "sha256:b919347940b377b040ef1aaf743e9e2abfccf8ceb2c0ea249aa50fe99863b224"
       },
       {
         "check": "present",
@@ -365,6 +372,13 @@
         "exit_status": 0,
         "passed": true,
         "local_only": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "flow/capture-step.sh",
+        "declared": 0,
+        "passed": true
       },
       {
         "check": "dependency_binding",
@@ -748,7 +762,7 @@
         "path": "manifests/inventories/item-9.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:fff5318befa2e387491b55e7e70893859c2718a43d7f30bdd839e5904ad5e54c"
+      "content_hash": "sha256:70f0940e7cee66f0fc60aa0f7d5888fbcf8f382611d4368e5b07bd64a3524861"
     }
   }
 }
