@@ -5,7 +5,7 @@ once per abutment position of the 2×2 fabric (issue #190, ADR-0006).
 
 | Path | What |
 |---|---|
-| `requests/` | `klt` request documents: `synthesize`, `lvs`, `erc-spec`, `sta*` (`__PLACEHOLDERS__` are filled in by the runner), and `positions/<pos>/place-and-route.json`, the four pin plans `pin-plan.py` emits |
+| `requests/` | `klt` request documents: `synthesize`, `lvs`, `erc-spec`, `sta*` (`__PLACEHOLDERS__` are filled in by the runner), and `positions/<pos>/place-and-route.json`, the four pin plans `pin-plan.py` emits. `erc-spec.json` is the one editable ERC spec for the tile, the loader and the latch tile: `loader/requests/erc-spec.json` and `tile-cfgmem/requests/erc-spec.json` are relative symlinks to it, so an edit here changes all three (issue #260) |
 | `pin-plan.py` | the tile's pin plan for abutment, in one place: same-letter facing track pairs, `clk` and `cfg[*]` only on a corner's two exterior edges. `--emit` writes the four requests, `--check` exits 3 when they drift from the plan |
 | `run.sh` | wrapper over the shared `flow/klt-flow.sh`: synthesize → place-and-route → DRC → extract/LVS → ERC → SPEF → STA for the tile of one position (`--position x1y1\|x1y2\|x2y1\|x2y2`; `--all` runs the four under one record id); single local flow |
 | `check-synth-fresh.sh` | cheap freshness check (no Yosys): re-hashes `rtl/common/rtl/*` and the record's committed `logic_tile_routed_synth.v` against its `synthesize.json` (T1 item 1; exit 3 = RTL edited without re-synthesis). `run.sh` copies the netlist into each record and runs the same check |
