@@ -11,7 +11,7 @@ tile records stay in force.
 | Path | What |
 |---|---|
 | `pin-plan.py` | the trial tile's pin plan in one place: the 2×2 plan's track groups imported from `layout/pin-plan.py`, the FABulous frame interface (`FrameData` west → `FrameData_O` east, `FrameStrobe` south → `FrameStrobe_O` north, each pair in one range and one order so abutting copies meet bit to bit), and `clk`. `--emit` writes `requests/place-and-route.json`, `--check` exits 3 on drift |
-| `run.sh` | stages the stamped tile sources and the experimental wrapper into `flow/build/tile-cfgmem-src/` (the shared runner copies its sources from one directory) and runs `flow/klt-flow.sh`; writes `sources.sha256` and the requests as run into the record |
+| `run.sh` | runs `flow/klt-flow.sh` on the stamped tile sources and the experimental wrapper, passed as paths relative to the repo root; writes `sources.sha256` and the requests as run into the record |
 | `sta-request.py`, `sta-extra.sh`, [`timing.md`](timing.md) | the timing constraints (issue #249): the latch tile's and the present tile's STA requests, the control and limit runs, the report over their envelopes, and the frame interface's limits |
 | `requests/` | `sta`, `sta-baseline` (`sta-request.py`'s output), `synthesize` (the tile's request plus `latch_map` onto `sg13g2_dlhq_1`; the same file `verification/tile-cfgmem.sh` maps the latch tile with), `lvs`, `erc-spec` (the tile's, byte for byte), `place-and-route` (the pin plan's output) |
 | `records/<UTC date>-<short HEAD>/` | one envelope per step plus `<step>.rc` and its `--check` result, the routed stream, the as-built, synthesized and extracted netlists, `sources.sha256`; append-only, never overwritten |
@@ -63,8 +63,9 @@ python3 layout/tile-cfgmem/sta-request.py --check
 
 `RECORD_ID=<id>` overrides the record id; an existing record directory is
 refused. `run.sh` holds `flow/build/tile-cfgmem.lock` and clears
-`flow/build/tile-cfgmem/` through the shared runner. The staged sources
-under `flow/build/tile-cfgmem-src/` are scratch; the record's
-`sources.sha256` names the committed files. Requirements and traps are those
-of [`flow/README.md`](../../flow/README.md) (the docker `openroad` wrapper
+`flow/build/tile-cfgmem/` through the shared runner, which copies the
+sources there beside the request. A missing or unreadable source is refused
+before the runner starts; the record's `sources.sha256` names the committed
+files. Requirements and traps are those of
+[`flow/README.md`](../../flow/README.md) (the docker `openroad` wrapper
 mounts only `$PWD`; `PDK_ROOT` is exported by the runner).
