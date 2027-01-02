@@ -283,14 +283,14 @@
         "role": "testbench",
         "path": "verification/fabric-2x2-gatelevel.sh",
         "passed": true,
-        "content_hash": "sha256:d93b6eb61b783bec6b81ed816abd823b78bda011623a08d07a8481b2934773d1"
+        "content_hash": "sha256:87dd348c509105bc1ae8790a19824b202afd87d8cb518d8e30b440850e2a7c23"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "verification/fabric-2x2-loader.sh",
         "passed": true,
-        "content_hash": "sha256:e9b5ba247573414e7af877d994c6b5d940532b0ba2a7dc3906a348c750260422"
+        "content_hash": "sha256:83275d39f91e3a86e1ac996976d37b028ad931c866e7eb1754d6baa124357fb2"
       },
       {
         "check": "present",
@@ -332,7 +332,7 @@
         "role": "testbench",
         "path": "verification/record-guard.sh",
         "passed": true,
-        "content_hash": "sha256:d3196d6c01f4b02585abbb3ea7b84024d4c6c7e728d10bedd5a729529d3ccc79"
+        "content_hash": "sha256:ba721b62e22e69d10b51538f0f9ab68d7f2748d322ac2d12646bb484719b5d5e"
       },
       {
         "check": "present",
@@ -353,7 +353,7 @@
         "role": "testbench",
         "path": "verification/test-record-guard.sh",
         "passed": true,
-        "content_hash": "sha256:2dc51c9592baa488337c1654501efde58bffa93736ab5abd78898578a8bd35ad"
+        "content_hash": "sha256:b919347940b377b040ef1aaf743e9e2abfccf8ceb2c0ea249aa50fe99863b224"
       },
       {
         "check": "present",
