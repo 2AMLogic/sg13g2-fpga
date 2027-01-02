@@ -337,6 +337,7 @@ run_all synth-failure || rc=$?
 recs="$LAYOUT_RECS/synth-failure"
 assert "all: synthesis exit 17 propagates" check_rc "$rc" 17
 assert "all: failed synthesis exit is saved" check_grep "$recs/x1y1/synthesize.rc" 17
+assert "all: failed synthesis keeps its empty envelope" cmp -s "$recs/x1y1/synthesize.json" /dev/null
 assert "all: failed synthesis stderr is saved" check_grep "$recs/x1y1/synthesize.stderr" "stub: synthesis failed"
 assert "all: skipped place-and-route is recorded" check_grep "$recs/x1y1/place-and-route.not-run" "no netlist_path"
 assert "all: stops before the second position" check_absent "$recs/x2y1"
@@ -365,6 +366,7 @@ explicit_root_case() {
     "$@" --pdk-root /mock-pdk >"$TMP/out" 2>"$TMP/err" || rc=$?
   assert "$label: wrapper exits 0" check_rc "$rc" 0
   assert "$label: ERC exits 0" grep -qxF 0 "$rec/erc.rc"
+  assert "$label: successful ERC drops empty stderr" check_absent "$rec/erc.stderr"
   assert "$label: ERC freshness check exits 0" grep -qxF 0 "$rec/erc.check.rc"
   assert "$label: ERC gets PDK selector" grep -qE '^stub: erc .*--deck sg13g2 --pdk ihp-sg13g2 --format json$' "$LOG"
   for verb in pdk synthesize place-and-route drc sta; do
