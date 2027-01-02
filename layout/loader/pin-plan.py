@@ -60,7 +60,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 
-# The loader shares the fabric tile's supply straps and per-tile cfg bus split.
+# The loader shares the fabric tile's supply straps, per-tile cfg bus split and
+# request file operations.
 _spec = importlib.util.spec_from_file_location(
     "tile_pin_plan", os.path.join(HERE, os.pardir, "pin-plan.py"))
 tile = importlib.util.module_from_spec(_spec)
@@ -165,24 +166,8 @@ def request(utilization_pct):
     return req
 
 
-def render(req):
-    return json.dumps(req, indent=2) + "\n"
-
-
-def read_text(path):
-    with open(path) as fh:
-        return fh.read()
-
-
 def emit(utilization_pct):
-    want = render(request(utilization_pct))
-    if os.path.exists(REQUEST_PATH) and read_text(REQUEST_PATH) != want:
-        raise SystemExit(f"{REQUEST_PATH} differs from the plan at {utilization_pct} %; remove the stale "
-                         "request before --emit writes it again")
-    if not os.path.exists(REQUEST_PATH):
-        with open(REQUEST_PATH, "w") as fh:
-            fh.write(want)
-        print(f"wrote {REQUEST_PATH}")
+    tile.emit_request(REQUEST_PATH, request(utilization_pct), f" at {utilization_pct} %")
 
 
 def sta_problems():
@@ -203,8 +188,8 @@ def check():
     if not os.path.exists(REQUEST_PATH):
         print(f"{REQUEST_PATH} is missing")
         return 3
-    util = json.loads(read_text(REQUEST_PATH))["floorplan"]["utilization_pct"]
-    if read_text(REQUEST_PATH) != render(request(util)):
+    util = json.loads(tile.read_text(REQUEST_PATH))["floorplan"]["utilization_pct"]
+    if tile.read_text(REQUEST_PATH) != tile.render(request(util)):
         print(f"{REQUEST_PATH} is not what layout/loader/pin-plan.py emits for {util} %")
         return 3
     for problem in sta_problems():
@@ -231,7 +216,7 @@ def main(argv):
     if argv == ["--check"]:
         return check()
     if argv[:1] == ["--print"] and len(argv) == 2:
-        sys.stdout.write(render(request(utilization(argv[1]))))
+        sys.stdout.write(tile.render(request(utilization(argv[1]))))
         return 0
     print(__doc__)
     return 2
