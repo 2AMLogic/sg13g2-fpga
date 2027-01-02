@@ -40,6 +40,8 @@ POSITIONS="x1y1 x2y1 x1y2 x2y2"
 # Check both klt and the assembler's Python before PDK discovery or any record write.
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
+# shellcheck source=flow/capture-step.sh
+source "$REPO/flow/capture-step.sh"
 klt_engine_gate "layout/fabric-2x2/run.sh"
 klt_python_gate
 
@@ -79,12 +81,10 @@ cd "$REPO" || exit 2
 
 # step <name> <command...>: run, save the stdout envelope + rc, never abort.
 step() {
-  local name=$1; shift
-  echo "== $name"
-  "$@" >"$REC/$name.json" 2>"$REC/$name.stderr"; local rc=$?
-  echo "$rc" >"$REC/$name.rc"
-  [[ -s "$REC/$name.stderr" ]] || rm -f "$REC/$name.stderr"
-  echo "   exit $rc"; return $rc
+  local rc
+  echo "== $1"
+  capture_step "$@"; rc=$?
+  echo "   exit $rc"; return "$rc"
 }
 rc_of() { cat "$REC/$1.rc" 2>/dev/null || echo null; }
 

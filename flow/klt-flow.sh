@@ -75,6 +75,8 @@ if [[ "${1:-}" == "--pdk-root" ]]; then PDK_ARGS+=(--pdk-root "$2"); fi
 # cannot mint a klayout_version_mismatch record.
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
+# shellcheck source=flow/capture-step.sh
+source "$REPO/flow/capture-step.sh"
 klt_engine_gate "${FLOW_WRAPPER:-flow/smoke/run.sh}"
 if [[ -n "$FLOW_ECO" && "$KLT_ECO" != "$KLT" ]]; then
   # The subshell owns the second probe's temporary file and EXIT trap.
@@ -121,11 +123,9 @@ remember_failure() {
   if [[ $FLOW_RC -eq 0 && $1 -ne 0 ]]; then FLOW_RC=$1; fi
 }
 step() {
-  local name=$1 rc; shift
+  local name=$1 rc
   echo "== $name"
-  "$@" >"$REC/$name.json" 2>"$REC/$name.stderr"; rc=$?
-  echo "$rc" >"$REC/$name.rc"
-  [[ -s "$REC/$name.stderr" ]] || rm -f "$REC/$name.stderr"
+  capture_step "$@"; rc=$?
   echo "   exit $rc"
   # A clean connectivity ERC with antenna not checked is expected on SG13G2.
   if [[ $name == erc && $rc -eq 4 ]] &&

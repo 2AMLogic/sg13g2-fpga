@@ -26,6 +26,8 @@ source "$REPO/verification/record-guard.sh"
 scratch_lock flow/build/top.lock || exit 1
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
+# shellcheck source=flow/capture-step.sh
+source "$REPO/flow/capture-step.sh"
 KLT=${KLT:-klt}
 klt_engine_gate "layout/top/run.sh"
 klt_python_gate
@@ -58,11 +60,9 @@ fail() { echo "FAIL: $*" >&2; RC=1; }
 die() { echo "FAIL: $*" >&2; exit 1; }
 # step <name> <command...>: keep the stdout envelope, stderr and exit code.
 step() {
-  local name=$1 rc; shift
-  echo "== $name"
-  "$@" >"$REC/$name.json" 2>"$REC/$name.stderr"; rc=$?
-  echo "$rc" >"$REC/$name.rc"
-  [[ -s "$REC/$name.stderr" ]] || rm -f "${REC:?}/${name:?}.stderr"
+  local rc
+  echo "== $1"
+  capture_step "$@"; rc=$?
   echo "   exit $rc"; return "$rc"
 }
 

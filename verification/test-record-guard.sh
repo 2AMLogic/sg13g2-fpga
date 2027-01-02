@@ -124,7 +124,7 @@ ROOT="$SCRIPT_DIR/.."
 MODELS="$T/pdk/ihp-sg13g2/libs.ref/sg13g2_stdcell/verilog"
 mkdir -p "$T/stub" "$MODELS" "$T/verification/common/flow" "$T/verification/bitstream-2x2" \
     "$T/verification/fabric-2x2-cfgmem" "$T/verification/gatelevel"
-cp "$ROOT/flow/klt-engine-gate.sh" "$ROOT/flow/toolchain.json" "$T/flow/"
+cp "$ROOT/flow/"{klt-engine-gate.sh,capture-step.sh,toolchain.json} "$T/flow/"
 cp "$SCRIPT_DIR/common/flow/toolchain-pins.sh" "$T/verification/common/flow/"
 cp "$SCRIPT_DIR/fabric-2x2-cfgmem.sh" "$T/verification/"
 klayout="$(jq -r .klayout.version "$T/flow/toolchain.json")"

@@ -51,7 +51,7 @@ cd "$TMP/repo"
 unset GIT_DIR GIT_COMMON_DIR GIT_WORK_TREE GIT_INDEX_FILE
 git init -q
 mkdir -p flow/smoke layout/{fabric-2x2,fabric-2x2-cfgmem,top,loader} verification rtl/common tiles
-cp "$REPO/flow/klt-flow.sh" "$REPO/flow/klt-engine-gate.sh" "$REPO/flow/toolchain.json" flow/
+cp "$REPO/flow/"{klt-flow.sh,klt-engine-gate.sh,capture-step.sh,toolchain.json} flow/
 # The scratch copy names a klt tag no release carries, so the mismatch hint
 # can only match it by reading flow/toolchain.json.
 KLT_TAG=v0.0.0-engine-gate-check

@@ -22,6 +22,8 @@ REQ=layout/fabric-2x2/requests
 PDK=ihp-sg13g2
 # shellcheck source=flow/klt-engine-gate.sh
 source "$REPO/flow/klt-engine-gate.sh"
+# shellcheck source=flow/capture-step.sh
+source "$REPO/flow/capture-step.sh"
 klt_engine_gate "layout/fabric-2x2-cfgmem/run.sh"
 klt_python_gate
 PDK_ROOT=$($KLT pdk find --pdk "$PDK" --format json | jq -r '.root // empty')
@@ -42,10 +44,8 @@ FAILED=0
 
 # step <name> <expected rc> <command...>: keep stdout, stderr and rc.
 step() {
-  local name=$1 want=$2; shift 2
-  "$@" >"$REC/$name.json" 2>"$REC/$name.stderr"; local rc=$?
-  echo "$rc" >"$REC/$name.rc"
-  [[ -s "$REC/$name.stderr" ]] || rm -f "$REC/$name.stderr"
+  local name=$1 want=$2 rc; shift 2
+  capture_step "$name" "$@"; rc=$?
   echo "== $name: exit $rc (expected $want)"
   [[ $rc == "$want" ]] || FAILED=1
 }
