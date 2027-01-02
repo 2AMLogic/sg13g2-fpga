@@ -1,7 +1,23 @@
-# verification/record-guard.sh -- concurrency guards for the drivers that
-# write a fixed scratch directory and an append-only record directory
-# (fabric-2x2-gatelevel.sh, fabric-2x2-loader.sh). Sourced, not run.
-# Needs flock (util-linux) and GNU mv.
+# verification/record-guard.sh -- shared guards for verification and layout
+# drivers. Source this file to define the functions. Locking needs flock
+# (util-linux) and publication needs GNU mv.
+
+# check_fixtures <dir> <name>...: match each name in the second field of
+# <dir>/PROVENANCE.txt. Keep all matches so even identical duplicate entries
+# fail the comparison with a single digest.
+check_fixtures() {
+    local dir=$1 name want got
+    shift
+    for name in "$@"; do
+        if ! want="$(awk -v n="$name" '$2 == n { print $1 }' "$dir/PROVENANCE.txt")" ||
+            [[ -z "$want" ]] ||
+            ! got="$(sha256sum -- "$dir/$name")" ||
+            [[ "${got%% *}" != "$want" ]]; then
+            echo "error: $dir/$name differs from its PROVENANCE.txt sha256" >&2
+            return 1
+        fi
+    done
+}
 
 # scratch_lock <lockfile>: hold <lockfile> for the life of the calling shell,
 # or fail at once if another run holds it. Call before touching the scratch
