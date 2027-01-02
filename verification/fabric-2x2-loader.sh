@@ -107,11 +107,7 @@ fi
 got="$(sha256sum "$NETLIST" | cut -d' ' -f1)"
 [[ "$got" == "$NETLIST_SHA256" ]] \
     || die "$NETLIST sha256 $got, expected $NETLIST_SHA256; not running"
-for f in cross_tile.{bin,cfg} perturbed.{bin,cfg} fabric_spec.json; do
-    want="$(awk -v n="$f" '$2 == n { print $1 }' "$FIXDIR/PROVENANCE.txt")"
-    [[ -n "$want" && "$(sha256sum "$FIXDIR/$f" | cut -d' ' -f1)" == "$want" ]] \
-        || die "$FIXDIR/$f differs from its PROVENANCE.txt sha256"
-done
+check_fixtures "$FIXDIR" cross_tile.{bin,cfg} perturbed.{bin,cfg} fabric_spec.json
 
 # shellcheck source=verification/common/flow/toolchain-pins.sh
 source "$REPO/verification/common/flow/toolchain-pins.sh"

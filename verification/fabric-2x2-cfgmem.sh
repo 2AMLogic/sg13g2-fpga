@@ -59,11 +59,7 @@ GDS_HASH="$(checked_input "$REC/fabric_2x2.gds" "$EXTRACT" .provenance.input.con
 SPICE_HASH="$(checked_input "$SPICE" "$EXTRACT" .netlist_sha256 "$LVS" .environment.layout_sha256)"
 REFERENCE_HASH="$(checked_input "$NETLIST" "$LVS" .environment.reference_sha256)"
 python3 "$LATCH_CHECK" "$SPICE" "$NETLIST"
-for f in cross_tile.{bin,cfg} perturbed.{bin,cfg}; do
-    want="$(awk -v n="$f" '$2 == n { print $1 }' "$FIXDIR/PROVENANCE.txt")"
-    [[ -n "$want" && "$(sha256sum "$FIXDIR/$f" | cut -d' ' -f1)" == "$want" ]] \
-        || die "$FIXDIR/$f differs from its PROVENANCE.txt sha256"
-done
+check_fixtures "$FIXDIR" cross_tile.{bin,cfg} perturbed.{bin,cfg}
 # shellcheck source=verification/common/flow/toolchain-pins.sh
 source "$REPO/verification/common/flow/toolchain-pins.sh"
 ICARUS_BANNER="$(iverilog -V 2>&1 | sed -n 1p)"
@@ -121,7 +117,8 @@ if [[ -n "$OUT" ]]; then
     } > "$STAGE/env.txt"
     {
         printf '%s\n' "$REFERENCE_HASH" "$GDS_HASH" "$SPICE_HASH"
-        sha256sum "$EXTRACT" "$LVS" "$LATCH_CHECK" "$TB" "$HARNESS" verification/fabric-2x2-cfgmem.sh
+        sha256sum "$EXTRACT" "$LVS" "$LATCH_CHECK" "$TB" "$HARNESS" \
+            verification/fabric-2x2-cfgmem.sh verification/record-guard.sh
         sha256sum "$FIXDIR/"{cross_tile,perturbed}.{bin,cfg}
         sha256sum "${MODELS[@]}" | sed "s#$LIB/#sg13g2_stdcell/verilog/#"
         sha256sum "$RUN/cut.v" | sed "s#$RUN/#scratch/#"

@@ -54,11 +54,7 @@ fi
 got="$(sha256sum "$NETLIST" | cut -d' ' -f1)"
 [[ "$got" == "$NETLIST_SHA256" ]] \
     || die "$NETLIST sha256 $got, expected $NETLIST_SHA256; not running"
-for c in cross_tile perturbed; do
-    want="$(awk -v n="$c.cfg" '$2 == n { print $1 }' "$FIXDIR/PROVENANCE.txt")"
-    [[ "$(sha256sum "$FIXDIR/$c.cfg" | cut -d' ' -f1)" == "$want" ]] \
-        || die "$FIXDIR/$c.cfg differs from its PROVENANCE.txt sha256"
-done
+check_fixtures "$FIXDIR" cross_tile.cfg perturbed.cfg
 
 # shellcheck source=verification/common/flow/toolchain-pins.sh
 source "$REPO/verification/common/flow/toolchain-pins.sh"

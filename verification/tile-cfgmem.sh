@@ -105,15 +105,8 @@ if [[ -n "$OUT" && -e "$OUT" && -n "$(ls -A "$OUT")" ]]; then
     die "$OUT is not empty; records are append-only"
 fi
 
-for f in "$FIX"/{fabric_spec.json,logic4_configmem.map,top_io.bin,top_io.cfg,top_reg.bin,top_reg.cfg}; do
-    n="${f#"$FIX"/}"
-    want="$(awk -v n="$n" '$2 == n { print $1 }' "$FIX/PROVENANCE.txt")"
-    [[ -n "$want" && "$(sha256sum "$f" | cut -d' ' -f1)" == "$want" ]] \
-        || die "$f differs from its PROVENANCE.txt sha256"
-done
-want="$(awk '$2 == "logic4_configmem.map" { print $1 }' "$FIX2/PROVENANCE.txt")"
-[[ "$(sha256sum "$FIX2/logic4_configmem.map" | cut -d' ' -f1)" == "$want" ]] \
-    || die "$FIX2/logic4_configmem.map differs from its PROVENANCE.txt sha256"
+check_fixtures "$FIX" fabric_spec.json logic4_configmem.map top_io.{bin,cfg} top_reg.{bin,cfg}
+check_fixtures "$FIX2" logic4_configmem.map
 
 # shellcheck source=verification/common/flow/toolchain-pins.sh
 source "$REPO/verification/common/flow/toolchain-pins.sh"

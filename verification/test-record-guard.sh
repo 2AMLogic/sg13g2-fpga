@@ -5,7 +5,8 @@
 # files, of two runs publishing to one destination only one succeeds and its
 # record stays intact, a synthesizing loader bench stays in its own scratch
 # (issue #243), and the latch-fabric drivers (which use per-run scratch)
-# delete no path they were given.
+# delete no path they were given. Fixture checks reject missing or duplicate
+# entries and changed files at the first failing path.
 #
 # Needs bash, coreutils, flock, git, jq and python3: the drivers run in a temp
 # tree with stub EDA tools and no PDK. The synthesizing bench case copies the
@@ -209,6 +210,8 @@ replay() { # <record> <out>
         --record "$1" --out "$2" > "$T/replay.log" 2>&1 || { cat "$T/replay.log" >&2; fail "stub replay of $1 failed"; }
 }
 replay "$rec" "$old/out"
+grep -Fxq "$(digest "$T/verification/record-guard.sh")  verification/record-guard.sh" "$old/out/inputs.sha256" \
+    || fail "replay did not record the fixture checker's digest"
 published="$(cat "$old/out/env.txt")"
 replay "$T/record-alias" "$T/second-out"
 intact "$old/out/env.txt" "$published"
@@ -217,6 +220,27 @@ intact "$rec/fabric_2x2.gate.spice" spice
 intact "$rec/extract.json" "$(cat "$T/extract.saved")"
 [[ -f "$rec/fabric_2x2.lvs.v" && -f "$rec/lvs.json" ]] || fail "replay deleted its record"
 [[ -z "$(compgen -G "$old.??????")" ]] || fail "replay left its scratch behind"
+
+# Use the replay's fixtures. A near match for cross_tile.cfg must be ignored
+# and the tab before the exact name must work like the replay's single space.
+fixtures="$T/verification/bitstream-2x2"
+manifest="$fixtures/PROVENANCE.txt"
+expect_fixture_failure() {
+    local rc=0
+    check_fixtures "$fixtures" cross_tile.bin cross_tile.cfg perturbed.bin 2> "$T/fixture.log" || rc=$?
+    [[ $rc == 1 && "$(cat "$T/fixture.log")" == "error: $fixtures/cross_tile.cfg differs from its PROVENANCE.txt sha256" ]] \
+        || fail "wrong fixture failure for $1"
+}
+cfg_digest="$(digest "$fixtures/cross_tile.cfg")"
+printf '%s  cross_tile.bin\n%s  cross_tileXcfg\n' "$(digest "$fixtures/cross_tile.bin")" "$cfg_digest" > "$manifest"
+expect_fixture_failure "missing entry"
+printf '%s\tcross_tile.cfg\n' "$cfg_digest" >> "$manifest"
+check_fixtures "$fixtures" cross_tile.bin cross_tile.cfg || fail "valid fixtures rejected"
+printf '%s  cross_tile.cfg\n' "$cfg_digest" >> "$manifest"
+expect_fixture_failure "duplicate entry"
+sed -i '$d' "$manifest"
+echo changed >> "$fixtures/cross_tile.cfg"
+expect_fixture_failure "changed bytes"
 
 # Both stages exist before either publishes: the overlap the up-front
 # emptiness check cannot see. Once for an absent destination, once for an
